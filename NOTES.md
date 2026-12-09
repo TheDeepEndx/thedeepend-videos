@@ -1,0 +1,1 @@
+- 2026-12-09: Swallowed by a hippo (Paul Templer, Zambezi 1996). Type: true survival story, animal attack. New doodle style, one-word captions, Jarnathan voice. Performance so far: too early to tell (only ~1 day of data; old raft Short on YouTube had 16 views, 3 likes).
