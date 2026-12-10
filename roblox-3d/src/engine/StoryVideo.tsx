@@ -1,7 +1,8 @@
 import React from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { CameraRig } from "../three/Camera";
+import { CameraRig, camState } from "../three/Camera";
+import { SceneFX } from "../three/SceneFX";
 import { getStory } from "../stories";
 import { FPS, shotSpans, words } from "./timing";
 import type { Shot, Story } from "./types";
@@ -28,14 +29,14 @@ const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({
   void fadeIn;
   return (
     <AbsoluteFill>
-      <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: cam.fov ?? 50, near: 0.1, far: 500, position: cam.from }}>
+      <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: cam.fov ?? 50, near: 0.1, far: 500, position: cam.from }}>
         <CameraRig {...cam} frame={frame} duration={duration} />
         {shot.world(ctx)}
+        <SceneFX {...camState(cam, frame, duration)} frame={frame} />
       </ThreeCanvas>
       {red > 0 ? <AbsoluteFill style={{ background: `rgba(170,0,0,${0.3 * red})`, mixBlendMode: "multiply" }} /> : null}
       {blue > 0 ? <AbsoluteFill style={{ background: `rgba(40,90,200,${0.28 * blue})`, mixBlendMode: "multiply" }} /> : null}
       {shot.overlay ? shot.overlay(ctx) : null}
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)" }} />
       {fade > 0 ? <AbsoluteFill style={{ background: "black", opacity: fade }} /> : null}
     </AbsoluteFill>
   );
@@ -67,7 +68,7 @@ const Captions: React.FC<{ story: Story }> = ({ story }) => {
           color: "#ffffff",
           WebkitTextStroke: "13px #000",
           paintOrder: "stroke fill",
-          textShadow: "0 6px 0 rgba(0,0,0,0.55)",
+          textShadow: "7.0px 0.0px 0 #000, 6.5px 2.7px 0 #000, 4.9px 4.9px 0 #000, 2.7px 6.5px 0 #000, 0.0px 7.0px 0 #000, -2.7px 6.5px 0 #000, -4.9px 4.9px 0 #000, -6.5px 2.7px 0 #000, -7.0px 0.0px 0 #000, -6.5px -2.7px 0 #000, -4.9px -4.9px 0 #000, -2.7px -6.5px 0 #000, -0.0px -7.0px 0 #000, 2.7px -6.5px 0 #000, 4.9px -4.9px 0 #000, 6.5px -2.7px 0 #000, 0 9px 0 #000, 0 12px 10px rgba(0,0,0,0.45)",
           whiteSpace: "nowrap",
         }}
       >

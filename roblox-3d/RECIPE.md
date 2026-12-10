@@ -33,7 +33,20 @@ cd roblox-3d && npm ci
    faces in frame, nothing cut off, captions readable.
 6. **Render.** `./render.sh <Id> out.mp4` (keep `--concurrency=1`, it is in the script; higher
    values produce garbled frames). Then `python3 scripts/deglitch.py out.mp4 x --dry` must say
-   `0 glitched`.
+   `0 glitched`. Rendering takes about 1.5 s per frame (a 40 s video is about 60 minutes),
+   so run it in the background with a long timeout.
+
+## Look (applies to every shot automatically)
+- `src/three/SceneFX.tsx`: soft sun shadows that follow the camera, ambient occlusion,
+  depth of field focused on the camera's look point (close-ups get a blurred background,
+  wides stay sharp), bloom on lights, ACES tone mapping, vignette, SMAA.
+- `src/three/textures.ts`: procedural textures. `Box` takes `tex` ("jeans", "shirt", "brick",
+  "siding", "shingle", "wood", "concrete", "asphalt", "grass", "marble", "carpet", "plaster",
+  "leaves", "none") with `rep` repeats and `round` for bevelled edges. Untextured small
+  boxes get a subtle "part" grain automatically. Avatars already use textured clothes.
+- Daytime maps: use `<DaySky />` and `<SunLights />` from World.tsx instead of NightSky/NightLights.
+- Film like a real Roblox creator: mix wides with extreme close-ups (feet, hands, face,
+  a prop), slow push-ins, and a low camera at character height.
 
 ## Building blocks
 - Sets (`src/three/Sets.tsx`): TownSet (night suburb + party house), MansionSet, HotelExteriorSet,

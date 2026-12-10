@@ -1,5 +1,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { getTex } from "./textures";
 
 export type Face = "smile" | "grin" | "wink" | "neutral" | "frown" | "shock" | "evil" | "sad" | "blank";
 export type Hair = "bacon" | "slick" | "long" | "spiky" | "none";
@@ -45,6 +47,18 @@ export type Pose = {
 
 export type CharacterProps = Look & Pose;
 
+const roundCache = new Map<string, THREE.BufferGeometry>();
+const roundedGeo = (size: [number, number, number], radius: number) => {
+  const key = `${size.join(",")}:${radius}`;
+  let g = roundCache.get(key);
+  if (!g) {
+    const r = Math.min(radius, Math.min(...size) / 2 - 0.001);
+    g = new RoundedBoxGeometry(size[0], size[1], size[2], 2, Math.max(0.001, r));
+    roundCache.set(key, g);
+  }
+  return g;
+};
+
 export const Box: React.FC<{
   size: [number, number, number];
   position?: [number, number, number];
@@ -55,20 +69,33 @@ export const Box: React.FC<{
   roughness?: number;
   metalness?: number;
   opacity?: number;
-}> = ({ size, position, rotation, color, emissive, emissiveIntensity, roughness = 0.85, metalness = 0, opacity }) => (
-  <mesh position={position} rotation={rotation}>
-    <boxGeometry args={size} />
-    <meshStandardMaterial
-      color={color}
-      emissive={emissive ?? "#000000"}
-      emissiveIntensity={emissiveIntensity ?? 0}
-      roughness={roughness}
-      metalness={metalness}
-      transparent={opacity !== undefined && opacity < 1}
-      opacity={opacity ?? 1}
-    />
-  </mesh>
-);
+  /** Surface texture kind (see textures.ts); "none" for a flat colour. */
+  tex?: string;
+  /** Texture repeats; defaults to one per face. */
+  rep?: [number, number];
+  /** Bevel radius for a softer, Roblox-like part edge. */
+  round?: number;
+}> = ({ size, position, rotation, color, emissive, emissiveIntensity, roughness = 0.85, metalness = 0, opacity, tex, rep, round }) => {
+  const glowing = !!emissive && (emissiveIntensity ?? 0) > 0;
+  const big = Math.max(...size) > 14;
+  const kind = tex ?? (glowing || big ? "none" : "part");
+  const map = kind === "none" ? null : getTex(kind, rep ?? [1, 1]);
+  return (
+    <mesh position={position} rotation={rotation} geometry={round ? roundedGeo(size, round) : undefined}>
+      {round ? null : <boxGeometry args={size} />}
+      <meshStandardMaterial
+        color={color}
+        map={map}
+        emissive={emissive ?? "#000000"}
+        emissiveIntensity={emissiveIntensity ?? 0}
+        roughness={roughness}
+        metalness={metalness}
+        transparent={opacity !== undefined && opacity < 1}
+        opacity={opacity ?? 1}
+      />
+    </mesh>
+  );
+};
 
 /** Text on a transparent plane (hoodie prints, name tags, signs). */
 export const TextPlane: React.FC<{
@@ -341,15 +368,15 @@ export const Character: React.FC<CharacterProps> = (p) => {
   return (
     <group position={[position[0], position[1] + bob + lift, position[2]]} rotation={[0, rotationY, 0]} scale={scale}>
       <group position={[-0.5, 2, 0]} rotation={[-legSwing, 0, 0]}>
-        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} />
-        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} />
+        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} tex="jeans" round={0.07} />
+        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} tex="shoe" round={0.06} />
       </group>
       <group position={[0.5, 2, 0]} rotation={[legSwing, 0, 0]}>
-        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} />
-        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} />
+        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} tex="jeans" round={0.07} />
+        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} tex="shoe" round={0.06} />
       </group>
       <group position={[0, 2, 0]} rotation={[lean + laughLean, twist, sway + laughShake]} scale={[1, 1 + breathe, 1]}>
-        <Box size={[2, 2, 1]} position={[0, 1, 0]} color={shirt} opacity={opacity} />
+        <Box size={[2, 2, 1]} position={[0, 1, 0]} color={shirt} opacity={opacity} tex="shirt" round={0.08} />
         {hoodie ? (
           <>
             <Box size={[0.08, 0.6, 0.02]} position={[-0.25, 1.55, 0.51]} color="#f5d33a" />
@@ -359,12 +386,12 @@ export const Character: React.FC<CharacterProps> = (p) => {
         ) : null}
         {print ? <TextPlane text={print} position={[0, 0.8, 0.515]} width={1.85} height={0.42} color={printColor} font="italic 900" /> : null}
         <group position={[-1.5, 1.9, 0]} rotation={[leftArmX, 0, -0.04 - armsOut * 1.25]}>
-          <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} />
-          <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} />
+          <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} tex="shirt" round={0.07} />
+          <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} tex="skin" round={0.07} />
         </group>
         <group position={[1.5, 1.9, 0]} rotation={[rightArmX, 0, 0.04 + rightArmUp * 0.15 + armsOut * 1.25]}>
-          <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} />
-          <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} />
+          <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} tex="shirt" round={0.07} />
+          <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} tex="skin" round={0.07} />
           {phone ? (
             <group position={[0, -1.95, 0.3]} rotation={[1.1, 0, 0]}>
               <Box size={[0.75, 1.2, 0.12]} color="#111" />
@@ -373,7 +400,7 @@ export const Character: React.FC<CharacterProps> = (p) => {
           ) : null}
         </group>
         <group position={[0, 2.62, 0]} rotation={[headTilt, headTurn, 0]}>
-          <Box size={[1.2, 1.2, 1.2]} color={sk} opacity={opacity} />
+          <Box size={[1.2, 1.2, 1.2]} color={sk} opacity={opacity} tex="skin" round={0.22} />
           <FaceFeatures face={face} glow={glowEyes} blink={blink} />
           <HairMesh hair={cap ? "none" : hair} color={hairColor} />
           {cap ? <Cap color={cap} /> : null}
