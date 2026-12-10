@@ -1,0 +1,93 @@
+import React from "react";
+import { ThreeCanvas } from "@remotion/three";
+import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { CameraRig } from "../three/Camera";
+import { getStory } from "../stories";
+import { FPS, shotSpans, words } from "./timing";
+import type { Shot, Story } from "./types";
+
+/** Music file in public/ and where its audio actually starts (skips leading silence). */
+const MUSIC = { src: "music.mp3", startSec: 0.76, volume: 0.55 };
+
+const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({ shot, duration, fadeIn }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const ctx = {
+    frame,
+    duration,
+    t: Math.min(1, frame / Math.max(1, duration - 1)),
+    time: frame / FPS,
+    dur: duration / FPS,
+    fps: FPS,
+  };
+  const cam = typeof shot.camera === "function" ? shot.camera(ctx) : shot.camera;
+  const red = typeof shot.red === "function" ? shot.red(ctx) : shot.red ?? 0;
+  const blue = typeof shot.blue === "function" ? shot.blue(ctx) : shot.blue ?? 0;
+  const fade = fadeIn ? interpolate(frame, [0, 6], [0.5, 0], { extrapolateRight: "clamp" }) : 0;
+  return (
+    <AbsoluteFill>
+      <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: cam.fov ?? 50, near: 0.1, far: 500, position: cam.from }}>
+        <CameraRig {...cam} frame={frame} duration={duration} />
+        {shot.world(ctx)}
+      </ThreeCanvas>
+      {red > 0 ? <AbsoluteFill style={{ background: `rgba(170,0,0,${0.3 * red})`, mixBlendMode: "multiply" }} /> : null}
+      {blue > 0 ? <AbsoluteFill style={{ background: `rgba(40,90,200,${0.28 * blue})`, mixBlendMode: "multiply" }} /> : null}
+      {shot.overlay ? shot.overlay(ctx) : null}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)" }} />
+      {fade > 0 ? <AbsoluteFill style={{ background: "black", opacity: fade }} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+/** One word at a time, white with a thick black outline, like the reference. */
+const Captions: React.FC<{ story: Story }> = ({ story }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const t = frame / fps;
+  const list = words(story);
+  const total = durationInFrames / fps;
+  const idx = list.findIndex((w, i) => t >= w.start && t < (i === list.length - 1 ? total : list[i + 1].start));
+  if (idx < 0) return null;
+  const w = list[idx];
+  const pop = spring({ frame: frame - Math.round(w.start * fps), fps, config: { damping: 13, stiffness: 320 }, durationInFrames: 10 });
+  const scale = interpolate(pop, [0, 1], [0.82, 1]);
+  return (
+    <AbsoluteFill style={{ alignItems: "center" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: "53%",
+          transform: `translateY(-50%) scale(${scale})`,
+          fontFamily: "Inter, 'Arial Black', Arial, sans-serif",
+          fontWeight: 900,
+          fontSize: 92,
+          letterSpacing: -0.5,
+          color: "#ffffff",
+          WebkitTextStroke: "13px #000",
+          paintOrder: "stroke fill",
+          textShadow: "0 6px 0 rgba(0,0,0,0.55)",
+          whiteSpace: "nowrap",
+        }}
+      >
+        {w.text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const StoryVideo: React.FC<{ storyId: string; captions?: boolean }> = ({ storyId, captions = true }) => {
+  const story = getStory(storyId);
+  const spans = shotSpans(story);
+  return (
+    <AbsoluteFill style={{ background: "black" }}>
+      {story.lines.map((l, i) => (
+        <Sequence key={i} from={spans[i].from} durationInFrames={spans[i].duration} name={l.text.slice(0, 32)}>
+          <ShotView shot={l.shot} duration={spans[i].duration} fadeIn={i > 0} />
+        </Sequence>
+      ))}
+      {captions ? <Captions story={story} /> : null}
+      <Audio src={staticFile(MUSIC.src)} loop trimBefore={Math.round(MUSIC.startSec * FPS)} volume={story.voiceover ? 0.22 : MUSIC.volume} />
+      {story.voiceover ? <Audio src={staticFile(story.voiceover)} /> : null}
+    </AbsoluteFill>
+  );
+};
