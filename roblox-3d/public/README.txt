@@ -1,2 +1,3 @@
-Put the background track here as music.mp3 before rendering (not committed).
-Render: ./render.sh <Midnight|Richest|Powers|Garden|Jake> out.mp4
+music.mp3 = background track for every video.
+vo/ = ElevenLabs narration (Roblox voice).
+See ../RECIPE.md to make a new video.

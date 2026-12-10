@@ -23,7 +23,9 @@ const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({
   const cam = typeof shot.camera === "function" ? shot.camera(ctx) : shot.camera;
   const red = typeof shot.red === "function" ? shot.red(ctx) : shot.red ?? 0;
   const blue = typeof shot.blue === "function" ? shot.blue(ctx) : shot.blue ?? 0;
-  const fade = fadeIn ? interpolate(frame, [0, 6], [0.5, 0], { extrapolateRight: "clamp" }) : 0;
+  // Hard cuts like the reference: a dark dip on every cut reads as flicker when lines are short.
+  const fade = 0;
+  void fadeIn;
   return (
     <AbsoluteFill>
       <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: cam.fov ?? 50, near: 0.1, far: 500, position: cam.from }}>
@@ -50,7 +52,7 @@ const Captions: React.FC<{ story: Story }> = ({ story }) => {
   if (idx < 0) return null;
   const w = list[idx];
   const pop = spring({ frame: frame - Math.round(w.start * fps), fps, config: { damping: 13, stiffness: 320 }, durationInFrames: 10 });
-  const scale = interpolate(pop, [0, 1], [0.82, 1]);
+  const scale = interpolate(pop, [0, 1], [0.93, 1]);
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <div

@@ -2,7 +2,16 @@ import React from "react";
 import { Box, Character, TextPlane } from "./Character";
 import { Car, Ground, Hills, House, Moon, NightLights, NightSky, PartyLights, Road, Sign, StreetLamp, Tree, rand } from "./World";
 
-const flickerAt = (time: number, seed: number, rate = 12, p = 0.2) => (rand(Math.floor(time * rate) + seed) > p ? 1 : 0.12);
+/** Smooth, slow light flicker in [0.55, 1]: occasional soft dips instead of hard strobe steps. */
+const flickerAt = (time: number, seed: number, rate = 12, p = 0.2) => {
+  const x = time * rate * 0.3;
+  const k = Math.floor(x);
+  const f = x - k;
+  const s = f * f * (3 - 2 * f);
+  const n = rand(k + seed) * (1 - s) + rand(k + 1 + seed) * s;
+  const dip = Math.min(1, Math.max(0, (n - (p - 0.1)) / 0.35));
+  return 0.55 + 0.45 * dip;
+};
 
 /**
  * Night suburb street like the reference: road, houses, lamps, moon,
@@ -234,7 +243,7 @@ export const CorridorSet: React.FC<{ time: number; open: number[] }> = ({ time, 
 
 /** Grand but abandoned hotel lobby. */
 export const LobbySet: React.FC<{ time: number; red?: number }> = ({ time, red = 0 }) => {
-  const flick = flickerAt(time, 99, 10, 0.2) > 0.5 ? 1 : 0.3;
+  const flick = flickerAt(time, 99, 10, 0.2);
   return (
     <>
       <color attach="background" args={["#06070b"]} />
