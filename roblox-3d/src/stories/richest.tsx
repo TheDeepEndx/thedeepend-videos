@@ -14,6 +14,8 @@ export const richestStory: Story = {
   id: "Richest",
   title: "The Richest Kid In Town",
   loop: true,
+  voiceover: "vo/richest.mp3",
+  timings: [{ start: 0, end: 3.309 }, { start: 4.122, end: 6.06 }, { start: 6.571, end: 10.553 }, { start: 11.25, end: 13.41 }, { start: 14.106, end: 18.263 }, { start: 19.215, end: 22.21 }, { start: 23.023, end: 25.891 }, { start: 26.843, end: 30.117 }, { start: 30.5, end: 32.404 }, { start: 32.648, end: 34.378 }, { start: 34.889, end: 37.42 }, { start: 38.116, end: 40.31 }, { start: 40.752, end: 42.934 }, { start: 43.747, end: 44.235 }, { start: 44.931, end: 47.938 }, { start: 48.379, end: 49.32 }],
   post: {
     hook: "In this town, the richest kid is always the biggest thief 💰",
     caption: "He scammed every kid in town… until I found his secret room 😳 #roblox #robloxstory #inthistown #karma #fyp",

@@ -13,6 +13,8 @@ export const jakeStory: Story = {
   id: "Jake",
   title: "The Abandoned Hotel",
   loop: true,
+  voiceover: "vo/jake.mp3",
+  timings: [{ start: 0, end: 4.13 }, { start: 4.75, end: 8.7 }, { start: 9.63, end: 15.37 }, { start: 16.73, end: 24.05 }, { start: 25.11, end: 29.39 }, { start: 30.45, end: 37.02 }, { start: 38.04, end: 39.22 }, { start: 39.88, end: 43.6 }, { start: 44.31, end: 46.72 }, { start: 47.6, end: 50.43 }, { start: 51.36, end: 52.41 }, { start: 53.93, end: 55.75 }, { start: 56.97, end: 60.73 }, { start: 61.99, end: 63.64 }, { start: 64.58, end: 66.75 }, { start: 67.59, end: 69.62 }],
   post: {
     hook: "He begged a rich player for 100 Robux… it cost him everything 😨",
     caption: "He survived one night in the abandoned hotel… but at what cost? 😳 #roblox #robloxstory #robux #scary #fyp",

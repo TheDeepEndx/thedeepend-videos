@@ -19,6 +19,8 @@ export const powersStory: Story = {
   id: "Powers",
   title: "The Most Useless Power",
   loop: true,
+  voiceover: "vo/powers.mp3",
+  timings: [{ start: 0, end: 4.714 }, { start: 5.666, end: 9.497 }, { start: 9.88, end: 13.061 }, { start: 13.758, end: 17.728 }, { start: 18.843, end: 20.526 }, { start: 20.77, end: 26.946 }, { start: 28.061, end: 32.717 }, { start: 33.227, end: 36.281 }, { start: 36.722, end: 39.392 }, { start: 40.089, end: 43.061 }, { start: 43.665, end: 45.905 }, { start: 46.289, end: 47.333 }, { start: 47.775, end: 50.968 }, { start: 51.119, end: 54.799 }],
   post: {
     hook: "In this town, every kid gets ONE superpower on their 13th birthday ⚡",
     caption: "Everyone laughed at my power… until the obby tournament 😳 #roblox #robloxstory #inthistown #obby #fyp",

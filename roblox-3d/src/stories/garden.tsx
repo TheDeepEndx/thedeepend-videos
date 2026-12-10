@@ -13,6 +13,8 @@ export const gardenStory: Story = {
   id: "Garden",
   title: "The Golden Moon Flower",
   loop: true,
+  voiceover: "vo/garden.mp3",
+  timings: [{ start: 0, end: 3.274 }, { start: 3.715, end: 8.22 }, { start: 8.661, end: 10.6 }, { start: 11.413, end: 14.338 }, { start: 15.035, end: 19.784 }, { start: 20.596, end: 22.593 }, { start: 22.976, end: 25.008 }, { start: 25.391, end: 29.292 }, { start: 29.676, end: 31.301 }, { start: 32.416, end: 35.852 }, { start: 36.363, end: 40.705 }, { start: 41.216, end: 44.478 }, { start: 45.082, end: 49.226 }, { start: 49.377, end: 50.341 }],
   post: {
     hook: "In this town, your garden is worth more than your house 🌻",
     caption: "My best friend stole my rarest plant… but karma hit back 😳 #roblox #robloxstory #inthistown #karma #fyp",
@@ -56,7 +58,7 @@ export const gardenStory: Story = {
     {
       text: "My best friend Ryan helped me water it every single night.",
       shot: {
-        camera: { from: [0, 5.6, 13], to: [0, 5, 11], lookFrom: [0, 3.5, 1], fov: 46 },
+        camera: { from: [0, 6.2, 16], to: [0, 5.8, 14], lookFrom: [0, 4.4, 1], fov: 46 },
         world: ({ time }) => (
           <>
             <GardenSet time={time} />
@@ -69,7 +71,7 @@ export const gardenStory: Story = {
     {
       text: "On day 99, he asked to borrow my garden key. Just for one night.",
       shot: {
-        camera: { from: [1.6, 5.5, 10.5], to: [1.8, 5.4, 9], lookFrom: [2.5, 5.0, 1.5], fov: 40 },
+        camera: { from: [1.8, 5.6, 13], to: [2.0, 5.6, 11.5], lookFrom: [2.5, 5.2, 1.5], fov: 40 },
         world: ({ time }) => (
           <>
             <GardenSet time={time} />
@@ -108,7 +110,7 @@ export const gardenStory: Story = {
     {
       text: "He sold it for 5 million coins… and laughed in my face.",
       shot: {
-        camera: { from: [13.6, 5.5, 8.5], to: [13.3, 5.4, 7], lookFrom: [13, 5.0, -1], fov: 40 },
+        camera: { from: [13.6, 5.6, 11], to: [13.3, 5.6, 9.5], lookFrom: [13, 5.2, -1], fov: 40 },
         world: ({ time, dur }) => (
           <>
             <GardenSet time={time} flower="gold" flowerPos={[16, 0.5, -4]} rivalGold={1} />
@@ -164,7 +166,7 @@ export const gardenStory: Story = {
       text: "Every seed. Every coin. Gone.",
       minSec: 2,
       shot: {
-        camera: { from: [13.5, 5.5, 8.4], to: [13.3, 5.4, 7.2], lookFrom: [13, 5.0, -1], fov: 40 },
+        camera: { from: [13.5, 5.6, 11], to: [13.3, 5.6, 9.6], lookFrom: [13, 5.2, -1], fov: 40 },
         world: ({ time }) => (
           <>
             <GardenSet time={time} flower="black" flowerPos={[16, 0.5, -4]} rivalGold={1} rivalDead={1} />

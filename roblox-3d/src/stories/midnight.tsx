@@ -13,6 +13,8 @@ export const midnightStory: Story = {
   id: "Midnight",
   title: "Never Open The Door After Midnight",
   loop: true,
+  voiceover: "vo/midnight.mp3",
+  timings: [{ start: 0, end: 2.508 }, { start: 2.833, end: 3.68 }, { start: 4.981, end: 7.338 }, { start: 7.848, end: 11.482 }, { start: 12.179, end: 15.766 }, { start: 16.463, end: 17.752 }, { start: 18.193, end: 21.537 }, { start: 21.92, end: 26.181 }, { start: 26.389, end: 27.713 }, { start: 28.526, end: 32.369 }, { start: 33.181, end: 35.027 }, { start: 35.41, end: 36.977 }, { start: 37.674, end: 40.716 }, { start: 41.32, end: 45.836 }, { start: 46.44, end: 48.483 }],
   post: {
     hook: "In this town, everyone parties at night… except me 🌙",
     caption: "Never open the door after midnight 😨 #roblox #robloxstory #inthistown #scary #fyp",
