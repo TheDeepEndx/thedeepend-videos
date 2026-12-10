@@ -46,6 +46,8 @@ export type Story = {
   voiceover?: string;
   /** Measured line timings in seconds (from the voiceover), one per line. */
   timings?: { start: number; end: number }[];
+  /** Exact per-word [start, end] in seconds from the voiceover, one per caption token, in order. */
+  wordTimes?: [number, number][];
   /** Social copy. */
   post?: { hook: string; caption: string; tags: string[] };
 };
