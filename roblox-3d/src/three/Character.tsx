@@ -342,11 +342,11 @@ export const Character: React.FC<CharacterProps> = (p) => {
     <group position={[position[0], position[1] + bob + lift, position[2]]} rotation={[0, rotationY, 0]} scale={scale}>
       <group position={[-0.5, 2, 0]} rotation={[-legSwing, 0, 0]}>
         <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} />
-        <Box size={[0.99, 0.28, 1.02]} position={[0, -1.86, 0.02]} color="#1b1b1f" opacity={opacity} />
+        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} />
       </group>
       <group position={[0.5, 2, 0]} rotation={[legSwing, 0, 0]}>
         <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} />
-        <Box size={[0.99, 0.28, 1.02]} position={[0, -1.86, 0.02]} color="#1b1b1f" opacity={opacity} />
+        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} />
       </group>
       <group position={[0, 2, 0]} rotation={[lean + laughLean, twist, sway + laughShake]} scale={[1, 1 + breathe, 1]}>
         <Box size={[2, 2, 1]} position={[0, 1, 0]} color={shirt} opacity={opacity} />
@@ -358,13 +358,13 @@ export const Character: React.FC<CharacterProps> = (p) => {
           </>
         ) : null}
         {print ? <TextPlane text={print} position={[0, 0.8, 0.515]} width={1.85} height={0.42} color={printColor} font="italic 900" /> : null}
-        <group position={[-1.5, 1.9, 0]} rotation={[leftArmX, 0, 0.04 + armsOut * 1.25]}>
+        <group position={[-1.5, 1.9, 0]} rotation={[leftArmX, 0, -0.04 - armsOut * 1.25]}>
           <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} />
-          <Box size={[0.98, 0.5, 1]} position={[0, -1.65, 0]} color={sk} opacity={opacity} />
+          <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} />
         </group>
-        <group position={[1.5, 1.9, 0]} rotation={[rightArmX, 0, -0.04 - rightArmUp * 0.15 - armsOut * 1.25]}>
+        <group position={[1.5, 1.9, 0]} rotation={[rightArmX, 0, 0.04 + rightArmUp * 0.15 + armsOut * 1.25]}>
           <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} />
-          <Box size={[0.98, 0.5, 1]} position={[0, -1.65, 0]} color={sk} opacity={opacity} />
+          <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} />
           {phone ? (
             <group position={[0, -1.95, 0.3]} rotation={[1.1, 0, 0]}>
               <Box size={[0.75, 1.2, 0.12]} color="#111" />
