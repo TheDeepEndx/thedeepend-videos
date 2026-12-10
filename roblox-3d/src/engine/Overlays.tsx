@@ -124,7 +124,8 @@ export const ChatBubble: React.FC<{ ctx: ShotCtx; name: string; text: string; na
 }) => {
   const p = interpolate(ctx.t, [start, Math.min(0.95, start + 0.55)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (ctx.t < start) return null;
-  const shown = text.slice(0, Math.ceil(text.length * p));
+  const chars = Array.from(text); // split by code point so emoji never get cut in half
+  const shown = chars.slice(0, Math.ceil(chars.length * p)).join("");
   return (
     <AbsoluteFill style={{ alignItems: "center" }}>
       <div
