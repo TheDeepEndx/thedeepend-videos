@@ -94,7 +94,7 @@ export const TextPlane: React.FC<{
     }
     const lines = text.split("\n");
     let size = (c.height * 0.72) / lines.length;
-    const setFont = () => (g.font = `${font} ${size}px Inter, Arial, sans-serif`);
+    const setFont = () => (g.font = `${font} ${size}px Inter, Arial, sans-serif, "Noto Color Emoji"`);
     setFont();
     const widest = () => Math.max(...lines.map((l) => g.measureText(l).width));
     while (widest() > c.width * 0.92 && size > 8) {

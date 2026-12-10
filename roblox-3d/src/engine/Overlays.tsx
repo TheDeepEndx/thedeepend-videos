@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, spring } from "remotion";
 import type { ShotCtx } from "./types";
 
-const font = "Inter, 'Arial Black', Arial, sans-serif";
+const font = "Inter, 'Arial Black', Arial, sans-serif, 'Noto Color Emoji'";
 
 /** Generic gold coin icon for in-game currency. */
 export const Coin: React.FC<{ size?: number }> = ({ size = 90 }) => (
