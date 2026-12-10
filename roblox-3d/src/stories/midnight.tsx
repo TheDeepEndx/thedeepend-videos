@@ -14,7 +14,7 @@ export const midnightStory: Story = {
   title: "Never Open The Door After Midnight",
   loop: true,
   voiceover: "vo/midnight.mp3",
-  timings: [{ start: 0, end: 2.508 }, { start: 2.833, end: 3.68 }, { start: 4.981, end: 7.338 }, { start: 7.848, end: 11.482 }, { start: 12.179, end: 15.766 }, { start: 16.463, end: 17.752 }, { start: 18.193, end: 21.537 }, { start: 21.92, end: 26.181 }, { start: 26.389, end: 27.713 }, { start: 28.526, end: 32.369 }, { start: 33.181, end: 35.027 }, { start: 35.41, end: 36.977 }, { start: 37.674, end: 40.716 }, { start: 41.32, end: 45.836 }, { start: 46.44, end: 48.483 }],
+  timings: [{ start: 0, end: 1.95 }, { start: 1.997, end: 2.624 }, { start: 2.798, end: 4.795 }, { start: 4.923, end: 7.628 }, { start: 7.744, end: 9.88 }, { start: 10.205, end: 11.227 }, { start: 11.436, end: 14.118 }, { start: 14.245, end: 17.496 }, { start: 17.67, end: 18.738 }, { start: 18.913, end: 21.966 }, { start: 22.082, end: 23.661 }, { start: 23.777, end: 25.101 }, { start: 25.217, end: 27.725 }, { start: 28.108, end: 31.695 }, { start: 32.206, end: 34.18 }],
   post: {
     hook: "In this town, everyone parties at night… except me 🌙",
     caption: "Never open the door after midnight 😨 #roblox #robloxstory #inthistown #scary #fyp",

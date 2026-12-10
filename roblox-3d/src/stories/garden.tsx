@@ -14,7 +14,7 @@ export const gardenStory: Story = {
   title: "The Golden Moon Flower",
   loop: true,
   voiceover: "vo/garden.mp3",
-  timings: [{ start: 0, end: 3.274 }, { start: 3.715, end: 8.22 }, { start: 8.661, end: 10.6 }, { start: 11.413, end: 14.338 }, { start: 15.035, end: 19.784 }, { start: 20.596, end: 22.593 }, { start: 22.976, end: 25.008 }, { start: 25.391, end: 29.292 }, { start: 29.676, end: 31.301 }, { start: 32.416, end: 35.852 }, { start: 36.363, end: 40.705 }, { start: 41.216, end: 44.478 }, { start: 45.082, end: 49.226 }, { start: 49.377, end: 50.341 }],
+  timings: [{ start: 0, end: 2.821 }, { start: 2.914, end: 6.792 }, { start: 6.943, end: 8.591 }, { start: 8.719, end: 11.378 }, { start: 11.552, end: 15.452 }, { start: 16.265, end: 18.088 }, { start: 18.413, end: 20.213 }, { start: 20.816, end: 24.357 }, { start: 24.566, end: 26.006 }, { start: 26.331, end: 29.512 }, { start: 29.686, end: 33.251 }, { start: 33.425, end: 35.782 }, { start: 36.734, end: 40.263 }, { start: 40.391, end: 41.47 }],
   post: {
     hook: "In this town, your garden is worth more than your house 🌻",
     caption: "My best friend stole my rarest plant… but karma hit back 😳 #roblox #robloxstory #inthistown #karma #fyp",

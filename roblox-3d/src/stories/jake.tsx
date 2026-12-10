@@ -14,7 +14,7 @@ export const jakeStory: Story = {
   title: "The Abandoned Hotel",
   loop: true,
   voiceover: "vo/jake.mp3",
-  timings: [{ start: 0, end: 4.13 }, { start: 4.75, end: 8.7 }, { start: 9.63, end: 15.37 }, { start: 16.73, end: 24.05 }, { start: 25.11, end: 29.39 }, { start: 30.45, end: 37.02 }, { start: 38.04, end: 39.22 }, { start: 39.88, end: 43.6 }, { start: 44.31, end: 46.72 }, { start: 47.6, end: 50.43 }, { start: 51.36, end: 52.41 }, { start: 53.93, end: 55.75 }, { start: 56.97, end: 60.73 }, { start: 61.99, end: 63.64 }, { start: 64.58, end: 66.75 }, { start: 67.59, end: 69.62 }],
+  timings: [{ start: 0.03, end: 3.59 }, { start: 3.59, end: 6.92 }, { start: 6.92, end: 11.4 }, { start: 11.4, end: 17.99 }, { start: 17.99, end: 22 }, { start: 22, end: 27.96 }, { start: 27.96, end: 29.37 }, { start: 29.37, end: 32.42 }, { start: 32.42, end: 35.05 }, { start: 35.05, end: 38.42 }, { start: 38.42, end: 39.48 }, { start: 39.48, end: 41.48 }, { start: 41.48, end: 44.63 }, { start: 44.63, end: 46.25 }, { start: 46.25, end: 48.09 }, { start: 48.09, end: 50.08 }],
   post: {
     hook: "He begged a rich player for 100 Robux… it cost him everything 😨",
     caption: "He survived one night in the abandoned hotel… but at what cost? 😳 #roblox #robloxstory #robux #scary #fyp",
