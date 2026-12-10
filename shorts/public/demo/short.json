@@ -1,0 +1,100 @@
+{
+  "voiceover": "",
+  "tailSeconds": 0.6,
+  "scenes": [
+    {
+      "image": "",
+      "startSeconds": 0
+    },
+    {
+      "image": "",
+      "startSeconds": 2.2
+    }
+  ],
+  "captions": [
+    {
+      "text": " He",
+      "startMs": 300,
+      "endMs": 680,
+      "timestampMs": 490,
+      "confidence": 1
+    },
+    {
+      "text": " was",
+      "startMs": 680,
+      "endMs": 1060,
+      "timestampMs": 870,
+      "confidence": 1
+    },
+    {
+      "text": " paddling",
+      "startMs": 1060,
+      "endMs": 1440,
+      "timestampMs": 1250,
+      "confidence": 1
+    },
+    {
+      "text": " down",
+      "startMs": 1440,
+      "endMs": 1820,
+      "timestampMs": 1630,
+      "confidence": 1
+    },
+    {
+      "text": " the",
+      "startMs": 1820,
+      "endMs": 2200,
+      "timestampMs": 2010,
+      "confidence": 1
+    },
+    {
+      "text": " Zambezi",
+      "startMs": 2200,
+      "endMs": 2580,
+      "timestampMs": 2390,
+      "confidence": 1
+    },
+    {
+      "text": " when",
+      "startMs": 2580,
+      "endMs": 2960,
+      "timestampMs": 2770,
+      "confidence": 1
+    },
+    {
+      "text": " the",
+      "startMs": 2960,
+      "endMs": 3340,
+      "timestampMs": 3150,
+      "confidence": 1
+    },
+    {
+      "text": " water",
+      "startMs": 3340,
+      "endMs": 3720,
+      "timestampMs": 3530,
+      "confidence": 1
+    },
+    {
+      "text": " exploded",
+      "startMs": 3720,
+      "endMs": 4100,
+      "timestampMs": 3910,
+      "confidence": 1
+    },
+    {
+      "text": " beneath",
+      "startMs": 4100,
+      "endMs": 4480,
+      "timestampMs": 4290,
+      "confidence": 1
+    },
+    {
+      "text": " him",
+      "startMs": 4480,
+      "endMs": 4860,
+      "timestampMs": 4670,
+      "confidence": 1
+    }
+  ]
+}
