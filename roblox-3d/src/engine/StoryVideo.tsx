@@ -4,7 +4,7 @@ import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, sta
 import { CameraRig, camState } from "../three/Camera";
 import { SceneFX } from "../three/SceneFX";
 import { getStory } from "../stories";
-import { FPS, shotSpans, words } from "./timing";
+import { shotSpans, words } from "./timing";
 import type { Shot, Story } from "./types";
 
 /** Music file in public/ and where its audio actually starts (skips leading silence). */
@@ -12,7 +12,7 @@ const MUSIC = { src: "music.mp3", startSec: 0.76, volume: 0.55 };
 
 const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({ shot, duration, fadeIn }) => {
   const frame = useCurrentFrame();
-  const { width, height } = useVideoConfig();
+  const { width, height, fps: FPS } = useVideoConfig();
   const ctx = {
     frame,
     duration,
@@ -90,6 +90,7 @@ const Captions: React.FC<{ story: Story }> = ({ story }) => {
 export const StoryVideo: React.FC<{ storyId: string; captions?: boolean }> = ({ storyId, captions = true }) => {
   const story = getStory(storyId);
   const spans = shotSpans(story);
+  const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: "black" }}>
       {story.lines.map((l, i) => (
@@ -98,7 +99,7 @@ export const StoryVideo: React.FC<{ storyId: string; captions?: boolean }> = ({ 
         </Sequence>
       ))}
       {captions ? <Captions story={story} /> : null}
-      <Audio src={staticFile(MUSIC.src)} loop trimBefore={Math.round(MUSIC.startSec * FPS)} volume={story.voiceover ? 0.22 : MUSIC.volume} />
+      <Audio src={staticFile(MUSIC.src)} loop trimBefore={Math.round(MUSIC.startSec * fps)} volume={story.voiceover ? 0.22 : MUSIC.volume} />
       {story.voiceover ? <Audio src={staticFile(story.voiceover)} /> : null}
     </AbsoluteFill>
   );

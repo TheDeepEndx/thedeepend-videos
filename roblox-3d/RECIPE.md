@@ -73,3 +73,34 @@ cd roblox-3d && npm ci
 - Keep characters' heads inside the frame (head centre is about y=4.6).
 - No strobing: light flicker must be slow and soft.
 - Original characters and places only: no real games' maps, logos or characters.
+
+## Long format (~2:50 story Shorts, from Dec 15, 2026)
+Modelled on the biggest Roblox story Shorts (see `../reports/Butterbloxe Roblox story format.md`):
+vertical story Shorts of almost 3 minutes. YouTube only counts a video as a Short (and Buffer
+only posts it) up to 3:00, so the finished video must be **160–175 s, never over 2:57**.
+- **fps: 30** in the story (`fps: 30,` next to `title`). Halves render time: about 5,100 frames,
+  roughly 2–2.5 hours with `render_chunked.mjs`. Start it early; it resumes if stopped.
+- **Script:** our "Roblox" voice speaks about 4 words a second, so 160–175 s is about
+  **560–640 words**, in 40–60 short lines (one shot each). Write it as one story, then split
+  it at line boundaries into **parts of at most 700 characters** (usually 5–6 parts).
+- **Voice:** voice each part once (same voice, model and settings as above, `generations_count` 1),
+  download each mp3 and save each part's `words` array, then join them:
+  `python3 scripts/merge_voice.py public/vo/<id>.mp3 words.json p1.mp3 p1.json p2.mp3 p2.json …`
+  and run `apply_voice.py` with the merged `words.json`. Check the merged length before building.
+- **Beats** (times for a 170 s video):
+  1. Hook, 0–3 s: the world rule or the strange thing, in one line.
+  2. Setup, 3–25 s: who I am, what everyone else has, why I am different.
+  3. First trouble, 25–65 s: it goes wrong; end on a cliffhanger line about 1:00.
+  4. Bigger trouble, 65–115 s: stakes rise (family, the whole town, a rival); second cliffhanger
+     about 1:50.
+  5. Twist, 115–150 s: the rule or power works differently than everyone thought; I use it.
+  6. Payoff, 150–170 s: a satisfying win or a gut-punch, and a last line that leads back to line 1.
+  Every 10–15 seconds something new must happen. No filler lines.
+- **Stories that work in this format:** a creature or fantasy animal (I hatch, find or become it);
+  a superpower that has a cost; a world where everyone has a counter (a number, a timer, a
+  meter above their head); now and then a family story with heart. Avoid horror, sci-fi and
+  disaster stories (they do far worse). Never reuse another channel's premise or title.
+- **Sets:** build the story around 4–6 places so the render stays manageable, but vary the
+  camera on every line.
+- **Titles:** "The <Noun> <emoji>": two words, Title Case, one emoji, no ? or !, no hashtags in
+  the title (e.g. "The Fox 🦊", "The Meter 📊"). Pick our own nouns.

@@ -54,6 +54,8 @@ export type Story = {
   timings?: { start: number; end: number }[];
   /** Exact per-word [start, end] in seconds from the voiceover, one per caption token, in order. */
   wordTimes?: [number, number][];
+  /** Frames per second (default 60). Long ~3 min videos use 30 to halve render time. */
+  fps?: number;
   /** Social copy. */
   post?: { hook: string; caption: string; tags: string[] };
 };

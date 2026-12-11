@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { StoryVideo } from "./engine/StoryVideo";
-import { FPS, totalFrames } from "./engine/timing";
+import { FPS, fpsOf, totalFrames } from "./engine/timing";
 import { STORIES } from "./stories";
 
 const W = 1080;
@@ -27,7 +27,7 @@ export const RemotionRoot: React.FC = () => {
             component={StoryVideo}
             width={W}
             height={H}
-            fps={FPS}
+            fps={fpsOf(s)}
             durationInFrames={totalFrames(s)}
             defaultProps={{ storyId: s.id }}
           />

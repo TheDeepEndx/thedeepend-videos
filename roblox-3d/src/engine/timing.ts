@@ -1,6 +1,7 @@
 import type { Story } from "./types";
 
 export const FPS = 60;
+export const fpsOf = (story: Story) => story.fps ?? FPS;
 /** Reading pace for one-word captions without narration. */
 const WORDS_PER_SEC = 2.75;
 const GAP = 0.25;
@@ -27,12 +28,13 @@ const outro = (story: Story) => (story.loop ? 0.15 : 1.5);
 
 export const totalFrames = (story: Story) => {
   const lines = lineTimes(story);
-  return Math.round((lines[lines.length - 1].end + outro(story)) * FPS);
+  return Math.round((lines[lines.length - 1].end + outro(story)) * fpsOf(story));
 };
 
 export const shotSpans = (story: Story) => {
   const lines = lineTimes(story);
   const total = totalFrames(story);
+  const FPS = fpsOf(story);
   const lead = Math.round(0.08 * FPS);
   return lines.map((l, i) => {
     const from = i === 0 ? 0 : Math.round(l.start * FPS) - lead;
