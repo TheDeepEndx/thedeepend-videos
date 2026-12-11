@@ -12,10 +12,17 @@ cd roblox-3d && npm ci
 `public/music.mp3` is the background track (played automatically under the voice at low volume).
 
 ## Steps
-1. **Script.** 12–16 short lines, 95–125 words, **under 750 characters in total** (longer
-   scripts come back from ElevenLabs without word timings). Line 1 is the hook and the premise.
-   The last line ends on a cliff-hanger that leads back into line 1 (e.g. "And that's why…").
-   Never put quotation marks in the script.
+1. **Script.** 12–16 short lines, 110–130 words, **under 750 characters in total** (longer
+   scripts come back from ElevenLabs without word timings). Never put quotation marks in it.
+   The shape that works (see `src/stories/bells.tsx`, `momwords.tsx`, `sun.tsx`):
+   - Line 1: a weird world rule, under 3 s. Line 2: an instant joke proving it.
+   - A 3-step escalation ladder of concrete, funny examples, each bigger than the last.
+   - The narrator uses or breaks the rule on purpose.
+   - A reveal with specific numbers, then a twist that pays off line 1 (often the narrator
+     was the cause, or gets caught by the rule). The last line leads back into line 1.
+   - Every line shows something new. No filler ("everything seemed normal", "little did I
+     know", "and now I finally understand why"). One- or two-word lines get their own shot.
+   Pitch 5 premises first and keep the one a 12-year-old would most want to share.
 2. **Voice.** ElevenLabs `creative_generate_speech`: voice_id `FgtgvSQ7UTXh0WE9IvWc` ("Roblox"),
    model `eleven_multilingual_v2`, `generations_count` 1, prompt = all lines joined by spaces
    exactly as written in the story. Poll `creative_get_flow_run_status` until done. Download the
@@ -31,7 +38,7 @@ cd roblox-3d && npm ci
 5. **Check.** `npx tsc --noEmit`, then `node scripts/qa.mjs <Id> /tmp/qa 1.5 0.25` renders stills;
    tile them (`ffmpeg -pattern_type glob -i '/tmp/qa/f*.jpg' -vf tile=12x3 sheet.jpg`) and look:
    faces in frame, nothing cut off, captions readable.
-6. **Render.** `./render.sh <Id> out.mp4` (keep `--concurrency=1`, it is in the script; higher
+6. **Render.** `node scripts/render_chunked.mjs <Id> out.mp4 <workDir>` (resumable; or `./render.sh <Id> out.mp4`) (keep `--concurrency=1`, it is in the script; higher
    values produce garbled frames). Then `python3 scripts/deglitch.py out.mp4 x --dry` must say
    `0 glitched`. Rendering takes about 1.5 s per frame (a 40 s video is about 60 minutes),
    so run it in the background with a long timeout.
