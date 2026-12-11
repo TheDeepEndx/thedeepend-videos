@@ -1,2 +1,3 @@
 - 2026-12-09: Swallowed by a hippo (Paul Templer, Zambezi 1996). Type: true survival story, animal attack. New doodle style, one-word captions, Jarnathan voice. Performance so far: too early to tell (only ~1 day of data; old raft Short on YouTube had 16 views, 3 likes).
 - 2026-12-09 (posts 2026-12-10): format: COMEDY | Leaving a party quietly (Niko voice, test video) | so far: raft (INFO) ~2.3K views, hippo (INFO) ~350 views
+- 2026-12-11 (posts 2026-12-11 11:30): format: INFO | Harrison Okene, 60 hours in a sunken tugboat (Jarnathan voice) | latest views (YT/IG/TT): raft INFO 1092/1543/127; hippo INFO 8/278/136; party COMEDY 5/1769/27. Totals: INFO ~3.2K over 2 videos, COMEDY ~1.8K over 1 (too early to judge; under 3 days old except raft)
