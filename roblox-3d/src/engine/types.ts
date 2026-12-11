@@ -19,6 +19,12 @@ export type Shot = {
   /** 3D content: set + characters. Rendered inside a ThreeCanvas. */
   world: (ctx: ShotCtx) => React.ReactNode;
   camera: CameraMove | ((ctx: ShotCtx) => CameraMove);
+  /**
+   * Filmed footage (e.g. recorded in Roblox Studio), a path in public/. When set it replaces the
+   * 3D world: the clip is scaled to fill 9:16 and starts at clipStart seconds.
+   */
+  clip?: string;
+  clipStart?: number;
   /** 2D overlay drawn above the 3D scene, under captions. */
   overlay?: (ctx: ShotCtx) => React.ReactNode;
   /** Red horror grade 0..1 */

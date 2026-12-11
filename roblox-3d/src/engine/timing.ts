@@ -43,7 +43,7 @@ export const shotSpans = (story: Story) => {
 
 export type Word = { text: string; start: number; end: number };
 
-const tokensOf = (text: string) => text.replace(/[“”"]/g, "").split(/\s+/).filter(Boolean);
+export const tokensOf = (text: string) => text.replace(/[“”"]/g, "").split(/\s+/).filter(Boolean);
 const clean = (tok: string) => tok.replace(/[,;:]+$/, "");
 
 export const words = (story: Story): Word[] => {

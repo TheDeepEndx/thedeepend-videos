@@ -4,8 +4,9 @@ import { jakeStory } from "./jake";
 import { midnightStory } from "./midnight";
 import { powersStory } from "./powers";
 import { richestStory } from "./richest";
+import { studioTestStory } from "./studiotest";
 
-export const STORIES: Story[] = [midnightStory, richestStory, powersStory, gardenStory, jakeStory];
+export const STORIES: Story[] = [midnightStory, richestStory, powersStory, gardenStory, jakeStory, studioTestStory];
 
 export const getStory = (id: string): Story => {
   const s = STORIES.find((x) => x.id === id);

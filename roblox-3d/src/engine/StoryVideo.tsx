@@ -1,6 +1,6 @@
 import React from "react";
 import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CameraRig, camState } from "../three/Camera";
 import { SceneFX } from "../three/SceneFX";
 import { getStory } from "../stories";
@@ -29,11 +29,20 @@ const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({
   void fadeIn;
   return (
     <AbsoluteFill>
+      {shot.clip ? (
+        <OffthreadVideo
+          src={staticFile(shot.clip)}
+          muted
+          trimBefore={Math.round((shot.clipStart ?? 0) * FPS)}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      ) : (
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: cam.fov ?? 50, near: 0.1, far: 500, position: cam.from }}>
-        <CameraRig {...cam} frame={frame} duration={duration} />
-        {shot.world(ctx)}
-        <SceneFX {...camState(cam, frame, duration)} frame={frame} />
-      </ThreeCanvas>
+          <CameraRig {...cam} frame={frame} duration={duration} />
+          {shot.world(ctx)}
+          <SceneFX {...camState(cam, frame, duration)} frame={frame} />
+        </ThreeCanvas>
+      )}
       {red > 0 ? <AbsoluteFill style={{ background: `rgba(170,0,0,${0.3 * red})`, mixBlendMode: "multiply" }} /> : null}
       {blue > 0 ? <AbsoluteFill style={{ background: `rgba(40,90,200,${0.28 * blue})`, mixBlendMode: "multiply" }} /> : null}
       {shot.overlay ? shot.overlay(ctx) : null}
