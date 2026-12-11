@@ -1,12 +1,15 @@
 import type { Story } from "../engine/types";
+import { bellsStory } from "./bells";
 import { gardenStory } from "./garden";
+import { momWordsStory } from "./momwords";
 import { jakeStory } from "./jake";
 import { midnightStory } from "./midnight";
 import { powersStory } from "./powers";
 import { richestStory } from "./richest";
+import { sunStory } from "./sun";
 import { studioTestStory } from "./studiotest";
 
-export const STORIES: Story[] = [midnightStory, richestStory, powersStory, gardenStory, jakeStory, studioTestStory];
+export const STORIES: Story[] = [midnightStory, richestStory, powersStory, gardenStory, jakeStory, studioTestStory, bellsStory, momWordsStory, sunStory];
 
 export const getStory = (id: string): Story => {
   const s = STORIES.find((x) => x.id === id);

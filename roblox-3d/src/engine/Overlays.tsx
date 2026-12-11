@@ -189,3 +189,37 @@ export const Flash: React.FC<{ ctx: ShotCtx; at?: number }> = ({ ctx, at = 0 }) 
   const o = interpolate(f, [0, 2, 10], [0, 0.9, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <AbsoluteFill style={{ background: "white", opacity: o }} />;
 };
+
+/** Big punchy label that pops in near the top, e.g. "DAY 5". */
+export const BigLabel: React.FC<{ ctx: ShotCtx; text: string; color?: string; top?: number; start?: number }> = ({
+  ctx,
+  text,
+  color = "#ffe14f",
+  top = 300,
+  start = 0,
+}) => {
+  const f = ctx.frame - Math.round(start * ctx.duration);
+  if (f < 0) return null;
+  const sc = interpolate(f, [0, 6, 10], [0.4, 1.12, 1], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ alignItems: "center" }}>
+      <div
+        style={{
+          position: "absolute",
+          top,
+          transform: `scale(${sc}) rotate(-3deg)`,
+          fontFamily: font,
+          fontWeight: 900,
+          fontSize: 130,
+          color,
+          WebkitTextStroke: "10px #000",
+          paintOrder: "stroke",
+          textShadow: "0 10px 0 #000",
+          letterSpacing: 2,
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
