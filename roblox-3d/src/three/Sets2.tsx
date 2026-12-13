@@ -189,8 +189,10 @@ export const FamilyHomeSet: React.FC<{
   spill?: number;
   dinner?: boolean;
   basementDoor?: number;
+  /** Show the kitchen's built-in fridge (off when a story brings its own). */
+  fridge?: boolean;
   children?: React.ReactNode;
-}> = ({ time, night = 0, bell = false, ring = 0, cracked = 0, pc, pcColor, spill = 0, dinner = true, basementDoor = 0, children }) => {
+}> = ({ time, night = 0, bell = false, ring = 0, cracked = 0, pc, pcColor, spill = 0, dinner = true, basementDoor = 0, fridge = true, children }) => {
   const day = 1 - night;
   return (
     <>
@@ -242,7 +244,7 @@ export const FamilyHomeSet: React.FC<{
           <meshStandardMaterial color="#c0c4cc" metalness={0.8} roughness={0.25} />
         </mesh>
         <Box size={[10, 2.6, 1.4]} position={[0, 7.6, -0.6]} color="#e2dccd" />
-        <Box size={[3, 7, 2.6]} position={[6.2, 3.5, 0]} color="#d8dde3" metalness={0.3} roughness={0.35} />
+        {fridge ? <Box size={[3, 7, 2.6]} position={[6.2, 3.5, 0]} color="#d8dde3" metalness={0.3} roughness={0.35} /> : null}
       </group>
       {/* dining table */}
       <group position={[3, 0, -1]}>
