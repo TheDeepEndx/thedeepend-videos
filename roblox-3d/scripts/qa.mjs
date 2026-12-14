@@ -15,6 +15,7 @@ const comp = await selectComposition({ ...opts, id, inputProps: {} });
 const frames = [];
 for (let f = Math.round(0.5 * comp.fps); f < comp.durationInFrames; f += Math.round(every * comp.fps)) frames.push(f);
 frames.push(comp.durationInFrames - 1);
+if (process.env.FRAMES) { frames.length = 0; frames.push(...process.env.FRAMES.split(",").map(Number)); }
 let i = 0;
 for (const frame of frames) {
   await renderStill({ ...opts, composition: comp, frame, output: path.join(outDir, `f${String(i++).padStart(3, "0")}.jpg`), imageFormat: "jpeg", scale, inputProps: {} });

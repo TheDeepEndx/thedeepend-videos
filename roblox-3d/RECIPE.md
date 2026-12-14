@@ -43,6 +43,13 @@ cd roblox-3d && npm ci
    `0 glitched`. Rendering takes about 1.5 s per frame (a 40 s video is about 60 minutes),
    so run it in the background with a long timeout.
 
+## Main character: Durt Dingus (from Dec 14, 2026)
+
+The owner chose their own avatar, **Durt Dingus**, as the star of every new video. Durt is always the narrator ("I"), named Durt when someone says his name.
+- Look: `DURT` in `src/stories/cast.ts` (brown slick hair, navy jersey with maroon stripes, "DINGUS 67" on the back, white track pants with black side stripes, white shoes). Spread it into the Character: `<Character {...DURT} name="DURT" nameColor="#ffd23f" ... />`.
+- Never change his outfit or hair for a story; props (shades, crown, phone) are fine.
+- Keep his face and the DINGUS 67 back visible in at least a few shots.
+
 ## Look (applies to every shot automatically)
 - `src/three/SceneFX.tsx`: soft sun shadows that follow the camera, ambient occlusion,
   depth of field focused on the camera's look point (close-ups get a blurred background,

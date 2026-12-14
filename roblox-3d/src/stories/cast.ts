@@ -18,3 +18,19 @@ export const DAD: Look = { skin: "#f2c79b", shirt: "#3b7a3f", pants: "#2a2a3a", 
 export const GRANDMA: Look = { skin: "#f2d3b8", shirt: "#c86a9a", pants: "#5a4a6a", hair: "long", hairColor: "#e6e6e6" };
 export const BRO: Look = { skin: "#ececec", shirt: "#d6342f", pants: "#1b2f8c", hair: "spiky", hairColor: "#2b1a10" };
 export const MAYOR: Look = { skin: "#e8b98a", shirt: "#1a1a2e", pants: "#1a1a2e", hair: "slick", hairColor: "#9a9a9a", print: "MAYOR", printColor: "#ffd700" };
+
+/** Durt Dingus: the channel's main character (red/blue striped jersey, DINGUS 67, white track pants). */
+export const DURT: Look = {
+  skin: "#eac39b",
+  shirt: "#1f2f86",
+  stripes: "#8e1b3a",
+  cuff: "#141a3a",
+  backName: "DINGUS",
+  backNumber: "67",
+  pants: "#f2f2f2",
+  pantStripe: "#151515",
+  shoes: "#f4f4f4",
+  hair: "slick",
+  hairColor: "#3b2314",
+};
+export const SIS: Look = { skin: "#eac39b", shirt: "#ff7ab8", pants: "#ffb3d6", hair: "long", hairColor: "#3b2314" };

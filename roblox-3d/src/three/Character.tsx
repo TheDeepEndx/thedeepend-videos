@@ -16,6 +16,17 @@ export type Look = {
   print?: string;
   printColor?: string;
   hoodie?: boolean;
+  /** Second shirt colour: vertical jersey stripes on the torso. */
+  stripes?: string;
+  /** Sleeve cuff colour. */
+  cuff?: string;
+  /** Jersey back: name and number. */
+  backName?: string;
+  backNumber?: string;
+  backColor?: string;
+  /** Track pants: side stripe colour (pants use a smooth fabric). */
+  pantStripe?: string;
+  shoes?: string;
   crown?: boolean;
   shades?: boolean;
   name?: string;
@@ -334,6 +345,13 @@ export const Character: React.FC<CharacterProps> = (p) => {
     print,
     printColor = "#f5d33a",
     hoodie = false,
+    stripes,
+    cuff,
+    backName,
+    backNumber,
+    backColor = "#e8c25a",
+    pantStripe,
+    shoes = "#1b1b1f",
     name,
     nameColor = "#ffffff",
     phone = false,
@@ -368,12 +386,18 @@ export const Character: React.FC<CharacterProps> = (p) => {
   return (
     <group position={[position[0], position[1] + bob + lift, position[2]]} rotation={[0, rotationY, 0]} scale={scale}>
       <group position={[-0.5, 2, 0]} rotation={[-legSwing, 0, 0]}>
-        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} tex="jeans" round={0.07} />
-        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} tex="shoe" round={0.06} />
+        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} tex={pantStripe ? "shirt" : "jeans"} round={0.07} />
+        {pantStripe
+          ? [-0.06, 0.08].map((z) => <Box key={z} size={[0.03, 1.7, 0.06]} position={[-0.5, -0.95, z]} color={pantStripe} tex="none" />)
+          : null}
+        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color={shoes} opacity={opacity} tex="shoe" round={0.06} />
       </group>
       <group position={[0.5, 2, 0]} rotation={[legSwing, 0, 0]}>
-        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} tex="jeans" round={0.07} />
-        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color="#1b1b1f" opacity={opacity} tex="shoe" round={0.06} />
+        <Box size={[0.98, 2, 1]} position={[0, -1, 0]} color={pants} opacity={opacity} tex={pantStripe ? "shirt" : "jeans"} round={0.07} />
+        {pantStripe
+          ? [-0.06, 0.08].map((z) => <Box key={z} size={[0.03, 1.7, 0.06]} position={[0.5, -0.95, z]} color={pantStripe} tex="none" />)
+          : null}
+        <Box size={[1.04, 0.3, 1.06]} position={[0, -1.87, 0.03]} color={shoes} opacity={opacity} tex="shoe" round={0.06} />
       </group>
       <group position={[0, 2, 0]} rotation={[lean + laughLean, twist, sway + laughShake]} scale={[1, 1 + breathe, 1]}>
         <Box size={[2, 2, 1]} position={[0, 1, 0]} color={shirt} opacity={opacity} tex="shirt" round={0.08} />
@@ -384,14 +408,24 @@ export const Character: React.FC<CharacterProps> = (p) => {
             <Box size={[1.7, 0.45, 0.85]} position={[0, 2.1, -0.18]} color={shirt} />
           </>
         ) : null}
+        {stripes
+          ? [-0.62, 0, 0.62].flatMap((x) => [
+              <Box key={`f${x}`} size={[0.3, 1.96, 0.02]} position={[x, 1, 0.515]} color={stripes} tex="none" />,
+              <Box key={`b${x}`} size={[0.3, 1.96, 0.02]} position={[x, 1, -0.515]} color={stripes} tex="none" />,
+            ])
+          : null}
+        {backName ? <TextPlane text={backName} position={[0, 1.62, -0.53]} rotation={[0, Math.PI, 0]} width={1.7} height={0.36} color={backColor} font="900" /> : null}
+        {backNumber ? <TextPlane text={backNumber} position={[0, 0.85, -0.53]} rotation={[0, Math.PI, 0]} width={1.4} height={0.95} color={backColor} font="900" /> : null}
         {print ? <TextPlane text={print} position={[0, 0.8, 0.515]} width={1.85} height={0.42} color={printColor} font="italic 900" /> : null}
         <group position={[-1.5, 1.9, 0]} rotation={[leftArmX, 0, -0.04 - armsOut * 1.25]}>
           <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} tex="shirt" round={0.07} />
           <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} tex="skin" round={0.07} />
+          {cuff ? <Box size={[1.0, 0.16, 1.02]} position={[0, -1.36, 0]} color={cuff} tex="none" /> : null}
         </group>
         <group position={[1.5, 1.9, 0]} rotation={[rightArmX, 0, 0.04 + rightArmUp * 0.15 + armsOut * 1.25]}>
           <Box size={[0.98, 1.6, 1]} position={[0, -0.7, 0]} color={shirt} opacity={opacity} tex="shirt" round={0.07} />
           <Box size={[0.9, 0.42, 0.92]} position={[0, -1.705, 0]} color={sk} opacity={opacity} tex="skin" round={0.07} />
+          {cuff ? <Box size={[1.0, 0.16, 1.02]} position={[0, -1.36, 0]} color={cuff} tex="none" /> : null}
           {phone ? (
             <group position={[0, -1.95, 0.3]} rotation={[1.1, 0, 0]}>
               <Box size={[0.75, 1.2, 0.12]} color="#111" />

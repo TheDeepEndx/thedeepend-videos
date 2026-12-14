@@ -2,3 +2,4 @@
 - 2026-12-09 (posts 2026-12-10): format: COMEDY | Leaving a party quietly (Niko voice, test video) | so far: raft (INFO) ~2.3K views, hippo (INFO) ~350 views
 - 2026-12-10: format: ROBLOX 3D STORY ("In this town…" rule-hook, Remotion + three.js, source in roblox-3d/) | Midnight door, Richest kid, Superpower, Garden, Jake abandoned hotel | ElevenLabs voiceover (user's cloned "Roblox" voice) + user music at low volume, word-timed captions | videos in videos/roblox/
 - 2026-12-13: ROBLOX 3D STORY (short, 31s) | "Food at home?! 🍔" — every time Mom says "we have food at home" the fridge grows; it hits the clouds, is empty, she drives to the burger place and says it again (loops) | posts 12/13 11:30 AM ET (YouTube 11:51) | videos/roblox/food-at-home-fridge.mp4
+2026-12-14: format: ROBLOX 3D STORY (SHORT) | Siblings swap when they fight?! 🔄 | In this world, every time siblings fight, they swap bodies (Durt Dingus as narrator)
