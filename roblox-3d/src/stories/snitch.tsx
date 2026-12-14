@@ -28,12 +28,12 @@ export const snitchStory: Story = {
   title: "Pets Can Only Snitch",
   loop: true,
   voiceover: "vo/snitch.mp3",
-  timings: [{ start: 0, end: 2.74 }, { start: 2.856, end: 5.271 }, { start: 5.352, end: 8.359 }, { start: 8.44, end: 10.704 }, { start: 10.739, end: 13.444 }, { start: 13.491, end: 14.664 }, { start: 14.71, end: 16.579 }, { start: 16.672, end: 18.553 }, { start: 18.599, end: 20.852 }, { start: 20.945, end: 22.256 }, { start: 22.326, end: 25.31 }, { start: 25.391, end: 27.272 }, { start: 27.307, end: 28.746 }],
-  wordTimes: [[0, 0.128], [0.163, 0.313], [0.372, 0.755], [0.836, 1.08], [1.115, 1.219], [1.265, 1.591], [1.649, 1.788], [1.823, 1.974], [2.02, 2.067], [2.101, 2.345], [2.392, 2.461], [2.519, 2.74], [2.856, 3.053], [3.123, 3.344], [3.402, 3.773], [3.843, 3.971], [4.017, 4.087], [4.156, 4.458], [4.481, 4.714], [4.748, 4.807], [4.865, 5.271], [5.352, 5.41], [5.503, 5.747], [5.805, 5.886], [5.944, 6.258], [6.327, 6.618], [6.687, 7.024], [7.059, 7.198], [7.233, 7.303], [7.361, 7.57], [7.616, 7.663], [7.709, 7.86], [7.918, 8.359], [8.44, 8.498], [8.615, 8.766], [8.812, 8.928], [8.975, 9.207], [9.242, 9.474], [9.509, 9.81], [9.845, 9.961], [10.019, 10.182], [10.228, 10.31], [10.368, 10.704], [10.739, 10.797], [10.89, 11.088], [11.134, 11.517], [11.564, 11.761], [11.796, 11.982], [12.005, 12.051], [12.075, 12.144], [12.167, 12.481], [12.504, 12.609], [12.643, 12.841], [12.864, 12.934], [12.98, 13.444], [13.491, 13.607], [13.677, 13.7], [13.758, 13.897], [13.932, 14.222], [14.257, 14.28], [14.327, 14.664], [14.71, 14.896], [14.931, 15.174], [15.221, 15.407], [15.441, 15.523], [15.569, 15.732], [15.778, 16.045], [16.068, 16.115], [16.161, 16.579], [16.672, 16.951], [16.997, 17.229], [17.276, 17.612], [17.671, 17.74], [17.787, 17.996], [18.019, 18.147], [18.17, 18.193], [18.228, 18.553], [18.599, 18.762], [18.82, 19.017], [19.087, 19.342], [19.389, 19.458], [19.505, 19.725], [19.749, 19.865], [19.923, 19.993], [20.051, 20.225], [20.26, 20.329], [20.364, 20.852], [20.945, 20.991], [21.072, 21.188], [21.212, 21.235], [21.281, 21.548], [21.583, 21.746], [21.78, 21.873], [21.908, 22.256], [22.326, 22.547], [22.593, 22.721], [22.756, 22.802], [22.837, 23.209], [23.232, 23.336], [23.394, 23.685], [23.719, 23.789], [23.847, 23.963], [23.986, 24.056], [24.091, 24.311], [24.346, 24.404], [24.451, 24.544], [24.578, 24.927], [24.962, 25.31], [25.391, 25.507], [25.542, 25.739], [25.786, 25.914], [25.972, 26.134], [26.181, 26.506], [26.541, 26.587], [26.633, 26.726], [26.773, 27.272], [27.307, 27.423], [27.469, 27.644], [27.725, 27.957], [28.015, 28.212], [28.247, 28.352], [28.41, 28.746]],
+  timings: [{ start: 0, end: 2.856 }, { start: 2.914, end: 4.981 }, { start: 5.027, end: 7.895 }, { start: 7.964, end: 11.761 }, { start: 11.83, end: 16.463 }, { start: 16.486, end: 17.647 }, { start: 17.693, end: 19.644 }, { start: 19.97, end: 23.72 }, { start: 23.755, end: 26.193 }, { start: 26.239, end: 27.679 }, { start: 27.737, end: 31.081 }, { start: 31.139, end: 33.391 }, { start: 33.449, end: 35.342 }],
+  wordTimes: [[0, 0.128], [0.163, 0.302], [0.372, 0.755], [0.813, 1.08], [1.138, 1.265], [1.312, 1.66], [1.695, 1.834], [1.881, 2.055], [2.101, 2.159], [2.206, 2.473], [2.531, 2.612], [2.67, 2.856], [2.914, 3.019], [3.077, 3.262], [3.32, 3.646], [3.692, 3.762], [3.796, 3.866], [3.913, 4.18], [4.203, 4.447], [4.481, 4.54], [4.586, 4.981], [5.027, 5.074], [5.155, 5.399], [5.422, 5.503], [5.561, 5.875], [5.944, 6.223], [6.258, 6.56], [6.594, 6.757], [6.792, 6.861], [6.931, 7.105], [7.152, 7.198], [7.256, 7.396], [7.465, 7.895], [7.964, 8.022], [8.104, 8.255], [8.301, 8.44], [8.487, 8.754], [8.789, 9.033], [9.079, 9.381], [9.404, 9.485], [9.543, 9.718], [9.764, 9.845], [9.903, 10.263], [10.344, 10.437], [10.495, 10.948], [10.983, 11.145], [11.192, 11.261], [11.285, 11.761], [11.83, 11.877], [11.958, 12.178], [12.213, 12.295], [12.341, 12.538], [12.585, 12.747], [12.782, 12.829], [12.852, 12.922], [12.956, 13.258], [13.305, 13.409], [13.467, 13.699], [13.746, 13.815], [13.874, 14.292], [14.326, 14.524], [14.559, 14.675], [14.709, 14.849], [14.884, 14.965], [15.011, 15.197], [15.267, 15.615], [15.661, 15.778], [15.824, 15.987], [16.033, 16.23], [16.277, 16.463], [16.486, 16.602], [16.672, 16.695], [16.788, 16.95], [16.985, 17.275], [17.31, 17.333], [17.391, 17.647], [17.693, 17.902], [17.937, 18.192], [18.216, 18.39], [18.425, 18.506], [18.576, 18.75], [18.796, 19.052], [19.086, 19.133], [19.179, 19.644], [19.97, 20.307], [20.353, 20.609], [20.655, 21.003], [21.05, 21.119], [21.189, 21.421], [21.456, 21.607], [21.642, 21.665], [21.711, 22.002], [22.06, 22.153], [22.199, 22.327], [22.385, 22.547], [22.605, 22.745], [22.803, 23.093], [23.14, 23.418], [23.465, 23.72], [23.755, 23.906], [23.964, 24.161], [24.219, 24.451], [24.498, 24.579], [24.637, 24.927], [24.951, 25.09], [25.148, 25.218], [25.287, 25.473], [25.543, 25.659], [25.717, 26.193], [26.239, 26.286], [26.379, 26.518], [26.541, 26.564], [26.623, 26.948], [26.982, 27.168], [27.203, 27.308], [27.354, 27.679], [27.737, 27.981], [28.027, 28.178], [28.213, 28.26], [28.306, 28.724], [28.77, 28.898], [28.945, 29.223], [29.27, 29.351], [29.421, 29.618], [29.676, 29.804], [29.873, 30.129], [30.164, 30.315], [30.373, 30.466], [30.512, 30.686], [30.721, 31.081], [31.139, 31.255], [31.302, 31.51], [31.557, 31.661], [31.719, 31.859], [31.905, 32.184], [32.219, 32.463], [32.497, 32.567], [32.625, 32.834], [32.857, 32.939], [32.985, 33.391], [33.449, 33.589], [33.658, 34.053], [34.076, 34.216], [34.25, 34.308], [34.332, 34.401], [34.436, 34.564], [34.587, 34.657], [34.692, 34.808], [34.831, 35.04], [35.086, 35.342]],
   post: {
-    hook: "In this world, pets can talk… but only to snitch on you 🐶",
-    caption: "Pets can only snitch?! 🐶 Wait for the mom twist… #roblox #robloxstory #inthisworld #dog #fyp",
-    tags: ["roblox", "robloxstory", "inthisworld", "dog", "shorts"],
+    hook: "In this town, pets can talk… but only to snitch on you 🐶",
+    caption: "My dog snitches on everyone… except Mom 💀🐶 #roblox #robloxstory #inthistown #dog #fyp",
+    tags: ["roblox", "robloxstory", "inthistown", "dog", "shorts"],
   },
   lines: [
     {
@@ -80,7 +80,7 @@ export const snitchStory: Story = {
       },
     },
     {
-      text: "I ate one cookie before dinner. He told my dad.",
+      text: "I ate one cookie before dinner. He told my dad, my dentist, and the police.",
       shot: {
         camera: { from: [7.5, 6.6, 9.5], to: [7.8, 6.2, 7.6], lookFrom: [7.9, 3.8, -3.8], fov: 54 },
         world: ({ time, dur }) => {
@@ -94,11 +94,11 @@ export const snitchStory: Story = {
             </FamilyHomeSet>
           );
         },
-        overlay: (ctx) => <ChatBubble ctx={ctx} {...BISCUIT} text="COOKIE ALERT 🍪" start={0.5} />,
+        overlay: (ctx) => <ChatBubble ctx={ctx} {...BISCUIT} text="COOKIE ALERT 🍪🚔" start={0.5} />,
       },
     },
     {
-      text: "I played Roblox until three in the morning. He called my grandma.",
+      text: "I stayed up until three in the morning. He called my grandma. She's been dead for six years. She still picked up.",
       shot: {
         camera: { from: [-4, 6.8, 4], to: [-4.8, 6.4, 2.6], lookFrom: [-8, 4.8, -6.5], fov: 48 },
         world: ({ time }) => (
@@ -145,7 +145,7 @@ export const snitchStory: Story = {
       },
     },
     {
-      text: "Fifty treats later, he hadn't said a word.",
+      text: "Fifty treats later, he hadn't said a word. The vet says he's mostly bacon now.",
       shot: {
         camera: { from: [-1, 4.4, 12], to: [-1.6, 4, 10], lookFrom: [-2.4, 1.8, 4], fov: 44 },
         world: ({ time }) => (
@@ -160,7 +160,7 @@ export const snitchStory: Story = {
       },
     },
     {
-      text: "Then last night, he walked into my room and whispered.",
+      text: "Then last night, he waddled into my room and whispered.",
       shot: {
         camera: { from: [2.4, 5.8, 12], to: [2, 5.4, 10.4], lookFrom: [0, 3, 1], fov: 50 },
         world: ({ time, dur }) => {
@@ -191,11 +191,11 @@ export const snitchStory: Story = {
       },
     },
     {
-      text: "Every night at midnight, she sneaks in here and plays on your Roblox account.",
+      text: "Every night at midnight, she sneaks in here and logs into your bank account.",
       shot: {
         camera: { from: [-3, 8.6, 4], to: [-3.6, 8.2, 2.4], lookFrom: [-8, 4.4, -6], fov: 50 },
         world: ({ time }) => (
-          <FamilyHomeSet time={time} night={1} pc="DINGUS67" pcColor="#3aa0ff">
+          <FamilyHomeSet time={time} night={1} pc="DINGUS BANK" pcColor="#2fbf71">
             <Character {...MOM} position={[-8, 0, -4.3]} rotationY={Math.PI} face="grin" time={time} armsForward={0.75 + Math.sin(time * 16) * 0.08} />
           </FamilyHomeSet>
         ),
@@ -203,11 +203,11 @@ export const snitchStory: Story = {
       },
     },
     {
-      text: "She spent all four thousand of your Robux.",
+      text: "She spent all four thousand dollars you saved for college.",
       shot: {
         camera: { from: [-4.2, 8.2, 1.6], to: [-4.8, 7.9, 0.4], lookFrom: [-8, 4.8, -6.6], fov: 46 },
         world: ({ time, dur }) => (
-          <FamilyHomeSet time={time} night={1} pc={time > dur * 0.5 ? "SOLD OUT" : "ITEM SHOP"} pcColor={time > dur * 0.5 ? "#ff4f4f" : "#3aa0ff"}>
+          <FamilyHomeSet time={time} night={1} pc={time > dur * 0.5 ? "$0.00" : "BALANCE"} pcColor={time > dur * 0.5 ? "#ff4f4f" : "#3aa0ff"}>
             <Character {...MOM} position={[-8, 0, -4.3]} rotationY={Math.PI} face="grin" time={time} armsForward={0.75} />
           </FamilyHomeSet>
         ),
@@ -215,18 +215,20 @@ export const snitchStory: Story = {
       },
     },
     {
-      text: "And she's way better than you.",
+      text: "On bacon. Who do you think has been paying me?",
       shot: {
         camera: { from: [-6, 5.4, 4.6], to: [-6.6, 5.2, 3.4], lookFrom: [-8, 4.6, -4.3], fov: 42 },
         world: ({ time }) => (
           <FamilyHomeSet time={time} night={1} pc="VICTORY #1" pcColor="#ffd23f">
             <Character {...MOM} shades position={[-8, 0, -4.3]} rotationY={0.3} face="evil" time={time} rightArmUp={1} />
+            <Dog position={[-6.4, 0, -3.6]} rotationY={-0.4} time={time} scale={1.35} />
+            <Bacon position={[-6.4, 1.9, -3.1]} rotationY={0.3} s={1.2} />
           </FamilyHomeSet>
         ),
         overlay: (ctx) => (
           <>
             <Flash ctx={ctx} at={0} />
-            <BigLabel ctx={ctx} text="MOM 1 – DURT 0" color="#ff4f4f" start={0.15} />
+            <BigLabel ctx={ctx} text="MOM + BISCUIT 🤝🥓" color="#ff4f4f" start={0.15} />
           </>
         ),
       },

@@ -305,7 +305,7 @@ export const StreamRoomSet: React.FC<{
   chair?: boolean;
   chairTurned?: boolean;
   children?: React.ReactNode;
-}> = ({ time, screensOn = 1, chairName = "DAD", robux = "R$ 2,000,000", chair = true, chairTurned = false, children }) => {
+}> = ({ time, screensOn = 1, chairName = "DAD", robux = "$2,000,000", chair = true, chairTurned = false, children }) => {
   const rgb = ["#ff3bd4", "#3bc8ff", "#7dff4f", "#ffe14f"];
   const screens = ["50K watching", "♥ ♥ ♥ ♥", "SUB GOAL ✔", "🔴 LIVE", robux, "DAD_PLAYS"];
   const hue = new THREE.Color().setHSL((time * 0.15) % 1, 0.9, 0.55).getStyle();

@@ -11,8 +11,8 @@ export const Coin: React.FC<{ size?: number }> = ({ size = 90 }) => (
       width: size,
       height: size,
       borderRadius: "50%",
-      background: "radial-gradient(circle at 35% 30%, #fff2a8, #f5c518 45%, #b8860b 100%)",
-      border: `${size * 0.07}px solid #8a6400`,
+      background: "radial-gradient(circle at 35% 30%, #c9ffd9, #2fbf71 45%, #13703d 100%)",
+      border: `${size * 0.07}px solid #0d5a2f`,
       boxShadow: "0 6px 0 rgba(0,0,0,0.45)",
       display: "flex",
       alignItems: "center",
@@ -20,10 +20,10 @@ export const Coin: React.FC<{ size?: number }> = ({ size = 90 }) => (
       fontFamily: font,
       fontWeight: 900,
       fontSize: size * 0.42,
-      color: "#8a6400",
+      color: "#0d4a27",
     }}
   >
-    R$
+    $
   </div>
 );
 
