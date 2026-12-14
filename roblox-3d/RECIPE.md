@@ -2,8 +2,14 @@
 
 This project renders vertical 1080x1920, 60 fps "In this town…" style Roblox story Shorts:
 blocky 3D characters (three.js), one-word white captions with a black outline in the middle
-of the screen, ElevenLabs narration in the owner's cloned **"Roblox"** voice, and the owner's
-music underneath. Every video loops (the last line leads back into the first).
+of the screen, ElevenLabs narration in the owner's cloned **"huss voice"** (from Dec 14, 2026; it replaced the
+"Roblox" voice), and the owner's music underneath.
+
+**Owner's story rules (Dec 14, 2026):** every script's line 1 starts with "In this town,", and
+every video LOOPS: the last line leads straight back into line 1 (ideally the last shot also
+looks like the first). Stories are DYSTOPIAN: a town run by a strange, strict or unfair rule,
+system or authority (a score, a ration, a curfew, a ranking, a ban, a machine that decides)
+that Durt finds the crack in and beats, with a twist. Kid-friendly and a little funny.
 
 ## Setup (fresh machine)
 ```
@@ -23,7 +29,7 @@ cd roblox-3d && npm ci
    - Every line shows something new. No filler ("everything seemed normal", "little did I
      know", "and now I finally understand why"). One- or two-word lines get their own shot.
    Pitch 5 premises first and keep the one a 12-year-old would most want to share.
-2. **Voice.** ElevenLabs `creative_generate_speech`: voice_id `FgtgvSQ7UTXh0WE9IvWc` ("Roblox"),
+2. **Voice.** ElevenLabs `creative_generate_speech`: voice_id `A0UagZ75hWfPBXuxxXgA` ("huss voice"),
    model `eleven_multilingual_v2`, `generations_count` 1, prompt = all lines joined by spaces
    exactly as written in the story. Poll `creative_get_flow_run_status` until done. Download the
    mp3 from the media `url` with curl to `public/vo/<id>.mp3`. Save the `words` array from the
