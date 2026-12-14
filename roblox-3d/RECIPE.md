@@ -9,7 +9,30 @@ of the screen, ElevenLabs narration in the owner's cloned **"huss voice"** (from
 every video LOOPS: the last line leads straight back into line 1 (ideally the last shot also
 looks like the first). Stories are DYSTOPIAN: a town run by a strange, strict or unfair rule,
 system or authority (a score, a ration, a curfew, a ranking, a ban, a machine that decides)
-that Durt finds the crack in and beats, with a twist. Kid-friendly and a little funny.
+that Durt finds the crack in and beats, with a twist.
+
+**Owner's tone and money rules (Dec 14, 2026, evening — these override "kid-friendly and a little funny"):**
+- **NO ROBUX, EVER.** All money is real dollars ($5, $200, $50,000) or real assets. The money
+  counter overlay shows a green "$" coin. "Roblox" may appear only descriptively.
+- **DARK-FUNNY.** Model: the Sonic Rants channel (see `reports/Sonicrantsreal dark humor format.md`).
+  The town's (money) rule is the villain. Six beats: (1) the unfair dollar rule said flat as if
+  normal; (2) Durt's bad spot, with a dollar figure; (3) Durt obeys the rule or does a good deed
+  and gets billed/punished for it; (4) a ladder of three escalating dollar amounts, the third
+  breaking the pattern; (5) the flip: evidence (camera, receipt), the authority forced to obey its
+  own rule, or malicious compliance; (6) a dry 2–4 word tag that loops into line 1.
+  Deadpan: cruel facts stated calmly, punch word last, a laugh or new dollar figure every 2–4 lines.
+  Good dark targets: cheap or neglectful parents, debt, taxes, fees, rent for kids, greedy
+  officials and rich kids, humiliation, being billed for a good deed, a villain who bankrupts himself.
+- **NEVER (monetization/safety):** any harm to a child, real or implied (no kid being sold, hurt,
+  abused); death or dying as the joke (no dead grandma, no "let her die"); dead/eaten pets;
+  sex, dating or identity jokes; drugs; gambling, lotteries or how-to scams; real people or real
+  tragedies; swearing. Darkness stays in words, never graphic on screen.
+- **Titles:** test Sonic-style first-person sentences, under ~12 words, one CAPS word on the
+  injustice ("He Sued ME For Standing In His Shadow", "I Sold Lemonade For $12. The Tax Man Took $11.99.").
+  Description: one-line logline, a teaser ending in "…", then a "Would you have…? 👇" question.
+- YouTube: always madeForKids false; never use "kids"/"for kids" tags.
+- Premise bank: the 16 premises in the report's last table (#2, #5, #13 first for long videos;
+  #1, #4 for shorts). Vary rule, villain and twist type every video.
 
 ## Setup (fresh machine)
 ```
