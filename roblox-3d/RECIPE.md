@@ -110,6 +110,16 @@ The owner chose their own avatar, **Durt Dingus**, as the star of every new vide
 - No strobing: light flicker must be slow and soft.
 - Original characters and places only: no real games' maps, logos or characters.
 
+## Mix of lengths (owner, Dec 15, 2026: "Don't make all the videos 2 minutes, you can also make some 40 seconds")
+Make both lengths every day, never all long:
+- **11:30 AM slot: SHORT, about 40 s** (35–45 s; hard limit 50 s). About 115–135 words in
+  12–18 short lines, under 750 characters, one voice take (about 400 credits). Same tone and
+  loop rules, but compress the beats: rule (0–3 s), Durt's bad spot, a three-step dollar ladder,
+  a flip, a 2–4 word tag that loops. fps 30 is fine; about 1,200 frames (~30 min render).
+- **6:00 PM slot: LONG, about 2:00** (the section below).
+- Once our own posts have 3+ days of views, lean the mix toward whichever length does better,
+  but keep at least one SHORT every two days and one LONG every two days.
+
 ## Long format (~2:00 story Shorts, from Dec 15, 2026)
 Modelled on the biggest Roblox story Shorts (see `../reports/Butterbloxe Roblox story format.md`),
 but about 2 minutes long (the owner's choice, to keep ElevenLabs credits affordable).
