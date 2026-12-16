@@ -534,7 +534,7 @@ export const BedroomSet: React.FC<{ time: number; sun?: number; worksheet?: numb
  * Suburban street whose sky goes from pitch dark (sun 0) to bright morning (sun 1),
  * with the sun rising over the houses. Lamps glow while it is dark.
  */
-export const DawnTownSet: React.FC<{ time: number; sun: number; banner?: string; children?: React.ReactNode }> = ({ time, sun, banner, children }) => {
+export const DawnTownSet: React.FC<{ time: number; sun: number; banner?: string; cars?: boolean; children?: React.ReactNode }> = ({ time, sun, banner, cars = true, children }) => {
   const s = Math.min(1, Math.max(0, sun));
   const top = mix("#04060f", "#3f8fe8", s);
   const hor = mix("#0b1024", s < 0.6 ? "#ffb35c" : "#cfe6ff", s);
@@ -569,8 +569,8 @@ export const DawnTownSet: React.FC<{ time: number; sun: number; banner?: string;
       {[-48, -30, 30, 52].map((x, i) => (
         <Tree key={x} position={[x, 0, -14 + (i % 2) * 2]} s={0.9 + rand(i) * 0.4} />
       ))}
-      <Car position={[-18, 0, 3]} color="#3fae5a" />
-      <Car position={[24, 0, -3]} color="#d8d8d8" rotationY={Math.PI} />
+      {cars ? <Car position={[-18, 0, 3]} color="#3fae5a" /> : null}
+      {cars ? <Car position={[24, 0, -3]} color="#d8d8d8" rotationY={Math.PI} /> : null}
       {banner ? (
         <group position={[0, 0, -9.5]}>
           <Box size={[0.3, 6, 0.3]} position={[-2.9, 3, 0]} color="#3a2414" tex="wood" />
