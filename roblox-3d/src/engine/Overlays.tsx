@@ -37,7 +37,8 @@ export const CurrencyCounter: React.FC<{
   top?: number;
   countStart?: number;
   countEnd?: number;
-}> = ({ ctx, from, to, label, color = "#ffffff", top = 260, countStart = 0.1, countEnd = 0.6 }) => {
+  cents?: boolean;
+}> = ({ ctx, from, to, label, color = "#ffffff", top = 260, countStart = 0.1, countEnd = 0.6, cents = false }) => {
   const appear = spring({ frame: ctx.frame, fps: ctx.fps, config: { damping: 14 } });
   const v = interpolate(ctx.t, [countStart, countEnd], [from, to], {
     extrapolateLeft: "clamp",
@@ -62,7 +63,7 @@ export const CurrencyCounter: React.FC<{
       >
         <Coin />
         <div style={{ fontFamily: font, fontWeight: 900, fontSize: 84, color }}>
-          {Math.round(v).toLocaleString("en-US")}
+          {cents ? v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString("en-US")}
         </div>
       </div>
       {label ? (
