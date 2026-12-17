@@ -183,3 +183,84 @@ export const Broom: React.FC<{ position: V3; rotation?: V3 }> = ({ position, rot
     <Box size={[0.12, 3.6, 0.12]} position={[0, 1.9, -0.6]} rotation={[-0.35, 0, 0]} color="#c9a46a" tex="wood" />
   </group>
 );
+
+/** School stairwell: stairs rising toward -z from z=-2, a turnstile paywall at their foot, and a free-ramp sign. */
+export const StairsSet: React.FC<{ time: number; paywall?: boolean; label?: string; children?: React.ReactNode }> = ({ time, paywall = true, label = "STAIRS PLUS 🔒 $49.99/mo", children }) => {
+  void time;
+  return (
+    <>
+      <color attach="background" args={["#cfd8e6"]} />
+      <ambientLight intensity={0.75} />
+      <hemisphereLight args={["#ffffff", "#8a8f99", 0.8]} />
+      <pointLight position={[0, 12, 4]} intensity={180} distance={36} color="#fff6e0" />
+      <Box size={[24, 0.2, 30]} position={[0, -0.1, 0]} color="#e6e2d6" tex="marble" rep={[6, 8]} />
+      <Box size={[24, 22, 0.4]} position={[0, 11, -16]} color="#f1ead2" tex="plaster" />
+      {[-12, 12].map((x) => (
+        <Box key={x} size={[0.4, 22, 30]} position={[x, 11, 0]} color="#e9dfc2" tex="plaster" />
+      ))}
+      {Array.from({ length: 12 }, (_, i) => (
+        <Box key={i} size={[8, 0.9 * (i + 1), 1.1]} position={[0, 0.45 * (i + 1), -2.6 - i * 1.1]} color={i % 2 ? "#b8bcc4" : "#c9cdd4"} tex="concrete" />
+      ))}
+      {[-4.1, 4.1].map((x) => (
+        <Box key={x} size={[0.2, 0.2, 13.5]} position={[x, 7, -9]} rotation={[0.68, 0, 0]} color="#c9a227" metalness={0.6} tex="none" />
+      ))}
+      {paywall ? (
+        <group position={[0, 0, -1.4]}>
+          {[-3.2, 0, 3.2].map((x) => (
+            <group key={x} position={[x, 0, 0]}>
+              <Box size={[0.6, 3, 0.6]} position={[-1.2, 1.5, 0]} color="#2a2d33" tex="none" />
+              <Box size={[2.4, 0.18, 0.18]} position={[0, 2.2, 0]} color="#d6342f" tex="none" />
+            </group>
+          ))}
+        </group>
+      ) : null}
+      <TextPlane text={paywall ? label : "STAIRS: FREE ✅"} position={[0, 8.6, -1]} width={8} height={1.2} color="#ffffff" bg={paywall ? "#b3261e" : "#2f9a4f"} />
+      {paywall ? (
+        <group position={[9, 0, 0]}>
+          <Box size={[0.25, 5, 0.25]} position={[0, 2.5, 0]} color="#5a5a5a" tex="none" />
+          <TextPlane text={"FREE RAMP ➡️\n3 MILES"} position={[0, 5.4, 0.2]} width={3.6} height={1.8} color="#1a1a1a" bg="#ffe14f" />
+        </group>
+      ) : null}
+      {children}
+    </>
+  );
+};
+
+/** Classroom: chalkboard on the back wall (z=-9), teacher desk, rows of student desks facing -z. */
+export const ClassroomSet: React.FC<{ time: number; board?: string; children?: React.ReactNode }> = ({ time, board = "ROLL CALL 📋", children }) => {
+  void time;
+  return (
+    <>
+      <color attach="background" args={["#e8dcc0"]} />
+      <ambientLight intensity={0.7} />
+      <hemisphereLight args={["#fff4e0", "#7a6a50", 0.7]} />
+      <pointLight position={[0, 9, 3]} intensity={150} distance={30} color="#fff2d8" />
+      <Box size={[24, 0.2, 22]} position={[0, -0.1, 0]} color="#a8794a" tex="wood" rep={[6, 6]} />
+      <Box size={[24, 11, 0.4]} position={[0, 5.5, -9.5]} color="#e6d9b8" tex="plaster" />
+      {[-12, 12].map((x) => (
+        <Box key={x} size={[0.4, 11, 22]} position={[x, 5.5, 0]} color="#dccda8" tex="plaster" />
+      ))}
+      <Box size={[12, 4.4, 0.2]} position={[0, 5.4, -9.2]} color="#1f4a32" tex="none" />
+      <TextPlane text={board} position={[0, 5.6, -9.05]} width={10} height={2} color="#ffffff" bg="#1f4a32" />
+      <Box size={[4, 2.4, 1.8]} position={[-6, 1.2, -6]} color="#7a5230" tex="wood" />
+      {Array.from({ length: 6 }, (_, i) => (
+        <group key={i} position={[-5 + (i % 3) * 5, 0, -1 + Math.floor(i / 3) * 4.5]}>
+          <Box size={[2.2, 0.2, 1.4]} position={[0, 2.2, -0.6]} color="#c9a46a" tex="wood" />
+          <Box size={[0.15, 2.2, 0.15]} position={[0, 1.1, -0.6]} color="#555" tex="none" />
+        </group>
+      ))}
+      {children}
+    </>
+  );
+};
+
+/** Glowing ring on the floor (radius r) with a price label: Durt's subscription zone. */
+export const PriceRing: React.FC<{ position: V3; r?: number; label?: string }> = ({ position, r = 3, label = "$4.99/MIN" }) => (
+  <group position={position}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}>
+      <ringGeometry args={[r - 0.18, r, 48]} />
+      <meshStandardMaterial color="#7dff8a" emissive="#3fdc5a" emissiveIntensity={1.4} />
+    </mesh>
+    <TextPlane text={label} position={[0, 0.06, r + 0.6]} rotation={[-Math.PI / 2, 0, 0]} width={2.6} height={0.7} color="#0f3a18" bg="#7dff8a" />
+  </group>
+);
