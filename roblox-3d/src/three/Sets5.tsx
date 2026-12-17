@@ -111,3 +111,75 @@ export const CourtroomSet: React.FC<{ time: number; screen?: string; screenOn?: 
     {children}
   </>
 );
+
+/** School hallway: lockers both sides, running along z (camera looks down -z). Floor at y 0. */
+export const SchoolHallSet: React.FC<{ time: number; sign?: string; children?: React.ReactNode }> = ({ time, sign = "BUMP = $100 SORRY 💵", children }) => {
+  void time;
+  const lockerColors = ["#2f6fd6", "#d6342f", "#2f9a4f", "#e0a91c"];
+  return (
+    <>
+      <color attach="background" args={["#cfd8e6"]} />
+      <ambientLight intensity={0.75} color="#ffffff" />
+      <hemisphereLight args={["#ffffff", "#8a8f99", 0.8]} />
+      <pointLight position={[0, 9, 4]} intensity={140} distance={30} color="#fff6e0" />
+      <pointLight position={[0, 9, -12]} intensity={120} distance={30} color="#fff6e0" />
+      <Box size={[14, 0.2, 50]} position={[0, -0.1, -8]} color="#e6e2d6" tex="marble" rep={[4, 14]} />
+      <Box size={[14, 0.3, 50]} position={[0, 10, -8]} color="#f2f2f2" tex="none" />
+      {[-7, 7].map((x) => (
+        <Box key={x} size={[0.4, 10, 50]} position={[x, 5, -8]} color="#f1ead2" tex="plaster" />
+      ))}
+      <Box size={[14, 10, 0.4]} position={[0, 5, -30]} color="#f1ead2" tex="plaster" />
+      <TextPlane text={sign} position={[0, 7.4, -29.7]} width={8} height={1.1} color="#ffe14f" bg="#b3261e" />
+      {/* lockers */}
+      {[-1, 1].map((side) =>
+        Array.from({ length: 16 }, (_, i) => (
+          <group key={`${side}-${i}`} position={[side * 6.55, 0, 12 - i * 2.4]}>
+            <Box size={[0.5, 5.6, 2.2]} position={[0, 2.8, 0]} color={lockerColors[(i + (side > 0 ? 2 : 0)) % 4]} tex="part" metalness={0.3} />
+            <Box size={[0.06, 0.2, 1.2]} position={[-side * 0.27, 4.8, 0]} color="#1a1a1a" tex="none" />
+            <Box size={[0.06, 0.2, 1.2]} position={[-side * 0.27, 4.5, 0]} color="#1a1a1a" tex="none" />
+            <Box size={[0.08, 0.5, 0.12]} position={[-side * 0.28, 3, 0.7]} color="#c9c9c9" tex="none" />
+          </group>
+        )),
+      )}
+      {/* ceiling lights */}
+      {Array.from({ length: 6 }, (_, i) => (
+        <Box key={i} size={[3, 0.1, 0.8]} position={[0, 9.8, 8 - i * 7]} color="#ffffff" emissive="#ffffff" emissiveIntensity={1.2} />
+      ))}
+      {children}
+    </>
+  );
+};
+
+/** Revolving glass door: four panes spinning about y; spin is radians. Front at +z. */
+export const RevolvingDoor: React.FC<{ position: V3; spin?: number; label?: string }> = ({ position, spin = 0, label = "BANK" }) => (
+  <group position={position}>
+    <mesh position={[0, 6.6, 0]}>
+      <cylinderGeometry args={[3.3, 3.3, 0.4, 32]} />
+      <meshStandardMaterial color="#2a2d33" metalness={0.6} roughness={0.35} />
+    </mesh>
+    <mesh position={[0, 0.05, 0]}>
+      <cylinderGeometry args={[3.3, 3.3, 0.1, 32]} />
+      <meshStandardMaterial color="#3a3d44" metalness={0.5} roughness={0.4} />
+    </mesh>
+    <group rotation={[0, spin, 0]}>
+      <Box size={[0.25, 6.4, 0.25]} position={[0, 3.2, 0]} color="#b8bcc4" tex="none" metalness={0.7} roughness={0.3} />
+      {[0, 1, 2, 3].map((k) => (
+        <group key={k} rotation={[0, (k * Math.PI) / 2, 0]}>
+          <Box size={[3, 6.2, 0.1]} position={[1.55, 3.2, 0]} color="#bfe3ff" opacity={0.35} tex="none" roughness={0.05} />
+          <Box size={[3, 0.18, 0.16]} position={[1.55, 0.2, 0]} color="#b8bcc4" tex="none" metalness={0.7} />
+          <Box size={[3, 0.18, 0.16]} position={[1.55, 6.2, 0]} color="#b8bcc4" tex="none" metalness={0.7} />
+        </group>
+      ))}
+    </group>
+    <TextPlane text={label} position={[0, 7.4, 3.0]} width={4.2} height={0.9} color="#ffd23f" bg="#1c2a4a" />
+  </group>
+);
+
+/** Push broom held at about hand height; origin at the bristles' centre on the floor. */
+export const Broom: React.FC<{ position: V3; rotation?: V3 }> = ({ position, rotation = [0, 0, 0] }) => (
+  <group position={position} rotation={rotation}>
+    <Box size={[1.6, 0.25, 0.3]} position={[0, 0.2, 0]} color="#8a5a2b" tex="wood" />
+    <Box size={[1.5, 0.15, 0.28]} position={[0, 0.03, 0]} color="#2a2a2a" tex="none" />
+    <Box size={[0.12, 3.6, 0.12]} position={[0, 1.9, -0.6]} rotation={[-0.35, 0, 0]} color="#c9a46a" tex="wood" />
+  </group>
+);
