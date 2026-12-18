@@ -110,6 +110,13 @@ The owner chose their own avatar, **Durt Dingus**, as the star of every new vide
 - No strobing: light flicker must be slow and soft.
 - Original characters and places only: no real games' maps, logos or characters.
 
+## What performs best (Buffer analytics, Dec 18, 2026; owner: "see what performs the best and make videos similar to that")
+- YouTube winners, 10x every other video: "everything a mom says comes true, so I made her play Roblox" (24,448 views, 591 likes, 34 s) and "every time Mom says we have food at home, the fridge grows" (15,647 views, 31 s). Every other YouTube Short got 1,300-1,800 views, long ones included.
+- Instagram best: "siblings swap bodies when they fight" (2,931 views, 38 s), "a bell rings every time a parent lies" (2,199). Shorts keep ~50-60% of the video watched; 2-minute videos keep 25-50% and three of four longs got under 300 Instagram views.
+- TikTok is flat (~80-200 views) for everything; it does not decide anything yet.
+- So: (1) SHORT wins: 30-40 s. (2) FAMILY premises win: a rule about Mom, Dad, siblings or grandparents, ideally built on a phrase every kid has heard from a parent ("we have food at home", "because I said so", "money doesn't grow on trees", "I'm not asking again", "ask your father", "go to your room", "I'll turn this car around", "when I was your age"), taken literally. (3) Dark-funny tone and real dollars stay, but money is a prop, not the premise.
+- From Dec 19 both daily slots are SHORT family-rule videos (see the daily scheduled task). A LONG only when the owner asks, or once a LONG beats the average SHORT on YouTube.
+
 ## Mix of lengths (owner, Dec 15, 2026: "Don't make all the videos 2 minutes, you can also make some 40 seconds")
 Make both lengths every day, never all long:
 - **11:30 AM slot: SHORT, about 40 s** (35–45 s; hard limit 50 s). About 115–135 words in
