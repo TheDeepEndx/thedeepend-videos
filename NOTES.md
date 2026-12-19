@@ -12,3 +12,4 @@
 2026-12-18: format: ROBLOX 3D STORY (SHORT) | Every Word Costs $1. The Rich Kid Couldn't SHUT UP. 💀 | In this town, every word you say costs one dollar
 2026-12-18: format: ROBLOX 3D STORY (LONG) | He Sued ME For Standing In His Shadow 💀 | In this town, you can sue anyone for anything
 2026-12-19: format: ROBLOX 3D STORY (SHORT) | Everything Dad Says Comes True. He Only Tells Dad Jokes 😳 | In this town, everything a dad says comes true
+2026-12-19: format: ROBLOX 3D STORY (SHORT) | Every Time Mom Says Go To Your Room, It Shrinks 📉 | In this town, every time a mom says go to your room, your room gets smaller
