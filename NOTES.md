@@ -11,3 +11,4 @@
 2026-12-17: format: ROBLOX 3D STORY (LONG) | My Name Became A Subscription. It Costs $199 A MONTH. 💀 | In this town, everything is a subscription
 2026-12-18: format: ROBLOX 3D STORY (SHORT) | Every Word Costs $1. The Rich Kid Couldn't SHUT UP. 💀 | In this town, every word you say costs one dollar
 2026-12-18: format: ROBLOX 3D STORY (LONG) | He Sued ME For Standing In His Shadow 💀 | In this town, you can sue anyone for anything
+2026-12-19: format: ROBLOX 3D STORY (SHORT) | Everything Dad Says Comes True. He Only Tells Dad Jokes 😳 | In this town, everything a dad says comes true
