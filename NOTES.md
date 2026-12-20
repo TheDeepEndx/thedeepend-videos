@@ -13,3 +13,4 @@
 2026-12-18: format: ROBLOX 3D STORY (LONG) | He Sued ME For Standing In His Shadow 💀 | In this town, you can sue anyone for anything
 2026-12-19: format: ROBLOX 3D STORY (SHORT) | Everything Dad Says Comes True. He Only Tells Dad Jokes 😳 | In this town, everything a dad says comes true
 2026-12-19: format: ROBLOX 3D STORY (SHORT) | Every Time Mom Says Go To Your Room, It Shrinks 📉 | In this town, every time a mom says go to your room, your room gets smaller
+2026-12-20: format: ROBLOX 3D STORY (SHORT) | Mom Said We Have Food At Home. Now 40 Restaurants LIVE Here 💀 | In this town, when a mom says we have food at home, the restaurant has to move into your house
