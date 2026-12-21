@@ -18,3 +18,4 @@
 2026-12-21: format: ROBLOX 3D STORY (SHORT) | Mom Said Do You Think I'm Made Of Money? Now She IS 💀 | In this town, everything a mom says comes true (Mom turns into money)
 2026-12-21: format: ROBLOX 3D STORY (SHORT) | Every Time Dad Says I'll Turn This Car Around, It Spins 🌀 | In this town, when a dad says I'll turn this car around, the car spins around
 - 2026-12-21: TEST — new countryball map format (copied from the user's reference clip): "Vikings vs British Empire" (27.4 s, Liam viral-storyteller voice, music separated from the reference clip). videos/roblox/countryball-vikings.mp4. Code in roblox-3d/src/countryball/.
+- 2026-12-21: Countryball Vikings test PULLED from the Roblox channels (Buffer posts moved to drafts). It will be the first upload of a NEW countryball channel once the user connects it to Buffer. Do not post countryball videos on the Roblox channels. Final file uses Buffer asset 6b29bc215ef6850642fc63fb (Liam voice).
