@@ -329,7 +329,7 @@ export const FlashFx: React.FC<{ at: number }> = ({ at }) => {
 export const Soundtrack: React.FC<{ voice: string }> = ({ voice }) => {
   return (
     <>
-      <Audio src={staticFile("music-countryball.mp3")} loop volume={0.42} />
+      <Audio src={staticFile("music-countryball.mp3")} loop volume={0.6} />
       <Audio src={staticFile(voice)} />
     </>
   );
