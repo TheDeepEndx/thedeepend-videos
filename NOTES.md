@@ -15,3 +15,4 @@
 2026-12-19: format: ROBLOX 3D STORY (SHORT) | Every Time Mom Says Go To Your Room, It Shrinks 📉 | In this town, every time a mom says go to your room, your room gets smaller
 2026-12-20: format: ROBLOX 3D STORY (SHORT) | Mom Said We Have Food At Home. Now 40 Restaurants LIVE Here 💀 | In this town, when a mom says we have food at home, the restaurant has to move into your house
 2026-12-20: format: ROBLOX 3D STORY (SHORT) | Every Time Dad Says When I Was Your Age, He Shrinks 👶 | In this town, every time a dad says when I was your age, he turns into a kid that age
+2026-12-21: format: ROBLOX 3D STORY (SHORT) | Mom Said Do You Think I'm Made Of Money? Now She IS 💀 | In this town, everything a mom says comes true (Mom turns into money)
