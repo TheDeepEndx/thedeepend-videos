@@ -3,6 +3,7 @@ import { Composition, Folder } from "remotion";
 import { StoryVideo } from "./engine/StoryVideo";
 import { FPS, fpsOf, totalFrames } from "./engine/timing";
 import { STORIES } from "./stories";
+import { VIKINGS_FPS, VIKINGS_SECONDS, VikingsVideo } from "./countryball/Vikings";
 
 const W = 1080;
 const H = 1920;
@@ -19,6 +20,9 @@ export const RemotionRoot: React.FC = () => {
         durationInFrames={150}
         defaultProps={{ storyId: "Midnight" }}
       />
+      <Folder name="Countryball">
+        <Composition id="Vikings" component={VikingsVideo} width={W} height={H} fps={VIKINGS_FPS} durationInFrames={Math.ceil(VIKINGS_SECONDS * VIKINGS_FPS)} />
+      </Folder>
       <Folder name="Stories">
         {STORIES.map((s) => (
           <Composition
