@@ -61,7 +61,7 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Sweden | Max (Swedish) | JhAQDwsLijg4qbxGNQGH |
 | Denmark | Søren (Danish) | xj6X4BCUsv9oxohm1E8o |
 | Norway | Martin (Norwegian) | 9pRpxWU0T7UFt2oEMH6n |
-| Britain | Timothy Pemberton (posh British) | qkG6pQFWpZTnYnoQZGFs |
+| Britain | Romeo - Smooth Relaxing British (owner's pick, Dec 22) | Y6FMJQzB8Hprka91pf7R |
 Other countries: `creative_list_voices` with `languages: ["<ISO 639-1 code>"]`, `gender: "male"`,
 `sort: "usage_character_count_1y"`; pick a clear, energetic native speaker (not a calm audiobook
 narrator if a livelier one exists), and add it to this table. Use the same voice for a country every time.
