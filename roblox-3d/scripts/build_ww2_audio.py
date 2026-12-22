@@ -1,15 +1,16 @@
-"""Build the WW2 countryball soundtrack so every sword clash lands on a clang that is in the music.
+"""Build the WW2 countryball soundtrack: clear music, no swooshes, every sword clash on a clang of the music.
 
-The background music is the instrumental of the owner's reference video, and it still carries that video's
-sword clangs (one per beat during its fights). So:
-  * the music is split (htdemucs) into a clean groove (bass + other + kick) and a clang layer (the rest);
-  * the clean groove plays the whole video, taken from the song's fight sections, so talking has the same beat;
-  * the clang layer is added only for a short window at each sword clash, so every clang has a clash and
-    the song's other hits, whooshes and risers never play;
-  * every join keeps the beat (source jump is a whole number of beats), with a short crossfade;
-  * the voice gets silent gaps where the fights go.
+The background music is the instrumental of the owner's reference video. It has its sword clangs on the beats of
+its fight sections, risers ("swooshes") right before each fight section, and a siren-like build-up early on.
+  * Talking and camera moves: a clean bar of the ORIGINAL song (19.027-20.903 s, 4 beats, no riser), looped.
+    Its one clang (19.027) is swapped for the separated clean stem in a 0.2 s window, so the loop has no clang.
+  * Fights: the ORIGINAL song, starting 12 ms before the fight's first clang (so its riser never plays) and
+    ending before the next clang after the winning one. Every clang in a fight is a sword clash.
+  * Every join keeps the bar (source jump is a whole number of bars) with a crossfade, so the beat never stumbles,
+    and the groove runs straight into the fight music: the first clang hides the join.
+  * The voice gets silent gaps where the fights go.
 
-Writes public/music-ww2.wav, public/vo-countryball/ww2.mp3 and src/countryball/ww2-timing.json.
+Writes public/music-ww2.wav, public/vo-countryball/ww2.mp3, src/countryball/ww2-timing.json and ww2-music.json.
 Usage: python3 scripts/build_ww2_audio.py <original voice mp3> <original timing json>
 """
 import json
@@ -21,33 +22,35 @@ import soundfile as sf
 
 SR = 44100
 BED = "public/music-countryball.mp3"
-P = (25.123 - 13.868) / 24  # one beat: the clangs in the music are this far apart
-CLEAN = (13.868, 13.868 + 16 * P)  # 16 beats of the groove, looped for the talking parts
 STEM_CLEAN = "public/stems-countryball/clean.wav"
-STEM_CLANG = "public/stems-countryball/clang.wav"
-CLANG_PRE, CLANG_POST = 0.012, 0.30  # window of the clang layer around each clash
-XF = 0.012  # crossfade at every join
+P = (25.123 - 13.868) / 24  # one beat
+BAR = 4 * P
+G0 = 13.868  # a beat of the song's grid; downbeats at G0 + k * BAR
+LOOP = (19.027, 19.027 + BAR)  # clean bar of the original song, looped under talking
+LOOP_CLANG = 19.027  # its one clang, swapped for the clean stem
+START_SRC = G0 + 12 * P  # 19.496: the video starts on a downbeat of the loop
 VO_TMP = "/tmp/claude-0/s/347558349664/scratchpad/ww2-vo.wav"
 
-# Clangs found in the music (time, strength in dB over the median of the 2.5-9 kHz band).
 CLANGS = [
     13.868, 14.108, 14.342, 14.811, 15.275, 15.744, 16.218, 16.453, 16.687, 17.151,
     17.62, 18.084, 18.548, 19.027,
     21.371, 21.84, 22.309, 22.544, 22.778, 23.242, 23.482, 23.716, 24.185, 25.123,
 ]
-
-# Weaker hits in the song's fight sections (from a finer detector); a clash window must stop before them.
-WEAK_HITS = [
-    13.494, 14.697, 15.176, 15.644, 16.567, 17.041, 18.413, 18.877, 19.516, 19.98,
-    22.244, 22.678, 23.122, 24.659, 24.988, 25.612, 25.836, 26.061,
+# Fights: (name, first clang, winning clang). Every clang from first to winning is a clash.
+FIGHTS = [
+    ("POLAND", 13.868, 16.218),
+    ("NETHERLANDS", 17.62, 19.027),
+    ("BELGIUM", 21.371, 22.778),
+    ("FRANCE", 23.242, 25.123),
 ]
-
-# Fight pieces of the music: (bed start, bed end, [(name, bed split end, ...)])
-POL = (13.55, 16.40)  # clangs 13.868 .. 16.218 (final)
-RUN = (17.35, 25.55)  # NETHERLANDS 17.62..19.027 | BELGIUM 21.371..22.778 | FRANCE 23.242..25.123
-RUN_SPLITS = [("NETHERLANDS", 20.08), ("BELGIUM", 23.0), ("FRANCE", 25.55)]
-END = (14.95, 17.55)  # Germany vs USA: 15.275 .. 17.151 (final)
-HOLD = 0.35  # the fight picture stays this long after its music piece ends (loser flies off, land floods)
+END_FIGHT = (15.275, 17.151)  # Germany vs USA
+PRE = 0.012  # fight music starts this long before its first clang
+TAIL = 0.32  # and runs this long after the winning clang (less if another clang comes sooner)
+LEAD = P  # the fight picture starts one beat before the first clash (entrance), over the groove
+HOLD = 0.35  # the fight picture stays after its music ends (loser flies off, land floods)
+GAP = 0.55  # at least this much groove between two fights, for the camera move
+XF_IN = 0.010  # groove -> fight crossfade (hidden under the first clang)
+XF_OUT = 0.060  # fight -> groove crossfade
 
 
 def load_bed():
@@ -56,17 +59,11 @@ def load_bed():
     return y
 
 
-# Clangs left out so the camera has one full beat to move between fights (Belgium's winning hit at 22.778
-# and France's first clash would otherwise be one beat apart). Left-out clangs are not played at all.
-SKIP = {23.242, 23.482, 23.716}
-
-
 def clangs_in(a, b):
-    return [c for c in CLANGS if a <= c < b and c not in SKIP]
+    return [c for c in CLANGS if a - 1e-6 <= c <= b + 1e-6]
 
 
 def main(vo_path, timing_path):
-    bed = load_bed()
     orig = json.load(open(timing_path))
     words, lines = orig["words"], orig["lines"]
 
@@ -78,115 +75,108 @@ def main(vo_path, timing_path):
     p3 = (speech_end_before(lines[7]["start"]) + min(w["start"] for w in words if w["start"] >= lines[7]["start"])) / 2
     p_end = speech_end_before(1e9) + 0.25
 
-    music = []  # (out start, bed start, bed end)
+    music = []  # (out start, src start, src end, kind) kind: "loop" or "fight"
     out = 0.0
-    src = CLEAN[0]
+    src = START_SRC
 
-    def filler_until(t_min, next_src):
-        """Clean music from `out` until a time >= t_min where the beat lines up with next_src."""
+    def wrap(x):
+        """A source time inside the loop with the same place in the bar as x."""
+        return LOOP[0] + ((x - LOOP[0]) % BAR)
+
+    def groove_until(t_min, next_src):
+        """Loop the clean bar from `out` until a time >= t_min at which the bar lines up with next_src."""
         nonlocal out, src
-        # length so that (src + length) and next_src are a whole number of beats apart
-        need = t_min - out
-        frac = ((next_src - src) - need) % P
-        length = need + frac
+        need = max(0.0, t_min - out)
+        length = need + (((next_src - src) - need) % BAR)
         t = 0.0
         while t < length - 1e-9:
-            seg_end = min(CLEAN[1], src + (length - t))
-            music.append((out + t, src, seg_end))
+            seg_end = min(LOOP[1], src + (length - t))
+            music.append((out + t, src, seg_end, "loop"))
             t += seg_end - src
             src = seg_end
-            if src >= CLEAN[1] - 1e-9:
-                src = CLEAN[0]
+            if src >= LOOP[1] - 1e-9:
+                src = LOOP[0]
         out += length
         return out
 
-    def piece(a, b):
+    def fight(first, final):
+        """Original song from just before `first` to just after `final`; returns (out of first clang, clashes)."""
         nonlocal out, src
-        music.append((out, a, b))
+        a = first - PRE
+        later = [c for c in CLANGS if c > final + 1e-6]
+        b = min(final + TAIL, (later[0] - 0.015 - XF_OUT) if later else final + TAIL)  # fade done before the next clang
+        o_first = out + PRE
+        music.append((out, a, b, "fight"))
         out += b - a
-        # carry on with the groove from the same spot (same beat), looping inside CLEAN
-        src = b if CLEAN[0] <= b < CLEAN[1] else CLEAN[0] + ((b - CLEAN[0]) % P)
+        src = wrap(b)
+        return o_first, [c - first for c in clangs_in(first, final)]
 
     voice = []  # (out start, orig start, orig end)
     duels = []
 
     # 1) lines 0-2, then GERMANY VS POLAND
     voice.append((0.0, 0.0, p1))
-    t_pol = filler_until(p1 + 0.1, POL[0])
-    piece(*POL)
-    cl = clangs_in(*POL)
-    duels.append({"name": "POLAND", "start": t_pol, "end": t_pol + POL[1] - POL[0] + HOLD, "clashes": [c - POL[0] for c in cl]})
-    # 2) lines 3-6, then NETHERLANDS, BELGIUM, FRANCE back to back
+    name, f0, f1 = FIGHTS[0]
+    groove_until(p1 + 0.1 + LEAD - PRE, f0 - PRE)
+    o1, cl = fight(f0, f1)
+    duels.append({"name": name, "start": o1 - LEAD, "end": out + HOLD, "clashes": [LEAD + c for c in cl]})
+    # 2) lines 3-6, then NETHERLANDS, BELGIUM, FRANCE, with a little groove between them for the camera
     v2 = out + HOLD
     voice.append((v2, p1, p3))
-    t_run = filler_until(v2 + (p3 - p1) + 0.05, RUN[0])
-    piece(*RUN)
-    a = RUN[0]
-    for name, b in RUN_SPLITS:
-        cl = clangs_in(a, b)
-        end = t_run + (b - RUN[0]) + (HOLD if name == "FRANCE" else 0)
-        duels.append({"name": name, "start": t_run + (a - RUN[0]), "end": end, "clashes": [c - a for c in cl]})
-        a = b
+    t_min = v2 + (p3 - p1) + 0.05 + LEAD - PRE
+    for name, f0, f1 in FIGHTS[1:]:
+        groove_until(t_min, f0 - PRE)
+        o1, cl = fight(f0, f1)
+        duels.append({"name": name, "start": o1 - LEAD, "end": out + (HOLD if name == "FRANCE" else 0.2), "clashes": [LEAD + c for c in cl]})
+        t_min = out + GAP + LEAD
     # 3) lines 7-10, then the WHO WINS fight
     v3 = out + HOLD
     voice.append((v3, p3, p_end))
-    t_end = filler_until(v3 + (p_end - p3), END[0])
-    piece(*END)
-    total = out + 0.15
-    end_clashes = [c - END[0] for c in clangs_in(*END)]
+    groove_until(v3 + (p_end - p3) + LEAD - PRE, END_FIGHT[0] - PRE)
+    o1, cl = fight(*END_FIGHT)
+    t_end = o1 - LEAD
+    end_clashes = [LEAD + c for c in cl]
+    groove_until(out + 0.9, LOOP[0])  # groove under "WHO WINS?"
+    total = out
 
-    # ---- render the music: clean groove everywhere, clang layer only at the clashes ----
+    # ---- render the music ----
+    bed = load_bed()
     clean, sr1 = sf.read(STEM_CLEAN, always_2d=True)
-    clang, sr2 = sf.read(STEM_CLANG, always_2d=True)
-    assert sr1 == SR and sr2 == SR
-    n = int(round(total * SR))
+    assert sr1 == SR
+    # the loop bar of the original song, with its one clang swapped for the clean stem
+    loop_src = bed.copy()
+    a, b = int((LOOP_CLANG - 0.02) * SR), int((LOOP_CLANG + 0.20) * SR)
+    w = np.ones(b - a)  # weight of the clean stem: 1 inside the window, fading at its edges
+    fx = int(0.008 * SR)
+    w[:fx] = np.linspace(0, 1, fx)
+    w[-fx:] = np.linspace(1, 0, fx)
+    loop_src[a:b] = bed[a:b] * (1 - w[:, None]) + clean[a:b] * 10 ** (1.9 / 20) * w[:, None]
+    n = int(round(total * SR)) + 1
     mix = np.zeros((n, 2))
-    xf = int(XF * SR)
-    ramp = np.linspace(0, 1, xf)[:, None]
-    for o, s0, s1 in music:
-        a = int(round(s0 * SR))
-        b = int(round(s1 * SR))
-        seg = clean[a:b + xf].copy()
-        seg[:xf] *= ramp
-        seg[-xf:] *= ramp[::-1]
+    for i, (o, s0, s1, kind) in enumerate(music):
+        nxt = music[i + 1][3] if i + 1 < len(music) else None
+        prv = music[i - 1][3] if i > 0 else None
+        xin = XF_IN if (kind == "fight" and prv == "loop") else (XF_OUT if (kind == "loop" and prv == "fight") else 0.006)
+        xout = XF_IN if (kind == "loop" and nxt == "fight") else (XF_OUT if (kind == "fight" and nxt == "loop") else 0.006)
+        srcbuf = bed if kind == "fight" else loop_src
+        ia = int(round(s0 * SR))
+        ib = int(round((s1 + xout) * SR))
+        seg = srcbuf[ia:ib].copy()
+        ki, ko = int(xin * SR), int(xout * SR)
+        if i > 0 and ki:
+            seg[:ki] *= np.sqrt(np.linspace(0, 1, ki))[:, None]
+        if nxt is not None and ko:
+            seg[-ko:] *= np.sqrt(np.linspace(1, 0, ko))[:, None]
         oi = int(round(o * SR))
         m = min(len(seg), n - oi)
         if m > 0:
             mix[oi:oi + m] += seg[:m]
-    mix *= 10 ** (1.9 / 20)  # the groove alone is 1.9 dB quieter than the full song
-    # every transient in the clang layer: a clash window must end before the next one it does not use
-    from scipy.signal import butter, sosfiltfilt
-    hp = sosfiltfilt(butter(4, 2500, "high", fs=SR, output="sos"), clang.mean(1))
-    env = np.sqrt(np.convolve(hp ** 2, np.ones(220) / 220, mode="same"))
-    edb = 20 * np.log10(env + 1e-9)
-    step = 110
-    e2 = edb[::step]
-    rise = e2[3:] - e2[:-3]
-    onsets = [(i + 3) * step / SR for i in range(len(rise)) if rise[i] > 9 and (i == 0 or rise[i - 1] <= 9)]
-    # clang source times for every clash, from the fight pieces
-    clash_src = []  # (out time, source time)
-    for (pa, pb), po in [(POL, t_pol), (RUN, t_run), (END, t_end)]:
-        for c in clangs_in(pa, pb):
-            clash_src.append((po + (c - pa), c))
-    fin = int(0.004 * SR)
-    fout = int(0.09 * SR)
-    for o, c in clash_src:
-        nxt = sorted(x for x in onsets + WEAK_HITS + CLANGS if c + 0.04 < x < c + CLANG_POST)
-        end = (nxt[0] - 0.006) if nxt else c + CLANG_POST
-        a = int(round((c - CLANG_PRE) * SR))
-        b = int(round(end * SR))
-        seg = clang[a:b].copy()
-        seg[:fin] *= np.linspace(0, 1, fin)[:, None]
-        fo = min(fout, len(seg) - fin)
-        seg[-fo:] *= np.linspace(1, 0, fo)[:, None]
-        oi = int(round((o - CLANG_PRE) * SR))
-        m = min(len(seg), n - oi)
-        mix[oi:oi + m] += seg[:m]
     peak = np.abs(mix).max()
     if peak > 0.98:
         mix *= 0.98 / peak
     sf.write("public/music-ww2.wav", mix, SR)
-    json.dump({"beat": P, "clashes": [round(o, 4) for o, _ in clash_src]}, open("src/countryball/ww2-music.json", "w"))
+    clashes = [d["start"] + c for d in duels for c in d["clashes"]] + [t_end + c for c in end_clashes]
+    json.dump({"beat": P, "clashes": [round(c, 4) for c in clashes]}, open("src/countryball/ww2-music.json", "w"))
 
     # ---- the voice with gaps ----
     v, vsr = sf.read(vo_path, always_2d=True)

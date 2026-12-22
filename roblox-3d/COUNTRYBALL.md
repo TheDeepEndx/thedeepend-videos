@@ -139,14 +139,13 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
   Do not snap to a beat grid: it drifts off the audible hits.
 
-## Music: clean groove + clangs only on clashes (owner, Dec 22 2026)
-The background music (the reference video's instrumental) carries the reference's sword clangs, whooshes and a siren-like riser. The owner: no siren under talking, no sound effect on transitions, clangs must match the swords.
-- The song is split (htdemucs) into `public/stems-countryball/clean.wav` (bass + other + kick: the groove, no clangs, no whooshes) and `clang.wav` (everything else).
-- The clean groove plays the whole video, taken from the song's fight sections (from 13.868 s, looped every 16 beats), so talking has the same beat as the fights. Never use the song's 4.6-9.4 s riser or its whoosh bursts.
-- The clang layer is added only in a short window at each sword clash, ending before the next unused hit, so every clang has a clash and nothing else clangs. Drop clangs (SKIP) when two fights are too close for a one-beat camera move.
-- Build with `scripts/build_ww2_audio.py` (copy per video). It writes `public/music-<video>.wav`, the gapped voice, the timing json (clash times per duel) and `<video>-music.json` (beat length, clash times).
-- Draw every clash on the frame that contains its clang (`onFrame`). Check the final audio: every clash has a clang, no other hit is near clang strength.
-- No added sound effects of any kind.
+## Music: original song only, no swooshes, clangs only on clashes (owner, Dec 22 2026)
+The background music (the reference video's instrumental) has sword clangs on the beats of its fight sections, a riser ("swoosh") right before each fight section (13.4-13.87 s and 20.9-21.37 s) and a siren-like build-up (4.6-9.4 s). The owner: no siren, no swoosh on transitions, no distortion, clangs must match the swords, smooth into the fights.
+- Talking and camera moves: one clean bar of the ORIGINAL song, 19.027-20.903 s, looped. Its clang at 19.027 is swapped for the separated clean stem (`public/stems-countryball/clean.wav`) in a 0.22 s window. Do not use separated stems anywhere else: they sound distorted.
+- Fights: the ORIGINAL song from 12 ms before the fight's first clang (so the riser never plays) to the winning clang plus up to 0.32 s, fading out before the next clang. Every clang in that span is a sword clash.
+- Every join keeps the bar (source jumps are whole bars); groove to fight crossfades 10 ms under the first clang, fight to groove 60 ms. The fight picture starts one beat before its first clash.
+- Build with `scripts/build_ww2_audio.py` (copy per video). It writes `public/music-<video>.wav`, the gapped voice, the timing json and `<video>-music.json` (beat, clash times). Check: every clash has a clang within 15 ms, no other hit near clang strength, no sample jump bigger than the song's own.
+- Never use the song's 4.6-13.86 s or 20.9-21.37 s. No added sound effects of any kind.
 
 ## Scene changes: never a cut
 Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; light blur and speed streaks. Every move starts and lands on beats of the music (the soundtrack is beat-continuous from frame 0, so beats are k x beat): one beat long, two beats for far-apart shots (pulls back over the map). It lands on the beat nearest the next speaker's first word, before a fight's first clash, after the previous fight's winning hit, and moves never overlap. Between two fights on the same side, one Germany ball stays fixed on screen.
