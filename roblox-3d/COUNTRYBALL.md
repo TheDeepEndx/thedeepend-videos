@@ -15,6 +15,14 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   watermark, and the closing "WHO WINS?".
 - **Conquered land turns the conqueror's own map color** (owner: "instead of the conquered land showing
   up as dashed red lines make it the same country the color is"): no hatching, no dashed borders.
+- **A conquest takes the WHOLE country at once** (owner, Dec 22: "when country's conquer each other they
+  should take over the whole thing at one time instead of just a portion"): use `ConquerFill` with the
+  conquered country's ids, fading in over 0.3 s on the key word ("England"), then a map `overrides`
+  entry ({id: conqueror color}) in every later shot. Taking it back = `ConquerFill` in the owner's color.
+- **Transformations like the reference** (owner: "Transition to the country's better"): the old-empire
+  hat FALLS onto the ball (`hatDrop`, ease-out-back, 0.28 s), then a short light-line burst behind the
+  ball (`TransformBurst`, 0.5 s) and a small scale pop; the sword appears when the hat lands. Use the
+  `change(t, start)` helper in Vikings.tsx, timed to the word that triggers it ("Fine", "Viking", "Empire").
 - **Better accents** (owner): each country's voice is a NATIVE speaker of that country's language,
   speaking the English lines, so the accent is real (see Voices).
 - **Swords:** the detailed `Sword` in Countryball.tsx. Fights end with the blades crossed.
@@ -48,8 +56,9 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
    per spoken line plus the END shot. Camera zoom about 1.2-2.0 (several countries visible), the
    speaker's ball r≈230-240 near the middle of the screen over its own land, neighbours r≈85-95 at
    their real places. New flags go in `FlagFill`, new hats (Roman helmet, bicorne, fez, etc.) in
-   `HatShape` in Countryball.tsx. Conquered land: an overlay like `Danelaw` (clip a country's path to
-   a polygon, fill with the conqueror's COLORS value) and keep it in every later shot.
+   `HatShape` in Countryball.tsx. Conquered land: `ConquerFill` for the whole conquered country, then
+   keep it in the conqueror's color (map `overrides`) in every later shot. Zoom out enough that the
+   whole conquered country is on screen when it changes color.
    Register the composition in `src/Root.tsx` inside the Countryball folder.
 4. Check stills: `node scripts/qa.mjs <Id> <dir> 1.0 0.4` (or FRAMES=a,b,c), then a contact sheet.
    Fix captions that join two speakers, balls cut off badly, swords that don't meet at a hit.

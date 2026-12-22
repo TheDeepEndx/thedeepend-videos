@@ -295,8 +295,10 @@ export const Ball: React.FC<{
   scale?: number;
   sword?: number;
   swordSide?: 1 | -1;
+  /** 0..1: the hat falls from above and lands at 1. */
+  hatDrop?: number;
   id: string;
-}> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, swordSide = 1, id }) => {
+}> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, swordSide = 1, hatDrop = 1, id }) => {
   const clip = `ball-${id}`;
   return (
     <g transform={`translate(${x} ${y - Math.abs(Math.sin(bob)) * r * 0.12}) scale(${scale})`}>
@@ -316,7 +318,9 @@ export const Ball: React.FC<{
       </g>
       <circle r={r} fill={`url(#${clip}-g)`} stroke="#111" strokeWidth={r * 0.05} />
       <EyeShapes eyes={eyes} r={r} look={look} />
-      <HatShape hat={hat} r={r} />
+      <g transform={`translate(0 ${-(1 - hatDrop) * r * 1.6})`} opacity={Math.min(1, hatDrop * 3)}>
+        <HatShape hat={hat} r={r} />
+      </g>
       {sword !== undefined ? <Sword x={swordSide * r * 0.85} y={r * 0.4} angle={swordSide * sword} len={r * 1.7} /> : null}
     </g>
   );
@@ -457,5 +461,44 @@ export const Soundtrack: React.FC<{ voice: string; sfx?: Sfx[] }> = ({ voice, sf
         </Sequence>
       ))}
     </>
+  );
+};
+
+/** Light lines bursting out from behind a ball when it changes into its old empire (draw it before the Ball). */
+export const TransformBurst: React.FC<{ x: number; y: number; r: number; t: number; color?: string }> = ({ x, y, r, t, color = "#ffe9a8" }) => {
+  const D = 0.5;
+  if (t < 0 || t > D) return null;
+  const k = t / D;
+  const ease = 1 - Math.pow(1 - k, 3);
+  const n = 16;
+  return (
+    <g transform={`translate(${x} ${y})`} opacity={1 - k}>
+      {Array.from({ length: n }).map((_, i) => {
+        const a = (i / n) * Math.PI * 2 + (i % 2) * 0.12;
+        const r0 = r * (0.9 + 0.3 * ease);
+        const r1 = r * (1.3 + (i % 2 ? 0.7 : 1.1) * ease);
+        const w = r * 0.035;
+        const px = -Math.sin(a) * w, py = Math.cos(a) * w;
+        const x0 = Math.cos(a) * r0, y0 = Math.sin(a) * r0;
+        const x1 = Math.cos(a) * r1, y1 = Math.sin(a) * r1;
+        return <polygon key={i} points={`${x0 + px},${y0 + py} ${x0 - px},${y0 - py} ${x1},${y1}`} fill={i % 3 === 0 ? "#ffffff" : color} />;
+      })}
+    </g>
+  );
+};
+
+/** A whole country's land repainted in the conqueror's color at once (fades in over ~0.3 s). */
+export const ConquerFill: React.FC<{ proj: (ll: [number, number]) => [number, number] | null; ids: string[]; color: string; k: number }> = ({ proj, ids, color, k }) => {
+  if (k <= 0) return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const path = geoPath(proj as any);
+  return (
+    <g opacity={Math.min(1, k)}>
+      {ids.map((id) => {
+        const f = COUNTRIES.find((c) => String(c.id) === id);
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        return f ? <path key={id} d={path(f as any) ?? ""} fill={color} stroke="#262a36" strokeWidth={3} strokeLinejoin="round" /> : null;
+      })}
+    </g>
   );
 };

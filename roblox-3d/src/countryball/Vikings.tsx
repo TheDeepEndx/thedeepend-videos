@@ -1,9 +1,6 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { geoPath } from "d3-geo";
-import { feature } from "topojson-client";
-import world from "world-atlas/countries-50m.json";
-import { Ball, BigCaptions, COLORS, ClashSparks, EndQuestion, Longship, MapLayer, Soundtrack, Watermark, makeProjection } from "./Countryball";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { Ball, BigCaptions, COLORS, ClashSparks, ConquerFill, EndQuestion, Longship, MapLayer, Soundtrack, TransformBurst, Watermark, makeProjection } from "./Countryball";
 import type { View } from "./Countryball";
 import timing from "./vikings-timing.json";
 
@@ -12,7 +9,7 @@ export const VIKINGS_SECONDS = timing.lines[timing.lines.length - 1].end;
 
 type Proj = ReturnType<typeof makeProjection>;
 type ShotFn = (p: { t: number; d: number; proj: Proj }) => React.ReactNode;
-type Shot = { from: View; to: View; draw: ShotFn; overrides?: Record<string, string>; danelaw?: number };
+type Shot = { from: View; to: View; draw: ShotFn; overrides?: Record<string, string> };
 
 const DK: [number, number] = [9.3, 56.1];
 const SE: [number, number] = [15.2, 60.2];
@@ -21,39 +18,19 @@ const DE: [number, number] = [10.2, 51.6];
 const NO: [number, number] = [9.2, 61.3];
 
 const at = (proj: Proj, ll: [number, number]) => proj(ll) as [number, number];
-const popIn = (t: number, start: number) => interpolate(t - start, [0, 0.12, 0.22], [0, 1.15, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const word = (i: number) => timing.words[i];
 const lineStart = (i: number) => timing.lines[i].start;
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const UK_FEATURE = (feature(world as any, (world as any).objects.countries) as any).features.find((f: { id: string }) => String(f.id) === "826");
-
-/** Eastern England painted in Denmark's own map color (the land Denmark takes), along the old Chester-London line. */
-const Danelaw: React.FC<{ proj: Proj; reveal: number }> = ({ proj, reveal }) => {
-  if (reveal <= 0) return null;
-  const d = geoPath(proj)(UK_FEATURE) ?? "";
-  const poly = ([[-3.0, 56.2], [-3.0, 53.25], [-2.2, 52.6], [-0.1, 51.45], [2.6, 51.3], [2.6, 56.2]] as [number, number][]).map((ll) => at(proj, ll).join(",")).join(" ");
-  const [xw] = at(proj, [-3.1, 53]);
-  const [xe] = at(proj, [2.0, 53]);
-  const left = xe - (xe - xw) * reveal;
-  return (
-    <>
-      <defs>
-        <clipPath id="danelaw">
-          <polygon points={poly} />
-        </clipPath>
-        <clipPath id="danelaw-sweep">
-          <rect x={left} y={0} width={2000} height={1920} />
-        </clipPath>
-      </defs>
-      <g clipPath="url(#danelaw-sweep)">
-        <g clipPath="url(#danelaw)">
-          <path d={d} fill={COLORS["208"]} stroke="#262a36" strokeWidth={3} strokeLinejoin="round" />
-        </g>
-      </g>
-    </>
-  );
-};
+/** A country changing into its old empire: the hat falls on (0.28 s), then light lines burst and the ball pops. */
+const DROP = 0.28;
+function change(t: number, start: number) {
+  const u = Math.min(1, Math.max(0, (t - start) / DROP));
+  const c1 = 1.70158, c3 = c1 + 1;
+  const drop = u <= 0 ? 0 : 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); // ease-out-back: lands with a small bounce
+  const bt = t - start - DROP;
+  const pop = bt >= 0 && bt < 0.3 ? Math.sin((Math.PI * bt) / 0.3) * 0.07 : 0;
+  return { on: t >= start, drop, bt, scale: 1 + pop };
+}
 
 /** Time (within the shot) when a given word of the whole video starts. */
 const wordIn = (shot: number, w: number) => word(w).start - lineStart(shot);
@@ -61,6 +38,8 @@ const findWord = (text: string, from = 0) => timing.words.findIndex((w, i) => i 
 
 const W_EMPIRE = findWord("Empire");
 const W_FINE_DK = findWord("Fine");
+const W_ENGLAND = findWord("England");
+const W_VIKING_NO = findWord("Viking", findWord("Wait"));
 
 const SHOTS: Shot[] = [
   // 1 SWE: Denmark, you are the most boring country in Europe.
@@ -110,8 +89,13 @@ const SHOTS: Shot[] = [
     to: { lon: 10.4, lat: 56.0, zoom: 1.9 },
     draw: ({ t, proj }) => {
       const [dx, dy] = at(proj, DK);
-      const p = popIn(t, Math.max(0.05, wordIn(3, W_FINE_DK) + 0.45));
-      return <Ball id="dk4" x={dx} y={dy} r={240} flag="denmark" eyes={p > 0 ? "smug" : "flat"} hat={p > 0 ? "viking" : "none"} scale={0.94 + 0.06 * p} sword={p > 0 ? -28 : undefined} />;
+      const c = change(t, Math.max(0.05, wordIn(3, W_FINE_DK) + 0.15));
+      return (
+        <>
+          <TransformBurst x={dx} y={dy} r={240} t={c.bt} />
+          <Ball id="dk4" x={dx} y={dy} r={240} flag="denmark" eyes={c.on ? "smug" : "flat"} hat={c.on ? "viking" : "none"} hatDrop={c.drop} scale={c.scale} sword={c.bt >= 0 ? -28 : undefined} />
+        </>
+      );
     },
   },
   // 5 GBR: Oh no. Not the boats again.
@@ -132,19 +116,19 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 6 DEN: Hello again, England.
+  // 6 DEN: Hello again, England. (the WHOLE UK turns Danish red at once)
   {
-    from: { lon: -1.2, lat: 53.0, zoom: 1.6 },
-    to: { lon: -1.2, lat: 53.0, zoom: 1.72 },
-    danelaw: -1,
-    draw: ({ t, d, proj }) => {
-      const [ex, ey] = at(proj, [0.6, 52.7]);
-      const [wx, wy] = at(proj, [-3.4, 53.3]);
+    from: { lon: -1.6, lat: 54.6, zoom: 1.12 },
+    to: { lon: -1.6, lat: 54.6, zoom: 1.2 },
+    draw: ({ t, proj }) => {
+      const [ex, ey] = at(proj, [1.6, 55.4]);
+      const [wx, wy] = at(proj, [-3.6, 53.0]);
+      const c0 = wordIn(5, W_ENGLAND);
       return (
         <>
-          <Danelaw proj={proj} reveal={Math.min(1, t / (d * 0.7))} />
-          <Ball id="uk6" x={wx} y={wy} r={130} flag="uk" eyes="shock" look={1} />
-          <Ball id="dk6" x={ex} y={ey} r={220} flag="denmark" eyes="smug" hat="viking" look={-1} sword={-20 + Math.sin(t * 6) * 10} />
+          <ConquerFill proj={proj} ids={["826"]} color={COLORS["208"]} k={(t - c0) / 0.3} />
+          <Ball id="uk6" x={wx} y={wy} r={120} flag="uk" eyes="shock" look={1} />
+          <Ball id="dk6" x={ex} y={ey} r={210} flag="denmark" eyes="smug" hat="viking" look={-1} sword={-20 + Math.sin(t * 6) * 10} />
         </>
       );
     },
@@ -155,11 +139,12 @@ const SHOTS: Shot[] = [
     to: { lon: 10.0, lat: 60.6, zoom: 1.35 },
     draw: ({ t, proj }) => {
       const [nx, ny] = at(proj, NO);
-      const h = popIn(t, 0.75);
+      const c = change(t, wordIn(6, W_VIKING_NO));
       return (
         <>
           <Ball id="se7" x={at(proj, SE)[0]} y={at(proj, SE)[1]} r={90} flag="sweden" eyes="shock" look={-0.8} />
-          <Ball id="no7" x={nx} y={ny} r={235} flag="norway" eyes={h > 0 ? "smug" : "shock"} hat={h > 0 ? "viking" : "none"} look={0.3} sword={h > 0 ? -25 : undefined} />
+          <TransformBurst x={nx} y={ny} r={235} t={c.bt} />
+          <Ball id="no7" x={nx} y={ny} r={235} flag="norway" eyes={c.on ? "smug" : "shock"} hat={c.on ? "viking" : "none"} hatDrop={c.drop} scale={c.scale} look={0.3} sword={c.bt >= 0 ? -25 : undefined} />
         </>
       );
     },
@@ -170,11 +155,12 @@ const SHOTS: Shot[] = [
     to: { lon: 15.4, lat: 60.0, zoom: 1.75 },
     draw: ({ t, proj }) => {
       const [sx, sy] = at(proj, SE);
-      const h = popIn(t, 0.55);
+      const c = change(t, 0.45);
       return (
         <>
           <Ball id="no8" x={at(proj, NO)[0]} y={at(proj, NO)[1]} r={90} flag="norway" eyes="smug" hat="viking" look={0.8} />
-          <Ball id="se8" x={sx} y={sy} r={240} flag="sweden" eyes={h > 0 ? "smug" : "flat"} hat={h > 0 ? "viking" : "none"} sword={h > 0 ? -30 : undefined} />
+          <TransformBurst x={sx} y={sy} r={240} t={c.bt} />
+          <Ball id="se8" x={sx} y={sy} r={240} flag="sweden" eyes={c.on ? "smug" : "flat"} hat={c.on ? "viking" : "none"} hatDrop={c.drop} scale={c.scale} sword={c.bt >= 0 ? -30 : undefined} />
         </>
       );
     },
@@ -194,8 +180,14 @@ const SHOTS: Shot[] = [
     to: { lon: -3.0, lat: 53.6, zoom: 1.4 },
     draw: ({ t, proj }) => {
       const [ux, uy] = at(proj, [-2.0, 53.2]);
-      const p = popIn(t, wordIn(9, W_EMPIRE) - 0.05);
-      return <Ball id="uk10" x={ux} y={uy} r={240} flag="uk" eyes={p > 0 ? "smug" : "angry"} hat={p > 0 ? "crown" : "none"} scale={0.94 + 0.06 * p} sword={p > 0 ? -32 : undefined} />;
+      const c = change(t, wordIn(9, W_EMPIRE) - 0.1);
+      return (
+        <>
+          <ConquerFill proj={proj} ids={["826", "372"]} color={COLORS["826"]} k={c.bt / 0.3} />
+          <TransformBurst x={ux} y={uy} r={240} t={c.bt} />
+          <Ball id="uk10" x={ux} y={uy} r={240} flag="uk" eyes={c.on ? "smug" : "angry"} hat={c.on ? "crown" : "none"} hatDrop={c.drop} scale={c.scale} sword={c.bt >= 0 ? -32 : undefined} />
+        </>
+      );
     },
   },
   // 11 WHO WINS? (the two empires trade blows: four clashes)
@@ -253,20 +245,15 @@ export const VikingsVideo: React.FC = () => {
   const k = Math.min(1, Math.max(0, lt / d));
   const ease = k * k * (3 - 2 * k);
   const view: View = { lon: lerp(shot.from.lon, shot.to.lon, ease), lat: lerp(shot.from.lat, shot.to.lat, ease), zoom: lerp(shot.from.zoom, shot.to.zoom, ease) };
-  // Once Denmark has taken eastern England, it stays Danish in every later wide shot.
-  const showDanelaw = i > 5;
-  const empire = i === 10 || (i === 9 && lt >= wordIn(9, W_EMPIRE));
+  // Once Denmark has taken the UK, all of it stays Danish red until Britain becomes the Empire (shot 10).
+  const danish = i >= 6 && i <= 9;
+  const empire = i === 10;
   const [shx, shy] = [0, 0];
   return (
     <AbsoluteFill style={{ background: "#5b6276" }}>
       <AbsoluteFill style={{ transform: `translate(${shx}px, ${shy}px)` }}>
-      <MapLayer view={view} overrides={{ ...(shot.overrides ?? {}), ...(empire ? { "372": COLORS["826"] } : {}) }}>
-        {(proj) => (
-          <>
-            {showDanelaw ? <Danelaw proj={proj} reveal={1} /> : null}
-            {shot.draw({ t: lt, d, proj })}
-          </>
-        )}
+      <MapLayer view={view} overrides={{ ...(shot.overrides ?? {}), ...(danish ? { "826": COLORS["208"] } : {}), ...(empire ? { "372": COLORS["826"] } : {}) }}>
+        {(proj) => <>{shot.draw({ t: lt, d, proj })}</>}
       </MapLayer>
       </AbsoluteFill>
       <Watermark text="CONQUERED KINGDOM" />

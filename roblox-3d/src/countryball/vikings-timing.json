@@ -2,338 +2,338 @@
  "words": [
   {
    "text": "Denmark,",
-   "start": 0.0,
-   "end": 0.743,
+   "start": 0.06,
+   "end": 0.86,
    "speaker": "SWE"
   },
   {
    "text": "you",
-   "start": 0.859,
-   "end": 0.952,
+   "start": 0.94,
+   "end": 1.1,
    "speaker": "SWE"
   },
   {
    "text": "are",
-   "start": 0.998,
-   "end": 1.091,
+   "start": 1.18,
+   "end": 1.26,
    "speaker": "SWE"
   },
   {
    "text": "the",
-   "start": 1.115,
-   "end": 1.184,
+   "start": 1.3,
+   "end": 1.34,
    "speaker": "SWE"
   },
   {
    "text": "most",
-   "start": 1.242,
-   "end": 1.463,
+   "start": 1.42,
+   "end": 1.66,
    "speaker": "SWE"
   },
   {
    "text": "boring",
-   "start": 1.521,
-   "end": 1.904,
+   "start": 1.9,
+   "end": 2.3,
    "speaker": "SWE"
   },
   {
    "text": "country",
-   "start": 1.974,
-   "end": 2.38,
+   "start": 2.38,
+   "end": 2.7,
    "speaker": "SWE"
   },
   {
    "text": "in",
-   "start": 2.426,
-   "end": 2.519,
+   "start": 2.78,
+   "end": 2.86,
    "speaker": "SWE"
   },
   {
    "text": "Europe.",
-   "start": 2.589,
-   "end": 3.053,
+   "start": 2.94,
+   "end": 3.5,
    "speaker": "SWE"
   },
   {
    "text": "Boring?",
-   "start": 3.443,
-   "end": 3.977,
+   "start": 3.8,
+   "end": 4.453,
    "speaker": "DEN"
   },
   {
    "text": "I",
-   "start": 4.314,
-   "end": 4.372,
+   "start": 4.693,
+   "end": 4.773,
    "speaker": "DEN"
   },
   {
    "text": "used",
-   "start": 4.453,
-   "end": 4.604,
+   "start": 4.853,
+   "end": 5.013,
    "speaker": "DEN"
   },
   {
    "text": "to",
-   "start": 4.627,
-   "end": 4.674,
+   "start": 5.053,
+   "end": 5.093,
    "speaker": "DEN"
   },
   {
    "text": "be",
-   "start": 4.708,
-   "end": 4.778,
+   "start": 5.173,
+   "end": 5.253,
    "speaker": "DEN"
   },
   {
    "text": "the",
-   "start": 4.801,
-   "end": 4.871,
+   "start": 5.293,
+   "end": 5.333,
    "speaker": "DEN"
   },
   {
    "text": "Vikings.",
-   "start": 4.906,
-   "end": 5.51,
+   "start": 5.413,
+   "end": 6.333,
    "speaker": "DEN"
   },
   {
    "text": "Then",
-   "start": 5.96,
-   "end": 6.192,
+   "start": 7.523,
+   "end": 7.603,
    "speaker": "SWE"
   },
   {
    "text": "go",
-   "start": 6.261,
-   "end": 6.378,
+   "start": 7.683,
+   "end": 7.763,
    "speaker": "SWE"
   },
   {
    "text": "back",
-   "start": 6.447,
-   "end": 6.645,
+   "start": 7.843,
+   "end": 8.003,
    "speaker": "SWE"
   },
   {
    "text": "to",
-   "start": 6.691,
-   "end": 6.761,
+   "start": 8.043,
+   "end": 8.083,
    "speaker": "SWE"
   },
   {
    "text": "being",
-   "start": 6.819,
-   "end": 7.028,
+   "start": 8.163,
+   "end": 8.323,
    "speaker": "SWE"
   },
   {
    "text": "Vikings.",
-   "start": 7.121,
-   "end": 7.968,
+   "start": 8.403,
+   "end": 9.043,
    "speaker": "SWE"
   },
   {
    "text": "Fine.",
-   "start": 8.295,
-   "end": 8.713,
+   "start": 9.493,
+   "end": 10.053,
    "speaker": "DEN"
   },
   {
    "text": "Oh",
-   "start": 8.968,
-   "end": 9.258,
+   "start": 11.243,
+   "end": 11.483,
    "speaker": "GBR"
   },
   {
    "text": "no.",
-   "start": 9.316,
-   "end": 9.746,
+   "start": 11.723,
+   "end": 12.203,
    "speaker": "GBR"
   },
   {
    "text": "Not",
-   "start": 10.025,
-   "end": 10.233,
+   "start": 12.843,
+   "end": 13.003,
    "speaker": "GBR"
   },
   {
    "text": "the",
-   "start": 10.268,
-   "end": 10.338,
+   "start": 13.043,
+   "end": 13.083,
    "speaker": "GBR"
   },
   {
    "text": "boats",
-   "start": 10.384,
-   "end": 10.651,
+   "start": 13.323,
+   "end": 13.643,
    "speaker": "GBR"
   },
   {
    "text": "again.",
-   "start": 10.698,
-   "end": 11.22,
+   "start": 13.883,
+   "end": 14.643,
    "speaker": "GBR"
   },
   {
    "text": "Hello",
-   "start": 11.67,
-   "end": 11.913,
+   "start": 15.88,
+   "end": 16.0,
    "speaker": "DEN"
   },
   {
    "text": "again,",
-   "start": 11.971,
-   "end": 12.378,
+   "start": 16.08,
+   "end": 16.36,
    "speaker": "DEN"
   },
   {
    "text": "England.",
-   "start": 12.529,
-   "end": 13.214,
+   "start": 16.4,
+   "end": 17.12,
    "speaker": "DEN"
   },
   {
    "text": "Wait.",
-   "start": 13.454,
-   "end": 13.779,
+   "start": 17.34,
+   "end": 18.06,
    "speaker": "NOR"
   },
   {
    "text": "I",
-   "start": 14.046,
-   "end": 14.104,
+   "start": 18.38,
+   "end": 18.46,
    "speaker": "NOR"
   },
   {
    "text": "was",
-   "start": 14.174,
-   "end": 14.267,
+   "start": 18.54,
+   "end": 18.7,
    "speaker": "NOR"
   },
   {
    "text": "a",
-   "start": 14.302,
-   "end": 14.325,
+   "start": 18.74,
+   "end": 18.78,
    "speaker": "NOR"
   },
   {
    "text": "Viking",
-   "start": 14.371,
-   "end": 14.661,
+   "start": 18.82,
+   "end": 19.18,
    "speaker": "NOR"
   },
   {
    "text": "too.",
-   "start": 14.708,
-   "end": 15.126,
+   "start": 19.26,
+   "end": 19.98,
    "speaker": "NOR"
   },
   {
    "text": "So",
-   "start": 15.426,
-   "end": 15.67,
+   "start": 20.283,
+   "end": 20.523,
    "speaker": "SWE"
   },
   {
    "text": "was",
-   "start": 15.739,
-   "end": 15.89,
+   "start": 20.603,
+   "end": 20.843,
    "speaker": "SWE"
   },
   {
    "text": "I.",
-   "start": 16.029,
-   "end": 16.691,
+   "start": 20.923,
+   "end": 21.643,
    "speaker": "SWE"
   },
   {
    "text": "Fine.",
-   "start": 16.991,
-   "end": 17.583,
+   "start": 21.944,
+   "end": 22.237,
    "speaker": "GBR"
   },
   {
    "text": "If",
-   "start": 18.024,
-   "end": 18.198,
+   "start": 22.637,
+   "end": 22.717,
    "speaker": "GBR"
   },
   {
    "text": "we",
-   "start": 18.268,
-   "end": 18.384,
+   "start": 22.797,
+   "end": 22.877,
    "speaker": "GBR"
   },
   {
    "text": "are",
-   "start": 18.419,
-   "end": 18.535,
+   "start": 22.957,
+   "end": 23.037,
    "speaker": "GBR"
   },
   {
    "text": "going",
-   "start": 18.57,
-   "end": 18.767,
+   "start": 23.197,
+   "end": 23.357,
    "speaker": "GBR"
   },
   {
    "text": "back...",
-   "start": 18.837,
-   "end": 19.255,
+   "start": 23.437,
+   "end": 24.237,
    "speaker": "GBR"
   },
   {
    "text": "Then",
-   "start": 19.733,
-   "end": 20.082,
+   "start": 24.717,
+   "end": 24.777,
    "speaker": "GBR"
   },
   {
    "text": "I",
-   "start": 20.198,
-   "end": 20.244,
+   "start": 24.937,
+   "end": 25.177,
    "speaker": "GBR"
   },
   {
    "text": "am",
-   "start": 20.302,
-   "end": 20.395,
+   "start": 25.257,
+   "end": 25.417,
    "speaker": "GBR"
   },
   {
    "text": "going",
-   "start": 20.465,
-   "end": 20.697,
+   "start": 25.577,
+   "end": 25.737,
    "speaker": "GBR"
   },
   {
    "text": "back",
-   "start": 20.755,
-   "end": 20.952,
+   "start": 25.817,
+   "end": 26.057,
    "speaker": "GBR"
   },
   {
    "text": "to",
-   "start": 20.999,
-   "end": 21.057,
+   "start": 26.137,
+   "end": 26.217,
    "speaker": "GBR"
   },
   {
    "text": "the",
-   "start": 21.127,
-   "end": 21.196,
+   "start": 26.297,
+   "end": 26.377,
    "speaker": "GBR"
   },
   {
    "text": "British",
-   "start": 21.231,
-   "end": 21.521,
+   "start": 26.577,
+   "end": 26.777,
    "speaker": "GBR"
   },
   {
    "text": "Empire.",
-   "start": 21.591,
-   "end": 22.462,
+   "start": 26.857,
+   "end": 27.657,
    "speaker": "GBR"
   }
  ],
@@ -341,56 +341,56 @@
   {
    "start": 0.0,
    "speaker": "SWE",
-   "end": 3.443
+   "end": 3.74
   },
   {
-   "start": 3.443,
+   "start": 3.74,
    "speaker": "DEN",
-   "end": 5.9
+   "end": 6.723
   },
   {
-   "start": 5.9,
+   "start": 6.723,
    "speaker": "SWE",
-   "end": 8.235
+   "end": 9.433
   },
   {
-   "start": 8.235,
+   "start": 9.433,
    "speaker": "DEN",
-   "end": 8.968
+   "end": 10.443
   },
   {
-   "start": 8.968,
+   "start": 10.443,
    "speaker": "GBR",
-   "end": 11.61
+   "end": 15.033
   },
   {
-   "start": 11.61,
+   "start": 15.033,
    "speaker": "DEN",
-   "end": 13.454
+   "end": 17.28
   },
   {
-   "start": 13.454,
+   "start": 17.28,
    "speaker": "NOR",
-   "end": 15.366
+   "end": 20.223
   },
   {
-   "start": 15.366,
+   "start": 20.223,
    "speaker": "SWE",
-   "end": 16.931
+   "end": 21.884
   },
   {
-   "start": 16.931,
+   "start": 21.884,
    "speaker": "GBR",
-   "end": 19.673
+   "end": 24.657
   },
   {
-   "start": 19.673,
+   "start": 24.657,
    "speaker": "GBR",
-   "end": 22.702
+   "end": 27.897
   },
   {
-   "start": 22.702,
-   "end": 25.702,
+   "start": 27.897,
+   "end": 30.897,
    "speaker": "END"
   }
  ]
