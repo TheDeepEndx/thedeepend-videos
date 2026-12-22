@@ -1,0 +1,361 @@
+{
+ "words": [
+  {
+   "text": "Turkey,",
+   "start": 0.06,
+   "end": 0.78,
+   "speaker": "GRE"
+  },
+  {
+   "text": "your",
+   "start": 0.94,
+   "end": 1.1,
+   "speaker": "GRE"
+  },
+  {
+   "text": "empire",
+   "start": 1.18,
+   "end": 1.58,
+   "speaker": "GRE"
+  },
+  {
+   "text": "is",
+   "start": 1.66,
+   "end": 1.82,
+   "speaker": "GRE"
+  },
+  {
+   "text": "long",
+   "start": 1.9,
+   "end": 2.14,
+   "speaker": "GRE"
+  },
+  {
+   "text": "gone.",
+   "start": 2.22,
+   "end": 2.74,
+   "speaker": "GRE"
+  },
+  {
+   "text": "Long",
+   "start": 3.19,
+   "end": 3.43,
+   "speaker": "TUR"
+  },
+  {
+   "text": "gone?",
+   "start": 3.59,
+   "end": 4.23,
+   "speaker": "TUR"
+  },
+  {
+   "text": "I",
+   "start": 4.47,
+   "end": 4.55,
+   "speaker": "TUR"
+  },
+  {
+   "text": "was",
+   "start": 4.63,
+   "end": 4.79,
+   "speaker": "TUR"
+  },
+  {
+   "text": "the",
+   "start": 4.91,
+   "end": 5.03,
+   "speaker": "TUR"
+  },
+  {
+   "text": "Ottoman",
+   "start": 5.11,
+   "end": 5.43,
+   "speaker": "TUR"
+  },
+  {
+   "text": "Empire.",
+   "start": 5.51,
+   "end": 6.43,
+   "speaker": "TUR"
+  },
+  {
+   "text": "Then",
+   "start": 6.88,
+   "end": 7.0,
+   "speaker": "GRE"
+  },
+  {
+   "text": "prove",
+   "start": 7.08,
+   "end": 7.32,
+   "speaker": "GRE"
+  },
+  {
+   "text": "it.",
+   "start": 7.4,
+   "end": 7.96,
+   "speaker": "GRE"
+  },
+  {
+   "text": "Stop.",
+   "start": 8.233,
+   "end": 8.873,
+   "speaker": "HUN"
+  },
+  {
+   "text": "Nobody",
+   "start": 9.113,
+   "end": 9.513,
+   "speaker": "HUN"
+  },
+  {
+   "text": "gets",
+   "start": 9.633,
+   "end": 9.753,
+   "speaker": "HUN"
+  },
+  {
+   "text": "past",
+   "start": 9.913,
+   "end": 10.073,
+   "speaker": "HUN"
+  },
+  {
+   "text": "Hungary.",
+   "start": 10.193,
+   "end": 10.793,
+   "speaker": "HUN"
+  },
+  {
+   "text": "Vienna.",
+   "start": 10.991,
+   "end": 11.531,
+   "speaker": "TUR"
+  },
+  {
+   "text": "I",
+   "start": 11.731,
+   "end": 11.811,
+   "speaker": "TUR"
+  },
+  {
+   "text": "am",
+   "start": 11.931,
+   "end": 12.051,
+   "speaker": "TUR"
+  },
+  {
+   "text": "back.",
+   "start": 12.251,
+   "end": 12.691,
+   "speaker": "TUR"
+  },
+  {
+   "text": "You",
+   "start": 13.141,
+   "end": 13.461,
+   "speaker": "AUT"
+  },
+  {
+   "text": "already",
+   "start": 13.661,
+   "end": 13.861,
+   "speaker": "AUT"
+  },
+  {
+   "text": "lost",
+   "start": 13.941,
+   "end": 14.181,
+   "speaker": "AUT"
+  },
+  {
+   "text": "here",
+   "start": 14.301,
+   "end": 14.421,
+   "speaker": "AUT"
+  },
+  {
+   "text": "once.",
+   "start": 14.501,
+   "end": 15.101,
+   "speaker": "AUT"
+  },
+  {
+   "text": "This",
+   "start": 15.501,
+   "end": 15.661,
+   "speaker": "TUR"
+  },
+  {
+   "text": "time,",
+   "start": 15.741,
+   "end": 16.141,
+   "speaker": "TUR"
+  },
+  {
+   "text": "I",
+   "start": 16.301,
+   "end": 16.381,
+   "speaker": "TUR"
+  },
+  {
+   "text": "brought",
+   "start": 16.461,
+   "end": 16.701,
+   "speaker": "TUR"
+  },
+  {
+   "text": "everyone.",
+   "start": 16.781,
+   "end": 17.621,
+   "speaker": "TUR"
+  },
+  {
+   "text": "Then",
+   "start": 18.071,
+   "end": 18.471,
+   "speaker": "AUT"
+  },
+  {
+   "text": "I",
+   "start": 18.551,
+   "end": 18.631,
+   "speaker": "AUT"
+  },
+  {
+   "text": "brought",
+   "start": 18.671,
+   "end": 18.791,
+   "speaker": "AUT"
+  },
+  {
+   "text": "a",
+   "start": 18.871,
+   "end": 18.951,
+   "speaker": "AUT"
+  },
+  {
+   "text": "friend.",
+   "start": 19.151,
+   "end": 19.591,
+   "speaker": "AUT"
+  },
+  {
+   "text": "Did",
+   "start": 19.785,
+   "end": 19.945,
+   "speaker": "POL"
+  },
+  {
+   "text": "someone",
+   "start": 20.025,
+   "end": 20.345,
+   "speaker": "POL"
+  },
+  {
+   "text": "call",
+   "start": 20.425,
+   "end": 20.585,
+   "speaker": "POL"
+  },
+  {
+   "text": "for",
+   "start": 20.665,
+   "end": 20.825,
+   "speaker": "POL"
+  },
+  {
+   "text": "wings?",
+   "start": 20.905,
+   "end": 21.785,
+   "speaker": "POL"
+  },
+  {
+   "text": "Oh",
+   "start": 22.055,
+   "end": 22.075,
+   "speaker": "TUR"
+  },
+  {
+   "text": "no.",
+   "start": 22.235,
+   "end": 22.715,
+   "speaker": "TUR"
+  },
+  {
+   "text": "Not",
+   "start": 22.955,
+   "end": 23.115,
+   "speaker": "TUR"
+  },
+  {
+   "text": "the",
+   "start": 23.155,
+   "end": 23.195,
+   "speaker": "TUR"
+  },
+  {
+   "text": "hussars.",
+   "start": 23.275,
+   "end": 24.075,
+   "speaker": "TUR"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "speaker": "GRE",
+   "end": 3.13
+  },
+  {
+   "start": 3.13,
+   "speaker": "TUR",
+   "end": 6.82
+  },
+  {
+   "start": 6.82,
+   "speaker": "GRE",
+   "end": 8.173
+  },
+  {
+   "start": 8.173,
+   "speaker": "HUN",
+   "end": 10.931
+  },
+  {
+   "start": 10.931,
+   "speaker": "TUR",
+   "end": 13.081
+  },
+  {
+   "start": 13.081,
+   "speaker": "AUT",
+   "end": 15.441
+  },
+  {
+   "start": 15.441,
+   "speaker": "TUR",
+   "end": 18.011
+  },
+  {
+   "start": 18.011,
+   "speaker": "AUT",
+   "end": 19.725
+  },
+  {
+   "start": 19.725,
+   "speaker": "POL",
+   "end": 21.995
+  },
+  {
+   "start": 21.995,
+   "speaker": "TUR",
+   "end": 24.305
+  },
+  {
+   "start": 24.305,
+   "end": 27.305,
+   "speaker": "END"
+  }
+ ]
+}

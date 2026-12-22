@@ -74,9 +74,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -134,6 +134,35 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "poland") return hstripes(["#fff", "#dc143c"]);
   if (flag === "netherlands") return hstripes(["#ae1c28", "#fff", "#21468b"]);
   if (flag === "luxembourg") return hstripes(["#ed2939", "#ffffff", "#00a1de"]);
+  if (flag === "hungary") return hstripes(["#ce2939", "#fff", "#477050"]);
+  if (flag === "bulgaria") return hstripes(["#fff", "#00966e", "#d62612"]);
+  if (flag === "austria") return hstripes(["#ed2939", "#fff", "#ed2939"]);
+  if (flag === "ottoman") {
+    // red field, white crescent and star (Ottoman / Turkish flag), placed left of centre like the real flag
+    const cx = x0 + s * 0.44;
+    const cy = y0 + s * 0.5;
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#e30a17" />
+        <circle cx={cx} cy={cy} r={s * 0.25} fill="#fff" />
+        <circle cx={cx + s * 0.065} cy={cy} r={s * 0.2} fill="#e30a17" />
+        <path d={starPath(cx + s * 0.25, cy, s * 0.085)} fill="#fff" transform={`rotate(-18 ${cx + s * 0.25} ${cy})`} />
+      </>
+    );
+  }
+  if (flag === "greece") {
+    const st = s / 9;
+    return (
+      <>
+        {Array.from({ length: 9 }, (_, i) => (
+          <rect key={i} x={x0} y={y0 + i * st} width={s} height={st + 1} fill={i % 2 ? "#fff" : "#0d5eaf"} />
+        ))}
+        <rect x={x0} y={y0} width={st * 5} height={st * 5} fill="#0d5eaf" />
+        <rect x={x0 + st * 2} y={y0} width={st} height={st * 5} fill="#fff" />
+        <rect x={x0} y={y0 + st * 2} width={st * 5} height={st} fill="#fff" />
+      </>
+    );
+  }
   if (flag === "soviet")
     return (
       <>
@@ -250,6 +279,37 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M ${-r * 0.2} ${-r * 0.45} Q 0 ${-r * 0.85} ${r * 0.2} ${-r * 0.45} L 0 ${-r * 0.4} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.025} />
         <rect x={-r * 0.1} y={-r * 1.22} width={r * 0.2} height={r * 0.12} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
         <path d={`M ${-r * 0.06} ${-r * 1.22} L 0 ${-r * 1.62} L ${r * 0.06} ${-r * 1.22} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
+      </g>
+    );
+  if (hat === "janissary")
+    // Ottoman janissary hat: tall white felt cap folding back, gold band, a plume in front
+    return (
+      <g>
+        <path d={`M ${-r * 0.62} ${-r * 0.62} Q ${-r * 0.7} ${-r * 1.35} ${-r * 0.05} ${-r * 1.55} Q ${r * 0.75} ${-r * 1.7} ${r * 1.05} ${-r * 1.1} Q ${r * 0.7} ${-r * 1.18} ${r * 0.55} ${-r * 0.62} Z`} fill="#f4efe3" stroke="#3b3326" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.78} ${-r * 0.38} A ${r * 0.85} ${r * 0.3} 0 0 1 ${r * 0.78} ${-r * 0.38} L ${r * 0.7} ${-r * 0.66} A ${r * 0.75} ${r * 0.22} 0 0 0 ${-r * 0.7} ${-r * 0.66} Z`} fill="#d4a62a" stroke="#6b4e00" strokeWidth={r * 0.035} />
+        <path d={`M ${-r * 0.06} ${-r * 0.7} Q ${-r * 0.3} ${-r * 1.2} ${-r * 0.12} ${-r * 1.42} Q ${r * 0.05} ${-r * 1.15} ${r * 0.06} ${-r * 0.7} Z`} fill="#c0392b" stroke="#5a1a12" strokeWidth={r * 0.025} />
+        <circle cx={0} cy={-r * 0.56} r={r * 0.07} fill="#2e86de" stroke="#6b4e00" strokeWidth={r * 0.02} />
+      </g>
+    );
+  if (hat === "hussar")
+    // Polish winged hussar: two tall feathered wings behind, a pointed steel helmet with a nose guard
+    return (
+      <g>
+        {[-1, 1].map((sd) => (
+          <g key={sd}>
+            <path d={`M ${sd * r * 0.55} ${-r * 0.2} Q ${sd * r * 1.25} ${-r * 0.7} ${sd * r * 0.95} ${-r * 1.9} Q ${sd * r * 0.8} ${-r * 1.2} ${sd * r * 0.38} ${-r * 0.55} Z`} fill="#7a5230" stroke="#2b1a0c" strokeWidth={r * 0.035} />
+            {Array.from({ length: 7 }, (_, i) => {
+              const u = i / 6;
+              const bx = sd * r * (0.62 + 0.42 * Math.sin(u * 1.3));
+              const by = -r * (0.4 + 1.38 * u);
+              return <path key={i} d={`M ${bx} ${by} q ${sd * r * 0.32} ${-r * 0.04} ${sd * r * 0.38} ${-r * 0.2} q ${-sd * r * 0.2} ${r * 0.02} ${-sd * r * 0.38} ${r * 0.2} Z`} fill="#fbf8f0" stroke="#8c8577" strokeWidth={r * 0.018} />;
+            })}
+          </g>
+        ))}
+        <path d={`M ${-r * 0.82} ${-r * 0.36} Q ${-r * 0.78} ${-r * 1.0} 0 ${-r * 1.2} Q ${r * 0.78} ${-r * 1.0} ${r * 0.82} ${-r * 0.36} Z`} fill="#b9c0c9" stroke="#2a2e33" strokeWidth={r * 0.04} />
+        <rect x={-r * 0.88} y={-r * 0.44} width={r * 1.76} height={r * 0.12} rx={r * 0.05} fill="#c9a227" stroke="#5b4600" strokeWidth={r * 0.025} />
+        <rect x={-r * 0.035} y={-r * 0.44} width={r * 0.07} height={r * 0.42} fill="#8f969e" stroke="#2a2e33" strokeWidth={r * 0.015} />
+        <path d={`M ${-r * 0.35} ${-r * 1.0} Q 0 ${-r * 1.22} ${r * 0.2} ${-r * 1.12}`} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={r * 0.05} strokeLinecap="round" />
       </g>
     );
   if (hat === "stahlhelm")

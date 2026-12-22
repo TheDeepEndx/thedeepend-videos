@@ -5,6 +5,7 @@ import { FPS, fpsOf, totalFrames } from "./engine/timing";
 import { STORIES } from "./stories";
 import { VIKINGS_FPS, VIKINGS_SECONDS, VikingsVideo } from "./countryball/Vikings";
 import { WW1_FPS, WW1_SECONDS, WW1Video } from "./countryball/WW1";
+import { OTTOMAN_FPS, OTTOMAN_SECONDS, OttomanVideo } from "./countryball/Ottoman";
 import { WW2_FPS, WW2_SECONDS, WW2Video } from "./countryball/WW2";
 
 const W = 1080;
@@ -25,6 +26,7 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Countryball">
         <Composition id="Vikings" component={VikingsVideo} width={W} height={H} fps={VIKINGS_FPS} durationInFrames={Math.ceil(VIKINGS_SECONDS * VIKINGS_FPS)} />
         <Composition id="WW1" component={WW1Video} width={W} height={H} fps={WW1_FPS} durationInFrames={Math.ceil(WW1_SECONDS * WW1_FPS)} />
+        <Composition id="Ottoman" component={OttomanVideo} width={W} height={H} fps={OTTOMAN_FPS} durationInFrames={Math.ceil(OTTOMAN_SECONDS * OTTOMAN_FPS)} />
         <Composition id="WW2" component={WW2Video} width={W} height={H} fps={WW2_FPS} durationInFrames={Math.ceil(WW2_SECONDS * WW2_FPS)} />
       </Folder>
       <Folder name="Stories">

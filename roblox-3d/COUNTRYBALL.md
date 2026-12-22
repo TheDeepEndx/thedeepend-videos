@@ -109,6 +109,10 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Belgium | Imrane - Deep, Calm (Belgian French, owner pick) | FnGq69F2SpULHaE1lO3P | pitch down ~1 semitone |
 | Poland | Alex - Polish (picked by Claude for WW2, Dec 22) | H5xTcsAIeS5RAykjz57a | `[calmly]`; pitch down ~1 semitone |
 | USA | Jacob L. - Action Hero (picked by Claude for WW2) | g7S4FQ2DWsoSDG2djJf4 | `[cheerful]`; pitch down ~1 semitone |
+| Turkey / Ottomans | Oktay - Deep Turkish Narrator (picked by Claude, Dec 22) | Ba9a36HEmV7OhXbbfHDl | `[offended]`/`[smug]`/`[nervous]`; pitch down ~1 semitone |
+| Greece | Antiochos - Deep & Emotional Greek (picked by Claude, Dec 22) | mm1uB9Of1vYdgDojeXpA | `[smug]`, `[laughs]`; pitch down ~1 semitone |
+| Hungary | Erik - Deep Hungarian Baritone (owner's Austria-Hungary pick; he is Hungarian) | A9fIUjJSvi6o6ft9W7Eh | `[firm]`; pitch down ~1 semitone |
+| Austria (alone) | Viennese Dandy - Arrogant & Cool (picked by Claude, Dec 22) | EHTxz8eIknhFQeMgNsM6 | `[smug]`, `[calmly]`; pitch down ~1 semitone |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
