@@ -36,6 +36,11 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   Beat times of the music are in src/countryball/music-countryball-beats.json (librosa beat track; the music
   loops every `dur` s, so add `dur` for the second loop). Snap the final WHO WINS? clashes to beats too.
   Visual only: slash streak, small ring, a few small sparks; still no sword sound and no flash or shake.
+- **Zoom in on every country that gets taken** (owner, Dec 22): give the shot a `focus` list (see WW2.tsx);
+  the camera punches in on the country just before the first sword chop and stays on it through the takeover;
+  for a second takeover in the same shot, pan to that country.
+- WW2 Germany uses the historical 1935-45 flag (`naziGermany`) at the owner's request (Dec 22). WW1 and
+  earlier keep `germanEmpire`. Keep the video historical and Germany as the side that loses; never glorify.
 - **Transformations like the reference** (owner: "Transition to the country's better"): the old-empire
   hat FALLS onto the ball (`hatDrop`, ease-out-back, 0.28 s), then a short light-line burst behind the
   ball (`TransformBurst`, 0.5 s) and a small scale pop; the sword appears when the hat lands. Use the

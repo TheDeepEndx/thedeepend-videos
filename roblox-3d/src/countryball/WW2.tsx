@@ -10,7 +10,10 @@ export const WW2_SECONDS = timing.lines[timing.lines.length - 1].end;
 
 type Proj = ReturnType<typeof makeProjection>;
 type ShotFn = (p: { t: number; d: number; proj: Proj }) => React.ReactNode;
-type Shot = { from: View; to: View; draw: ShotFn };
+/** focus: camera punch-ins inside a shot. Each key {t, v} eases (0.3 s) from the previous view to v at shot
+ * time t; v null = back to the shot's own move. Used to zoom in on every country Germany takes. */
+type Focus = { t: number; v: View | null }[];
+type Shot = { from: View; to: View; draw: ShotFn; focus?: () => Focus };
 type LL = [number, number];
 
 const DE: LL = [11.6, 51.4];
@@ -136,7 +139,7 @@ const SHOTS: Shot[] = [
     draw: ({ t, proj }) => (
       <>
         <Ball id="pl0" x={at(proj, PL)[0]} y={at(proj, PL)[1]} r={115} flag="poland" eyes={t > wordIn(0, W_CORRIDOR) ? "shock" : "happy"} look={-0.8} />
-        <Ball id="de0" x={at(proj, DE)[0]} y={at(proj, DE)[1]} r={205} flag="germanEmpire" eyes="smug" hat="stahlhelm" look={0.7} />
+        <Ball id="de0" x={at(proj, DE)[0]} y={at(proj, DE)[1]} r={205} flag="naziGermany" eyes="smug" hat="stahlhelm" look={0.7} />
       </>
     ),
   },
@@ -150,6 +153,10 @@ const SHOTS: Shot[] = [
   {
     from: { lon: 15.4, lat: 51.8, zoom: 1.14 },
     to: { lon: 15.4, lat: 51.8, zoom: 1.22 },
+    focus: () => {
+      const bi = beatIndex(beatAt(lineStart(2) + wordIn(2, W_THEY) + 0.2));
+      return [{ t: BEATS[bi - 2] - lineStart(2) - 0.35, v: { lon: 18.6, lat: 52.0, zoom: 1.8 } }];
+    },
     draw: ({ t, proj }) => {
       const bk = beatAt(lineStart(2) + wordIn(2, W_THEY) + 0.2);
       const tk = bk - lineStart(2);
@@ -165,7 +172,7 @@ const SHOTS: Shot[] = [
             <Ball id="pl2b" x={px} y={py} r={115} flag="poland" eyes="shock" look={-0.8} />
           </Knocked>
           <SwordStrikes hits={hits} t={t} dir={1} len={420} />
-          <Ball id="de2" x={dx + b * 60} y={dy} r={205} flag="germanEmpire" eyes={t < tk ? "happy" : "smug"} hat="stahlhelm" look={0.7} bob={t < 0.8 ? t * 14 : 0} />
+          <Ball id="de2" x={dx + b * 60} y={dy} r={205} flag="naziGermany" eyes={t < tk ? "happy" : "smug"} hat="stahlhelm" look={0.7} bob={t < 0.8 ? t * 14 : 0} />
         </>
       );
     },
@@ -192,7 +199,7 @@ const SHOTS: Shot[] = [
     draw: ({ t, proj }) => (
       <>
         <Maginot proj={proj} />
-        <Ball id="de4" x={at(proj, [8.7, 50.1])[0]} y={at(proj, [8.7, 50.1])[1]} r={110} flag="germanEmpire" eyes="flat" hat="stahlhelm" look={-0.8} />
+        <Ball id="de4" x={at(proj, [8.7, 50.1])[0]} y={at(proj, [8.7, 50.1])[1]} r={110} flag="naziGermany" eyes="flat" hat="stahlhelm" look={-0.8} />
         <Ball id="fr4" x={at(proj, [2.6, 47.6])[0]} y={at(proj, [2.6, 47.6])[1]} r={215} flag="france" eyes="smug" hat="adrian" look={0.6} bob={t > 2.2 && t < 2.9 ? (t - 2.2) * 9 : 0} />
       </>
     ),
@@ -201,6 +208,13 @@ const SHOTS: Shot[] = [
   {
     from: { lon: 4.8, lat: 49.4, zoom: 1.05 },
     to: { lon: 4.8, lat: 49.4, zoom: 1.12 },
+    focus: () => {
+      const bi = beatIndex(beatAt(lineStart(5) + wordIn(5, W_AROUND) + 0.25));
+      return [
+        { t: BEATS[bi - 1] - lineStart(5) - 0.3, v: { lon: 5.0, lat: 50.8, zoom: 2.0 } },
+        { t: BEATS[bi + 1] - lineStart(5) - 0.32, v: { lon: 2.8, lat: 47.5, zoom: 1.55 } },
+      ];
+    },
     draw: ({ t, proj }) => {
       const a0 = wordIn(5, W_THEN);
       const bk = beatAt(lineStart(5) + wordIn(5, W_AROUND) + 0.25);
@@ -230,7 +244,7 @@ const SHOTS: Shot[] = [
           <Knocked t={t} start={tf + 0.05} x={fx} y={fy} r={150} dir={-1}>
             <Ball id="fr5b" x={fx} y={fy} r={150} flag="france" eyes={t > tk ? "shock" : "smug"} hat="adrian" look={0.7} />
           </Knocked>
-          <Ball id="de5" x={dx - b * 50} y={dy} r={175} flag="germanEmpire" eyes="smug" hat="stahlhelm" look={-0.8} sword={t > tk ? -25 : undefined} />
+          <Ball id="de5" x={dx - b * 50} y={dy} r={175} flag="naziGermany" eyes="smug" hat="stahlhelm" look={-0.8} sword={t > tk ? -25 : undefined} />
         </>
       );
     },
@@ -250,7 +264,7 @@ const SHOTS: Shot[] = [
       return (
         <>
           <Arrow proj={proj} route={[[15.5, 52.2], [22.5, 52.8], [29.0, 54.0], [34.5, 55.3]]} k={(t - a0) / 0.9} color={DE_C} />
-          <Ball id="de7" x={at(proj, [16.2, 51.8])[0]} y={at(proj, [16.2, 51.8])[1]} r={130} flag="germanEmpire" eyes="smug" hat="stahlhelm" look={0.9} />
+          <Ball id="de7" x={at(proj, [16.2, 51.8])[0]} y={at(proj, [16.2, 51.8])[1]} r={130} flag="naziGermany" eyes="smug" hat="stahlhelm" look={0.9} />
           <Ball id="ru7" x={at(proj, [35.5, 55.4])[0]} y={at(proj, [35.5, 55.4])[1]} r={165} flag="soviet" eyes="flat" hat="ushanka" look={-0.8} />
         </>
       );
@@ -267,7 +281,7 @@ const SHOTS: Shot[] = [
       return (
         <>
           <Arrow proj={proj} route={[[22.5, 52.8], [29.0, 54.0], [31.6, 54.6]]} k={1} color={DE_C} />
-          <Ball id="de8" x={at(proj, [29.2, 53.8])[0] + shiver} y={at(proj, [29.2, 53.8])[1]} r={115} flag="germanEmpire" eyes={cold ? "shock" : "smug"} hat="stahlhelm" look={0.8} />
+          <Ball id="de8" x={at(proj, [29.2, 53.8])[0] + shiver} y={at(proj, [29.2, 53.8])[1]} r={115} flag="naziGermany" eyes={cold ? "shock" : "smug"} hat="stahlhelm" look={0.8} />
           <Ball id="ru8" x={at(proj, RU)[0]} y={at(proj, RU)[1]} r={225} flag="soviet" eyes="smug" hat="ushanka" look={-0.7} />
           <Snow t={t} start={w - 0.1} />
         </>
@@ -297,7 +311,7 @@ const SHOTS: Shot[] = [
     from: { lon: 10.2, lat: 51.2, zoom: 1.9 },
     to: { lon: 10.2, lat: 51.2, zoom: 2.05 },
     draw: ({ t, proj }) => (
-      <Ball id="de10" x={at(proj, DE)[0] + Math.sin(t * 40) * 3} y={at(proj, DE)[1]} r={235} flag="germanEmpire" eyes="shock" hat="stahlhelm" look={-0.3} />
+      <Ball id="de10" x={at(proj, DE)[0] + Math.sin(t * 40) * 3} y={at(proj, DE)[1]} r={235} flag="naziGermany" eyes="shock" hat="stahlhelm" look={-0.3} />
     ),
   },
   // 11 WHO WINS? Germany against America. Every clash floods a country free again.
@@ -314,7 +328,7 @@ const SHOTS: Shot[] = [
           <Takeover id="e-lc" proj={proj} ids={["056", "442"]} color="#f7e36b" t={t - CLASHES[1]} origin={at(proj, [3.0, 50.8])} />
           <Takeover id="e-nl" proj={proj} ids={["528"]} color={COLORS["528"] ?? "#f08a3c"} t={t - CLASHES[1]} origin={at(proj, [4.5, 52.6])} />
           <Takeover id="e-pl" proj={proj} ids={["616"]} color={PL_C} t={t - CLASHES[2]} origin={at(proj, [23.5, 52.2])} />
-          <Ball id="de11" x={230 + lunge} y={1180} r={190} flag="germanEmpire" eyes="angry" hat="stahlhelm" look={1} sword={ang} />
+          <Ball id="de11" x={230 + lunge} y={1180} r={190} flag="naziGermany" eyes="angry" hat="stahlhelm" look={1} sword={ang} />
           <Ball id="us11" x={850 - lunge} y={1180} r={190} flag="usa" eyes="angry" hat="m1" look={-1} sword={ang} swordSide={-1} />
           {n >= 0 ? <ClashSparks x={540} y={1084} t={since} seed={n + 1} /> : null}
         </>
@@ -348,6 +362,17 @@ function clashState(t: number) {
 }
 const END = timing.lines.length - 1;
 
+const mix = (a: View, b: View, u: number): View => ({ lon: lerp(a.lon, b.lon, u), lat: lerp(a.lat, b.lat, u), zoom: lerp(a.zoom, b.zoom, u) });
+const applyFocus = (base: View, t: number, keys: Focus): View => {
+  let cur = base;
+  for (const k of keys) {
+    if (t < k.t) break;
+    const u = Math.min(1, (t - k.t) / 0.3);
+    cur = mix(cur, k.v ?? base, u * u * (3 - 2 * u));
+  }
+  return cur;
+};
+
 export const WW2Video: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -360,7 +385,8 @@ export const WW2Video: React.FC = () => {
   const lt = t - line.start;
   const k = Math.min(1, Math.max(0, lt / d));
   const ease = k * k * (3 - 2 * k);
-  const view: View = { lon: lerp(shot.from.lon, shot.to.lon, ease), lat: lerp(shot.from.lat, shot.to.lat, ease), zoom: lerp(shot.from.zoom, shot.to.zoom, ease) };
+  const base: View = { lon: lerp(shot.from.lon, shot.to.lon, ease), lat: lerp(shot.from.lat, shot.to.lat, ease), zoom: lerp(shot.from.zoom, shot.to.zoom, ease) };
+  const view = applyFocus(base, lt, shot.focus ? shot.focus() : []);
   // What Germany has taken stays German in every later shot.
   const poland: Record<string, string> = i >= 3 ? { "616": DE_C } : {};
   const west: Record<string, string> = i >= 6 ? Object.fromEntries([...LOWLANDS, "250"].map((id) => [id, DE_C])) : {};

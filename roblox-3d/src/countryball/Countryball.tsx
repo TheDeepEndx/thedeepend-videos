@@ -74,7 +74,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
 export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1";
 
@@ -109,6 +109,23 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
     </>
   );
   if (flag === "germanEmpire") return hstripes(["#111", "#fff", "#dd0000"]);
+  if (flag === "naziGermany") {
+    // Historical flag of Germany 1935-45 (owner's request for the WW2 video): red field, white disc, black
+    // hooked cross turned 45 degrees.
+    const cx = x0 + s / 2;
+    const cy = y0 + s / 2;
+    const L = s * 0.13;
+    const w = s * 0.055;
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#dd0000" />
+        <circle cx={cx} cy={cy} r={s * 0.3} fill="#fff" />
+        <g transform={`translate(${cx} ${cy}) rotate(45)`} stroke="#111" strokeWidth={w} strokeLinecap="square" strokeLinejoin="miter" fill="none">
+          <path d={`M 0 ${-L} L 0 ${L} M ${-L} 0 L ${L} 0 M 0 ${-L} L ${L} ${-L} M ${L} 0 L ${L} ${L} M 0 ${L} L ${-L} ${L} M ${-L} 0 L ${-L} ${-L}`} />
+        </g>
+      </>
+    );
+  }
   if (flag === "austriaHungary") return hstripes(["#111", "#ffd200"]);
   if (flag === "serbia") return hstripes(["#c6363c", "#0c4076", "#fff"]);
   if (flag === "russia") return hstripes(["#fff", "#0039a6", "#d52b1e"]);
