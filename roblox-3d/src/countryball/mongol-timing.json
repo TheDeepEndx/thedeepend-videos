@@ -1,0 +1,369 @@
+{
+ "words": [
+  {
+   "text": "Mongolia,",
+   "start": 0.06,
+   "end": 1.1,
+   "speaker": "CHN"
+  },
+  {
+   "text": "you",
+   "start": 1.34,
+   "end": 1.42,
+   "speaker": "CHN"
+  },
+  {
+   "text": "are",
+   "start": 1.5,
+   "end": 1.58,
+   "speaker": "CHN"
+  },
+  {
+   "text": "just",
+   "start": 1.66,
+   "end": 1.9,
+   "speaker": "CHN"
+  },
+  {
+   "text": "grass",
+   "start": 1.98,
+   "end": 2.38,
+   "speaker": "CHN"
+  },
+  {
+   "text": "and",
+   "start": 2.42,
+   "end": 2.46,
+   "speaker": "CHN"
+  },
+  {
+   "text": "horses.",
+   "start": 2.62,
+   "end": 3.34,
+   "speaker": "CHN"
+  },
+  {
+   "text": "Grass",
+   "start": 3.617,
+   "end": 4.017,
+   "speaker": "MON"
+  },
+  {
+   "text": "and",
+   "start": 4.097,
+   "end": 4.177,
+   "speaker": "MON"
+  },
+  {
+   "text": "horses",
+   "start": 4.257,
+   "end": 4.737,
+   "speaker": "MON"
+  },
+  {
+   "text": "took",
+   "start": 4.897,
+   "end": 5.057,
+   "speaker": "MON"
+  },
+  {
+   "text": "the",
+   "start": 5.137,
+   "end": 5.217,
+   "speaker": "MON"
+  },
+  {
+   "text": "world.",
+   "start": 5.297,
+   "end": 5.857,
+   "speaker": "MON"
+  },
+  {
+   "text": "Stop.",
+   "start": 13.512,
+   "end": 14.152,
+   "speaker": "IRN"
+  },
+  {
+   "text": "Persia",
+   "start": 14.392,
+   "end": 14.792,
+   "speaker": "IRN"
+  },
+  {
+   "text": "has",
+   "start": 14.912,
+   "end": 15.032,
+   "speaker": "IRN"
+  },
+  {
+   "text": "stopped",
+   "start": 15.112,
+   "end": 15.432,
+   "speaker": "IRN"
+  },
+  {
+   "text": "empires",
+   "start": 15.512,
+   "end": 15.992,
+   "speaker": "IRN"
+  },
+  {
+   "text": "before.",
+   "start": 16.072,
+   "end": 16.712,
+   "speaker": "IRN"
+  },
+  {
+   "text": "Everything",
+   "start": 25.194,
+   "end": 25.674,
+   "speaker": "MON"
+  },
+  {
+   "text": "is",
+   "start": 25.754,
+   "end": 25.834,
+   "speaker": "MON"
+  },
+  {
+   "text": "mine.",
+   "start": 25.914,
+   "end": 26.674,
+   "speaker": "MON"
+  },
+  {
+   "text": "Except",
+   "start": 26.714,
+   "end": 27.114,
+   "speaker": "MON"
+  },
+  {
+   "text": "one",
+   "start": 27.354,
+   "end": 27.434,
+   "speaker": "MON"
+  },
+  {
+   "text": "island.",
+   "start": 27.514,
+   "end": 28.074,
+   "speaker": "MON"
+  },
+  {
+   "text": "Come",
+   "start": 28.514,
+   "end": 28.674,
+   "speaker": "JPN"
+  },
+  {
+   "text": "by",
+   "start": 28.754,
+   "end": 28.834,
+   "speaker": "JPN"
+  },
+  {
+   "text": "sea.",
+   "start": 28.994,
+   "end": 29.594,
+   "speaker": "JPN"
+  },
+  {
+   "text": "I",
+   "start": 29.874,
+   "end": 29.954,
+   "speaker": "JPN"
+  },
+  {
+   "text": "have",
+   "start": 30.034,
+   "end": 30.114,
+   "speaker": "JPN"
+  },
+  {
+   "text": "a",
+   "start": 30.154,
+   "end": 30.194,
+   "speaker": "JPN"
+  },
+  {
+   "text": "wind",
+   "start": 30.274,
+   "end": 30.514,
+   "speaker": "JPN"
+  },
+  {
+   "text": "for",
+   "start": 30.594,
+   "end": 30.674,
+   "speaker": "JPN"
+  },
+  {
+   "text": "you.",
+   "start": 30.754,
+   "end": 31.234,
+   "speaker": "JPN"
+  },
+  {
+   "text": "Wind?",
+   "start": 31.684,
+   "end": 32.204,
+   "speaker": "MON"
+  },
+  {
+   "text": "I",
+   "start": 32.284,
+   "end": 32.364,
+   "speaker": "MON"
+  },
+  {
+   "text": "have",
+   "start": 32.444,
+   "end": 32.524,
+   "speaker": "MON"
+  },
+  {
+   "text": "a",
+   "start": 32.604,
+   "end": 32.684,
+   "speaker": "MON"
+  },
+  {
+   "text": "thousand",
+   "start": 32.764,
+   "end": 33.164,
+   "speaker": "MON"
+  },
+  {
+   "text": "ships.",
+   "start": 33.324,
+   "end": 33.884,
+   "speaker": "MON"
+  },
+  {
+   "text": "That",
+   "start": 34.163,
+   "end": 34.186,
+   "speaker": "JPN"
+  },
+  {
+   "text": "is",
+   "start": 34.266,
+   "end": 34.346,
+   "speaker": "JPN"
+  },
+  {
+   "text": "the",
+   "start": 34.386,
+   "end": 34.426,
+   "speaker": "JPN"
+  },
+  {
+   "text": "wind.",
+   "start": 34.506,
+   "end": 35.166,
+   "speaker": "JPN"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 3.497,
+   "speaker": "CHN"
+  },
+  {
+   "start": 3.497,
+   "end": 7.034,
+   "speaker": "MON"
+  },
+  {
+   "start": 13.332,
+   "end": 18.289,
+   "speaker": "IRN"
+  },
+  {
+   "start": 25.056,
+   "end": 28.394,
+   "speaker": "MON"
+  },
+  {
+   "start": 28.394,
+   "end": 31.564,
+   "speaker": "JPN"
+  },
+  {
+   "start": 31.564,
+   "end": 34.043,
+   "speaker": "MON"
+  },
+  {
+   "start": 34.043,
+   "end": 36.579,
+   "speaker": "JPN"
+  },
+  {
+   "start": 36.579,
+   "end": 40.8,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "CHINA",
+   "start": 7.034,
+   "end": 10.213,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    1.876,
+    2.345,
+    2.819
+   ]
+  },
+  {
+   "name": "RUSSIA",
+   "start": 10.786,
+   "end": 13.332,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397,
+    1.876
+   ]
+  },
+  {
+   "name": "PERSIA",
+   "start": 18.289,
+   "end": 20.685,
+   "clashes": [
+    0.469,
+    0.938,
+    1.407,
+    1.642,
+    1.876
+   ]
+  },
+  {
+   "name": "POLAND",
+   "start": 22.036,
+   "end": 25.056,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    2.35
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}

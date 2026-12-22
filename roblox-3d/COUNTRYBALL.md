@@ -176,7 +176,7 @@ Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn o
 RESEARCH-RANKED LIST FIRST (Dec 22, owner: "find the videos that are performing the best and make videos
 similar to that"). Full beats, draft lines and pinned questions are in reports/Top performing countryball
 Shorts.md, section "Ten ready-to-make premises": use them. Order:
-A. Mongol Empire vs Japan (flags, helmet and voices ready; 7 lines: China "Mongolia, you are just grass and
+A. (MADE Dec 22: Mongol.tsx) Mongol Empire vs Japan (flags, helmet and voices ready; 7 lines: China "Mongolia, you are just grass and
    horses." / Mongolia "Grass and horses took the world." [duels CHINA, RUSSIA] / Persia "Stop. Persia has
    stopped empires before." [duels PERSIA, POLAND] / Mongolia "Everything is mine. Except one island." /
    Japan "Come by sea. I have a wind for you." / Mongolia "Wind? I have a thousand ships." / Japan "That is

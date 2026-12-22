@@ -1,0 +1,3 @@
+{"name": "mongol", "voice": "countryball-originals/mongol-orig.mp3", "timing": "countryball-originals/mongol-timing-orig.json",
+ "groups": [{"after_line": 1, "fights": ["CHINA", "RUSSIA"]}, {"after_line": 2, "fights": ["PERSIA", "POLAND"]}],
+ "fights": {"CHINA": "A", "RUSSIA": "B", "PERSIA": "C", "POLAND": "D"}, "end_fight": "END"}
