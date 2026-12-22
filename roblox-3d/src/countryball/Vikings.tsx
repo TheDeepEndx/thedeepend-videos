@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { Ball, BigCaptions, COLORS, ClashSparks, ConquerFill, EndQuestion, Longship, MapLayer, Soundtrack, TransformBurst, Watermark, makeProjection } from "./Countryball";
 import type { View } from "./Countryball";
 import timing from "./vikings-timing.json";
+import music from "./vikings-music.json";
 
 export const VIKINGS_FPS = 30;
 export const VIKINGS_SECONDS = timing.lines[timing.lines.length - 1].end;
@@ -212,7 +213,9 @@ const SHOTS: Shot[] = [
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 /** Clash beats in the last shot (seconds into the shot). */
-const CLASHES = [0.4, 1.0, 1.6, 2.2];
+/** Clash times in the last shot = the clangs of the fight music (scripts/build_cb_music.py), drawn on the
+ * frame that contains each clang. */
+const CLASHES: number[] = music.endClashes.map((c: number) => Math.floor((timing.lines[timing.lines.length - 1].start + c) * 30 + 1e-6) / 30 - 1e-4 - timing.lines[timing.lines.length - 1].start);
 function clashState(t: number) {
   let n = -1;
   CLASHES.forEach((c, i) => {
@@ -259,7 +262,7 @@ export const VikingsVideo: React.FC = () => {
       <Watermark text="CONQUERED KINGDOM" />
       <BigCaptions words={timing.words} />
       <EndQuestion text="WHO WINS?" start={lineStart(END) + 0.2} />
-      <Soundtrack voice="vo-countryball/vikings.mp3" />
+      <Soundtrack voice="vo-countryball/vikings.mp3" music="music-vikings.wav" loopMusic={false} />
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,420 @@
+{
+ "words": [
+  {
+   "text": "Serbia.",
+   "start": 0.06,
+   "end": 0.94,
+   "speaker": "AUT"
+  },
+  {
+   "text": "You",
+   "start": 1.18,
+   "end": 1.26,
+   "speaker": "AUT"
+  },
+  {
+   "text": "have",
+   "start": 1.34,
+   "end": 1.58,
+   "speaker": "AUT"
+  },
+  {
+   "text": "forty-eight",
+   "start": 1.7,
+   "end": 2.06,
+   "speaker": "AUT"
+  },
+  {
+   "text": "hours.",
+   "start": 2.14,
+   "end": 2.86,
+   "speaker": "AUT"
+  },
+  {
+   "text": "We",
+   "start": 3.31,
+   "end": 3.39,
+   "speaker": "SRB"
+  },
+  {
+   "text": "accept...",
+   "start": 3.47,
+   "end": 4.67,
+   "speaker": "SRB"
+  },
+  {
+   "text": "almost",
+   "start": 4.91,
+   "end": 5.15,
+   "speaker": "SRB"
+  },
+  {
+   "text": "everything.",
+   "start": 5.31,
+   "end": 6.15,
+   "speaker": "SRB"
+  },
+  {
+   "text": "Almost",
+   "start": 6.464,
+   "end": 6.944,
+   "speaker": "AUT"
+  },
+  {
+   "text": "is",
+   "start": 7.024,
+   "end": 7.184,
+   "speaker": "AUT"
+  },
+  {
+   "text": "not",
+   "start": 7.264,
+   "end": 7.424,
+   "speaker": "AUT"
+  },
+  {
+   "text": "enough.",
+   "start": 7.504,
+   "end": 8.064,
+   "speaker": "AUT"
+  },
+  {
+   "text": "Touch",
+   "start": 8.349,
+   "end": 8.589,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Serbia,",
+   "start": 8.669,
+   "end": 9.389,
+   "speaker": "RUS"
+  },
+  {
+   "text": "and",
+   "start": 9.469,
+   "end": 9.709,
+   "speaker": "RUS"
+  },
+  {
+   "text": "you",
+   "start": 9.789,
+   "end": 9.869,
+   "speaker": "RUS"
+  },
+  {
+   "text": "deal",
+   "start": 9.949,
+   "end": 10.109,
+   "speaker": "RUS"
+  },
+  {
+   "text": "with",
+   "start": 10.189,
+   "end": 10.269,
+   "speaker": "RUS"
+  },
+  {
+   "text": "me.",
+   "start": 10.349,
+   "end": 10.829,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Touch",
+   "start": 11.024,
+   "end": 11.344,
+   "speaker": "GER"
+  },
+  {
+   "text": "Austria,",
+   "start": 11.424,
+   "end": 12.384,
+   "speaker": "GER"
+  },
+  {
+   "text": "and",
+   "start": 12.464,
+   "end": 12.544,
+   "speaker": "GER"
+  },
+  {
+   "text": "you",
+   "start": 12.624,
+   "end": 12.704,
+   "speaker": "GER"
+  },
+  {
+   "text": "deal",
+   "start": 12.784,
+   "end": 12.944,
+   "speaker": "GER"
+  },
+  {
+   "text": "with",
+   "start": 13.024,
+   "end": 13.184,
+   "speaker": "GER"
+  },
+  {
+   "text": "me.",
+   "start": 13.344,
+   "end": 13.664,
+   "speaker": "GER"
+  },
+  {
+   "text": "Then",
+   "start": 14.934,
+   "end": 15.014,
+   "speaker": "FRA"
+  },
+  {
+   "text": "you",
+   "start": 15.094,
+   "end": 15.254,
+   "speaker": "FRA"
+  },
+  {
+   "text": "deal",
+   "start": 15.334,
+   "end": 15.414,
+   "speaker": "FRA"
+  },
+  {
+   "text": "with",
+   "start": 15.494,
+   "end": 15.654,
+   "speaker": "FRA"
+  },
+  {
+   "text": "me",
+   "start": 15.774,
+   "end": 15.894,
+   "speaker": "FRA"
+  },
+  {
+   "text": "too.",
+   "start": 16.054,
+   "end": 16.554,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Fine.",
+   "start": 16.885,
+   "end": 17.605,
+   "speaker": "GER"
+  },
+  {
+   "text": "I",
+   "start": 17.645,
+   "end": 17.685,
+   "speaker": "GER"
+  },
+  {
+   "text": "will",
+   "start": 17.765,
+   "end": 17.845,
+   "speaker": "GER"
+  },
+  {
+   "text": "go",
+   "start": 17.925,
+   "end": 18.005,
+   "speaker": "GER"
+  },
+  {
+   "text": "through",
+   "start": 18.085,
+   "end": 18.165,
+   "speaker": "GER"
+  },
+  {
+   "text": "Belgium.",
+   "start": 18.245,
+   "end": 18.725,
+   "speaker": "GER"
+  },
+  {
+   "text": "Excuse",
+   "start": 19.175,
+   "end": 19.815,
+   "speaker": "BEL"
+  },
+  {
+   "text": "me?",
+   "start": 19.895,
+   "end": 20.415,
+   "speaker": "BEL"
+  },
+  {
+   "text": "Nobody",
+   "start": 20.724,
+   "end": 21.124,
+   "speaker": "GBR"
+  },
+  {
+   "text": "touches",
+   "start": 21.284,
+   "end": 21.684,
+   "speaker": "GBR"
+  },
+  {
+   "text": "Belgium.",
+   "start": 21.764,
+   "end": 22.524,
+   "speaker": "GBR"
+  },
+  {
+   "text": "We",
+   "start": 22.724,
+   "end": 22.804,
+   "speaker": "GBR"
+  },
+  {
+   "text": "signed",
+   "start": 22.884,
+   "end": 23.124,
+   "speaker": "GBR"
+  },
+  {
+   "text": "a",
+   "start": 23.164,
+   "end": 23.204,
+   "speaker": "GBR"
+  },
+  {
+   "text": "treaty.",
+   "start": 23.284,
+   "end": 23.964,
+   "speaker": "GBR"
+  },
+  {
+   "text": "You",
+   "start": 25.134,
+   "end": 25.214,
+   "speaker": "GER"
+  },
+  {
+   "text": "would",
+   "start": 25.294,
+   "end": 25.454,
+   "speaker": "GER"
+  },
+  {
+   "text": "go",
+   "start": 25.534,
+   "end": 25.614,
+   "speaker": "GER"
+  },
+  {
+   "text": "to",
+   "start": 25.694,
+   "end": 25.854,
+   "speaker": "GER"
+  },
+  {
+   "text": "war",
+   "start": 25.934,
+   "end": 26.174,
+   "speaker": "GER"
+  },
+  {
+   "text": "over",
+   "start": 26.254,
+   "end": 26.494,
+   "speaker": "GER"
+  },
+  {
+   "text": "a",
+   "start": 26.574,
+   "end": 26.654,
+   "speaker": "GER"
+  },
+  {
+   "text": "scrap",
+   "start": 26.734,
+   "end": 26.974,
+   "speaker": "GER"
+  },
+  {
+   "text": "of",
+   "start": 27.054,
+   "end": 27.134,
+   "speaker": "GER"
+  },
+  {
+   "text": "paper?",
+   "start": 27.214,
+   "end": 27.814,
+   "speaker": "GER"
+  },
+  {
+   "text": "Yes.",
+   "start": 28.123,
+   "end": 28.763,
+   "speaker": "GBR"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "speaker": "AUT",
+   "end": 3.25
+  },
+  {
+   "start": 3.25,
+   "speaker": "SRB",
+   "end": 6.404
+  },
+  {
+   "start": 6.404,
+   "speaker": "AUT",
+   "end": 8.289
+  },
+  {
+   "start": 8.289,
+   "speaker": "RUS",
+   "end": 10.964
+  },
+  {
+   "start": 10.964,
+   "speaker": "GER",
+   "end": 14.054
+  },
+  {
+   "start": 14.054,
+   "speaker": "FRA",
+   "end": 16.825
+  },
+  {
+   "start": 16.825,
+   "speaker": "GER",
+   "end": 19.115
+  },
+  {
+   "start": 19.115,
+   "speaker": "BEL",
+   "end": 20.664
+  },
+  {
+   "start": 20.664,
+   "speaker": "GBR",
+   "end": 24.354
+  },
+  {
+   "start": 24.354,
+   "speaker": "GER",
+   "end": 28.063
+  },
+  {
+   "start": 28.063,
+   "speaker": "GBR",
+   "end": 28.893
+  },
+  {
+   "start": 28.893,
+   "end": 31.893,
+   "speaker": "END"
+  }
+ ]
+}

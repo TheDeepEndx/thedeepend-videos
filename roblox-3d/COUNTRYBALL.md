@@ -54,12 +54,14 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music.
 - ElevenLabs is for voices only.
 
-## Story shape (24-30 s, 9-11 spoken lines)
-Like the reference: one country insults or dares another to "go back" to what it used to be →
-it does (it puts on its old empire's hat and grabs a sword) → it takes land back (the land fills
-with its color) → a third country joins in → the victim answers by going back to ITS old empire
-too → the two empires face off, swords clash (3-4 hits, a few sparks, clangs) → silent "WHO WINS?"
-(the comments argue). Each line ≤ 10 words. A laugh or a surprise every 2-3 lines. History must be
+## Story shape (40-50 s, 9-11 spoken lines, A LOT OF SWORD FIGHTS)
+Owner, Dec 22 2026: "Change it so they all have a lot of sword fights." Every video has at least 3
+sword duels plus the WHO WINS fight (WW1 has 4 duels, WW2 has 4): every country that gets taken is
+taken in its own "<ATTACKER> VS <COUNTRY>" duel, never by a color change alone. Like the reference:
+one country insults or dares another to "go back" to what it used to be → it does (it puts on its
+old empire's hat and grabs a sword) → duels as it takes land (each loser's whole country floods its
+color) → a third country joins in → the victim answers by going back to ITS old empire too → the two
+empires face off, swords clash on every clang → silent "WHO WINS?" (the comments argue). Each line ≤ 10 words. A laugh or a surprise every 2-3 lines. History must be
 roughly right (Vikings/Danelaw, Rome, Ottomans, Napoleon's France, Holy Roman Empire, Mongols,
 Spain's empire, Austria-Hungary, Sweden's Baltic empire, Poland-Lithuania, Byzantium...).
 Keep it about history and borders, nothing about modern wars, real living people, religion as a
@@ -74,7 +76,13 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 2. Write `spec.json` for `scripts/build_dialogue.py` (speakers → mp3 + words; lines in speaking
    order as [speaker, firstWordIndex, lastWordIndex] counting the "..." entries; "end": 3.0) and run
    `python3 scripts/build_dialogue.py spec.json public/vo-countryball/<slug>.mp3 src/countryball/<slug>-timing.json`.
-3. Copy `src/countryball/Vikings.tsx` to `src/countryball/<Name>.tsx` and rewrite SHOTS: one shot
+3. Write `countryball-configs/<slug>.json` (see `scripts/build_cb_audio.py`: which duels go after
+   which line and which fight section of the song each uses) and run
+   `python3 scripts/build_cb_audio.py countryball-configs/<slug>.json`. It gaps the voice, builds the
+   music and writes `<slug>-timing.json` and `<slug>-music.json`. Keep the ungapped voice and timing
+   as `<slug>-orig` copies so it can be re-run.
+   Then copy `src/countryball/WW1.tsx` (built on the shared engine `DuelStory.tsx` →
+   `makeDuelStory`) to `src/countryball/<Name>.tsx` and rewrite SHOTS: one shot
    per spoken line plus the END shot. Camera zoom about 1.2-2.0 (several countries visible), the
    speaker's ball r≈230-240 near the middle of the screen over its own land, neighbours r≈85-95 at
    their real places. New flags go in `FlagFill`, new hats (Roman helmet, bicorne, fez, etc.) in
@@ -130,7 +138,7 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   shows a white-hot star flash with a yellow glow. The attacker lands the last hit: a much bigger flash with
   a warm wash over the frame, the loser is knocked flying, and the WHOLE country floods the winner's color in
   about 0.15 s and stays that way. Components: `ClashFlash`, `Swoosh`, `SpeedStreaks`, `DuelTitle`; scene:
-  `DuelScene` in src/countryball/WW2.tsx.
+  `DuelScene` in src/countryball/DuelStory.tsx (each duel names its attacker: flag, hat, color, title).
 - Balls move while they talk (`speaker` + `TalkProvider`).
 - No hard cuts (owner, Dec 22): every change of place is a 0.32 s whip pan (camera eases between the two
   views, motion blur, white speed streaks); the attacker keeps its screen spot from one duel to the next.
@@ -144,7 +152,7 @@ The background music (the reference video's instrumental) has sword clangs on th
 - Talking and camera moves: one clean bar of the ORIGINAL song, 19.027-20.903 s, looped. Its clang at 19.027 is swapped for the separated clean stem (`public/stems-countryball/clean.wav`) in a 0.22 s window. Do not use separated stems anywhere else: they sound distorted.
 - Fights: the ORIGINAL song from 12 ms before the fight's first clang (so the riser never plays) to the winning clang plus up to 0.32 s, fading out before the next clang. Every clang in that span is a sword clash.
 - Every join keeps the bar (source jumps are whole bars); groove to fight crossfades 10 ms under the first clang, fight to groove 60 ms. The fight picture starts one beat before its first clash.
-- Build with `scripts/build_ww2_audio.py` (copy per video). It writes `public/music-<video>.wav`, the gapped voice, the timing json and `<video>-music.json` (beat, clash times). Check: every clash has a clang within 15 ms, no other hit near clang strength, no sample jump bigger than the song's own.
+- Build with `scripts/build_cb_audio.py <config.json>` (any number of duels; WW2's config gives exactly the old `build_ww2_audio.py` result). It writes `public/music-<video>.wav`, the gapped voice, the timing json and `<video>-music.json` (beat, clash times). Check: every clash has a clang within 15 ms, no other hit near clang strength, no sample jump bigger than the song's own.
 - Never use the song's 4.6-13.86 s or 20.9-21.37 s. No added sound effects of any kind.
 
 ## Scene changes: never a cut

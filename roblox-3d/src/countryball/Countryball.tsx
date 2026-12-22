@@ -74,7 +74,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
 export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1";
 
@@ -133,6 +133,7 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "belgium") return vstripes(["#111", "#fdda24", "#ef3340"]);
   if (flag === "poland") return hstripes(["#fff", "#dc143c"]);
   if (flag === "netherlands") return hstripes(["#ae1c28", "#fff", "#21468b"]);
+  if (flag === "luxembourg") return hstripes(["#ed2939", "#ffffff", "#00a1de"]);
   if (flag === "soviet")
     return (
       <>
@@ -941,7 +942,7 @@ export const DuelTitle: React.FC<{ vs: string; name: string; t: number }> = ({ v
   return (
     <>
       <div style={{ ...capStyle(250, 52), WebkitTextStroke: "7px #15171f", textShadow: "0 5px 0 #15171f" }}>{vs}</div>
-      <div style={{ ...capStyle(320, 124), color: "#ffd23f", transform: `scale(${pop})` }}>{name}</div>
+      <div style={{ ...capStyle(320, name.length > 8 ? Math.round((124 * 8) / name.length) : 124), color: "#ffd23f", transform: `scale(${pop})` }}>{name}</div>
     </>
   );
 };

@@ -1,0 +1,3 @@
+{"name": "ww2", "voice": "countryball-originals/ww2-orig.mp3", "timing": "countryball-originals/ww2-timing-orig.json",
+ "groups": [{"after_line": 2, "fights": ["POLAND"]}, {"after_line": 6, "fights": ["NETHERLANDS", "BELGIUM", "FRANCE"]}],
+ "fights": {"POLAND": "A", "NETHERLANDS": "B", "BELGIUM": "C", "FRANCE": "D"}, "end_fight": "END"}
