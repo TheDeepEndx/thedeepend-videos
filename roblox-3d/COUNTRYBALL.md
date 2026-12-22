@@ -70,13 +70,13 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Sweden | Mattias (Swedish accent) | TAUpQPWzvx44IUwBMtpW | only a LITTLE deeper than his normal voice: no `[deep voice]` tag, just pitch the take down ~1 semitone (see below) |
 | Denmark | Kall (Swedish/Nordic accent) | ZaovTqhD16YvmEG2nDUD | calm and relaxed, not serious or shouting: `[calmly] [relaxed]`, `[chuckles]` is fine |
 | Norway | Fredrik (Norwegian, Bergen) | 9UU73sUGDAY1OgKIFS8W | a little deeper and not enthusiastic: `[calmly]` (no `[deep voice]` tag), then pitch down ~1 semitone |
-| Britain | Romeo - Smooth Relaxing British | Y6FMJQzB8Hprka91pf7R | as is; `[sighs]` etc. fine |
-| Germany | Philipp - Cinematic German | FFxOzjvwsscARJlhbn9n | `[smug]`, `[calmly]`, `[laughs]` (picked by Claude for WW1, Dec 22) |
-| Austria(-Hungary) | Viennese Dandy - Arrogant & Cool | EHTxz8eIknhFQeMgNsM6 | `[smug]`, `[deadpan]` |
-| Serbia | Vuk - Deep Serbian | GLN45KNb8awuFuikUQiQ | `[calmly]` |
-| Russia | Nick - Russian male | Md2pr26aPP0ssVmChwx5 | `[calmly]` |
-| France | Gaspard - Theatrical and Wry | 33ritDQDbehrbmfcJgxF | `[sighs]` fine |
-| Belgium | Samuel (Belgian French) | BTIeuQ0QwyQKQvTGOOU4 | small country: pitch UP ~1 semitone (asetrate=44100*1.06,aresample=44100,atempo=0.9434) |
+| Britain | Romeo - Smooth Relaxing British | Y6FMJQzB8Hprka91pf7R | `[sighs]` etc. fine; in WW1 (Dec 22) owner asked "make all the voices a little deeper": pitch down ~1 semitone |
+| Germany | Marcus - Deep German (owner pick) | 3mGjh1Ujzta5Mr4shzgM | `[smug]`, `[calmly]`, `[laughs]`; pitch down ~1 semitone |
+| Austria(-Hungary) | Erik - Deep Hungarian Baritone (owner pick "Erik") | A9fIUjJSvi6o6ft9W7Eh | `[smug]`, `[deadpan]`; pitch down ~1 semitone |
+| Serbia | Ivan - Clear Croatian Narrator (owner pick "Ivan"; closest to Serbian) | jJ1MUnCKtrOI23TlUUHc | `[calmly]`; pitch down ~1 semitone |
+| Russia | Nick - Russian male (owner pick) | Md2pr26aPP0ssVmChwx5 | `[calmly]`; pitch down ~1 semitone |
+| France | Emilio - Deep French (owner pick) | FmOMKTYDTzzmpxukR0kC | `[sighs]` fine; pitch down ~1 semitone |
+| Belgium | Imrane - Deep, Calm (Belgian French, owner pick) | FnGq69F2SpULHaE1lO3P | pitch down ~1 semitone |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
 Owner, Dec 22: "Don't make them that deep just a little deeper than original" — never deeper than this.
