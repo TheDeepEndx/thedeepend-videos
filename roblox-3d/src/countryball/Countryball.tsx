@@ -74,9 +74,19 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1";
+
+const starPath = (cx: number, cy: number, R: number) => {
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const rr = i % 2 ? R * 0.42 : R;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push(`${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)}`);
+  }
+  return `M ${pts.join(" L ")} Z`;
+};
 
 const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   const s = r * 2;
@@ -104,6 +114,26 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "russia") return hstripes(["#fff", "#0039a6", "#d52b1e"]);
   if (flag === "france") return vstripes(["#0055a4", "#fff", "#ef4135"]);
   if (flag === "belgium") return vstripes(["#111", "#fdda24", "#ef3340"]);
+  if (flag === "poland") return hstripes(["#fff", "#dc143c"]);
+  if (flag === "soviet")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#cc0000" />
+        <path d={starPath(x0 + s * 0.3, y0 + s * 0.3, s * 0.11)} fill="#ffd700" />
+      </>
+    );
+  if (flag === "usa")
+    return (
+      <>
+        {Array.from({ length: 13 }, (_, i) => (
+          <rect key={i} x={x0} y={y0 + (i * s) / 13} width={s} height={s / 13 + 1} fill={i % 2 ? "#fff" : "#b22234"} />
+        ))}
+        <rect x={x0} y={y0} width={s * 0.5} height={(s * 7) / 13} fill="#3c3b6e" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <path key={i} d={starPath(x0 + s * (0.07 + (i % 4) * 0.12), y0 + s * (0.08 + Math.floor(i / 4) * 0.16) + (i % 2 ? s * 0.04 : 0), s * 0.03)} fill="#fff" />
+        ))}
+      </>
+    );
   if (flag === "denmark")
     return (
       <>
@@ -201,6 +231,21 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M ${-r * 0.2} ${-r * 0.45} Q 0 ${-r * 0.85} ${r * 0.2} ${-r * 0.45} L 0 ${-r * 0.4} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.025} />
         <rect x={-r * 0.1} y={-r * 1.22} width={r * 0.2} height={r * 0.12} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
         <path d={`M ${-r * 0.06} ${-r * 1.22} L 0 ${-r * 1.62} L ${r * 0.06} ${-r * 1.22} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
+      </g>
+    );
+  if (hat === "stahlhelm")
+    return (
+      <g>
+        <path d={`M ${-r * 0.86} ${-r * 0.36} A ${r * 0.88} ${r * 0.8} 0 0 1 ${r * 0.86} ${-r * 0.36} Z`} fill="#4f5a4c" stroke="#1d201c" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 1.02} ${-r * 0.22} Q ${-r * 0.95} ${-r * 0.4} ${-r * 0.82} ${-r * 0.4} L ${r * 0.82} ${-r * 0.4} Q ${r * 0.95} ${-r * 0.4} ${r * 1.02} ${-r * 0.22} L ${r * 0.86} ${-r * 0.3} L ${-r * 0.86} ${-r * 0.3} Z`} fill="#434d41" stroke="#1d201c" strokeWidth={r * 0.035} />
+      </g>
+    );
+  if (hat === "m1")
+    return (
+      <g>
+        <ellipse cx={0} cy={-r * 0.4} rx={r * 0.98} ry={r * 0.12} fill="#56603d" stroke="#222" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.88} ${-r * 0.42} A ${r * 0.9} ${r * 0.84} 0 0 1 ${r * 0.88} ${-r * 0.42} Z`} fill="#626d45" stroke="#222" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.5} ${-r * 0.95} Q ${-r * 0.2} ${-r * 1.18} ${r * 0.1} ${-r * 1.2}`} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={r * 0.06} strokeLinecap="round" />
       </g>
     );
   if (hat === "brodie")
@@ -541,6 +586,97 @@ export const TransformBurst: React.FC<{ x: number; y: number; r: number; t: numb
 };
 
 /** A whole country's land repainted in the conqueror's color at once (fades in over ~0.3 s). */
+/**
+ * A takeover, as a whole-country event (owner, Dec 22: "make better effects when they take over a country"):
+ * the winner's color floods out from `origin` across the WHOLE country (0.45 s), the country's border glows
+ * white then the winner's color, and a shockwave ring rolls out from the origin. `t` = seconds since it began.
+ * After it ends the country simply stays filled.
+ */
+export const Takeover: React.FC<{ proj: (ll: [number, number]) => [number, number] | null; ids: string[]; color: string; t: number; origin: [number, number]; id: string }> = ({ proj, ids, color, t, origin, id }) => {
+  if (t <= 0) return null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const path = geoPath(proj as any);
+  const feats = ids.map((cid) => COUNTRIES.find((c) => String(c.id) === cid)).filter(Boolean);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const d = feats.map((f) => path(f as any) ?? "").join(" ");
+  const FLOOD = 0.45;
+  const u = Math.min(1, t / FLOOD);
+  const ease = 1 - Math.pow(1 - u, 3);
+  const R = 2600 * ease;
+  const glow = t < 1.1 ? 1 - Math.max(0, t - 0.25) / 0.85 : 0;
+  const ring = t < 0.9 ? t / 0.9 : -1;
+  const clip = `takeover-${id}`;
+  return (
+    <g>
+      <defs>
+        <clipPath id={clip}>
+          <circle cx={origin[0]} cy={origin[1]} r={R} />
+        </clipPath>
+      </defs>
+      <path d={d} fill={color} stroke="#262a36" strokeWidth={3} strokeLinejoin="round" clipPath={u < 1 ? `url(#${clip})` : undefined} />
+      {/* the moving front of the flood: a soft bright edge */}
+      {u < 1 ? <circle cx={origin[0]} cy={origin[1]} r={R} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth={26} clipPath={`url(#${clip}-c)`} /> : null}
+      <defs>
+        <clipPath id={`${clip}-c`}>
+          <path d={d} />
+        </clipPath>
+      </defs>
+      {glow > 0 ? (
+        <>
+          <path d={d} fill="none" stroke={color} strokeWidth={22 * glow + 4} strokeLinejoin="round" opacity={0.55 * glow} />
+          <path d={d} fill="none" stroke="#fff" strokeWidth={7 * glow + 1} strokeLinejoin="round" opacity={glow} />
+        </>
+      ) : null}
+      {ring >= 0 ? <circle cx={origin[0]} cy={origin[1]} r={60 + 700 * (1 - Math.pow(1 - ring, 2))} fill="none" stroke="#fff" strokeWidth={14 * (1 - ring)} opacity={0.8 * (1 - ring)} /> : null}
+    </g>
+  );
+};
+
+/** A conquered ball is knocked off the map: a squash, a puff of dust, then it flies up, spins and falls away. */
+export const Knocked: React.FC<{ t: number; start: number; x: number; y: number; r?: number; dir?: 1 | -1; children: React.ReactNode }> = ({ t, start, x, y, r = 90, dir = 1, children }) => {
+  const SQUASH = 0.12;
+  const FLY = 0.5;
+  const e = t - start;
+  if (e <= 0) return <>{children}</>;
+  const puff =
+    e < 0.6 ? (
+      <g opacity={1 - e / 0.6}>
+        {Array.from({ length: 7 }, (_, i) => {
+          const a = (i / 7) * Math.PI * 2 + 0.4;
+          const dist = r * (0.7 + 1.1 * (e / 0.6));
+          return <circle key={i} cx={x + Math.cos(a) * dist} cy={y + r * 0.6 + Math.sin(a) * dist * 0.45} r={r * (0.22 + 0.25 * (e / 0.6))} fill="#e9e4da" stroke="#8a8478" strokeWidth={3} />;
+        })}
+      </g>
+    ) : null;
+  if (e < SQUASH) {
+    const k = Math.sin((Math.PI * e) / SQUASH);
+    return (
+      <>
+        <g transform={`translate(${x} ${y + r}) scale(${1 + 0.18 * k} ${1 - 0.22 * k}) translate(${-x} ${-y - r})`}>{children}</g>
+        {puff}
+      </>
+    );
+  }
+  const u = Math.min(1, (e - SQUASH) / FLY);
+  if (u >= 1) return puff;
+  const dx = dir * 280 * u;
+  const dy = -360 * u + 1200 * u * u;
+  return (
+    <>
+      {puff}
+      <g opacity={1 - u * u} transform={`translate(${dx} ${dy}) translate(${x} ${y}) rotate(${dir * 620 * u}) scale(${1 - 0.35 * u}) translate(${-x} ${-y})`}>
+        {children}
+      </g>
+    </>
+  );
+};
+
+/** The winner lunges forward a little as it takes the land (0..1..0 over 0.35 s). */
+export const bump = (t: number, start: number) => {
+  const b = t - start;
+  return b >= 0 && b < 0.35 ? Math.sin((Math.PI * b) / 0.35) : 0;
+};
+
 export const ConquerFill: React.FC<{ proj: (ll: [number, number]) => [number, number] | null; ids: string[]; color: string; k: number }> = ({ proj, ids, color, k }) => {
   if (k <= 0) return null;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

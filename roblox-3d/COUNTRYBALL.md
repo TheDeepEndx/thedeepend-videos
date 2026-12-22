@@ -24,6 +24,12 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   takeover the whole country turns the winner's color, the losing ball is knocked off the map with `Knocked`
   (flies up, spins, falls away) and the winner bumps forward (`bump`). Land can be won back later (each final
   sword clash can free a country). See src/countryball/WW1.tsx.
+- **Takeover effect** (owner, Dec 22: "make better effects when they take over a country"): use `Takeover`
+  (Countryball.tsx), not a plain fade: the winner's color FLOODS across the whole country from the side the
+  winner attacks from (`origin`), the border glows white, a shockwave ring rolls out, and the loser is knocked
+  off with `Knocked` (squash, dust puff, spin away) while the winner bumps forward. Optional extras that read
+  well: an invasion `Arrow` that draws itself along the route before the takeover, snow for a Russian winter.
+  See src/countryball/WW2.tsx.
 - **Transformations like the reference** (owner: "Transition to the country's better"): the old-empire
   hat FALLS onto the ball (`hatDrop`, ease-out-back, 0.28 s), then a short light-line burst behind the
   ball (`TransformBurst`, 0.5 s) and a small scale pop; the sword appears when the hat lands. Use the
@@ -82,6 +88,9 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Russia | Nick - Russian male (owner pick) | Md2pr26aPP0ssVmChwx5 | `[calmly]`; pitch down ~1 semitone |
 | France | Emilio - Deep French (owner pick) | FmOMKTYDTzzmpxukR0kC | `[sighs]` fine; pitch down ~1 semitone |
 | Belgium | Imrane - Deep, Calm (Belgian French, owner pick) | FnGq69F2SpULHaE1lO3P | pitch down ~1 semitone |
+| Poland | Alex - Polish (picked by Claude for WW2, Dec 22) | H5xTcsAIeS5RAykjz57a | `[calmly]`; pitch down ~1 semitone |
+| USA | Jacob L. - Action Hero (picked by Claude for WW2) | g7S4FQ2DWsoSDG2djJf4 | `[cheerful]`; pitch down ~1 semitone |
+| (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
 Owner, Dec 22: "Don't make them that deep just a little deeper than original" — never deeper than this.

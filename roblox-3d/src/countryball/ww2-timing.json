@@ -1,0 +1,360 @@
+{
+ "words": [
+  {
+   "text": "Poland.",
+   "start": 0.06,
+   "end": 0.98,
+   "speaker": "GER"
+  },
+  {
+   "text": "That",
+   "start": 1.18,
+   "end": 1.42,
+   "speaker": "GER"
+  },
+  {
+   "text": "corridor",
+   "start": 1.5,
+   "end": 1.9,
+   "speaker": "GER"
+  },
+  {
+   "text": "belongs",
+   "start": 1.98,
+   "end": 2.3,
+   "speaker": "GER"
+  },
+  {
+   "text": "to",
+   "start": 2.38,
+   "end": 2.46,
+   "speaker": "GER"
+  },
+  {
+   "text": "me.",
+   "start": 2.54,
+   "end": 3.06,
+   "speaker": "GER"
+  },
+  {
+   "text": "Britain",
+   "start": 3.51,
+   "end": 3.83,
+   "speaker": "POL"
+  },
+  {
+   "text": "and",
+   "start": 3.91,
+   "end": 3.99,
+   "speaker": "POL"
+  },
+  {
+   "text": "France",
+   "start": 4.15,
+   "end": 4.63,
+   "speaker": "POL"
+  },
+  {
+   "text": "will",
+   "start": 4.71,
+   "end": 4.87,
+   "speaker": "POL"
+  },
+  {
+   "text": "protect",
+   "start": 5.07,
+   "end": 5.27,
+   "speaker": "POL"
+  },
+  {
+   "text": "me.",
+   "start": 5.35,
+   "end": 5.87,
+   "speaker": "POL"
+  },
+  {
+   "text": "Will",
+   "start": 6.835,
+   "end": 6.955,
+   "speaker": "GER"
+  },
+  {
+   "text": "they?",
+   "start": 7.035,
+   "end": 7.515,
+   "speaker": "GER"
+  },
+  {
+   "text": "Fine.",
+   "start": 8.705,
+   "end": 9.265,
+   "speaker": "GBR"
+  },
+  {
+   "text": "We",
+   "start": 9.905,
+   "end": 9.985,
+   "speaker": "GBR"
+  },
+  {
+   "text": "declare",
+   "start": 10.225,
+   "end": 10.465,
+   "speaker": "GBR"
+  },
+  {
+   "text": "war.",
+   "start": 10.625,
+   "end": 11.265,
+   "speaker": "GBR"
+  },
+  {
+   "text": "Relax.",
+   "start": 11.696,
+   "end": 12.656,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Nobody",
+   "start": 12.816,
+   "end": 13.136,
+   "speaker": "FRA"
+  },
+  {
+   "text": "gets",
+   "start": 13.256,
+   "end": 13.376,
+   "speaker": "FRA"
+  },
+  {
+   "text": "past",
+   "start": 13.496,
+   "end": 13.616,
+   "speaker": "FRA"
+  },
+  {
+   "text": "my",
+   "start": 13.776,
+   "end": 13.936,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Maginot",
+   "start": 14.016,
+   "end": 14.416,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Line.",
+   "start": 14.496,
+   "end": 14.916,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Then",
+   "start": 15.296,
+   "end": 15.536,
+   "speaker": "GER"
+  },
+  {
+   "text": "I",
+   "start": 15.776,
+   "end": 15.829,
+   "speaker": "GER"
+  },
+  {
+   "text": "will",
+   "start": 15.883,
+   "end": 15.936,
+   "speaker": "GER"
+  },
+  {
+   "text": "go",
+   "start": 16.016,
+   "end": 16.096,
+   "speaker": "GER"
+  },
+  {
+   "text": "around",
+   "start": 16.176,
+   "end": 16.496,
+   "speaker": "GER"
+  },
+  {
+   "text": "it.",
+   "start": 16.576,
+   "end": 16.896,
+   "speaker": "GER"
+  },
+  {
+   "text": "Through",
+   "start": 17.346,
+   "end": 17.394,
+   "speaker": "FRA"
+  },
+  {
+   "text": "the",
+   "start": 17.474,
+   "end": 17.554,
+   "speaker": "FRA"
+  },
+  {
+   "text": "forest?",
+   "start": 17.634,
+   "end": 18.474,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Now,",
+   "start": 18.783,
+   "end": 19.076,
+   "speaker": "GER"
+  },
+  {
+   "text": "the",
+   "start": 19.156,
+   "end": 19.316,
+   "speaker": "GER"
+  },
+  {
+   "text": "Soviet",
+   "start": 19.356,
+   "end": 19.796,
+   "speaker": "GER"
+  },
+  {
+   "text": "Union.",
+   "start": 19.956,
+   "end": 20.756,
+   "speaker": "GER"
+  },
+  {
+   "text": "Come",
+   "start": 21.056,
+   "end": 21.216,
+   "speaker": "RUS"
+  },
+  {
+   "text": "in.",
+   "start": 21.296,
+   "end": 21.776,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Winter",
+   "start": 22.016,
+   "end": 22.336,
+   "speaker": "RUS"
+  },
+  {
+   "text": "is",
+   "start": 22.416,
+   "end": 22.496,
+   "speaker": "RUS"
+  },
+  {
+   "text": "waiting.",
+   "start": 22.736,
+   "end": 23.096,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Did",
+   "start": 23.417,
+   "end": 23.577,
+   "speaker": "USA"
+  },
+  {
+   "text": "somebody",
+   "start": 23.737,
+   "end": 24.057,
+   "speaker": "USA"
+  },
+  {
+   "text": "say",
+   "start": 24.137,
+   "end": 24.377,
+   "speaker": "USA"
+  },
+  {
+   "text": "war?",
+   "start": 24.537,
+   "end": 25.227,
+   "speaker": "USA"
+  },
+  {
+   "text": "Oh",
+   "start": 25.531,
+   "end": 25.771,
+   "speaker": "GER"
+  },
+  {
+   "text": "no.",
+   "start": 25.931,
+   "end": 26.451,
+   "speaker": "GER"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "speaker": "GER",
+   "end": 3.45
+  },
+  {
+   "start": 3.45,
+   "speaker": "POL",
+   "end": 6.122
+  },
+  {
+   "start": 6.122,
+   "speaker": "GER",
+   "end": 7.905
+  },
+  {
+   "start": 7.905,
+   "speaker": "GBR",
+   "end": 11.636
+  },
+  {
+   "start": 11.636,
+   "speaker": "FRA",
+   "end": 15.236
+  },
+  {
+   "start": 15.236,
+   "speaker": "GER",
+   "end": 17.286
+  },
+  {
+   "start": 17.286,
+   "speaker": "FRA",
+   "end": 18.723
+  },
+  {
+   "start": 18.723,
+   "speaker": "GER",
+   "end": 20.996
+  },
+  {
+   "start": 20.996,
+   "speaker": "RUS",
+   "end": 23.357
+  },
+  {
+   "start": 23.357,
+   "speaker": "USA",
+   "end": 25.471
+  },
+  {
+   "start": 25.471,
+   "speaker": "GER",
+   "end": 26.703
+  },
+  {
+   "start": 26.703,
+   "end": 29.703,
+   "speaker": "END"
+  }
+ ]
+}
