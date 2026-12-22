@@ -1,8 +1,11 @@
-import React, { useMemo } from "react";
-import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import React, { useId, useMemo } from "react";
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { geoMercator, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
+import { loadFont } from "@remotion/google-fonts/Montserrat";
+
+const { fontFamily: MONT } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 
 /* ---------- map ---------- */
 
@@ -12,34 +15,34 @@ const COUNTRIES: Feat[] = (feature(world as any, (world as any).objects.countrie
   return !["010", "304"].includes(String(f.id)); // drop Antarctica and Greenland's huge outline
 });
 
-export const SEA = "#56627a";
+export const SEA = "#5b6276";
 export const COLORS: Record<string, string> = {
-  "208": "#e0505c", // Denmark
-  "752": "#3f7fe0", // Sweden
-  "578": "#9b5ad1", // Norway
-  "826": "#d9a13a", // UK
-  "372": "#4aa65a", // Ireland
-  "246": "#e8e8f0", // Finland
-  "276": "#f0a33a", // Germany
-  "250": "#2f56c8", // France
-  "528": "#ff8a3a", // Netherlands
-  "056": "#f0d040", // Belgium
-  "616": "#e8e8e8", // Poland
-  "352": "#5a8fd6", // Iceland
-  "643": "#3f9a6a", // Russia
-  "233": "#4a8fd6",
-  "428": "#a83a4a",
-  "440": "#c9b03a",
-  "724": "#e0b040",
-  "380": "#3faa5a",
-  "756": "#d63a3a",
-  "040": "#e86a6a",
-  "203": "#5a7ad6",
-  "620": "#4a9a4a",
-  "112": "#c84a4a",
-  "804": "#4a90e0",
-  "442": "#6ab0e0",
-  "234": "#9b5ad1",
+  "208": "#df4a52", // Denmark red
+  "752": "#f0c040", // Sweden yellow
+  "578": "#8d5fd3", // Norway purple
+  "826": "#3d5fc4", // UK blue
+  "372": "#53b06a", // Ireland green
+  "246": "#e9eaf2", // Finland
+  "276": "#f0a23c", // Germany orange
+  "250": "#5a86e0", // France
+  "528": "#f28a52", // Netherlands
+  "056": "#f2d653", // Belgium
+  "616": "#ec8fa6", // Poland
+  "352": "#7fb3e6", // Iceland
+  "643": "#5fa77a", // Russia
+  "233": "#6fa0e0",
+  "428": "#b55a6a",
+  "440": "#d9c35a",
+  "724": "#e8b64e",
+  "380": "#45a85f",
+  "756": "#e05a5a",
+  "040": "#ee8e8e",
+  "203": "#7a90dc",
+  "620": "#5aa65a",
+  "112": "#d06a6a",
+  "804": "#6aa6e6",
+  "442": "#8cc6ea",
+  "234": "#a07ad6",
 };
 const LAND = "#8a8f7a";
 
@@ -62,7 +65,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
         const d = path(f as never);
         if (!d) return null;
         const id = String(f.id);
-        return <path key={id} d={d} fill={overrides[id] ?? COLORS[id] ?? LAND} stroke="#2b3040" strokeWidth={2.5} strokeLinejoin="round" />;
+        return <path key={id} d={d} fill={overrides[id] ?? COLORS[id] ?? LAND} stroke="#262a36" strokeWidth={3} strokeLinejoin="round" />;
       })}
       {children ? children(proj) : null}
     </svg>
@@ -71,7 +74,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
 export type Hat = "none" | "viking" | "crown";
 
@@ -105,6 +108,22 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
         <rect x={x0} y={-bar * 0.8} width={s} height={bar * 1.6} fill="#fff" />
         <rect x={crossX - bar / 2} y={y0} width={bar} height={s} fill="#00205b" />
         <rect x={x0} y={-bar / 2} width={s} height={bar} fill="#00205b" />
+      </>
+    );
+  if (flag === "germany")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s / 3} fill="#111" />
+        <rect x={x0} y={y0 + s / 3} width={s} height={s / 3} fill="#dd0000" />
+        <rect x={x0} y={y0 + (2 * s) / 3} width={s} height={s / 3} fill="#ffce00" />
+      </>
+    );
+  if (flag === "finland")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#fff" />
+        <rect x={crossX - bar * 0.6} y={y0} width={bar * 1.2} height={s} fill="#002f6c" />
+        <rect x={x0} y={-bar * 0.6} width={s} height={bar * 1.2} fill="#002f6c" />
       </>
     );
   // uk
@@ -182,14 +201,87 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
   return null;
 };
 
-export const Sword: React.FC<{ x: number; y: number; angle: number; len: number }> = ({ x, y, angle, len }) => (
-  <g transform={`translate(${x} ${y}) rotate(${angle})`}>
-    <rect x={-len * 0.035} y={-len} width={len * 0.07} height={len * 0.85} fill="#dfe6ee" stroke="#333" strokeWidth={3} />
-    <rect x={-len * 0.16} y={-len * 0.17} width={len * 0.32} height={len * 0.06} fill="#c9a227" stroke="#333" strokeWidth={3} />
-    <rect x={-len * 0.03} y={-len * 0.12} width={len * 0.06} height={len * 0.14} fill="#6d4a2a" />
-    <circle cx={0} cy={len * 0.03} r={len * 0.04} fill="#c9a227" />
-  </g>
-);
+/** A detailed longsword: beveled steel blade with a fuller, curved gold crossguard with a gem, wrapped grip, round pommel. Origin = the grip. */
+export const Sword: React.FC<{ x: number; y: number; angle: number; len: number }> = ({ x, y, angle, len }) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const L = len;
+  const w = L * 0.09;
+  const sw = Math.max(2, L * 0.011);
+  const bladeBase = -L * 0.17;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <defs>
+        <linearGradient id={`bl${uid}`} x1="0" x2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.45" stopColor="#dbe3ec" />
+          <stop offset="0.5" stopColor="#aab5c3" />
+          <stop offset="1" stopColor="#7d8a9c" />
+        </linearGradient>
+        <linearGradient id={`gd${uid}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff1a8" />
+          <stop offset="0.5" stopColor="#e2b23a" />
+          <stop offset="1" stopColor="#9a6b12" />
+        </linearGradient>
+        <radialGradient id={`pm${uid}`} cx="35%" cy="35%" r="70%">
+          <stop offset="0" stopColor="#fff3b0" />
+          <stop offset="0.6" stopColor="#d9a52c" />
+          <stop offset="1" stopColor="#8a5e10" />
+        </radialGradient>
+      </defs>
+      {/* blade */}
+      <path
+        d={`M ${-w / 2} ${bladeBase} L ${-w * 0.42} ${-L * 0.86} L 0 ${-L} L ${w * 0.42} ${-L * 0.86} L ${w / 2} ${bladeBase} Z`}
+        fill={`url(#bl${uid})`}
+        stroke="#262b35"
+        strokeWidth={sw}
+        strokeLinejoin="round"
+      />
+      {/* fuller (groove) and edge shine */}
+      <path d={`M ${-w * 0.09} ${bladeBase - L * 0.03} L ${-w * 0.06} ${-L * 0.74} L ${w * 0.06} ${-L * 0.74} L ${w * 0.09} ${bladeBase - L * 0.03} Z`} fill="#8e9bad" />
+      <line x1={-w * 0.04} y1={bladeBase - L * 0.04} x2={-w * 0.03} y2={-L * 0.72} stroke="#f4f8fc" strokeWidth={sw * 0.6} />
+      <line x1={-w * 0.36} y1={bladeBase - L * 0.02} x2={-w * 0.3} y2={-L * 0.85} stroke="#ffffff" strokeWidth={sw * 0.7} opacity={0.9} />
+      {/* crossguard with curved quillons */}
+      <path
+        d={`M ${-L * 0.2} ${-L * 0.215} Q ${-L * 0.12} ${-L * 0.175} 0 ${-L * 0.185} Q ${L * 0.12} ${-L * 0.175} ${L * 0.2} ${-L * 0.215} L ${L * 0.215} ${-L * 0.185} Q ${L * 0.13} ${-L * 0.135} 0 ${-L * 0.145} Q ${-L * 0.13} ${-L * 0.135} ${-L * 0.215} ${-L * 0.185} Z`}
+        fill={`url(#gd${uid})`}
+        stroke="#262b35"
+        strokeWidth={sw}
+        strokeLinejoin="round"
+      />
+      <circle cx={-L * 0.208} cy={-L * 0.2} r={L * 0.022} fill={`url(#pm${uid})`} stroke="#262b35" strokeWidth={sw * 0.8} />
+      <circle cx={L * 0.208} cy={-L * 0.2} r={L * 0.022} fill={`url(#pm${uid})`} stroke="#262b35" strokeWidth={sw * 0.8} />
+      <circle cx={0} cy={-L * 0.165} r={L * 0.03} fill="#c8102e" stroke="#262b35" strokeWidth={sw * 0.8} />
+      <circle cx={-L * 0.009} cy={-L * 0.174} r={L * 0.009} fill="#ffd0d6" />
+      {/* wrapped grip */}
+      <rect x={-w * 0.36} y={-L * 0.145} width={w * 0.72} height={L * 0.15} rx={w * 0.12} fill="#5a341a" stroke="#262b35" strokeWidth={sw} />
+      {[0, 1, 2, 3, 4].map((k) => (
+        <line key={k} x1={-w * 0.36} y1={-L * 0.135 + k * L * 0.028} x2={w * 0.36} y2={-L * 0.12 + k * L * 0.028} stroke="#2f1a0b" strokeWidth={sw * 0.8} />
+      ))}
+      {/* pommel */}
+      <circle cx={0} cy={L * 0.035} r={L * 0.045} fill={`url(#pm${uid})`} stroke="#262b35" strokeWidth={sw} />
+    </g>
+  );
+};
+
+/** A few small sparks where two blades meet. */
+export const ClashSparks: React.FC<{ x: number; y: number; t: number; seed?: number }> = ({ x, y, t, seed = 1 }) => {
+  if (t < 0 || t > 0.3) return null;
+  const k = t / 0.3;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {Array.from({ length: 6 }).map((_, i) => {
+        const a = -Math.PI / 2 + (i - 2.5) * 0.55 + Math.sin(i * 7.1 + seed) * 0.2;
+        const v = 320 + ((i * 61 + seed * 29) % 160);
+        const px = Math.cos(a) * v * t;
+        const py = Math.sin(a) * v * t + 1400 * t * t;
+        const tail = 0.03;
+        const qx = Math.cos(a) * v * (t - tail);
+        const qy = Math.sin(a) * v * (t - tail) + 1400 * (t - tail) ** 2;
+        return <line key={i} x1={qx} y1={qy} x2={px} y2={py} stroke={i % 2 ? "#ffe27a" : "#fff6c8"} strokeWidth={5 * (1 - k) + 1.5} strokeLinecap="round" opacity={1 - k * k} />;
+      })}
+    </g>
+  );
+};
 
 export const Ball: React.FC<{
   x: number;
@@ -202,8 +294,9 @@ export const Ball: React.FC<{
   bob?: number;
   scale?: number;
   sword?: number;
+  swordSide?: 1 | -1;
   id: string;
-}> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, id }) => {
+}> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, swordSide = 1, id }) => {
   const clip = `ball-${id}`;
   return (
     <g transform={`translate(${x} ${y - Math.abs(Math.sin(bob)) * r * 0.12}) scale(${scale})`}>
@@ -224,7 +317,7 @@ export const Ball: React.FC<{
       <circle r={r} fill={`url(#${clip}-g)`} stroke="#111" strokeWidth={r * 0.05} />
       <EyeShapes eyes={eyes} r={r} look={look} />
       <HatShape hat={hat} r={r} />
-      {sword !== undefined ? <Sword x={r * 0.85} y={r * 0.4} angle={sword} len={r * 1.6} /> : null}
+      {sword !== undefined ? <Sword x={swordSide * r * 0.85} y={r * 0.4} angle={swordSide * sword} len={r * 1.7} /> : null}
     </g>
   );
 };
@@ -244,52 +337,75 @@ export const Longship: React.FC<{ x: number; y: number; s?: number; flip?: boole
 
 export type Word = { text: string; start: number; end: number; color?: string };
 
-/** Big countryball-style captions: 1-3 words at a time, white with a thick black outline. */
-export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, top = 470 }) => {
+const capStyle = (top: number, size: number): React.CSSProperties => ({
+  position: "absolute",
+  top,
+  left: 30,
+  right: 30,
+  textAlign: "center",
+  fontFamily: MONT,
+  fontWeight: 900,
+  fontSize: size,
+  lineHeight: 1.05,
+  color: "#fff",
+  textTransform: "uppercase",
+  WebkitTextStroke: "9px #15171f",
+  paintOrder: "stroke fill",
+  textShadow: "0 7px 0 #15171f, 0 10px 18px rgba(0,0,0,0.45)",
+  letterSpacing: 1,
+});
+
+/** Spoken captions as in the reference: 1-2 words at a time, white, above the ball. */
+export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, top = 330 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const groups = useMemo(() => {
-    const out: { text: string; start: number; end: number; color?: string }[] = [];
-    let cur: Word[] = [];
-    words.forEach((w, i) => {
+    type W2 = Word & { speaker?: string };
+    const clean = (words as W2[]).filter((w) => w.text !== "...");
+    const sentences: W2[][] = [];
+    let cur: W2[] = [];
+    clean.forEach((w, i) => {
       cur.push(w);
-      const endSentence = /[.?!,]$/.test(w.text);
-      const speakerChange = i < words.length - 1 && words[i + 1].color !== w.color;
-      if (cur.length === 3 || endSentence || speakerChange || i === words.length - 1) {
-        out.push({ text: cur.map((c) => c.text).join(" "), start: cur[0].start, end: cur[cur.length - 1].end, color: cur[0].color });
+      const next = clean[i + 1];
+      if (!next || /[.?!,]$/.test(w.text) || w.text.endsWith("...") || next.speaker !== w.speaker) {
+        sentences.push(cur);
         cur = [];
       }
     });
-    return out.map((g, i) => ({ ...g, end: i < out.length - 1 ? out[i + 1].start : g.end + 0.6 }));
+    const out: { text: string; start: number; end: number }[] = [];
+    sentences.forEach((sen) => {
+      const chunks: W2[][] = [];
+      for (let i = 0; i < sen.length; i += 2) chunks.push(sen.slice(i, i + 2));
+      const last = chunks[chunks.length - 1];
+      if (chunks.length > 1 && last.length === 1 && last[0].text.replace(/[^A-Za-z]/g, "").length <= 4) {
+        chunks[chunks.length - 2].push(last[0]);
+        chunks.pop();
+      }
+      chunks.forEach((c) => out.push({ text: c.map((x) => x.text).join(" "), start: c[0].start, end: c[c.length - 1].end }));
+    });
+    return out.map((g, i) => ({ ...g, end: i < out.length - 1 ? Math.min(out[i + 1].start, g.end + 0.9) : g.end + 0.5 }));
   }, [words]);
   const g = groups.find((x) => t >= x.start && t < x.end);
   if (!g) return null;
-  const pop = interpolate(t - g.start, [0, 0.08, 0.16], [0.7, 1.12, 1], { extrapolateRight: "clamp" });
-  return (
-    <div
-      style={{
-        position: "absolute",
-        top,
-        left: 40,
-        right: 40,
-        textAlign: "center",
-        fontFamily: "Inter, 'Arial Black', Arial, sans-serif",
-        fontWeight: 900,
-        fontSize: 104,
-        lineHeight: 1.05,
-        color: g.color ?? "#fff",
-        textTransform: "uppercase",
-        WebkitTextStroke: "14px #111",
-        paintOrder: "stroke fill",
-        textShadow: "0 8px 0 rgba(0,0,0,0.35)",
-        transform: `scale(${pop})`,
-      }}
-    >
-      {g.text.replace(/\.\.\.$/, "").replace(/[,]$/, "")}
-    </div>
-  );
+  const pop = interpolate(t - g.start, [0, 0.07, 0.14], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
+  return <div style={{ ...capStyle(top, 112), transform: `scale(${pop})` }}>{g.text.replace(/\.\.\.$/, "").replace(/[,.]$/, "")}</div>;
 };
+
+/** A caption-style line that appears on its own (the closing question). */
+export const EndQuestion: React.FC<{ text: string; start: number; top?: number }> = ({ text, start, top = 330 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps - start;
+  if (t < 0) return null;
+  const pop = interpolate(t, [0, 0.08, 0.16], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
+  return <div style={{ ...capStyle(top, 124), transform: `scale(${pop})` }}>{text}</div>;
+};
+
+/** Faint channel watermark low in the frame, as the reference has. */
+export const Watermark: React.FC<{ text: string }> = ({ text }) => (
+  <div style={{ position: "absolute", top: 1560, left: 0, right: 0, textAlign: "center", fontFamily: MONT, fontWeight: 900, fontSize: 46, letterSpacing: 4, color: "rgba(255,255,255,0.28)" }}>{text}</div>
+);
 
 export const TopLabel: React.FC<{ text: string; start: number; color?: string }> = ({ text, start, color = "#fff" }) => {
   const frame = useCurrentFrame();
@@ -327,11 +443,19 @@ export const FlashFx: React.FC<{ at: number }> = ({ at }) => {
   return <AbsoluteFill style={{ background: "white", opacity: o }} />;
 };
 
-export const Soundtrack: React.FC<{ voice: string }> = ({ voice }) => {
+export type Sfx = { src: string; at: number; volume?: number };
+
+export const Soundtrack: React.FC<{ voice: string; sfx?: Sfx[] }> = ({ voice, sfx = [] }) => {
+  const { fps } = useVideoConfig();
   return (
     <>
       <Audio src={staticFile("music-countryball.mp3")} loop volume={0.6} />
       <Audio src={staticFile(voice)} />
+      {sfx.map((s, i) => (
+        <Sequence key={i} from={Math.max(0, Math.round(s.at * fps))} layout="none">
+          <Audio src={staticFile(s.src)} volume={s.volume ?? 0.6} />
+        </Sequence>
+      ))}
     </>
   );
 };

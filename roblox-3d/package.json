@@ -12,6 +12,7 @@
     "@react-three/postprocessing": "3.2.2",
     "@remotion/captions": "4.0.549",
     "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
     "@remotion/three": "4.0.549",
     "d3-geo": "3.1.2",
     "n8ao": "2.1.1",

@@ -1,0 +1,75 @@
+# Conquered Kingdom: countryball "Who wins?" Shorts
+
+Channel: **ConqueredKingdoms** (YouTube, Buffer channel `6b29bf8901be4a856ca6f5af`). One video a day.
+These videos NEVER go on TheDeepEnd channels, and Roblox videos never go on this channel.
+Profile picture: `branding/conquered-kingdom-pfp.png` (source `branding/pfp.svg`).
+
+## Owner's rules (Dec 21-22, 2026) — copy the reference exactly
+The reference is a VexorianBall-style Short ("Britain Told Italy to Go Back to Rome", 26 s): balls on a
+map of Europe, each country's land in a soft color, the camera close on ONE big ball per line,
+white 1-2 word captions, then two empires face off and the screen asks "WHO WINS?".
+- **No narrator.** Every line is spoken by a country, in that country's own accent. Short, catchy
+  lines in plain English. **No slang** (owner: "Don't use slang"): no "say less", "bro", "no cap", etc.
+- **No extra on-screen text** (owner: "stop with the Viking mode no extra stuff like that ... don't do
+  the titles like by lunch"): the ONLY text is the spoken captions, the faint CONQUERED KINGDOM
+  watermark, and the closing "WHO WINS?".
+- **Conquered land turns the conqueror's own map color** (owner: "instead of the conquered land showing
+  up as dashed red lines make it the same country the color is"): no hatching, no dashed borders.
+- **Better accents** (owner): each country's voice is a NATIVE speaker of that country's language,
+  speaking the English lines, so the accent is real (see Voices).
+- **Swords:** the detailed `Sword` in Countryball.tsx. Fights end with the blades crossed.
+  Owner: "Those clanging effects look bad" → "Just a few sparks": only `ClashSparks` (6 small
+  sparks), NO flash, NO glow circle, NO screen shake. Clang sounds `public/sfx/clang1-4.wav` at
+  each hit and `public/sfx/shing.wav` when a sword appears are fine (synthesized by
+  `scripts/make_sword_sfx.py`; never use ElevenLabs for sound effects).
+- ElevenLabs is for voices only.
+
+## Story shape (24-30 s, 9-11 spoken lines)
+Like the reference: one country insults or dares another to "go back" to what it used to be →
+it does (it puts on its old empire's hat and grabs a sword) → it takes land back (the land fills
+with its color) → a third country joins in → the victim answers by going back to ITS old empire
+too → the two empires face off, swords clash (3-4 hits, a few sparks, clangs) → silent "WHO WINS?"
+(the comments argue). Each line ≤ 10 words. A laugh or a surprise every 2-3 lines. History must be
+roughly right (Vikings/Danelaw, Rome, Ottomans, Napoleon's France, Holy Roman Empire, Mongols,
+Spain's empire, Austria-Hungary, Sweden's Baltic empire, Poland-Lithuania, Byzantium...).
+Keep it about history and borders, nothing about modern wars, real living people, religion as a
+joke, slurs or stereotypes that insult a people. Never repeat a matchup already made (see
+`src/countryball/*.tsx` and the countryball lines in NOTES.md).
+
+## How a video is made
+1. Write the lines (speaker code + text). Group each speaker's lines into ONE ElevenLabs take:
+   `creative_generate_speech`, model `eleven_multilingual_v2`, generations_count 1, the speaker's
+   lines joined by " ... ". Poll `creative_get_flow_run_status`; the result's `media[].words` gives
+   word timings. Download each mp3 (`media[].url`).
+2. Write `spec.json` for `scripts/build_dialogue.py` (speakers → mp3 + words; lines in speaking
+   order as [speaker, firstWordIndex, lastWordIndex] counting the "..." entries; "end": 3.0) and run
+   `python3 scripts/build_dialogue.py spec.json public/vo-countryball/<slug>.mp3 src/countryball/<slug>-timing.json`.
+3. Copy `src/countryball/Vikings.tsx` to `src/countryball/<Name>.tsx` and rewrite SHOTS: one shot
+   per spoken line plus the END shot. Camera zoom about 1.2-2.0 (several countries visible), the
+   speaker's ball r≈230-240 near the middle of the screen over its own land, neighbours r≈85-95 at
+   their real places. New flags go in `FlagFill`, new hats (Roman helmet, bicorne, fez, etc.) in
+   `HatShape` in Countryball.tsx. Conquered land: an overlay like `Danelaw` (clip a country's path to
+   a polygon, fill with the conqueror's COLORS value) and keep it in every later shot.
+   Register the composition in `src/Root.tsx` inside the Countryball folder.
+4. Check stills: `node scripts/qa.mjs <Id> <dir> 1.0 0.4` (or FRAMES=a,b,c), then a contact sheet.
+   Fix captions that join two speakers, balls cut off badly, swords that don't meet at a hit.
+5. Render: `node scripts/render_chunked.mjs <Id> out.mp4 <workDir>`; `python3 scripts/deglitch.py out.mp4 x --dry` → 0 glitched.
+
+## Voices (ElevenLabs voice_id; native speakers reading English)
+| Country | Voice | voice_id |
+|---|---|---|
+| Sweden | Max (Swedish) | JhAQDwsLijg4qbxGNQGH |
+| Denmark | Søren (Danish) | xj6X4BCUsv9oxohm1E8o |
+| Norway | Martin (Norwegian) | 9pRpxWU0T7UFt2oEMH6n |
+| Britain | Timothy Pemberton (posh British) | qkG6pQFWpZTnYnoQZGFs |
+Other countries: `creative_list_voices` with `languages: ["<ISO 639-1 code>"]`, `gender: "male"`,
+`sort: "usage_character_count_1y"`; pick a clear, energetic native speaker (not a calm audiobook
+narrator if a livelier one exists), and add it to this table. Use the same voice for a country every time.
+
+## Posting
+Buffer YouTube Short on `6b29bf8901be4a856ca6f5af` only, at 3:00 PM America/Detroit, one per day
+(the channel is new: one upload per rolling 24 h; if the previous upload's sentAt is under 24 h 30 min
+before 3:00 PM, post at that sentAt + 24 h 30 min). Title: the matchup as a question or the insult,
+under ~10 words, one emoji, e.g. "Denmark Went Back To Being Vikings ⚔️". Text: one line of setup,
+then "Who wins? 👇", blank line, "#shorts #countryballs #history #map #<countries>".
+metadata.youtube {"type":"short","title":...,"categoryId":"27","privacy":"public","madeForKids":false}.
