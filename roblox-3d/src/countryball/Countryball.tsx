@@ -242,7 +242,7 @@ export const Longship: React.FC<{ x: number; y: number; s?: number; flip?: boole
 
 /* ---------- captions + labels ---------- */
 
-export type Word = { text: string; start: number; end: number };
+export type Word = { text: string; start: number; end: number; color?: string };
 
 /** Big countryball-style captions: 1-3 words at a time, white with a thick black outline. */
 export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, top = 470 }) => {
@@ -250,13 +250,14 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const groups = useMemo(() => {
-    const out: { text: string; start: number; end: number }[] = [];
+    const out: { text: string; start: number; end: number; color?: string }[] = [];
     let cur: Word[] = [];
     words.forEach((w, i) => {
       cur.push(w);
       const endSentence = /[.?!,]$/.test(w.text);
-      if (cur.length === 3 || endSentence || i === words.length - 1) {
-        out.push({ text: cur.map((c) => c.text).join(" "), start: cur[0].start, end: cur[cur.length - 1].end });
+      const speakerChange = i < words.length - 1 && words[i + 1].color !== w.color;
+      if (cur.length === 3 || endSentence || speakerChange || i === words.length - 1) {
+        out.push({ text: cur.map((c) => c.text).join(" "), start: cur[0].start, end: cur[cur.length - 1].end, color: cur[0].color });
         cur = [];
       }
     });
@@ -277,7 +278,7 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
         fontWeight: 900,
         fontSize: 104,
         lineHeight: 1.05,
-        color: "#fff",
+        color: g.color ?? "#fff",
         textTransform: "uppercase",
         WebkitTextStroke: "14px #111",
         paintOrder: "stroke fill",
@@ -285,7 +286,7 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
         transform: `scale(${pop})`,
       }}
     >
-      {g.text.replace(/[,]$/, "")}
+      {g.text.replace(/\.\.\.$/, "").replace(/[,]$/, "")}
     </div>
   );
 };

@@ -132,7 +132,7 @@ const SHOTS: Shot[] = [
         </>
       );
     },
-    overlay: (t0) => <TopLabel text="BY LUNCH 🍽️" start={t0 + 0.9} color="#ffd23f" />,
+    overlay: (t0) => <TopLabel text="BY LUNCH 🍽️" start={t0 + 1.4} color="#ffd23f" />,
   },
   // 7 Then Norway showed up. Wait, I was a Viking too.
   {
@@ -143,7 +143,7 @@ const SHOTS: Shot[] = [
       const [nx, ny] = at(proj, NO);
       const [dx, dy] = at(proj, DK);
       const p = popIn(t, 0.1);
-      const h = popIn(t, 1.0);
+      const h = popIn(t, 1.3);
       return (
         <>
           <Ball id="dk7" x={dx} y={dy} r={100} flag="denmark" eyes="shock" hat="viking" look={-0.3} />
@@ -159,7 +159,7 @@ const SHOTS: Shot[] = [
     overrides: { "752": "#1f4fa0" },
     draw: ({ t, proj }) => {
       const [sx, sy] = at(proj, SE);
-      const h = popIn(t, 0.95);
+      const h = popIn(t, 1.25);
       return <Ball id="se8" x={sx} y={sy} r={180} flag="sweden" eyes={h > 0 ? "angry" : "flat"} hat={h > 0 ? "viking" : "none"} sword={h > 0 ? -30 : undefined} />;
     },
   },
@@ -179,13 +179,13 @@ const SHOTS: Shot[] = [
     overrides: { "826": "#ffcf3a", "372": "#ffcf3a" },
     draw: ({ t, proj }) => {
       const [ux, uy] = at(proj, [-1.8, 53.2]);
-      const p = popIn(t, 1.2);
+      const p = popIn(t, 1.75);
       return <Ball id="uk10" x={ux} y={uy} r={190} flag="uk" eyes="smug" hat={p > 0 ? "crown" : "none"} scale={0.9 + 0.1 * p} sword={p > 0 ? -35 : undefined} />;
     },
     overlay: (t0) => (
       <>
-        <FlashFx at={t0 + 1.2} />
-        <TopLabel text="EMPIRE MODE" start={t0 + 1.25} color="#ffd23f" />
+        <FlashFx at={t0 + 1.75} />
+        <TopLabel text="EMPIRE MODE" start={t0 + 1.8} color="#ffd23f" />
       </>
     ),
   },

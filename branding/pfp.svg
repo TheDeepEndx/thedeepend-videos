@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#23468f"/>
+      <stop offset="55%" stop-color="#132b5e"/>
+      <stop offset="100%" stop-color="#081633"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd76a" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ball"><circle cx="0" cy="0" r="290"/></clipPath>
+    <radialGradient id="shade" cx="35%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.38"/>
+    </radialGradient>
+    <linearGradient id="blade" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f4f8fc"/><stop offset="50%" stop-color="#c9d3de"/><stop offset="100%" stop-color="#9aa8b8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe58a"/><stop offset="60%" stop-color="#f2b632"/><stop offset="100%" stop-color="#c98a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="560" r="420" fill="url(#glow)"/>
+
+  <!-- sword (behind ball handle hand, blade up-right) -->
+  <g transform="translate(770 735) rotate(24)">
+    <path d="M -26 -40 L -26 -330 L 0 -395 L 26 -330 L 26 -40 Z" fill="url(#blade)" stroke="#111" stroke-width="10" stroke-linejoin="round"/>
+    <line x1="0" y1="-60" x2="0" y2="-330" stroke="#8a97a8" stroke-width="6"/>
+    <rect x="-95" y="-52" width="190" height="34" rx="14" fill="url(#gold)" stroke="#111" stroke-width="10"/>
+    <rect x="-18" y="-18" width="36" height="92" rx="8" fill="#5a3418" stroke="#111" stroke-width="10"/>
+    <circle cx="0" cy="88" r="24" fill="url(#gold)" stroke="#111" stroke-width="10"/>
+  </g>
+
+  <g transform="translate(512 585)">
+    <ellipse cx="0" cy="300" rx="230" ry="38" fill="#000" opacity="0.35"/>
+    <g clip-path="url(#ball)">
+      <!-- original flag: royal purple over gold, split by a white castle battlement band -->
+      <rect x="-300" y="-300" width="600" height="600" fill="#f2b632"/>
+      <path d="M -300 -300 H 300 V -10 H 210 V -60 H 150 V -10 H 60 V -60 H 0 V -10 H -90 V -60 H -150 V -10 H -240 V -60 H -300 Z" fill="#5b2a86"/>
+      <path d="M -300 -60 H -240 V -10 H -150 V -60 H -90 V -10 H 0 V -60 H 60 V -10 H 150 V -60 H 210 V -10 H 300 V 40 H -300 Z" fill="#ffffff"/>
+    </g>
+    <circle r="290" fill="url(#shade)" stroke="#111" stroke-width="14"/>
+    <!-- smug eyes (half-lidded) -->
+    <g stroke="#111" stroke-width="12" stroke-linejoin="round" fill="#fff">
+      <path d="M -150 -100 L -30 -100 A 60 56 0 0 1 -150 -100 Z"/>
+      <path d="M 40 -100 L 160 -100 A 60 56 0 0 1 40 -100 Z"/>
+    </g>
+    <!-- smug brows -->
+    <g stroke="#111" stroke-width="16" stroke-linecap="round">
+      <line x1="-160" y1="-140" x2="-30" y2="-124"/>
+      <line x1="40" y1="-124" x2="170" y2="-144"/>
+    </g>
+    <!-- crown -->
+    <g transform="translate(-10 -262) rotate(-8)">
+      <path d="M -150 30 L -175 -120 L -85 -45 L 0 -160 L 85 -45 L 175 -120 L 150 30 Z" fill="url(#gold)" stroke="#111" stroke-width="12" stroke-linejoin="round"/>
+      <rect x="-158" y="12" width="316" height="52" rx="12" fill="#c8102e" stroke="#111" stroke-width="12"/>
+      <circle cx="-175" cy="-122" r="18" fill="#fff" stroke="#111" stroke-width="8"/>
+      <circle cx="0" cy="-162" r="22" fill="#fff" stroke="#111" stroke-width="8"/>
+      <circle cx="175" cy="-122" r="18" fill="#fff" stroke="#111" stroke-width="8"/>
+      <circle cx="-80" cy="38" r="13" fill="#4ad1ff"/><circle cx="0" cy="38" r="13" fill="#3ee07a"/><circle cx="80" cy="38" r="13" fill="#4ad1ff"/>
+    </g>
+  </g>
+</svg>
