@@ -74,9 +74,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -138,6 +138,44 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "bulgaria") return hstripes(["#fff", "#00966e", "#d62612"]);
   if (flag === "austria") return hstripes(["#ed2939", "#fff", "#ed2939"]);
   if (flag === "italy") return vstripes(["#009246", "#fff", "#ce2b37"]);
+  if (flag === "persia") return hstripes(["#239f40", "#fff", "#da0000"]);
+  if (flag === "japan")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#fff" />
+        <circle cx={x0 + s * 0.5} cy={y0 + s * 0.5} r={s * 0.27} fill="#bc002d" />
+      </>
+    );
+  if (flag === "china")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#de2910" />
+        <path d={starPath(x0 + s * 0.3, y0 + s * 0.33, s * 0.13)} fill="#ffde00" />
+        {[[0.5, 0.18], [0.57, 0.28], [0.57, 0.41], [0.5, 0.5]].map(([fx, fy], i) => (
+          <path key={i} d={starPath(x0 + s * fx, y0 + s * fy, s * 0.045)} fill="#ffde00" />
+        ))}
+      </>
+    );
+  if (flag === "mongolia") {
+    const cx = x0 + s * 0.24;
+    const cy = y0 + s * 0.5;
+    const u = s * 0.035;
+    return (
+      <>
+        {vstripes(["#c4272f", "#015197", "#c4272f"])}
+        <g fill="#f9cf02">
+          <path d={`M ${cx} ${cy - u * 7.2} l ${u * 0.9} ${u * 1.4} l ${-u * 0.9} ${u * 1.1} l ${-u * 0.9} ${-u * 1.1} Z`} />
+          <circle cx={cx} cy={cy - u * 3.6} r={u * 1.1} />
+          <path d={`M ${cx - u * 1.7} ${cy - u * 2.2} a ${u * 1.7} ${u * 1.1} 0 0 0 ${u * 3.4} 0 Z`} />
+          <rect x={cx - u * 1.7} y={cy - u * 1.6} width={u * 3.4} height={u * 0.7} />
+          <rect x={cx - u * 1.7} y={cy + u * 4.4} width={u * 3.4} height={u * 0.7} />
+          <circle cx={cx} cy={cy + u * 1.4} r={u * 1.7} />
+          <rect x={cx - u * 3.0} y={cy - u * 1.6} width={u * 0.8} height={u * 6.7} />
+          <rect x={cx + u * 2.2} y={cy - u * 1.6} width={u * 0.8} height={u * 6.7} />
+        </g>
+      </>
+    );
+  }
   if (flag === "prussia") return hstripes(["#111", "#fff", "#111"]);
   if (flag === "spain")
     return (
@@ -288,6 +326,17 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M ${-r * 0.2} ${-r * 0.45} Q 0 ${-r * 0.85} ${r * 0.2} ${-r * 0.45} L 0 ${-r * 0.4} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.025} />
         <rect x={-r * 0.1} y={-r * 1.22} width={r * 0.2} height={r * 0.12} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
         <path d={`M ${-r * 0.06} ${-r * 1.22} L 0 ${-r * 1.62} L ${r * 0.06} ${-r * 1.22} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
+      </g>
+    );
+  if (hat === "mongol")
+    // Mongol steel helmet: pointed bowl, fur brim, a red horsehair plume on the spike
+    return (
+      <g>
+        <path d={`M ${-r * 0.05} ${-r * 1.55} Q ${-r * 0.55} ${-r * 1.9} ${-r * 0.7} ${-r * 2.15} Q ${-r * 0.2} ${-r * 1.95} ${r * 0.05} ${-r * 1.6} Z`} fill="#c0392b" stroke="#5a1a12" strokeWidth={r * 0.025} />
+        <path d={`M ${-r * 0.8} ${-r * 0.5} Q ${-r * 0.74} ${-r * 1.18} 0 ${-r * 1.58} Q ${r * 0.74} ${-r * 1.18} ${r * 0.8} ${-r * 0.5} Z`} fill="#9aa3ad" stroke="#2a2e33" strokeWidth={r * 0.04} />
+        <path d={`M 0 ${-r * 1.56} L 0 ${-r * 0.6}`} stroke="#c9a227" strokeWidth={r * 0.07} />
+        <path d={`M ${-r * 0.4} ${-r * 1.18} Q ${-r * 0.1} ${-r * 1.38} ${r * 0.25} ${-r * 1.3}`} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={r * 0.05} strokeLinecap="round" />
+        <path d={`M ${-r * 0.95} ${-r * 0.4} Q 0 ${-r * 0.8} ${r * 0.95} ${-r * 0.4} Q ${r * 0.9} ${-r * 0.62} ${r * 0.8} ${-r * 0.66} Q 0 ${-r * 0.98} ${-r * 0.8} ${-r * 0.66} Q ${-r * 0.9} ${-r * 0.62} ${-r * 0.95} ${-r * 0.4} Z`} fill="#7b5534" stroke="#3a2414" strokeWidth={r * 0.035} />
       </g>
     );
   if (hat === "bicorne")

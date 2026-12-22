@@ -54,7 +54,12 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music.
 - ElevenLabs is for voices only.
 
-## Story shape (40-50 s, 9-11 spoken lines, A LOT OF SWORD FIGHTS)
+## Story shape (30-40 s, 7-8 spoken lines, A LOT OF SWORD FIGHTS)
+Research Dec 22 2026 (reports/Top performing countryball Shorts.md): the winning countryball Shorts are 20-37 s
+"underdog payback" story duels; our 44-46 s cuts are too long. Target 30-40 s: 7-8 spoken lines of ~2 s each,
+3-4 duels (keep the owner's sword-fight rule), final clash, WHO WINS?. Open on the insult in the FIRST 2 SECONDS,
+in the target's accent, no intro. Put exactly ONE original deadpan comeback line right before the drop (this is
+the line people quote in the comments). Never reuse another channel's lines, voices or title strings.
 Owner, Dec 22 2026: "Change it so they all have a lot of sword fights." Every video has at least 3
 sword duels plus the WHO WINS fight (WW1 has 4 duels, WW2 has 4): every country that gets taken is
 taken in its own "<ATTACKER> VS <COUNTRY>" duel, never by a color change alone. Like the reference:
@@ -126,9 +131,11 @@ narrator if a livelier one exists), and add it to this table. Use the same voice
 ## Posting
 Buffer YouTube Short on `6b29bf8901be4a856ca6f5af` only, at 3:00 PM America/Detroit, one per day
 (the channel is new: one upload per rolling 24 h; if the previous upload's sentAt is under 24 h 30 min
-before 3:00 PM, post at that sentAt + 24 h 30 min). Title: the matchup as a question or the insult,
-under ~10 words, one emoji, e.g. "Denmark Went Back To Being Vikings ⚔️". Text: one line of setup,
-then "Who wins? 👇", blank line, "#shorts #countryballs #history #map #<countries>".
+before 3:00 PM, post at that sentAt + 24 h 30 min). Title: a story setup cut off with "…" plus one emoji,
+under ~10 words, e.g. "Rome Called Carthage A Trading Post… 🐘" (NOT the matchup as a question; "Who wins?"
+goes in the description, never the title; avoid the copied strings "THEY WOKE UP X" / "THEY CALLED X WEAK").
+Text: one line of setup, then "Who wins in their prime? 👇", then "Original fictional animation.", blank
+line, "#shorts #countryballs #history #map #<countries>".
 metadata.youtube {"type":"short","title":...,"categoryId":"27","privacy":"public","madeForKids":false}.
 
 
@@ -166,6 +173,26 @@ Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn o
 - Audio sync: render_chunked.mjs renders the soundtrack as wav and encodes AAC in the final mux (raw .aac copy played ~44 ms late). Videos rendered before Dec 22 2026 have audio ~44 ms late.
 
 ## Idea bank (owner, Dec 22 2026: "just make new ideas"; no Vikings remake)
+RESEARCH-RANKED LIST FIRST (Dec 22, owner: "find the videos that are performing the best and make videos
+similar to that"). Full beats, draft lines and pinned questions are in reports/Top performing countryball
+Shorts.md, section "Ten ready-to-make premises": use them. Order:
+A. Mongol Empire vs Japan (flags, helmet and voices ready; 7 lines: China "Mongolia, you are just grass and
+   horses." / Mongolia "Grass and horses took the world." [duels CHINA, RUSSIA] / Persia "Stop. Persia has
+   stopped empires before." [duels PERSIA, POLAND] / Mongolia "Everything is mine. Except one island." /
+   Japan "Come by sea. I have a wind for you." / Mongolia "Wind? I have a thousand ships." / Japan "That is
+   the wind." (storm) / WHO WINS. Voices: China Wayne dbSS2g4pdZBBa47xDqsF, Mongolia Sokoo ZY2eShwTXxMs91i4OIqr,
+   Persia Peyman r1cYfgOxuf5xxbibU2hI, Japan Hiro GEu8gO3mtnzo1WzOahBv.)
+B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1.
+C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2.
+D. "Austria Said Germany Wasn't Even One Country…" (Prussia vs France 1870) — premise 3.
+E. "Persia Brought A Million. Greece Brought 300…" (Persia vs Greece) — premise 5.
+F. "Three Countries Ganged Up On Sweden's Teenage King…" (Sweden vs Russia) — premise 10; soon.
+G. "Three Countries Attacked The Dutch At Once…" (Netherlands vs France 1672, dike flood) — premise 7.
+H. "Everyone Lost To The Mongols… Except One" (Mongols vs Egypt, Part 2 after A) — premise 4.
+I. "Poland Was Once The Biggest Country In Europe…" (Commonwealth vs Sweden) — premise 6.
+J. "Rome's Last City Had The Thickest Walls Ever Built…" (Byzantium vs Ottomans; 10+ days after Vienna) — premise 8.
+K. "England Wanted The French Crown…" (Hundred Years' War; 2+ weeks after Napoleon) — premise 9.
+Reserves: Siege of Malta, Rome vs Persia from Persia's side. The older list below is the fallback.
 The daily run takes the FIRST idea below that has not been made yet (check src/countryball/*.tsx and NOTES.md),
 writes its lines from the beats given (keep the quoted lines, they are the hooks), and strikes nothing out here:
 NOTES.md records what was made. Every idea has 3-4 duels plus the WHO WINS fight. Ideas are ranked by
