@@ -138,3 +138,12 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
 - Sword contacts land on the music's REAL hits (percussive onsets in
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
   Do not snap to a beat grid: it drifts off the audible hits.
+
+## Sword clangs = the clangs inside the music (owner, Dec 22 2026)
+The background music (the reference video's instrumental) still carries the reference's sword clangs, one per beat in its fight sections (13.87-17.15 s, 17.62-19.03 s, 21.37-25.12 s of music-countryball.mp3). A clash that is not on one of those clangs sounds wrong.
+- Build each video's soundtrack with `scripts/build_ww2_audio.py` (copy it per video): fights use music pieces that contain clangs, talking uses the clang-free stretch 5.2-8.95 s looped on whole beats, every join keeps the beat. It writes `public/music-<video>.wav`, the gapped voice and the timing json with each duel's clash times.
+- Draw every clash (blades meeting, flash, swoosh end) on the video frame that contains its clang (`onFrame`), never from a beat grid. Verify with a clang detector on the final wav that every clang has a clash and none is missing.
+- No added sword sound effects.
+
+## Scene changes: never a cut
+Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; far-apart shots get a longer move (up to 0.62 s) that pulls back over the map; light blur and speed streaks. Between two fights on the same side, one Germany ball stays fixed on screen.

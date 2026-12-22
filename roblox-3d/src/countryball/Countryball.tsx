@@ -597,11 +597,11 @@ export const FlashFx: React.FC<{ at: number }> = ({ at }) => {
 
 export type Sfx = { src: string; at: number; volume?: number };
 
-export const Soundtrack: React.FC<{ voice: string; sfx?: Sfx[] }> = ({ voice, sfx = [] }) => {
+export const Soundtrack: React.FC<{ voice: string; sfx?: Sfx[]; music?: string; loopMusic?: boolean }> = ({ voice, sfx = [], music = "music-countryball.mp3", loopMusic = true }) => {
   const { fps } = useVideoConfig();
   return (
     <>
-      <Audio src={staticFile("music-countryball.mp3")} loop volume={0.6} />
+      <Audio src={staticFile(music)} loop={loopMusic} volume={0.6} />
       <Audio src={staticFile(voice)} />
       {sfx.map((s, i) => (
         <Sequence key={i} from={Math.max(0, Math.round(s.at * fps))} layout="none">
@@ -845,7 +845,7 @@ export const ClashFlash: React.FC<{ x: number; y: number; t: number; big?: boole
           <stop offset="1" stopColor="#ffb000" stopOpacity={0} />
         </radialGradient>
       </defs>
-      {big ? <rect x={0} y={0} width={1080} height={1920} fill="#ffe7a0" opacity={0.5 * fade} /> : null}
+      {big ? <rect x={-6000} y={-6000} width={13080} height={13920} fill="#ffe7a0" opacity={0.5 * fade} /> : null}
       <circle cx={x} cy={y} r={R} fill={`url(#${id})`} opacity={fade} />
       {/* thin rays */}
       <g transform={`translate(${x} ${y})`} opacity={fade}>

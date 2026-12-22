@@ -2,7 +2,6 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { TalkProvider, Ball, BigCaptions, COLORS, ClashFlash, DuelTitle, EndQuestion, Knocked, MapLayer, SpeedStreaks, Soundtrack, Swoosh, Takeover, TransformBurst, Watermark, bump, makeProjection } from "./Countryball";
 import type { Flag, Hat } from "./Countryball";
-import music from "./music-countryball-hits.json";
 import type { View } from "./Countryball";
 import timing from "./ww2-timing.json";
 
@@ -116,17 +115,8 @@ const Snow: React.FC<{ t: number; start: number }> = ({ t, start }) => {
   );
 };
 
-/** Beats of music-countryball.mp3 in video time (the music loops), so the sword lands on the beat. */
-const BEATS = [...music.hits, ...music.hits.map((b) => b + music.dur)];
-/** Real hits of the music (percussive onsets) at least `gap` s apart inside [a, b], so every sword contact
- * lands exactly on a hit you can hear. */
-/** The start of the video frame that contains time h: the contact is drawn on that frame, never a frame late. */
+/** The start of the video frame that contains time h: a clash is drawn on the frame of its clang, never late. */
 const onFrame = (h: number) => Math.floor(h * WW2_FPS + 1e-6) / WW2_FPS - 1e-4;
-const hitsIn = (a: number, b: number, gap = 0.34) => {
-  const out: number[] = [];
-  for (const h of BEATS) if (h >= a && h <= b && (!out.length || h - out[out.length - 1] >= gap)) out.push(h);
-  return out;
-};
 
 const W_CORRIDOR = findWord("corridor");
 const W_THEY = findWord("they");
@@ -311,7 +301,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 const END_START = timing.lines[timing.lines.length - 1].start;
 const CLASHES = (() => {
-  return hitsIn(END_START + 0.35, END_START + 2.9).slice(0, 4).map((h) => onFrame(h) - END_START);
+  return (timing.endClashes as number[]).map((c) => onFrame(END_START + c) - END_START);
 })();
 function clashState(t: number) {
   let n = -1;
@@ -347,20 +337,26 @@ type Duel = {
   hat?: Hat;
   ids: string[];
 };
-const [D1, D2, D3] = timing.duels as [number, number][];
-const D2_MID = D2[0] + (D2[1] - D2[0]) / 2;
-const DUELS: Duel[] = [
-  { id: "pl", name: "POLAND", start: D1[0], end: D1[1], view: { lon: 16.8, lat: 52.2, zoom: 1.55 }, side: -1, flag: "poland", ids: ["616"] },
-  { id: "nl", name: "NETHERLANDS", start: D2[0], end: D2_MID, view: { lon: 6.4, lat: 52.0, zoom: 3.0 }, side: 1, flag: "netherlands", ids: ["528"] },
-  { id: "be", name: "BELGIUM", start: D2_MID, end: D2[1], view: { lon: 5.6, lat: 50.4, zoom: 3.0 }, side: 1, flag: "belgium", ids: ["056", "442"] },
-  { id: "fr", name: "FRANCE", start: D3[0], end: D3[1], view: { lon: 4.6, lat: 48.2, zoom: 1.45 }, side: 1, flag: "france", hat: "adrian", ids: ["250"] },
-];
-/** Clash times (seconds into the duel) on the music's beats, and the final winning hit on the last one. */
+/** Where each fight is filmed. Times and clash moments come from ww2-timing.json, which
+ * scripts/build_ww2_audio.py writes from the clangs inside the music, so every clash is on a clang. */
+const DUEL_LOOK: Record<string, Omit<Duel, "name" | "start" | "end">> = {
+  POLAND: { id: "pl", view: { lon: 16.8, lat: 52.2, zoom: 1.55 }, side: -1, flag: "poland", ids: ["616"] },
+  NETHERLANDS: { id: "nl", view: { lon: 6.4, lat: 52.0, zoom: 3.0 }, side: 1, flag: "netherlands", ids: ["528"] },
+  BELGIUM: { id: "be", view: { lon: 5.6, lat: 50.4, zoom: 3.0 }, side: 1, flag: "belgium", ids: ["056", "442"] },
+  FRANCE: { id: "fr", view: { lon: 4.6, lat: 48.2, zoom: 1.45 }, side: 1, flag: "france", hat: "adrian", ids: ["250"] },
+};
+type DuelJson = { name: string; start: number; end: number; clashes: number[] };
+const DUELS: (Duel & { hits: number[] })[] = (timing.duels as DuelJson[]).map((d) => ({
+  ...DUEL_LOOK[d.name],
+  name: d.name,
+  start: d.start,
+  end: d.end,
+  hits: d.clashes.map((c) => onFrame(d.start + c) - d.start),
+}));
+/** Clash times (seconds into the duel): every clang in its music; the last one is the winning hit. */
 function duelBeats(du: Duel) {
-  const dur = du.end - du.start;
-  const bs = hitsIn(du.start + 0.3, du.end - 0.45).map((b) => onFrame(b) - du.start);
-  const final = bs.length ? bs[bs.length - 1] : dur - 0.6;
-  return { clashes: bs.slice(0, -1), final };
+  const hits = (du as Duel & { hits: number[] }).hits;
+  return { clashes: hits.slice(0, -1), final: hits[hits.length - 1] };
 }
 /** Everything Germany has taken by video time t stays German. */
 function takenAt(t: number): Record<string, string> {
@@ -395,7 +391,7 @@ function bladeAngle(t: number, hits: number[], mine: boolean[], finalIdx: number
   }
   return C_ANG;
 }
-const DuelScene: React.FC<{ du: Duel; t: number; proj: Proj }> = ({ du, t, proj }) => {
+const DuelScene: React.FC<{ du: Duel; t: number; proj: Proj; hideAttacker?: boolean }> = ({ du, t, proj, hideAttacker = false }) => {
   const { clashes, final } = duelBeats(du);
   const hits = [...clashes, final];
   const finalIdx = hits.length - 1;
@@ -429,7 +425,7 @@ const DuelScene: React.FC<{ du: Duel; t: number; proj: Proj }> = ({ du, t, proj 
       <Knocked t={t} start={final + 0.02} x={bx} y={by} r={R_DUEL} dir={(-s) as 1 | -1}>
         <Ball id={`du-${du.id}-d`} x={bx} y={by} r={R_DUEL} flag={du.flag} hat={du.hat ?? "none"} eyes={won ? "shock" : "angry"} look={s} sword={won ? undefined : bAng} swordSide={s} />
       </Knocked>
-      <Ball id={`du-${du.id}-g`} x={ax} y={ay} r={R_DUEL + 10} flag="naziGermany" hat="stahlhelm" eyes={won ? "smug" : "angry"} look={-s} sword={aAng} swordSide={(-s) as 1 | -1} />
+      {hideAttacker ? null : <Ball id={`du-${du.id}-g`} x={ax} y={ay} r={R_DUEL + 10} flag="naziGermany" hat="stahlhelm" eyes={won ? "smug" : "angry"} look={-s} sword={aAng} swordSide={(-s) as 1 | -1} />}
       {hits.map((c, n) => (
         <Swoosh
           key={`w${n}`}
@@ -455,7 +451,7 @@ function duelView(du: Duel, t: number): View {
 
 /* ---------- one continuous timeline: every change of place is a fast whip pan, never a hard cut ---------- */
 
-type Seg = { start: number; end: number; view: (lt: number) => View; draw: (lt: number, proj: Proj) => React.ReactNode; duel?: Duel };
+type Seg = { start: number; end: number; view: (lt: number) => View; draw: (lt: number, proj: Proj, hideAttacker?: boolean) => React.ReactNode; duel?: Duel };
 const SEGS: Seg[] = (() => {
   const out: Seg[] = [];
   timing.lines.forEach((l, i) => {
@@ -472,55 +468,99 @@ const SEGS: Seg[] = (() => {
       draw: (lt, proj) => shot.draw({ t: lt, d, proj }),
     });
   });
-  DUELS.forEach((du) => out.push({ start: du.start, end: du.end, view: (lt) => duelView(du, lt), draw: (lt, proj) => <DuelScene du={du} t={lt} proj={proj} />, duel: du }));
+  DUELS.forEach((du) => out.push({ start: du.start, end: du.end, view: (lt) => duelView(du, lt), draw: (lt, proj, hide) => <DuelScene du={du} t={lt} proj={proj} hideAttacker={hide} />, duel: du }));
   return out.sort((x, y) => x.start - y.start);
 })();
-const TR = 0.32; // whip length
 const mixView = (a: View, b: View, u: number): View => ({
   lon: lerp(a.lon, b.lon, u),
   lat: lerp(a.lat, b.lat, u),
   zoom: Math.exp(lerp(Math.log(a.zoom), Math.log(b.zoom), u)),
 });
-/** The camera at video time t, the segment whose drawing is on screen, and how far into a whip we are. */
-function cameraAt(t: number) {
-  let i = SEGS.findIndex((g) => t >= g.start && t < g.end);
-  if (i < 0) i = SEGS.length - 1;
-  const seg = SEGS[i];
-  const near = (b: number) => Math.abs(t - b) < TR / 2;
-  if (i > 0 && near(seg.start)) {
-    const A = SEGS[i - 1];
-    const b = seg.start;
-    return whip(A, seg, b, t, seg);
-  }
-  if (i < SEGS.length - 1 && near(seg.end)) {
-    const B = SEGS[i + 1];
-    return whip(seg, B, seg.end, t, seg);
-  }
-  return { view: seg.view(t - seg.start), seg, streak: -1, dir: 1 as 1 | -1 };
-}
-function whip(A: Seg, B: Seg, b: number, t: number, cur: Seg) {
-  const t0 = b - TR / 2;
-  const u = Math.min(1, Math.max(0, (t - t0) / TR));
-  const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-  const vA = A.view(Math.max(0, t0 - A.start));
-  const vB = B.view(Math.max(0, b + TR / 2 - B.start));
-  const dir = (vB.lon >= vA.lon ? -1 : 1) as 1 | -1;
-  return { view: mixView(vA, vB, e), seg: cur, streak: u * TR, dir };
-}
+/** How far apart two shots are on screen (px, measured in the first shot's camera). */
+const shotDistance = (a: View, b: View) => {
+  const [x, y] = makeProjection(a)([b.lon, b.lat]) as [number, number];
+  return Math.hypot(x - 540, y - 1100);
+};
+/** Each change of shot: a whip pan. Far apart shots get a longer move that pulls back over the map. */
+const WHIPS = SEGS.slice(1).map((B, k) => {
+  const A = SEGS[k];
+  const b = B.start;
+  const vA = A.view(b - A.start);
+  const vB = B.view(0);
+  const dist = shotDistance(vA, vB);
+  const len = dist > 900 ? 0.62 : dist > 450 ? 0.46 : 0.36;
+  return { A, B, b, len, dist };
+});
+const ease3 = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+/** Draw a shot that was framed for camera `native` inside the current camera `cur` (same Mercator map). */
+const Reframe: React.FC<{ native: View; cur: View; opacity: number; children: (proj: Proj) => React.ReactNode }> = ({ native, cur, opacity, children }) => {
+  if (opacity <= 0.001) return null;
+  const s = cur.zoom / native.zoom;
+  const [px, py] = makeProjection(cur)([native.lon, native.lat]) as [number, number];
+  return (
+    <g transform={`translate(${px} ${py}) scale(${s}) translate(-540 -1100)`} opacity={opacity}>
+      {children(makeProjection(native))}
+    </g>
+  );
+};
 
 export const WW2Video: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const { view, seg, streak, dir } = cameraAt(t);
-  const lt = t - seg.start;
-  const blur = streak >= 0 ? 9 * Math.sin((Math.PI * streak) / TR) : 0;
+  const w = WHIPS.find((x) => Math.abs(t - x.b) < x.len / 2);
+  let i = SEGS.findIndex((g) => t >= g.start && t < g.end);
+  if (i < 0) i = SEGS.length - 1;
+  const seg = SEGS[i];
+  let view = seg.view(t - seg.start);
+  let layers: { s: Seg; native: View; opacity: number }[] = [{ s: seg, native: view, opacity: 1 }];
+  let fixedGermany: React.ReactNode = null;
+  let titleSeg = seg;
+  let streak = -1;
+  let dir: 1 | -1 = 1;
+  let blur = 0;
+  if (w) {
+    const t0 = w.b - w.len / 2;
+    const u = Math.min(1, Math.max(0, (t - t0) / w.len));
+    const e = ease3(u);
+    const vA = w.A.view(Math.max(0, t0 - w.A.start));
+    const vB = w.B.view(Math.max(0, w.b + w.len / 2 - w.B.start));
+    view = mixView(vA, vB, e);
+    // long trips pull back over the map in the middle of the move
+    const pull = Math.min(0.5, w.dist / 4200) * Math.sin(Math.PI * u);
+    view = { ...view, zoom: view.zoom * (1 - pull) };
+    const nA = w.A.view(t - w.A.start);
+    const nB = w.B.view(Math.max(0, t - w.B.start));
+    const fade = Math.min(1, Math.max(0, (u - 0.3) / 0.4));
+    layers = [
+      { s: w.A, native: nA, opacity: 1 - fade },
+      { s: w.B, native: nB, opacity: fade },
+    ];
+    titleSeg = u < 0.5 ? w.A : w.B;
+    if (w.A.duel && w.B.duel && w.A.duel.side === w.B.duel.side) {
+      const sd = w.A.duel.side;
+      const x = 540 + sd * (GAP - 40 + 40 * e);
+      fixedGermany = <Ball id="du-fixed-g" x={x} y={1150} r={R_DUEL + 10} flag="naziGermany" hat="stahlhelm" eyes={u < 0.5 ? "smug" : "angry"} look={-sd} sword={95 + (C_ANG - 95) * e} swordSide={(-sd) as 1 | -1} />;
+    }
+    streak = u * 0.34;
+    dir = (vB.lon >= vA.lon ? -1 : 1) as 1 | -1;
+    blur = 6 * Math.sin(Math.PI * u);
+  }
   return (
     <AbsoluteFill style={{ background: "#5b6276" }}>
       <AbsoluteFill style={{ filter: blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
         <TalkProvider t={t} words={timing.words}>
           <MapLayer view={view} overrides={{ ...BASE, ...takenAt(t) }}>
-            {(proj) => <>{seg.draw(lt, proj)}</>}
+            {() => (
+              <>
+                {layers.map((L, k) => (
+                  <Reframe key={k} native={L.native} cur={view} opacity={L.opacity}>
+                    {(proj) => L.s.draw(t - L.s.start, proj, fixedGermany !== null)}
+                  </Reframe>
+                ))}
+                {fixedGermany}
+              </>
+            )}
           </MapLayer>
         </TalkProvider>
       </AbsoluteFill>
@@ -530,9 +570,9 @@ export const WW2Video: React.FC = () => {
         </svg>
       ) : null}
       <Watermark text="CONQUERED KINGDOM" />
-      {seg.duel ? <DuelTitle vs="GERMANY VS" name={seg.duel.name} t={lt} /> : <BigCaptions words={timing.words} />}
+      {titleSeg.duel ? <DuelTitle vs="GERMANY VS" name={titleSeg.duel.name} t={Math.max(0.2, t - titleSeg.start)} /> : <BigCaptions words={timing.words} />}
       <EndQuestion text="WHO WINS?" start={lineStart(END) + 0.6} />
-      <Soundtrack voice="vo-countryball/ww2.mp3" />
+      <Soundtrack voice="vo-countryball/ww2.mp3" music="music-ww2.wav" loopMusic={false} />
     </AbsoluteFill>
   );
 };
