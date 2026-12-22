@@ -19,6 +19,11 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   should take over the whole thing at one time instead of just a portion"): use `ConquerFill` with the
   conquered country's ids, fading in over 0.3 s on the key word ("England"), then a map `overrides`
   entry ({id: conqueror color}) in every later shot. Taking it back = `ConquerFill` in the owner's color.
+- **Every video needs real takeovers, several of them** (owner, Dec 22: "none of the country's take over each
+  other make it so they do like in the example video"): at least 2-3 countries get conquered on screen. On the
+  takeover the whole country turns the winner's color, the losing ball is knocked off the map with `Knocked`
+  (flies up, spins, falls away) and the winner bumps forward (`bump`). Land can be won back later (each final
+  sword clash can free a country). See src/countryball/WW1.tsx.
 - **Transformations like the reference** (owner: "Transition to the country's better"): the old-empire
   hat FALLS onto the ball (`hatDrop`, ease-out-back, 0.28 s), then a short light-line burst behind the
   ball (`TransformBurst`, 0.5 s) and a small scale pop; the sword appears when the hat lands. Use the
