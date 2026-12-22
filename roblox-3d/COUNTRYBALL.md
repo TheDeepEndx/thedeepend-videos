@@ -132,3 +132,9 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   about 0.15 s and stays that way. Components: `ClashFlash`, `Swoosh`, `SpeedStreaks`, `DuelTitle`; scene:
   `DuelScene` in src/countryball/WW2.tsx.
 - Balls move while they talk (`speaker` + `TalkProvider`).
+- No hard cuts (owner, Dec 22): every change of place is a 0.32 s whip pan (camera eases between the two
+  views, motion blur, white speed streaks); the attacker keeps its screen spot from one duel to the next.
+  See `SEGS` / `cameraAt` in src/countryball/WW2.tsx.
+- Sword contacts land on the music's REAL hits (percussive onsets in
+  src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
+  Do not snap to a beat grid: it drifts off the audible hits.

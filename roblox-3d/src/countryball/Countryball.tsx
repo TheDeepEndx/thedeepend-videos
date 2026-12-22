@@ -817,64 +817,99 @@ export const ConquerFill: React.FC<{ proj: (ll: [number, number]) => [number, nu
 /* ---------- sword duels (owner, Dec 22: copy the reference's sword effects and takeovers) ---------- */
 
 /**
- * The bright flash where two blades meet: a white-hot core in a yellow glow with long star rays.
- * t = seconds since the hit; big = the final, winning hit (much larger, with a warm wash over the frame).
+ * The clash where two blades meet, as in the owner's reference: a white-hot glowing core, many thin bright
+ * rays of different lengths, and small sparks that shoot out along streaks. t = seconds since the hit;
+ * big = the final, winning hit (larger, with a warm wash over the frame).
  */
 export const ClashFlash: React.FC<{ x: number; y: number; t: number; big?: boolean; seed?: number }> = ({ x, y, t, big = false, seed = 0 }) => {
-  const D = big ? 0.42 : 0.24;
+  const D = big ? 0.45 : 0.3;
   if (t < 0 || t > D) return null;
   const k = t / D;
-  const grow = Math.min(1, t / 0.06);
-  const fade = 1 - k;
-  const R = (big ? 330 : 130) * (0.55 + 0.45 * grow);
-  const ray = (big ? 520 : 230) * (0.6 + 0.4 * grow);
-  const id = `cf${Math.round(x)}${Math.round(y)}${seed}`;
-  const rot = seed * 37 + t * 60;
+  const grow = Math.min(1, 0.55 + t / 0.05);
+  const fade = Math.pow(1 - k, 1.4);
+  const R = (big ? 320 : 175) * (0.5 + 0.5 * grow);
+  const id = `cf${Math.round(x)}${Math.round(y)}${seed}${big ? "b" : ""}`;
+  const rnd = (i: number) => {
+    const v = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  const nRays = big ? 22 : 14;
+  const nSparks = big ? 16 : 9;
   return (
-    <g style={{ mixBlendMode: "screen" }}>
+    <g>
       <defs>
         <radialGradient id={id}>
           <stop offset="0" stopColor="#ffffff" stopOpacity={1} />
-          <stop offset="0.25" stopColor="#fff6c8" stopOpacity={0.95} />
-          <stop offset="0.55" stopColor="#ffd34a" stopOpacity={0.6} />
-          <stop offset="1" stopColor="#ffb300" stopOpacity={0} />
+          <stop offset="0.2" stopColor="#fffbe0" stopOpacity={0.95} />
+          <stop offset="0.5" stopColor="#ffd84d" stopOpacity={0.55} />
+          <stop offset="1" stopColor="#ffb000" stopOpacity={0} />
         </radialGradient>
       </defs>
-      {big ? <rect x={0} y={0} width={1080} height={1920} fill="#ffe08a" opacity={0.55 * fade} /> : null}
+      {big ? <rect x={0} y={0} width={1080} height={1920} fill="#ffe7a0" opacity={0.5 * fade} /> : null}
       <circle cx={x} cy={y} r={R} fill={`url(#${id})`} opacity={fade} />
-      <g transform={`translate(${x} ${y}) rotate(${rot})`} opacity={fade}>
-        {Array.from({ length: 8 }, (_, i) => {
-          const L = i % 2 ? ray * 0.55 : ray;
-          const w = (i % 2 ? 7 : 12) * (big ? 1.8 : 1);
-          return <path key={i} transform={`rotate(${i * 45})`} d={`M 0 ${-L} L ${w} 0 L 0 ${L} L ${-w} 0 Z`} fill="#fffbe6" />;
+      {/* thin rays */}
+      <g transform={`translate(${x} ${y})`} opacity={fade}>
+        {Array.from({ length: nRays }, (_, i) => {
+          const a = (i / nRays) * 360 + rnd(i) * 14;
+          const L = (big ? 440 : 250) * (0.35 + rnd(i + 40)) * (0.6 + 0.4 * grow);
+          const w = (big ? 7 : 4) * (0.5 + rnd(i + 80));
+          return <path key={i} transform={`rotate(${a})`} d={`M 0 ${-L} L ${w} 0 L 0 ${L * 0.12} L ${-w} 0 Z`} fill={i % 3 === 0 ? "#fff3b0" : "#ffffff"} />;
         })}
       </g>
-      <circle cx={x} cy={y} r={R * 0.22} fill="#fff" opacity={fade} />
+      {/* sparks flying out along short streaks */}
+      {Array.from({ length: nSparks }, (_, i) => {
+        const a = rnd(i + 120) * Math.PI * 2;
+        const sp = (big ? 1500 : 900) * (0.4 + rnd(i + 160) * 0.6);
+        const d0 = sp * t;
+        const d1 = Math.max(0, d0 - 60 - 40 * rnd(i));
+        const g = 900 * t * t;
+        return (
+          <line
+            key={`s${i}`}
+            x1={x + Math.cos(a) * d1}
+            y1={y + Math.sin(a) * d1 + g * 0.6}
+            x2={x + Math.cos(a) * d0}
+            y2={y + Math.sin(a) * d0 + g}
+            stroke={i % 2 ? "#ffe27a" : "#ffffff"}
+            strokeWidth={big ? 7 : 5}
+            strokeLinecap="round"
+            opacity={fade}
+          />
+        );
+      })}
+      <circle cx={x} cy={y} r={R * 0.2} fill="#fff" opacity={fade} />
     </g>
   );
 };
 
 /**
- * The white crescent a blade leaves when it swings: an arc around the grip (cx, cy) of radius R from angle a0
- * to a1 (degrees, 0 = straight up, clockwise), fading over 0.2 s after t = 0.
+ * The swoosh a blade leaves when it swings, as in the reference: a few thin concentric crescents, white with
+ * a light blue edge, around the grip (cx, cy) at radius R, from angle a0 to a1 (degrees, 0 = up, clockwise).
+ * t = seconds since the blade reached a1; it draws on during the swing and fades over 0.22 s.
  */
 export const Swoosh: React.FC<{ cx: number; cy: number; R: number; a0: number; a1: number; t: number }> = ({ cx, cy, R, a0, a1, t }) => {
-  const D = 0.2;
-  if (t < -0.06 || t > D) return null;
+  const D = 0.22;
+  if (t < -0.09 || t > D) return null;
   const fade = t < 0 ? 1 : 1 - t / D;
+  const head = t < 0 ? a0 + (a1 - a0) * (1 + t / 0.09) : a1;
+  const tail = t < 0 ? a0 : a0 + (a1 - a0) * Math.min(1, t / D);
   const pt = (a: number, r: number) => [cx + r * Math.sin((a * Math.PI) / 180), cy - r * Math.cos((a * Math.PI) / 180)];
-  const sweep = a1 > a0 ? 1 : 0;
-  const big = Math.abs(a1 - a0) > 180 ? 1 : 0;
-  const [x0, y0] = pt(a0, R);
-  const [x1, y1] = pt(a1, R);
-  const [ix0, iy0] = pt(a0, R * 0.92);
-  const [ix1, iy1] = pt(a1, R * 0.62);
-  // crescent: outer arc a0->a1, inner arc back, thick at the end where the blade is now
-  const d = `M ${x0} ${y0} A ${R} ${R} 0 ${big} ${sweep} ${x1} ${y1} L ${ix1} ${iy1} A ${R * 0.75} ${R * 0.75} 0 ${big} ${1 - sweep} ${ix0} ${iy0} Z`;
+  const crescent = (r: number, w: number) => {
+    const sweep = head > tail ? 1 : 0;
+    const big = Math.abs(head - tail) > 180 ? 1 : 0;
+    const [x0, y0] = pt(tail, r);
+    const [x1, y1] = pt(head, r);
+    const [ix1, iy1] = pt(head, r - w);
+    const mid = (tail + head) / 2;
+    const [mx, my] = pt(mid, r - w * 0.55);
+    return `M ${x0} ${y0} A ${r} ${r} 0 ${big} ${sweep} ${x1} ${y1} L ${ix1} ${iy1} Q ${mx} ${my} ${x0} ${y0} Z`;
+  };
   return (
     <g opacity={fade}>
-      <path d={d} fill="rgba(170,215,255,0.35)" transform={`translate(${cx} ${cy}) scale(1.06) translate(${-cx} ${-cy})`} />
-      <path d={d} fill="rgba(255,255,255,0.85)" />
+      <path d={crescent(R * 1.02, R * 0.16)} fill="rgba(150,210,255,0.45)" />
+      <path d={crescent(R, R * 0.12)} fill="rgba(255,255,255,0.9)" />
+      <path d={crescent(R * 0.84, R * 0.06)} fill="rgba(255,255,255,0.6)" />
+      <path d={crescent(R * 0.7, R * 0.035)} fill="rgba(200,235,255,0.5)" />
     </g>
   );
 };
