@@ -30,6 +30,12 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   off with `Knocked` (squash, dust puff, spin away) while the winner bumps forward. Optional extras that read
   well: an invasion `Arrow` that draws itself along the route before the takeover, snow for a Russian winter.
   See src/countryball/WW2.tsx.
+- **Sword strikes on the music beat for every takeover** (owner, Dec 22: "make sword effects hitting every
+  country Germany takes matching the music beat"): the attacker's big sword chops the country (or its ball)
+  with `SwordStrikes`, 2-3 chops on consecutive beats, and the takeover starts exactly on the last chop's beat.
+  Beat times of the music are in src/countryball/music-countryball-beats.json (librosa beat track; the music
+  loops every `dur` s, so add `dur` for the second loop). Snap the final WHO WINS? clashes to beats too.
+  Visual only: slash streak, small ring, a few small sparks; still no sword sound and no flash or shake.
 - **Transformations like the reference** (owner: "Transition to the country's better"): the old-empire
   hat FALLS onto the ball (`hatDrop`, ease-out-back, 0.28 s), then a short light-line burst behind the
   ball (`TransformBurst`, 0.5 s) and a small scale pop; the sword appears when the hat lands. Use the

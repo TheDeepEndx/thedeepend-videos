@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { Ball, BigCaptions, COLORS, ClashSparks, EndQuestion, Knocked, MapLayer, Soundtrack, Takeover, TransformBurst, Watermark, bump, makeProjection } from "./Countryball";
+import { Ball, BigCaptions, COLORS, ClashSparks, EndQuestion, Knocked, MapLayer, Soundtrack, SwordStrikes, Takeover, TransformBurst, Watermark, bump, makeProjection } from "./Countryball";
+import music from "./music-countryball-beats.json";
 import type { View } from "./Countryball";
 import timing from "./ww2-timing.json";
 
@@ -112,6 +113,12 @@ const Snow: React.FC<{ t: number; start: number }> = ({ t, start }) => {
   );
 };
 
+/** Beats of music-countryball.mp3 in video time (the music loops), so the sword lands on the beat. */
+const BEATS = [...music.beats, ...music.beats.map((b) => b + music.dur)];
+/** The beat nearest to video time `v`, at or after `min` if given. */
+const beatAt = (v: number, min = -1) => BEATS.filter((b) => b >= min).reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+const beatIndex = (b: number) => BEATS.indexOf(b);
+
 const W_CORRIDOR = findWord("corridor");
 const W_THEY = findWord("they");
 const W_WAR_GB = findWord("war");
@@ -144,16 +151,20 @@ const SHOTS: Shot[] = [
     from: { lon: 15.4, lat: 51.8, zoom: 1.14 },
     to: { lon: 15.4, lat: 51.8, zoom: 1.22 },
     draw: ({ t, proj }) => {
-      const tk = wordIn(2, W_THEY) + 0.2;
+      const bk = beatAt(lineStart(2) + wordIn(2, W_THEY) + 0.2);
+      const tk = bk - lineStart(2);
+      const bi = beatIndex(bk);
       const [dx, dy] = at(proj, DE);
       const [px, py] = at(proj, PL);
       const b = bump(t, tk);
+      const hits = [BEATS[bi - 2], BEATS[bi - 1], bk].map((v) => ({ t: v - lineStart(2), x: px - 40, y: py - 30 }));
       return (
         <>
           <Takeover id="pl2" proj={proj} ids={["616"]} color={DE_C} t={t - tk} origin={at(proj, [14.6, 52.3])} />
           <Knocked t={t} start={tk + 0.15} x={px} y={py} r={115} dir={1}>
             <Ball id="pl2b" x={px} y={py} r={115} flag="poland" eyes="shock" look={-0.8} />
           </Knocked>
+          <SwordStrikes hits={hits} t={t} dir={1} len={420} />
           <Ball id="de2" x={dx + b * 60} y={dy} r={205} flag="germanEmpire" eyes={t < tk ? "happy" : "smug"} hat="stahlhelm" look={0.7} bob={t < 0.8 ? t * 14 : 0} />
         </>
       );
@@ -192,8 +203,11 @@ const SHOTS: Shot[] = [
     to: { lon: 4.8, lat: 49.4, zoom: 1.12 },
     draw: ({ t, proj }) => {
       const a0 = wordIn(5, W_THEN);
-      const tk = wordIn(5, W_AROUND) + 0.25;
-      const tf = tk + 0.45;
+      const bk = beatAt(lineStart(5) + wordIn(5, W_AROUND) + 0.25);
+      const bi = beatIndex(bk);
+      const tk = bk - lineStart(5);
+      const tf = BEATS[bi + 1] - lineStart(5);
+      const [lx, ly] = at(proj, [4.7, 50.6]);
       const [fx, fy] = at(proj, [2.6, 47.4]);
       const [dx, dy] = at(proj, [10.0, 50.8]);
       const b = bump(t, tk) + bump(t, tf);
@@ -202,8 +216,18 @@ const SHOTS: Shot[] = [
           <Takeover id="lc5" proj={proj} ids={LOWLANDS} color={DE_C} t={t - tk} origin={at(proj, [6.4, 50.8])} />
           <Takeover id="fr5" proj={proj} ids={["250"]} color={DE_C} t={t - tf} origin={at(proj, [3.6, 50.2])} />
           <Maginot proj={proj} />
-          <Arrow proj={proj} route={[[8.8, 50.9], [6.0, 50.4], [4.6, 49.9], [3.2, 49.2]]} k={(t - a0) / (tk - a0)} color={DE_C} />
-          <Knocked t={t} start={tf + 0.15} x={fx} y={fy} r={150} dir={-1}>
+          <Arrow proj={proj} route={[[8.8, 50.9], [6.0, 50.4], [4.6, 49.9], [3.2, 49.2]]} k={(t - a0) / Math.max(0.3, BEATS[bi - 1] - lineStart(5) - a0)} color={DE_C} />
+          <SwordStrikes
+            hits={[
+              { t: BEATS[bi - 1] - lineStart(5), x: lx, y: ly },
+              { t: tk, x: lx, y: ly },
+              { t: tf, x: fx + 40, y: fy - 40 },
+            ]}
+            t={t}
+            dir={-1}
+            len={400}
+          />
+          <Knocked t={t} start={tf + 0.05} x={fx} y={fy} r={150} dir={-1}>
             <Ball id="fr5b" x={fx} y={fy} r={150} flag="france" eyes={t > tk ? "shock" : "smug"} hat="adrian" look={0.7} />
           </Knocked>
           <Ball id="de5" x={dx - b * 50} y={dy} r={175} flag="germanEmpire" eyes="smug" hat="stahlhelm" look={-0.8} sword={t > tk ? -25 : undefined} />
@@ -301,7 +325,11 @@ const SHOTS: Shot[] = [
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-const CLASHES = [0.4, 1.0, 1.6, 2.2];
+const END_START = timing.lines[timing.lines.length - 1].start;
+const CLASHES = (() => {
+  const first = BEATS.findIndex((b) => b >= END_START + 0.35);
+  return [0, 1, 2, 3].map((k) => BEATS[first + k] - END_START);
+})();
 function clashState(t: number) {
   let n = -1;
   CLASHES.forEach((c, i) => {

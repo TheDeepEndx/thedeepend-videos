@@ -671,6 +671,77 @@ export const Knocked: React.FC<{ t: number; start: number; x: number; y: number;
   );
 };
 
+/**
+ * A big sword chopping a country on the music's beats (owner, Dec 22: "make sword effects hitting every
+ * country Germany takes matching the music beat"). Each hit is {t, x, y}: t = shot time of a beat, (x, y) =
+ * the point it lands on. Between beats the sword lifts back, then chops fast so the blade lands exactly on
+ * the beat; each landing shows a slash streak, a small ring and a few small sparks (no flash, no shake, no
+ * sound). dir 1 = swung from the left, -1 = from the right. Put the takeover on the last hit's beat.
+ */
+export const SwordStrikes: React.FC<{ hits: { t: number; x: number; y: number }[]; t: number; dir?: 1 | -1; len?: number }> = ({ hits, t, dir = 1, len = 440 }) => {
+  if (!hits.length) return null;
+  const first = hits[0].t;
+  const last = hits[hits.length - 1].t;
+  const LEAD = 0.38;
+  const CHOP = 0.12;
+  if (t < first - LEAD || t > last + 0.45) return null;
+  const WIND = dir * -28;
+  const IMPACT = dir * 112;
+  const R = len * 0.82;
+  const grip = (h: { x: number; y: number }): [number, number] => {
+    const a = (IMPACT * Math.PI) / 180;
+    return [h.x - R * Math.sin(a), h.y + R * Math.cos(a)];
+  };
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+  let i = hits.findIndex((h) => h.t >= t);
+  if (i < 0) i = hits.length - 1;
+  const h = hits[i];
+  const prevT = i > 0 ? hits[i - 1].t : first - LEAD;
+  const g0 = grip(i > 0 ? hits[i - 1] : h);
+  const g1 = grip(h);
+  let angle: number;
+  let gx: number;
+  let gy: number;
+  if (t <= h.t) {
+    const upStart = prevT + (i > 0 ? 0.05 : 0);
+    const up = clamp((t - upStart) / Math.max(0.05, h.t - CHOP - upStart));
+    const upE = 1 - Math.pow(1 - up, 2);
+    const from = i > 0 ? IMPACT : WIND;
+    const chop = clamp((t - (h.t - CHOP)) / CHOP);
+    angle = chop > 0 ? WIND + (IMPACT - WIND) * chop * chop : from + (WIND - from) * upE;
+    gx = g0[0] + (g1[0] - g0[0]) * upE;
+    gy = g0[1] + (g1[1] - g0[1]) * upE;
+  } else {
+    angle = IMPACT;
+    [gx, gy] = g1;
+  }
+  const fade = Math.min(clamp((t - (first - LEAD)) / 0.15), 1 - clamp((t - last - 0.2) / 0.25));
+  return (
+    <g>
+      {hits.map((hh, k) => {
+        const e = t - hh.t;
+        if (e < 0 || e > 0.32) return null;
+        const q = e / 0.32;
+        const [hx, hy] = grip(hh);
+        const a1 = ((IMPACT - dir * 38) * Math.PI) / 180;
+        const a2 = (IMPACT * Math.PI) / 180;
+        const p1 = [hx + R * Math.sin(a1), hy - R * Math.cos(a1)];
+        const p2 = [hx + R * Math.sin(a2), hy - R * Math.cos(a2)];
+        return (
+          <g key={k}>
+            <path d={`M ${p1[0]} ${p1[1]} A ${R} ${R} 0 0 ${dir > 0 ? 1 : 0} ${p2[0]} ${p2[1]}`} fill="none" stroke="#fff" strokeWidth={22 * (1 - q) + 2} strokeLinecap="round" opacity={0.85 * (1 - q)} />
+            <circle cx={hh.x} cy={hh.y} r={18 + 70 * q} fill="none" stroke="#fff" strokeWidth={8 * (1 - q)} opacity={0.8 * (1 - q)} />
+            <ClashSparks x={hh.x} y={hh.y} t={e} seed={k + 3} />
+          </g>
+        );
+      })}
+      <g opacity={fade}>
+        <Sword x={gx} y={gy} angle={angle} len={len} />
+      </g>
+    </g>
+  );
+};
+
 /** The winner lunges forward a little as it takes the land (0..1..0 over 0.35 s). */
 export const bump = (t: number, start: number) => {
   const b = t - start;
