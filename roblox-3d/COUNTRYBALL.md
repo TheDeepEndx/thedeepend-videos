@@ -38,8 +38,8 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 
 ## How a video is made
 1. Write the lines (speaker code + text). Group each speaker's lines into ONE ElevenLabs take:
-   `creative_generate_speech`, model `eleven_multilingual_v2`, generations_count 1, the speaker's
-   lines joined by " ... ". Poll `creative_get_flow_run_status`; the result's `media[].words` gives
+   `creative_generate_speech`, model `eleven_v4`, generations_count 1, the speaker's
+   lines joined by " ... ", with the audio tags from the Voices table. Poll `creative_get_flow_run_status`; the result's `media[].words` gives
    word timings. Download each mp3 (`media[].url`).
 2. Write `spec.json` for `scripts/build_dialogue.py` (speakers → mp3 + words; lines in speaking
    order as [speaker, firstWordIndex, lastWordIndex] counting the "..." entries; "end": 3.0) and run
@@ -55,13 +55,16 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
    Fix captions that join two speakers, balls cut off badly, swords that don't meet at a hit.
 5. Render: `node scripts/render_chunked.mjs <Id> out.mp4 <workDir>`; `python3 scripts/deglitch.py out.mp4 x --dry` → 0 glitched.
 
-## Voices (ElevenLabs voice_id; native speakers reading English)
-| Country | Voice | voice_id |
-|---|---|---|
-| Sweden | Max (Swedish) | JhAQDwsLijg4qbxGNQGH |
-| Denmark | Søren (Danish) | xj6X4BCUsv9oxohm1E8o |
-| Norway | Martin (Norwegian) | 9pRpxWU0T7UFt2oEMH6n |
-| Britain | Romeo - Smooth Relaxing British (owner's pick, Dec 22) | Y6FMJQzB8Hprka91pf7R |
+## Voices (owner's picks, Dec 22, 2026 — model `eleven_v4` with audio tags)
+| Country | Voice | voice_id | How it must sound |
+|---|---|---|---|
+| Sweden | Mattias (Swedish accent) | TAUpQPWzvx44IUwBMtpW | a little deeper: start each line with `[deep voice]`, then pitch the take down ~2 semitones (see below) |
+| Denmark | Kall (Swedish/Nordic accent) | ZaovTqhD16YvmEG2nDUD | calm and relaxed, not serious or shouting: `[calmly] [relaxed]`, `[chuckles]` is fine |
+| Norway | Fredrik (Norwegian, Bergen) | 9UU73sUGDAY1OgKIFS8W | deeper and not enthusiastic: `[deep voice] [calmly]`, then pitch down ~2 semitones |
+| Britain | Romeo - Smooth Relaxing British | Y6FMJQzB8Hprka91pf7R | as is; `[sighs]` etc. fine |
+Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
+`ffmpeg -i in.mp3 -af "asetrate=44100*0.89,aresample=44100,atempo=1.1236" out.wav` (same length, lower voice).
+Tags in square brackets are not spoken; drop them from the word list when building timings/captions.
 Other countries: `creative_list_voices` with `languages: ["<ISO 639-1 code>"]`, `gender: "male"`,
 `sort: "usage_character_count_1y"`; pick a clear, energetic native speaker (not a calm audiobook
 narrator if a livelier one exists), and add it to this table. Use the same voice for a country every time.
