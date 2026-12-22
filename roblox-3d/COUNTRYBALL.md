@@ -58,12 +58,13 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 ## Voices (owner's picks, Dec 22, 2026 — model `eleven_v4` with audio tags)
 | Country | Voice | voice_id | How it must sound |
 |---|---|---|---|
-| Sweden | Mattias (Swedish accent) | TAUpQPWzvx44IUwBMtpW | a little deeper: start each line with `[deep voice]`, then pitch the take down ~2 semitones (see below) |
+| Sweden | Mattias (Swedish accent) | TAUpQPWzvx44IUwBMtpW | only a LITTLE deeper than his normal voice: no `[deep voice]` tag, just pitch the take down ~1 semitone (see below) |
 | Denmark | Kall (Swedish/Nordic accent) | ZaovTqhD16YvmEG2nDUD | calm and relaxed, not serious or shouting: `[calmly] [relaxed]`, `[chuckles]` is fine |
-| Norway | Fredrik (Norwegian, Bergen) | 9UU73sUGDAY1OgKIFS8W | deeper and not enthusiastic: `[deep voice] [calmly]`, then pitch down ~2 semitones |
+| Norway | Fredrik (Norwegian, Bergen) | 9UU73sUGDAY1OgKIFS8W | a little deeper and not enthusiastic: `[calmly]` (no `[deep voice]` tag), then pitch down ~1 semitone |
 | Britain | Romeo - Smooth Relaxing British | Y6FMJQzB8Hprka91pf7R | as is; `[sighs]` etc. fine |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
-`ffmpeg -i in.mp3 -af "asetrate=44100*0.89,aresample=44100,atempo=1.1236" out.wav` (same length, lower voice).
+`ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
+Owner, Dec 22: "Don't make them that deep just a little deeper than original" — never deeper than this.
 Tags in square brackets are not spoken; drop them from the word list when building timings/captions.
 Other countries: `creative_list_voices` with `languages: ["<ISO 639-1 code>"]`, `gender: "male"`,
 `sort: "usage_character_count_1y"`; pick a clear, energetic native speaker (not a calm audiobook
