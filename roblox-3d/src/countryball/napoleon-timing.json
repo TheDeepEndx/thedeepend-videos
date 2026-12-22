@@ -1,0 +1,456 @@
+{
+ "words": [
+  {
+   "text": "France,",
+   "start": 0.06,
+   "end": 0.82,
+   "speaker": "UK"
+  },
+  {
+   "text": "your",
+   "start": 1.02,
+   "end": 1.18,
+   "speaker": "UK"
+  },
+  {
+   "text": "empire",
+   "start": 1.26,
+   "end": 1.82,
+   "speaker": "UK"
+  },
+  {
+   "text": "is",
+   "start": 1.9,
+   "end": 2.06,
+   "speaker": "UK"
+  },
+  {
+   "text": "gone.",
+   "start": 2.14,
+   "end": 2.74,
+   "speaker": "UK"
+  },
+  {
+   "text": "Gone?",
+   "start": 3.19,
+   "end": 3.79,
+   "speaker": "FRA"
+  },
+  {
+   "text": "I",
+   "start": 3.99,
+   "end": 4.07,
+   "speaker": "FRA"
+  },
+  {
+   "text": "used",
+   "start": 4.15,
+   "end": 4.23,
+   "speaker": "FRA"
+  },
+  {
+   "text": "to",
+   "start": 4.27,
+   "end": 4.31,
+   "speaker": "FRA"
+  },
+  {
+   "text": "be",
+   "start": 4.39,
+   "end": 4.47,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Napoleon.",
+   "start": 4.51,
+   "end": 5.51,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Then",
+   "start": 5.96,
+   "end": 6.08,
+   "speaker": "UK"
+  },
+  {
+   "text": "go",
+   "start": 6.16,
+   "end": 6.24,
+   "speaker": "UK"
+  },
+  {
+   "text": "and",
+   "start": 6.32,
+   "end": 6.48,
+   "speaker": "UK"
+  },
+  {
+   "text": "take",
+   "start": 6.56,
+   "end": 6.64,
+   "speaker": "UK"
+  },
+  {
+   "text": "it",
+   "start": 6.72,
+   "end": 6.88,
+   "speaker": "UK"
+  },
+  {
+   "text": "back.",
+   "start": 7.08,
+   "end": 7.56,
+   "speaker": "UK"
+  },
+  {
+   "text": "Stop.",
+   "start": 15.433,
+   "end": 15.833,
+   "speaker": "AUT"
+  },
+  {
+   "text": "Austria",
+   "start": 16.233,
+   "end": 16.713,
+   "speaker": "AUT"
+  },
+  {
+   "text": "and",
+   "start": 16.793,
+   "end": 16.873,
+   "speaker": "AUT"
+  },
+  {
+   "text": "Prussia",
+   "start": 17.033,
+   "end": 17.353,
+   "speaker": "AUT"
+  },
+  {
+   "text": "will",
+   "start": 17.433,
+   "end": 17.673,
+   "speaker": "AUT"
+  },
+  {
+   "text": "stop",
+   "start": 17.753,
+   "end": 17.993,
+   "speaker": "AUT"
+  },
+  {
+   "text": "you.",
+   "start": 18.073,
+   "end": 18.553,
+   "speaker": "AUT"
+  },
+  {
+   "text": "France.",
+   "start": 27.029,
+   "end": 27.709,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Come",
+   "start": 27.909,
+   "end": 28.069,
+   "speaker": "RUS"
+  },
+  {
+   "text": "visit",
+   "start": 28.149,
+   "end": 28.389,
+   "speaker": "RUS"
+  },
+  {
+   "text": "me.",
+   "start": 28.509,
+   "end": 28.829,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Bring",
+   "start": 29.029,
+   "end": 29.189,
+   "speaker": "RUS"
+  },
+  {
+   "text": "a",
+   "start": 29.229,
+   "end": 29.269,
+   "speaker": "RUS"
+  },
+  {
+   "text": "coat.",
+   "start": 29.349,
+   "end": 29.909,
+   "speaker": "RUS"
+  },
+  {
+   "text": "No",
+   "start": 30.118,
+   "end": 30.278,
+   "speaker": "FRA"
+  },
+  {
+   "text": "thank",
+   "start": 30.438,
+   "end": 30.678,
+   "speaker": "FRA"
+  },
+  {
+   "text": "you.",
+   "start": 30.758,
+   "end": 31.038,
+   "speaker": "FRA"
+  },
+  {
+   "text": "I",
+   "start": 31.238,
+   "end": 31.318,
+   "speaker": "FRA"
+  },
+  {
+   "text": "know",
+   "start": 31.398,
+   "end": 31.478,
+   "speaker": "FRA"
+  },
+  {
+   "text": "how",
+   "start": 31.558,
+   "end": 31.718,
+   "speaker": "FRA"
+  },
+  {
+   "text": "that",
+   "start": 31.798,
+   "end": 31.878,
+   "speaker": "FRA"
+  },
+  {
+   "text": "ends.",
+   "start": 31.958,
+   "end": 32.478,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Now,",
+   "start": 33.068,
+   "end": 33.468,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Britain.",
+   "start": 33.628,
+   "end": 34.348,
+   "speaker": "FRA"
+  },
+  {
+   "text": "You",
+   "start": 34.428,
+   "end": 34.668,
+   "speaker": "FRA"
+  },
+  {
+   "text": "are",
+   "start": 34.748,
+   "end": 34.908,
+   "speaker": "FRA"
+  },
+  {
+   "text": "next.",
+   "start": 35.148,
+   "end": 35.588,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Waterloo",
+   "start": 36.038,
+   "end": 36.598,
+   "speaker": "UK"
+  },
+  {
+   "text": "is",
+   "start": 36.678,
+   "end": 36.918,
+   "speaker": "UK"
+  },
+  {
+   "text": "right",
+   "start": 37.038,
+   "end": 37.158,
+   "speaker": "UK"
+  },
+  {
+   "text": "there.",
+   "start": 37.238,
+   "end": 37.758,
+   "speaker": "UK"
+  },
+  {
+   "text": "What",
+   "start": 38.208,
+   "end": 38.288,
+   "speaker": "FRA"
+  },
+  {
+   "text": "is",
+   "start": 38.368,
+   "end": 38.448,
+   "speaker": "FRA"
+  },
+  {
+   "text": "a",
+   "start": 38.528,
+   "end": 38.688,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Waterloo?",
+   "start": 38.888,
+   "end": 39.648,
+   "speaker": "FRA"
+  },
+  {
+   "text": "You",
+   "start": 39.922,
+   "end": 39.949,
+   "speaker": "UK"
+  },
+  {
+   "text": "will",
+   "start": 40.029,
+   "end": 40.189,
+   "speaker": "UK"
+  },
+  {
+   "text": "find",
+   "start": 40.269,
+   "end": 40.509,
+   "speaker": "UK"
+  },
+  {
+   "text": "out.",
+   "start": 40.589,
+   "end": 41.149,
+   "speaker": "UK"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 3.07,
+   "speaker": "UK"
+  },
+  {
+   "start": 3.07,
+   "end": 5.84,
+   "speaker": "FRA"
+  },
+  {
+   "start": 5.84,
+   "end": 8.91,
+   "speaker": "UK"
+  },
+  {
+   "start": 15.208,
+   "end": 20.165,
+   "speaker": "AUT"
+  },
+  {
+   "start": 26.932,
+   "end": 29.998,
+   "speaker": "RUS"
+  },
+  {
+   "start": 29.998,
+   "end": 32.948,
+   "speaker": "FRA"
+  },
+  {
+   "start": 32.948,
+   "end": 35.918,
+   "speaker": "FRA"
+  },
+  {
+   "start": 35.918,
+   "end": 38.088,
+   "speaker": "UK"
+  },
+  {
+   "start": 38.088,
+   "end": 39.802,
+   "speaker": "FRA"
+  },
+  {
+   "start": 39.802,
+   "end": 42.206,
+   "speaker": "UK"
+  },
+  {
+   "start": 42.206,
+   "end": 46.427,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "SPAIN",
+   "start": 8.91,
+   "end": 12.089,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    1.876,
+    2.345,
+    2.819
+   ]
+  },
+  {
+   "name": "ITALY",
+   "start": 12.662,
+   "end": 15.208,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397,
+    1.876
+   ]
+  },
+  {
+   "name": "AUSTRIA",
+   "start": 20.165,
+   "end": 22.561,
+   "clashes": [
+    0.469,
+    0.938,
+    1.407,
+    1.642,
+    1.876
+   ]
+  },
+  {
+   "name": "PRUSSIA",
+   "start": 23.912,
+   "end": 26.932,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    2.35
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}

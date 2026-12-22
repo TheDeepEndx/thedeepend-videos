@@ -1,0 +1,397 @@
+{
+ "words": [
+  {
+   "text": "France,",
+   "start": 0.06,
+   "end": 0.82,
+   "speaker": "UK"
+  },
+  {
+   "text": "your",
+   "start": 1.02,
+   "end": 1.18,
+   "speaker": "UK"
+  },
+  {
+   "text": "empire",
+   "start": 1.26,
+   "end": 1.82,
+   "speaker": "UK"
+  },
+  {
+   "text": "is",
+   "start": 1.9,
+   "end": 2.06,
+   "speaker": "UK"
+  },
+  {
+   "text": "gone.",
+   "start": 2.14,
+   "end": 2.74,
+   "speaker": "UK"
+  },
+  {
+   "text": "Gone?",
+   "start": 3.19,
+   "end": 3.79,
+   "speaker": "FRA"
+  },
+  {
+   "text": "I",
+   "start": 3.99,
+   "end": 4.07,
+   "speaker": "FRA"
+  },
+  {
+   "text": "used",
+   "start": 4.15,
+   "end": 4.23,
+   "speaker": "FRA"
+  },
+  {
+   "text": "to",
+   "start": 4.27,
+   "end": 4.31,
+   "speaker": "FRA"
+  },
+  {
+   "text": "be",
+   "start": 4.39,
+   "end": 4.47,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Napoleon.",
+   "start": 4.51,
+   "end": 5.51,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Then",
+   "start": 5.96,
+   "end": 6.08,
+   "speaker": "UK"
+  },
+  {
+   "text": "go",
+   "start": 6.16,
+   "end": 6.24,
+   "speaker": "UK"
+  },
+  {
+   "text": "and",
+   "start": 6.32,
+   "end": 6.48,
+   "speaker": "UK"
+  },
+  {
+   "text": "take",
+   "start": 6.56,
+   "end": 6.64,
+   "speaker": "UK"
+  },
+  {
+   "text": "it",
+   "start": 6.72,
+   "end": 6.88,
+   "speaker": "UK"
+  },
+  {
+   "text": "back.",
+   "start": 7.08,
+   "end": 7.56,
+   "speaker": "UK"
+  },
+  {
+   "text": "Stop.",
+   "start": 8.01,
+   "end": 8.41,
+   "speaker": "AUT"
+  },
+  {
+   "text": "Austria",
+   "start": 8.81,
+   "end": 9.29,
+   "speaker": "AUT"
+  },
+  {
+   "text": "and",
+   "start": 9.37,
+   "end": 9.45,
+   "speaker": "AUT"
+  },
+  {
+   "text": "Prussia",
+   "start": 9.61,
+   "end": 9.93,
+   "speaker": "AUT"
+  },
+  {
+   "text": "will",
+   "start": 10.01,
+   "end": 10.25,
+   "speaker": "AUT"
+  },
+  {
+   "text": "stop",
+   "start": 10.33,
+   "end": 10.57,
+   "speaker": "AUT"
+  },
+  {
+   "text": "you.",
+   "start": 10.65,
+   "end": 11.13,
+   "speaker": "AUT"
+  },
+  {
+   "text": "France.",
+   "start": 11.324,
+   "end": 12.004,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Come",
+   "start": 12.204,
+   "end": 12.364,
+   "speaker": "RUS"
+  },
+  {
+   "text": "visit",
+   "start": 12.444,
+   "end": 12.684,
+   "speaker": "RUS"
+  },
+  {
+   "text": "me.",
+   "start": 12.804,
+   "end": 13.124,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Bring",
+   "start": 13.324,
+   "end": 13.484,
+   "speaker": "RUS"
+  },
+  {
+   "text": "a",
+   "start": 13.524,
+   "end": 13.564,
+   "speaker": "RUS"
+  },
+  {
+   "text": "coat.",
+   "start": 13.644,
+   "end": 14.204,
+   "speaker": "RUS"
+  },
+  {
+   "text": "No",
+   "start": 14.413,
+   "end": 14.573,
+   "speaker": "FRA"
+  },
+  {
+   "text": "thank",
+   "start": 14.733,
+   "end": 14.973,
+   "speaker": "FRA"
+  },
+  {
+   "text": "you.",
+   "start": 15.053,
+   "end": 15.333,
+   "speaker": "FRA"
+  },
+  {
+   "text": "I",
+   "start": 15.533,
+   "end": 15.613,
+   "speaker": "FRA"
+  },
+  {
+   "text": "know",
+   "start": 15.693,
+   "end": 15.773,
+   "speaker": "FRA"
+  },
+  {
+   "text": "how",
+   "start": 15.853,
+   "end": 16.013,
+   "speaker": "FRA"
+  },
+  {
+   "text": "that",
+   "start": 16.093,
+   "end": 16.173,
+   "speaker": "FRA"
+  },
+  {
+   "text": "ends.",
+   "start": 16.253,
+   "end": 16.773,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Now,",
+   "start": 17.363,
+   "end": 17.763,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Britain.",
+   "start": 17.923,
+   "end": 18.643,
+   "speaker": "FRA"
+  },
+  {
+   "text": "You",
+   "start": 18.723,
+   "end": 18.963,
+   "speaker": "FRA"
+  },
+  {
+   "text": "are",
+   "start": 19.043,
+   "end": 19.203,
+   "speaker": "FRA"
+  },
+  {
+   "text": "next.",
+   "start": 19.443,
+   "end": 19.883,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Waterloo",
+   "start": 20.333,
+   "end": 20.893,
+   "speaker": "UK"
+  },
+  {
+   "text": "is",
+   "start": 20.973,
+   "end": 21.213,
+   "speaker": "UK"
+  },
+  {
+   "text": "right",
+   "start": 21.333,
+   "end": 21.453,
+   "speaker": "UK"
+  },
+  {
+   "text": "there.",
+   "start": 21.533,
+   "end": 22.053,
+   "speaker": "UK"
+  },
+  {
+   "text": "What",
+   "start": 22.503,
+   "end": 22.583,
+   "speaker": "FRA"
+  },
+  {
+   "text": "is",
+   "start": 22.663,
+   "end": 22.743,
+   "speaker": "FRA"
+  },
+  {
+   "text": "a",
+   "start": 22.823,
+   "end": 22.983,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Waterloo?",
+   "start": 23.183,
+   "end": 23.943,
+   "speaker": "FRA"
+  },
+  {
+   "text": "You",
+   "start": 24.217,
+   "end": 24.244,
+   "speaker": "UK"
+  },
+  {
+   "text": "will",
+   "start": 24.324,
+   "end": 24.484,
+   "speaker": "UK"
+  },
+  {
+   "text": "find",
+   "start": 24.564,
+   "end": 24.804,
+   "speaker": "UK"
+  },
+  {
+   "text": "out.",
+   "start": 24.884,
+   "end": 25.444,
+   "speaker": "UK"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "speaker": "UK",
+   "end": 3.13
+  },
+  {
+   "start": 3.13,
+   "speaker": "FRA",
+   "end": 5.9
+  },
+  {
+   "start": 5.9,
+   "speaker": "UK",
+   "end": 7.95
+  },
+  {
+   "start": 7.95,
+   "speaker": "AUT",
+   "end": 11.264
+  },
+  {
+   "start": 11.264,
+   "speaker": "RUS",
+   "end": 14.353
+  },
+  {
+   "start": 14.353,
+   "speaker": "FRA",
+   "end": 17.303
+  },
+  {
+   "start": 17.303,
+   "speaker": "FRA",
+   "end": 20.273
+  },
+  {
+   "start": 20.273,
+   "speaker": "UK",
+   "end": 22.443
+  },
+  {
+   "start": 22.443,
+   "speaker": "FRA",
+   "end": 24.157
+  },
+  {
+   "start": 24.157,
+   "speaker": "UK",
+   "end": 25.582
+  },
+  {
+   "start": 25.582,
+   "end": 28.582,
+   "speaker": "END"
+  }
+ ]
+}

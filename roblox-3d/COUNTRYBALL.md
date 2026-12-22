@@ -113,6 +113,7 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Greece | Antiochos - Deep & Emotional Greek (picked by Claude, Dec 22) | mm1uB9Of1vYdgDojeXpA | `[smug]`, `[laughs]`; pitch down ~1 semitone |
 | Hungary | Erik - Deep Hungarian Baritone (owner's Austria-Hungary pick; he is Hungarian) | A9fIUjJSvi6o6ft9W7Eh | `[firm]`; pitch down ~1 semitone |
 | Austria (alone) | Viennese Dandy - Arrogant & Cool (picked by Claude, Dec 22) | EHTxz8eIknhFQeMgNsM6 | `[smug]`, `[calmly]`; pitch down ~1 semitone |
+| Prussia | (silent so far; if it speaks use Germany's Marcus) | 3mGjh1Ujzta5Mr4shzgM | as Germany |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
@@ -177,7 +178,7 @@ NOTES.md records what was made. Every idea has 3-4 duels plus the WHO WINS fight
 2. **Mongol Empire vs Japan** — China: "Mongolia, you are just grass and horses." Mongolia: "Grass and horses
    took the world." Duels: MONGOLIA VS CHINA, VS RUSSIA, VS IRAN (Persia), VS POLAND. Japan: "Come by sea. I have a
    wind for you." WHO WINS: Mongol Empire vs Japan (the kamikaze storms). Needs an east-Asia camera.
-3. **Napoleon's France vs Britain** — Britain: "France, your empire is gone." France: "I used to be Napoleon."
+3. **Napoleon's France vs Britain** (MADE Dec 22: Napoleon.tsx) — Britain: "France, your empire is gone." France: "I used to be Napoleon."
    Duels: FRANCE VS SPAIN, VS AUSTRIA, VS PRUSSIA (Germany), VS ITALY. Russia: "Come visit. Bring a coat." France
    skips Russia. Britain: "Waterloo is right there." WHO WINS: Napoleon vs Britain. Hat: bicorne.
 4. **Roman Empire vs Persia** — France: "Italy, you were Rome. Now look at you." Italy: "I used to be Rome." Duels:

@@ -74,9 +74,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -137,6 +137,15 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "hungary") return hstripes(["#ce2939", "#fff", "#477050"]);
   if (flag === "bulgaria") return hstripes(["#fff", "#00966e", "#d62612"]);
   if (flag === "austria") return hstripes(["#ed2939", "#fff", "#ed2939"]);
+  if (flag === "italy") return vstripes(["#009246", "#fff", "#ce2b37"]);
+  if (flag === "prussia") return hstripes(["#111", "#fff", "#111"]);
+  if (flag === "spain")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#c60b1e" />
+        <rect x={x0} y={y0 + s * 0.25} width={s} height={s * 0.5} fill="#ffc400" />
+      </>
+    );
   if (flag === "ottoman") {
     // red field, white crescent and star (Ottoman / Turkish flag), placed left of centre like the real flag
     const cx = x0 + s * 0.44;
@@ -279,6 +288,18 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M ${-r * 0.2} ${-r * 0.45} Q 0 ${-r * 0.85} ${r * 0.2} ${-r * 0.45} L 0 ${-r * 0.4} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.025} />
         <rect x={-r * 0.1} y={-r * 1.22} width={r * 0.2} height={r * 0.12} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
         <path d={`M ${-r * 0.06} ${-r * 1.22} L 0 ${-r * 1.62} L ${r * 0.06} ${-r * 1.22} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
+      </g>
+    );
+  if (hat === "bicorne")
+    // Napoleon's black bicorne worn sideways, with the blue-white-red cockade
+    return (
+      <g>
+        <path d={`M ${-r * 1.02} ${-r * 0.5} Q ${-r * 0.75} ${-r * 1.38} 0 ${-r * 1.42} Q ${r * 0.75} ${-r * 1.38} ${r * 1.02} ${-r * 0.5} Q ${r * 0.5} ${-r * 0.74} 0 ${-r * 0.72} Q ${-r * 0.5} ${-r * 0.74} ${-r * 1.02} ${-r * 0.5} Z`} fill="#16161a" stroke="#000" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.92} ${-r * 0.58} Q 0 ${-r * 0.86} ${r * 0.92} ${-r * 0.58}`} fill="none" stroke="#c9a227" strokeWidth={r * 0.06} strokeLinecap="round" />
+        <circle cx={r * 0.18} cy={-r * 1.0} r={r * 0.17} fill="#0055a4" stroke="#000" strokeWidth={r * 0.02} />
+        <circle cx={r * 0.18} cy={-r * 1.0} r={r * 0.11} fill="#fff" />
+        <circle cx={r * 0.18} cy={-r * 1.0} r={r * 0.055} fill="#ef4135" />
+        <path d={`M ${-r * 0.5} ${-r * 1.18} Q 0 ${-r * 1.36} ${r * 0.45} ${-r * 1.2}`} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth={r * 0.05} strokeLinecap="round" />
       </g>
     );
   if (hat === "janissary")
