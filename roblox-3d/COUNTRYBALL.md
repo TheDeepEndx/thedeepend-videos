@@ -71,6 +71,12 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Denmark | Kall (Swedish/Nordic accent) | ZaovTqhD16YvmEG2nDUD | calm and relaxed, not serious or shouting: `[calmly] [relaxed]`, `[chuckles]` is fine |
 | Norway | Fredrik (Norwegian, Bergen) | 9UU73sUGDAY1OgKIFS8W | a little deeper and not enthusiastic: `[calmly]` (no `[deep voice]` tag), then pitch down ~1 semitone |
 | Britain | Romeo - Smooth Relaxing British | Y6FMJQzB8Hprka91pf7R | as is; `[sighs]` etc. fine |
+| Germany | Philipp - Cinematic German | FFxOzjvwsscARJlhbn9n | `[smug]`, `[calmly]`, `[laughs]` (picked by Claude for WW1, Dec 22) |
+| Austria(-Hungary) | Viennese Dandy - Arrogant & Cool | EHTxz8eIknhFQeMgNsM6 | `[smug]`, `[deadpan]` |
+| Serbia | Vuk - Deep Serbian | GLN45KNb8awuFuikUQiQ | `[calmly]` |
+| Russia | Nick - Russian male | Md2pr26aPP0ssVmChwx5 | `[calmly]` |
+| France | Gaspard - Theatrical and Wry | 33ritDQDbehrbmfcJgxF | `[sighs]` fine |
+| Belgium | Samuel (Belgian French) | BTIeuQ0QwyQKQvTGOOU4 | small country: pitch UP ~1 semitone (asetrate=44100*1.06,aresample=44100,atempo=0.9434) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
 Owner, Dec 22: "Don't make them that deep just a little deeper than original" — never deeper than this.

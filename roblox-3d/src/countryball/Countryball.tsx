@@ -74,9 +74,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka";
 
 const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   const s = r * 2;
@@ -84,6 +84,26 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   const y0 = -r;
   const crossX = x0 + s * 0.36;
   const bar = s * 0.16;
+  const hstripes = (cols: string[]) => (
+    <>
+      {cols.map((c, i) => (
+        <rect key={i} x={x0} y={y0 + (i * s) / cols.length} width={s} height={s / cols.length + 1} fill={c} />
+      ))}
+    </>
+  );
+  const vstripes = (cols: string[]) => (
+    <>
+      {cols.map((c, i) => (
+        <rect key={i} x={x0 + (i * s) / cols.length} y={y0} width={s / cols.length + 1} height={s} fill={c} />
+      ))}
+    </>
+  );
+  if (flag === "germanEmpire") return hstripes(["#111", "#fff", "#dd0000"]);
+  if (flag === "austriaHungary") return hstripes(["#111", "#ffd200"]);
+  if (flag === "serbia") return hstripes(["#c6363c", "#0c4076", "#fff"]);
+  if (flag === "russia") return hstripes(["#fff", "#0039a6", "#d52b1e"]);
+  if (flag === "france") return vstripes(["#0055a4", "#fff", "#ef4135"]);
+  if (flag === "belgium") return vstripes(["#111", "#fdda24", "#ef3340"]);
   if (flag === "denmark")
     return (
       <>
@@ -173,6 +193,39 @@ const EyeShapes: React.FC<{ eyes: Eyes; r: number; look: number }> = ({ eyes, r,
 };
 
 const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
+  if (hat === "pickelhaube")
+    return (
+      <g>
+        <path d={`M ${-r * 0.88} ${-r * 0.4} A ${r * 0.9} ${r * 0.78} 0 0 1 ${r * 0.88} ${-r * 0.4} Z`} fill="#1b1b1f" stroke="#000" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.95} ${-r * 0.38} L ${r * 0.95} ${-r * 0.38} L ${r * 0.8} ${-r * 0.3} L ${-r * 0.8} ${-r * 0.3} Z`} fill="#111" />
+        <path d={`M ${-r * 0.2} ${-r * 0.45} Q 0 ${-r * 0.85} ${r * 0.2} ${-r * 0.45} L 0 ${-r * 0.4} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.025} />
+        <rect x={-r * 0.1} y={-r * 1.22} width={r * 0.2} height={r * 0.12} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
+        <path d={`M ${-r * 0.06} ${-r * 1.22} L 0 ${-r * 1.62} L ${r * 0.06} ${-r * 1.22} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
+      </g>
+    );
+  if (hat === "brodie")
+    return (
+      <g>
+        <ellipse cx={0} cy={-r * 0.48} rx={r * 1.12} ry={r * 0.16} fill="#5d6a43" stroke="#222" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.62} ${-r * 0.5} A ${r * 0.66} ${r * 0.5} 0 0 1 ${r * 0.62} ${-r * 0.5} Z`} fill="#6b7a4c" stroke="#222" strokeWidth={r * 0.04} />
+      </g>
+    );
+  if (hat === "adrian")
+    return (
+      <g>
+        <ellipse cx={0} cy={-r * 0.42} rx={r * 0.98} ry={r * 0.12} fill="#5f7896" stroke="#222" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.78} ${-r * 0.44} A ${r * 0.8} ${r * 0.72} 0 0 1 ${r * 0.78} ${-r * 0.44} Z`} fill="#7590b0" stroke="#222" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.5} ${-r * 0.95} Q 0 ${-r * 1.38} ${r * 0.5} ${-r * 0.95} L ${r * 0.42} ${-r * 0.88} Q 0 ${-r * 1.22} ${-r * 0.42} ${-r * 0.88} Z`} fill="#5f7896" stroke="#222" strokeWidth={r * 0.03} />
+      </g>
+    );
+  if (hat === "ushanka")
+    return (
+      <g>
+        <path d={`M ${-r * 0.92} ${-r * 0.3} A ${r * 0.94} ${r * 0.86} 0 0 1 ${r * 0.92} ${-r * 0.3} Z`} fill="#5a4636" stroke="#222" strokeWidth={r * 0.04} />
+        <rect x={-r * 0.98} y={-r * 0.52} width={r * 1.96} height={r * 0.26} rx={r * 0.1} fill="#8a6d55" stroke="#222" strokeWidth={r * 0.04} />
+        <circle cx={0} cy={-r * 0.39} r={r * 0.08} fill="#d52b1e" stroke="#222" strokeWidth={r * 0.02} />
+      </g>
+    );
   if (hat === "viking")
     return (
       <g>

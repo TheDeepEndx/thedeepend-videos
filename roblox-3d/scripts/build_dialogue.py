@@ -27,12 +27,17 @@ t = 0.0; words = []; lines = []; parts = []
 L = spec['lines']
 for n, (sp, a, b) in enumerate(L):
     src = os.path.join(base, spec['speakers'][sp]['mp3'])
+    # Decode each take to WAV once: cutting an MP3 close to its last frame can make ffmpeg's loudnorm hang.
+    wav = os.path.join(tmp, f'src-{sp}.wav')
+    if not os.path.exists(wav):
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', src, '-ar', '44100', wav], check=True)
+    src = wav
     ws = spec['speakers'][sp]['words']
     s0 = max(0, ws[a]['start'] - 0.06)
     nxt = ws[b + 1]['start'] if b + 1 < len(ws) else dur(src)
-    s1 = min(ws[b]['end'] + 0.15, nxt - 0.02, dur(src))
+    s1 = min(ws[b]['end'] + 0.15, nxt - 0.02, dur(src) - 0.03)  # ffmpeg's loudnorm can hang when the cut ends exactly at the file's end
     out = os.path.join(tmp, f'p{n}.wav')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(s0), '-to', str(s1), '-i', src, '-af', 'loudnorm=I=-16:TP=-1.5,aresample=44100', '-ac', '2', out], check=True)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', str(s0), '-to', str(s1), '-i', src, '-af', 'loudnorm=I=-16:TP=-1.5,aresample=44100', '-ac', '2', out], check=True)
     d = dur(out)
     for w in ws[a:b + 1]:
         words.append({'text': w['text'], 'start': round(t + w['start'] - s0, 3), 'end': round(t + w['end'] - s0, 3), 'speaker': sp})
@@ -40,13 +45,13 @@ for n, (sp, a, b) in enumerate(L):
     lines.append({'start': round(t, 3), 'speaker': sp}); parts.append(out)
     t += d + gap
     g = os.path.join(tmp, f'g{n}.wav')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', str(gap), g], check=True); parts.append(g)
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', str(gap), g], check=True); parts.append(g)
 for i in range(len(lines) - 1):
     lines[i]['end'] = lines[i + 1]['start']
 lines[-1]['end'] = round(t, 3)
 lines.append({'start': round(t, 3), 'end': round(t + spec.get('end', 3.0), 3), 'speaker': 'END'})
 lst = os.path.join(tmp, 'list.txt')
 open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c:a', 'libmp3lame', '-b:a', '192k', out_mp3], check=True)
+subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c:a', 'libmp3lame', '-b:a', '192k', out_mp3], check=True)
 json.dump({'words': [w for w in words if w['text'] != '...'], 'lines': lines}, open(out_json, 'w'), indent=1)
 print(f"{round(t + spec.get('end', 3.0), 2)} s, {len(lines) - 1} spoken lines")
