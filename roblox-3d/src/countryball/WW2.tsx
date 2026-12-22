@@ -4,6 +4,7 @@ import { TalkProvider, Ball, BigCaptions, COLORS, ClashFlash, DuelTitle, EndQues
 import type { Flag, Hat } from "./Countryball";
 import type { View } from "./Countryball";
 import timing from "./ww2-timing.json";
+import music from "./ww2-music.json";
 
 export const WW2_FPS = 30;
 export const WW2_SECONDS = timing.lines[timing.lines.length - 1].end;
@@ -482,15 +483,34 @@ const shotDistance = (a: View, b: View) => {
   return Math.hypot(x - 540, y - 1100);
 };
 /** Each change of shot: a whip pan. Far apart shots get a longer move that pulls back over the map. */
-const WHIPS = SEGS.slice(1).map((B, k) => {
-  const A = SEGS[k];
-  const b = B.start;
-  const vA = A.view(b - A.start);
-  const vB = B.view(0);
-  const dist = shotDistance(vA, vB);
-  const len = dist > 900 ? 0.62 : dist > 450 ? 0.46 : 0.36;
-  return { A, B, b, len, dist };
-});
+/** One beat of the soundtrack. The music is beat-continuous from frame 0, so beats fall on k * BEAT. */
+const BEAT: number = music.beat;
+const hitsOf = (g: Seg) => (g.duel ? (g.duel as Duel & { hits: number[] }).hits : []);
+/** Each change of shot is a camera move that starts and lands on beats of the music:
+ * one beat long, two beats for far-apart shots (pulls back over the map). It never covers a clash. */
+const WHIPS: { A: Seg; B: Seg; b: number; len: number; dist: number; t0: number; t1: number }[] = [];
+{
+  let prev = 0;
+  SEGS.slice(1).forEach((B, k) => {
+    const A = SEGS[k];
+    const b = B.start;
+    const vA = A.view(b - A.start);
+    const vB = B.view(0);
+    const dist = shotDistance(vA, vB);
+    const len = (dist > 900 ? 2 : 1) * BEAT;
+    // land on the beat nearest the next speaker's first word (fights and the ending: right after the boundary)
+    const first = (timing.words as { start: number }[]).find((w) => w.start >= b - 0.15);
+    const target = !B.duel && B.start < lineStart(END) && first ? first.start : b + len / 2;
+    let t1 = Math.round(target / BEAT) * BEAT;
+    const hB = hitsOf(B);
+    if (hB.length) while (t1 > B.start + hB[0] - 0.12) t1 -= BEAT; // land before the first clash
+    const hA = hitsOf(A);
+    if (hA.length) while (t1 - len < A.start + hA[hA.length - 1] + 0.3) t1 += BEAT; // leave after the winning hit
+    while (t1 - len < prev) t1 += BEAT; // moves never overlap
+    prev = t1;
+    WHIPS.push({ A, B, b, len, dist, t0: t1 - len, t1 });
+  });
+}
 const ease3 = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
 /** Draw a shot that was framed for camera `native` inside the current camera `cur` (same Mercator map). */
 const Reframe: React.FC<{ native: View; cur: View; opacity: number; children: (proj: Proj) => React.ReactNode }> = ({ native, cur, opacity, children }) => {
@@ -508,10 +528,10 @@ export const WW2Video: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const w = WHIPS.find((x) => Math.abs(t - x.b) < x.len / 2);
-  let i = SEGS.findIndex((g) => t >= g.start && t < g.end);
-  if (i < 0) i = SEGS.length - 1;
-  const seg = SEGS[i];
+  const w = WHIPS.find((x) => t >= x.t0 && t < x.t1);
+  // the shot on screen: changes only when a camera move finishes
+  let seg = SEGS[0];
+  for (const x of WHIPS) if (t >= x.t1) seg = x.B;
   let view = seg.view(t - seg.start);
   let layers: { s: Seg; native: View; opacity: number }[] = [{ s: seg, native: view, opacity: 1 }];
   let fixedGermany: React.ReactNode = null;
@@ -520,11 +540,11 @@ export const WW2Video: React.FC = () => {
   let dir: 1 | -1 = 1;
   let blur = 0;
   if (w) {
-    const t0 = w.b - w.len / 2;
+    const t0 = w.t0;
     const u = Math.min(1, Math.max(0, (t - t0) / w.len));
     const e = ease3(u);
     const vA = w.A.view(Math.max(0, t0 - w.A.start));
-    const vB = w.B.view(Math.max(0, w.b + w.len / 2 - w.B.start));
+    const vB = w.B.view(Math.max(0, w.t1 - w.B.start));
     view = mixView(vA, vB, e);
     // long trips pull back over the map in the middle of the move
     const pull = Math.min(0.5, w.dist / 4200) * Math.sin(Math.PI * u);

@@ -139,11 +139,16 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
   Do not snap to a beat grid: it drifts off the audible hits.
 
-## Sword clangs = the clangs inside the music (owner, Dec 22 2026)
-The background music (the reference video's instrumental) still carries the reference's sword clangs, one per beat in its fight sections (13.87-17.15 s, 17.62-19.03 s, 21.37-25.12 s of music-countryball.mp3). A clash that is not on one of those clangs sounds wrong.
-- Build each video's soundtrack with `scripts/build_ww2_audio.py` (copy it per video): fights use music pieces that contain clangs, talking uses the clang-free stretch 5.2-8.95 s looped on whole beats, every join keeps the beat. It writes `public/music-<video>.wav`, the gapped voice and the timing json with each duel's clash times.
-- Draw every clash (blades meeting, flash, swoosh end) on the video frame that contains its clang (`onFrame`), never from a beat grid. Verify with a clang detector on the final wav that every clang has a clash and none is missing.
-- No added sword sound effects.
+## Music: clean groove + clangs only on clashes (owner, Dec 22 2026)
+The background music (the reference video's instrumental) carries the reference's sword clangs, whooshes and a siren-like riser. The owner: no siren under talking, no sound effect on transitions, clangs must match the swords.
+- The song is split (htdemucs) into `public/stems-countryball/clean.wav` (bass + other + kick: the groove, no clangs, no whooshes) and `clang.wav` (everything else).
+- The clean groove plays the whole video, taken from the song's fight sections (from 13.868 s, looped every 16 beats), so talking has the same beat as the fights. Never use the song's 4.6-9.4 s riser or its whoosh bursts.
+- The clang layer is added only in a short window at each sword clash, ending before the next unused hit, so every clang has a clash and nothing else clangs. Drop clangs (SKIP) when two fights are too close for a one-beat camera move.
+- Build with `scripts/build_ww2_audio.py` (copy per video). It writes `public/music-<video>.wav`, the gapped voice, the timing json (clash times per duel) and `<video>-music.json` (beat length, clash times).
+- Draw every clash on the frame that contains its clang (`onFrame`). Check the final audio: every clash has a clang, no other hit is near clang strength.
+- No added sound effects of any kind.
 
 ## Scene changes: never a cut
-Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; far-apart shots get a longer move (up to 0.62 s) that pulls back over the map; light blur and speed streaks. Between two fights on the same side, one Germany ball stays fixed on screen.
+Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; light blur and speed streaks. Every move starts and lands on beats of the music (the soundtrack is beat-continuous from frame 0, so beats are k x beat): one beat long, two beats for far-apart shots (pulls back over the map). It lands on the beat nearest the next speaker's first word, before a fight's first clash, after the previous fight's winning hit, and moves never overlap. Between two fights on the same side, one Germany ball stays fixed on screen.
+
+- Audio sync: render_chunked.mjs renders the soundtrack as wav and encodes AAC in the final mux (raw .aac copy played ~44 ms late). Videos rendered before Dec 22 2026 have audio ~44 ms late.

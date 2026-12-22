@@ -31,14 +31,14 @@ for (let start = 0; start < total; start += CHUNK) {
   fs.writeFileSync(`${file}.done`, "");
   console.log(`${id}: frames ${start}-${end} of ${total} in ${Math.round((Date.now() - t) / 1000)}s`);
 }
-const audio = path.join(work, "audio.aac");
+const audio = path.join(work, "audio.wav"); // wav, not raw .aac: raw ADTS loses the encoder delay and plays ~44 ms late
 if (!fs.existsSync(`${audio}.done`)) {
-  await renderMedia({ ...base, composition, codec: "aac", outputLocation: audio, overwrite: true });
+  await renderMedia({ ...base, composition, codec: "wav", outputLocation: audio, overwrite: true });
   fs.writeFileSync(`${audio}.done`, "");
 }
 await browser.close({ silent: true });
 
 const list = path.join(work, "list.txt");
 fs.writeFileSync(list, parts.map((p) => `file '${p}'`).join("\n"));
-execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-movflags", "+faststart", "-shortest", out]);
+execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]);
 console.log(`${id}: done -> ${out}`);
