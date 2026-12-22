@@ -117,3 +117,18 @@ before 3:00 PM, post at that sentAt + 24 h 30 min). Title: the matchup as a ques
 under ~10 words, one emoji, e.g. "Denmark Went Back To Being Vikings ⚔️". Text: one line of setup,
 then "Who wins? 👇", blank line, "#shorts #countryballs #history #map #<countries>".
 metadata.youtube {"type":"short","title":...,"categoryId":"27","privacy":"public","madeForKids":false}.
+
+
+## Takeovers = sword duels (owner, Dec 22: "use this video too, for the sword effects and how I want it to look
+when they take over a country"; second reference = a "GERMANY VS ..." montage)
+- Every takeover is its own short duel scene (about 2.4-2.6 s), inserted as a silent gap in the voice track
+  (cut the dialogue mp3 and shift the timing; see the WW2 build). Title: small white "GERMANY VS" (attacker)
+  over the defender's name, big and yellow. No dialogue captions during a duel.
+- Camera whips in (0.28 s) with diagonal white speed streaks, framed on the border: each big ball (r about
+  215) stands on its own land, about 535 px apart, both holding swords.
+- They trade swings on the music's beats; the swinging blade leaves a white crescent swoosh, and every clash
+  shows a white-hot star flash with a yellow glow. The attacker lands the last hit: a much bigger flash with
+  a warm wash over the frame, the loser is knocked flying, and the WHOLE country floods the winner's color in
+  about 0.15 s and stays that way. Components: `ClashFlash`, `Swoosh`, `SpeedStreaks`, `DuelTitle`; scene:
+  `DuelScene` in src/countryball/WW2.tsx.
+- Balls move while they talk (`speaker` + `TalkProvider`).

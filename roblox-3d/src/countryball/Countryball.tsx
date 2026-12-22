@@ -74,7 +74,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
 export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1";
 
@@ -132,6 +132,7 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "france") return vstripes(["#0055a4", "#fff", "#ef4135"]);
   if (flag === "belgium") return vstripes(["#111", "#fdda24", "#ef3340"]);
   if (flag === "poland") return hstripes(["#fff", "#dc143c"]);
+  if (flag === "netherlands") return hstripes(["#ae1c28", "#fff", "#21468b"]);
   if (flag === "soviet")
     return (
       <>
@@ -398,6 +399,32 @@ export const ClashSparks: React.FC<{ x: number; y: number; t: number; seed?: num
   );
 };
 
+/**
+ * Talking motion (owner, Dec 22: "when the country's talk make them move"). Wrap a video in
+ * <TalkProvider t words> and give each Ball its `speaker`; while one of that speaker's words is being said the
+ * ball hops, squashes and stretches and rocks, like the reference countryball videos.
+ */
+type TalkWord = { start: number; end: number; speaker?: string };
+const TalkContext = React.createContext<{ t: number; words: TalkWord[] }>({ t: 0, words: [] });
+export const TalkProvider: React.FC<{ t: number; words: TalkWord[]; children: React.ReactNode }> = ({ t, words, children }) => (
+  <TalkContext.Provider value={{ t, words }}>{children}</TalkContext.Provider>
+);
+const talkMotion = (t: number, words: TalkWord[], speaker?: string) => {
+  if (!speaker) return { hop: 0, sx: 1, sy: 1, tilt: 0 };
+  let amt = 0;
+  let hop = 0;
+  for (const w of words) {
+    if (w.speaker !== speaker) continue;
+    // fade in 0.08 s before a word, out 0.15 s after it
+    const a = t < w.start ? 1 - (w.start - t) / 0.08 : t > w.end ? 1 - (t - w.end) / 0.15 : 1;
+    if (a <= 0) continue;
+    amt = Math.max(amt, Math.min(1, a));
+    if (t >= w.start && t <= w.end) hop = Math.sin((Math.PI * (t - w.start)) / Math.max(0.12, w.end - w.start));
+  }
+  const wob = Math.sin(t * Math.PI * 2 * 6.5);
+  return { hop: hop * amt, sx: 1 - 0.045 * wob * amt, sy: 1 + 0.06 * wob * amt, tilt: 5 * Math.sin(t * Math.PI * 2 * 1.6) * amt };
+};
+
 export const Ball: React.FC<{
   x: number;
   y: number;
@@ -412,12 +439,17 @@ export const Ball: React.FC<{
   swordSide?: 1 | -1;
   /** 0..1: the hat falls from above and lands at 1. */
   hatDrop?: number;
+  /** Speaker code in the timing words (e.g. "GER"): the ball moves while that speaker talks. */
+  speaker?: string;
   id: string;
-}> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, swordSide = 1, hatDrop = 1, id }) => {
+}> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, swordSide = 1, hatDrop = 1, speaker, id }) => {
   const clip = `ball-${id}`;
+  const talk = React.useContext(TalkContext);
+  const m = talkMotion(talk.t, talk.words, speaker);
   return (
     <g transform={`translate(${x} ${y - Math.abs(Math.sin(bob)) * r * 0.12}) scale(${scale})`}>
-      <ellipse cx={0} cy={r * 1.02} rx={r * 0.8} ry={r * 0.16} fill="rgba(0,0,0,0.28)" />
+      <ellipse cx={0} cy={r * 1.02} rx={r * 0.8 * (1 - m.hop * 0.15)} ry={r * 0.16} fill="rgba(0,0,0,0.28)" />
+      <g transform={`translate(0 ${r - m.hop * r * 0.14}) rotate(${m.tilt}) scale(${m.sx} ${m.sy}) translate(0 ${-r})`}>
       <defs>
         <clipPath id={clip}>
           <circle r={r} />
@@ -437,6 +469,7 @@ export const Ball: React.FC<{
         <HatShape hat={hat} r={r} />
       </g>
       {sword !== undefined ? <Sword x={swordSide * r * 0.85} y={r * 0.4} angle={swordSide * sword} len={r * 1.7} /> : null}
+      </g>
     </g>
   );
 };
@@ -777,5 +810,103 @@ export const ConquerFill: React.FC<{ proj: (ll: [number, number]) => [number, nu
         return f ? <path key={id} d={path(f as any) ?? ""} fill={color} stroke="#262a36" strokeWidth={3} strokeLinejoin="round" /> : null;
       })}
     </g>
+  );
+};
+
+
+/* ---------- sword duels (owner, Dec 22: copy the reference's sword effects and takeovers) ---------- */
+
+/**
+ * The bright flash where two blades meet: a white-hot core in a yellow glow with long star rays.
+ * t = seconds since the hit; big = the final, winning hit (much larger, with a warm wash over the frame).
+ */
+export const ClashFlash: React.FC<{ x: number; y: number; t: number; big?: boolean; seed?: number }> = ({ x, y, t, big = false, seed = 0 }) => {
+  const D = big ? 0.42 : 0.24;
+  if (t < 0 || t > D) return null;
+  const k = t / D;
+  const grow = Math.min(1, t / 0.06);
+  const fade = 1 - k;
+  const R = (big ? 330 : 130) * (0.55 + 0.45 * grow);
+  const ray = (big ? 520 : 230) * (0.6 + 0.4 * grow);
+  const id = `cf${Math.round(x)}${Math.round(y)}${seed}`;
+  const rot = seed * 37 + t * 60;
+  return (
+    <g style={{ mixBlendMode: "screen" }}>
+      <defs>
+        <radialGradient id={id}>
+          <stop offset="0" stopColor="#ffffff" stopOpacity={1} />
+          <stop offset="0.25" stopColor="#fff6c8" stopOpacity={0.95} />
+          <stop offset="0.55" stopColor="#ffd34a" stopOpacity={0.6} />
+          <stop offset="1" stopColor="#ffb300" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {big ? <rect x={0} y={0} width={1080} height={1920} fill="#ffe08a" opacity={0.55 * fade} /> : null}
+      <circle cx={x} cy={y} r={R} fill={`url(#${id})`} opacity={fade} />
+      <g transform={`translate(${x} ${y}) rotate(${rot})`} opacity={fade}>
+        {Array.from({ length: 8 }, (_, i) => {
+          const L = i % 2 ? ray * 0.55 : ray;
+          const w = (i % 2 ? 7 : 12) * (big ? 1.8 : 1);
+          return <path key={i} transform={`rotate(${i * 45})`} d={`M 0 ${-L} L ${w} 0 L 0 ${L} L ${-w} 0 Z`} fill="#fffbe6" />;
+        })}
+      </g>
+      <circle cx={x} cy={y} r={R * 0.22} fill="#fff" opacity={fade} />
+    </g>
+  );
+};
+
+/**
+ * The white crescent a blade leaves when it swings: an arc around the grip (cx, cy) of radius R from angle a0
+ * to a1 (degrees, 0 = straight up, clockwise), fading over 0.2 s after t = 0.
+ */
+export const Swoosh: React.FC<{ cx: number; cy: number; R: number; a0: number; a1: number; t: number }> = ({ cx, cy, R, a0, a1, t }) => {
+  const D = 0.2;
+  if (t < -0.06 || t > D) return null;
+  const fade = t < 0 ? 1 : 1 - t / D;
+  const pt = (a: number, r: number) => [cx + r * Math.sin((a * Math.PI) / 180), cy - r * Math.cos((a * Math.PI) / 180)];
+  const sweep = a1 > a0 ? 1 : 0;
+  const big = Math.abs(a1 - a0) > 180 ? 1 : 0;
+  const [x0, y0] = pt(a0, R);
+  const [x1, y1] = pt(a1, R);
+  const [ix0, iy0] = pt(a0, R * 0.92);
+  const [ix1, iy1] = pt(a1, R * 0.62);
+  // crescent: outer arc a0->a1, inner arc back, thick at the end where the blade is now
+  const d = `M ${x0} ${y0} A ${R} ${R} 0 ${big} ${sweep} ${x1} ${y1} L ${ix1} ${iy1} A ${R * 0.75} ${R * 0.75} 0 ${big} ${1 - sweep} ${ix0} ${iy0} Z`;
+  return (
+    <g opacity={fade}>
+      <path d={d} fill="rgba(170,215,255,0.35)" transform={`translate(${cx} ${cy}) scale(1.06) translate(${-cx} ${-cy})`} />
+      <path d={d} fill="rgba(255,255,255,0.85)" />
+    </g>
+  );
+};
+
+/** Diagonal white speed streaks for the fast camera whip to the next fight. t = seconds since the whip. */
+export const SpeedStreaks: React.FC<{ t: number; dir?: 1 | -1 }> = ({ t, dir = 1 }) => {
+  const D = 0.34;
+  if (t < 0 || t > D) return null;
+  const k = t / D;
+  return (
+    <g opacity={1 - k}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const y = 200 + ((i * 223) % 1500);
+        const len = 700 + ((i * 97) % 500);
+        const x = dir > 0 ? -len + k * 2400 - (i % 3) * 260 : 1080 + len - k * 2400 + (i % 3) * 260;
+        const w = 6 + (i % 3) * 5;
+        return (
+          <line key={i} x1={x} y1={y} x2={x + dir * len} y2={y - len * 0.28} stroke="rgba(255,255,240,0.75)" strokeWidth={w} strokeLinecap="round" />
+        );
+      })}
+    </g>
+  );
+};
+
+/** The fight title: small "GERMANY VS" over the big yellow name of the country being fought. */
+export const DuelTitle: React.FC<{ vs: string; name: string; t: number }> = ({ vs, name, t }) => {
+  if (t < 0) return null;
+  const pop = interpolate(t, [0, 0.07, 0.14], [0.8, 1.08, 1], { extrapolateRight: "clamp" });
+  return (
+    <>
+      <div style={{ ...capStyle(250, 52), WebkitTextStroke: "7px #15171f", textShadow: "0 5px 0 #15171f" }}>{vs}</div>
+      <div style={{ ...capStyle(320, 124), color: "#ffd23f", transform: `scale(${pop})` }}>{name}</div>
+    </>
   );
 };

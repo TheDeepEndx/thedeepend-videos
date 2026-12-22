@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { Ball, BigCaptions, COLORS, ClashSparks, EndQuestion, Knocked, MapLayer, Soundtrack, SwordStrikes, Takeover, TransformBurst, Watermark, bump, makeProjection } from "./Countryball";
+import { TalkProvider, Ball, BigCaptions, COLORS, ClashFlash, DuelTitle, EndQuestion, Knocked, MapLayer, SpeedStreaks, Soundtrack, Swoosh, Takeover, TransformBurst, Watermark, bump, makeProjection } from "./Countryball";
+import type { Flag, Hat } from "./Countryball";
 import music from "./music-countryball-beats.json";
 import type { View } from "./Countryball";
 import timing from "./ww2-timing.json";
@@ -26,7 +27,6 @@ const DE_C = COLORS["276"];
 const PL_C = COLORS["616"];
 const FR_C = COLORS["250"];
 const SOV_C = COLORS["643"];
-const LOWLANDS = ["056", "528", "442"]; // Belgium, Netherlands, Luxembourg
 
 /** 1939 map: Germany already holds Austria and Czechia; the Soviet Union is one color. */
 const BASE: Record<string, string> = {
@@ -118,9 +118,6 @@ const Snow: React.FC<{ t: number; start: number }> = ({ t, start }) => {
 
 /** Beats of music-countryball.mp3 in video time (the music loops), so the sword lands on the beat. */
 const BEATS = [...music.beats, ...music.beats.map((b) => b + music.dur)];
-/** The beat nearest to video time `v`, at or after `min` if given. */
-const beatAt = (v: number, min = -1) => BEATS.filter((b) => b >= min).reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
-const beatIndex = (b: number) => BEATS.indexOf(b);
 
 const W_CORRIDOR = findWord("corridor");
 const W_THEY = findWord("they");
@@ -138,8 +135,8 @@ const SHOTS: Shot[] = [
     to: { lon: 15.4, lat: 51.8, zoom: 1.18 },
     draw: ({ t, proj }) => (
       <>
-        <Ball id="pl0" x={at(proj, PL)[0]} y={at(proj, PL)[1]} r={115} flag="poland" eyes={t > wordIn(0, W_CORRIDOR) ? "shock" : "happy"} look={-0.8} />
-        <Ball id="de0" x={at(proj, DE)[0]} y={at(proj, DE)[1]} r={205} flag="naziGermany" eyes="smug" hat="stahlhelm" look={0.7} />
+        <Ball id="pl0" x={at(proj, PL)[0]} y={at(proj, PL)[1]} r={115} flag="poland" speaker="POL" eyes={t > wordIn(0, W_CORRIDOR) ? "shock" : "happy"} look={-0.8} />
+        <Ball id="de0" x={at(proj, DE)[0]} y={at(proj, DE)[1]} r={205} flag="naziGermany" speaker="GER" eyes="smug" hat="stahlhelm" look={0.7} />
       </>
     ),
   },
@@ -147,32 +144,19 @@ const SHOTS: Shot[] = [
   {
     from: { lon: 19.4, lat: 52.1, zoom: 2.0 },
     to: { lon: 19.4, lat: 52.1, zoom: 2.12 },
-    draw: ({ t, proj }) => <Ball id="pl1" x={at(proj, PL)[0]} y={at(proj, PL)[1]} r={235} flag="poland" eyes={t > 0.9 ? "smug" : "happy"} look={-0.3} />,
+    draw: ({ t, proj }) => <Ball id="pl1" x={at(proj, PL)[0]} y={at(proj, PL)[1]} r={235} flag="poland" speaker="POL" eyes={t > 0.9 ? "smug" : "happy"} look={-0.3} />,
   },
-  // 2 GER: [laughs] Will they?  -> ALL of Poland floods German, Poland is knocked off
+  // 2 GER: [laughs] Will they?  (then the GERMANY VS POLAND duel)
   {
     from: { lon: 15.4, lat: 51.8, zoom: 1.14 },
     to: { lon: 15.4, lat: 51.8, zoom: 1.22 },
-    focus: () => {
-      const bi = beatIndex(beatAt(lineStart(2) + wordIn(2, W_THEY) + 0.2));
-      return [{ t: BEATS[bi - 2] - lineStart(2) - 0.35, v: { lon: 18.6, lat: 52.0, zoom: 1.8 } }];
-    },
     draw: ({ t, proj }) => {
-      const bk = beatAt(lineStart(2) + wordIn(2, W_THEY) + 0.2);
-      const tk = bk - lineStart(2);
-      const bi = beatIndex(bk);
       const [dx, dy] = at(proj, DE);
       const [px, py] = at(proj, PL);
-      const b = bump(t, tk);
-      const hits = [BEATS[bi - 2], BEATS[bi - 1], bk].map((v) => ({ t: v - lineStart(2), x: px - 40, y: py - 30 }));
       return (
         <>
-          <Takeover id="pl2" proj={proj} ids={["616"]} color={DE_C} t={t - tk} origin={at(proj, [14.6, 52.3])} />
-          <Knocked t={t} start={tk + 0.15} x={px} y={py} r={115} dir={1}>
-            <Ball id="pl2b" x={px} y={py} r={115} flag="poland" eyes="shock" look={-0.8} />
-          </Knocked>
-          <SwordStrikes hits={hits} t={t} dir={1} len={420} />
-          <Ball id="de2" x={dx + b * 60} y={dy} r={205} flag="naziGermany" eyes={t < tk ? "happy" : "smug"} hat="stahlhelm" look={0.7} bob={t < 0.8 ? t * 14 : 0} />
+          <Ball id="pl2b" x={px} y={py} r={115} flag="poland" speaker="POL" eyes={t > wordIn(2, W_THEY) ? "shock" : "flat"} look={-0.8} />
+          <Ball id="de2" x={dx} y={dy} r={205} flag="naziGermany" speaker="GER" eyes={t < wordIn(2, W_THEY) ? "happy" : "smug"} hat="stahlhelm" look={0.7} bob={t < 0.8 ? t * 14 : 0} />
         </>
       );
     },
@@ -187,7 +171,7 @@ const SHOTS: Shot[] = [
       return (
         <>
           <TransformBurst x={ux} y={uy} r={230} t={c.bt} />
-          <Ball id="uk3" x={ux} y={uy} r={230} flag="uk" eyes={c.on ? "angry" : "flat"} hat={c.on ? "brodie" : "none"} hatDrop={c.drop} scale={c.scale} look={0.3} sword={c.bt >= 0 ? -30 : undefined} />
+          <Ball id="uk3" x={ux} y={uy} r={230} flag="uk" speaker="GBR" eyes={c.on ? "angry" : "flat"} hat={c.on ? "brodie" : "none"} hatDrop={c.drop} scale={c.scale} look={0.3} sword={c.bt >= 0 ? -30 : undefined} />
         </>
       );
     },
@@ -199,52 +183,26 @@ const SHOTS: Shot[] = [
     draw: ({ t, proj }) => (
       <>
         <Maginot proj={proj} />
-        <Ball id="de4" x={at(proj, [8.7, 50.1])[0]} y={at(proj, [8.7, 50.1])[1]} r={110} flag="naziGermany" eyes="flat" hat="stahlhelm" look={-0.8} />
-        <Ball id="fr4" x={at(proj, [2.6, 47.6])[0]} y={at(proj, [2.6, 47.6])[1]} r={215} flag="france" eyes="smug" hat="adrian" look={0.6} bob={t > 2.2 && t < 2.9 ? (t - 2.2) * 9 : 0} />
+        <Ball id="de4" x={at(proj, [8.7, 50.1])[0]} y={at(proj, [8.7, 50.1])[1]} r={110} flag="naziGermany" speaker="GER" eyes="flat" hat="stahlhelm" look={-0.8} />
+        <Ball id="fr4" x={at(proj, [2.6, 47.6])[0]} y={at(proj, [2.6, 47.6])[1]} r={215} flag="france" speaker="FRA" eyes="smug" hat="adrian" look={0.6} bob={t > 2.2 && t < 2.9 ? (t - 2.2) * 9 : 0} />
       </>
     ),
   },
-  // 5 GER: Then I will go around it.  -> arrow through Belgium, the Low Countries then ALL of France flood German
+  // 5 GER: Then I will go around it.  -> arrow around the Maginot Line (then the NETHERLANDS and BELGIUM duels)
   {
     from: { lon: 4.8, lat: 49.4, zoom: 1.05 },
     to: { lon: 4.8, lat: 49.4, zoom: 1.12 },
-    focus: () => {
-      const bi = beatIndex(beatAt(lineStart(5) + wordIn(5, W_AROUND) + 0.25));
-      return [
-        { t: BEATS[bi - 1] - lineStart(5) - 0.3, v: { lon: 5.0, lat: 50.8, zoom: 2.0 } },
-        { t: BEATS[bi + 1] - lineStart(5) - 0.32, v: { lon: 2.8, lat: 47.5, zoom: 1.55 } },
-      ];
-    },
     draw: ({ t, proj }) => {
       const a0 = wordIn(5, W_THEN);
-      const bk = beatAt(lineStart(5) + wordIn(5, W_AROUND) + 0.25);
-      const bi = beatIndex(bk);
-      const tk = bk - lineStart(5);
-      const tf = BEATS[bi + 1] - lineStart(5);
-      const [lx, ly] = at(proj, [4.7, 50.6]);
+      const a1 = wordIn(5, W_AROUND) + 0.3;
       const [fx, fy] = at(proj, [2.6, 47.4]);
       const [dx, dy] = at(proj, [10.0, 50.8]);
-      const b = bump(t, tk) + bump(t, tf);
       return (
         <>
-          <Takeover id="lc5" proj={proj} ids={LOWLANDS} color={DE_C} t={t - tk} origin={at(proj, [6.4, 50.8])} />
-          <Takeover id="fr5" proj={proj} ids={["250"]} color={DE_C} t={t - tf} origin={at(proj, [3.6, 50.2])} />
           <Maginot proj={proj} />
-          <Arrow proj={proj} route={[[8.8, 50.9], [6.0, 50.4], [4.6, 49.9], [3.2, 49.2]]} k={(t - a0) / Math.max(0.3, BEATS[bi - 1] - lineStart(5) - a0)} color={DE_C} />
-          <SwordStrikes
-            hits={[
-              { t: BEATS[bi - 1] - lineStart(5), x: lx, y: ly },
-              { t: tk, x: lx, y: ly },
-              { t: tf, x: fx + 40, y: fy - 40 },
-            ]}
-            t={t}
-            dir={-1}
-            len={400}
-          />
-          <Knocked t={t} start={tf + 0.05} x={fx} y={fy} r={150} dir={-1}>
-            <Ball id="fr5b" x={fx} y={fy} r={150} flag="france" eyes={t > tk ? "shock" : "smug"} hat="adrian" look={0.7} />
-          </Knocked>
-          <Ball id="de5" x={dx - b * 50} y={dy} r={175} flag="naziGermany" eyes="smug" hat="stahlhelm" look={-0.8} sword={t > tk ? -25 : undefined} />
+          <Arrow proj={proj} route={[[8.8, 50.9], [6.0, 50.4], [4.6, 49.9], [3.2, 49.2]]} k={(t - a0) / Math.max(0.3, a1 - a0)} color={DE_C} />
+          <Ball id="fr5b" x={fx} y={fy} r={150} flag="france" speaker="FRA" eyes={t > a1 ? "shock" : "smug"} hat="adrian" look={0.7} />
+          <Ball id="de5" x={dx} y={dy} r={175} flag="naziGermany" speaker="GER" eyes="smug" hat="stahlhelm" look={-0.8} />
         </>
       );
     },
@@ -253,7 +211,7 @@ const SHOTS: Shot[] = [
   {
     from: { lon: 2.4, lat: 46.6, zoom: 1.9 },
     to: { lon: 2.4, lat: 46.6, zoom: 2.0 },
-    draw: ({ proj }) => <Ball id="fr6" x={at(proj, [2.4, 46.2])[0]} y={at(proj, [2.4, 46.2])[1]} r={225} flag="france" eyes="shock" hat="adrian" look={0.5} />,
+    draw: ({ proj }) => <Ball id="fr6" x={at(proj, [2.4, 46.2])[0]} y={at(proj, [2.4, 46.2])[1]} r={225} flag="france" speaker="FRA" eyes="shock" hat="adrian" look={0.5} />,
   },
   // 7 GER: Now, the Soviet Union.  -> arrow east toward Moscow
   {
@@ -264,8 +222,8 @@ const SHOTS: Shot[] = [
       return (
         <>
           <Arrow proj={proj} route={[[15.5, 52.2], [22.5, 52.8], [29.0, 54.0], [34.5, 55.3]]} k={(t - a0) / 0.9} color={DE_C} />
-          <Ball id="de7" x={at(proj, [16.2, 51.8])[0]} y={at(proj, [16.2, 51.8])[1]} r={130} flag="naziGermany" eyes="smug" hat="stahlhelm" look={0.9} />
-          <Ball id="ru7" x={at(proj, [35.5, 55.4])[0]} y={at(proj, [35.5, 55.4])[1]} r={165} flag="soviet" eyes="flat" hat="ushanka" look={-0.8} />
+          <Ball id="de7" x={at(proj, [16.2, 51.8])[0]} y={at(proj, [16.2, 51.8])[1]} r={130} flag="naziGermany" speaker="GER" eyes="smug" hat="stahlhelm" look={0.9} />
+          <Ball id="ru7" x={at(proj, [35.5, 55.4])[0]} y={at(proj, [35.5, 55.4])[1]} r={165} flag="soviet" speaker="RUS" eyes="flat" hat="ushanka" look={-0.8} />
         </>
       );
     },
@@ -281,8 +239,8 @@ const SHOTS: Shot[] = [
       return (
         <>
           <Arrow proj={proj} route={[[22.5, 52.8], [29.0, 54.0], [31.6, 54.6]]} k={1} color={DE_C} />
-          <Ball id="de8" x={at(proj, [29.2, 53.8])[0] + shiver} y={at(proj, [29.2, 53.8])[1]} r={115} flag="naziGermany" eyes={cold ? "shock" : "smug"} hat="stahlhelm" look={0.8} />
-          <Ball id="ru8" x={at(proj, RU)[0]} y={at(proj, RU)[1]} r={225} flag="soviet" eyes="smug" hat="ushanka" look={-0.7} />
+          <Ball id="de8" x={at(proj, [29.2, 53.8])[0] + shiver} y={at(proj, [29.2, 53.8])[1]} r={115} flag="naziGermany" speaker="GER" eyes={cold ? "shock" : "smug"} hat="stahlhelm" look={0.8} />
+          <Ball id="ru8" x={at(proj, RU)[0]} y={at(proj, RU)[1]} r={225} flag="soviet" speaker="RUS" eyes="smug" hat="ushanka" look={-0.7} />
           <Snow t={t} start={w - 0.1} />
         </>
       );
@@ -299,9 +257,9 @@ const SHOTS: Shot[] = [
       const c = change(t, wordIn(9, W_WAR_US) - 0.05);
       return (
         <>
-          <Ball id="uk9" x={at(proj, [-2.2, 52.8])[0]} y={at(proj, [-2.2, 52.8])[1]} r={110} flag="uk" eyes="happy" hat="brodie" look={-0.8} />
+          <Ball id="uk9" x={at(proj, [-2.2, 52.8])[0]} y={at(proj, [-2.2, 52.8])[1]} r={110} flag="uk" speaker="GBR" eyes="happy" hat="brodie" look={-0.8} />
           <TransformBurst x={sx} y={uy} r={190} t={c.bt} />
-          <Ball id="us9" x={sx} y={uy} r={190} flag="usa" eyes={c.on ? "smug" : "happy"} hat={c.on ? "m1" : "none"} hatDrop={c.drop} scale={c.scale} look={0.6} sword={c.bt >= 0 ? -30 : undefined} />
+          <Ball id="us9" x={sx} y={uy} r={190} flag="usa" speaker="USA" eyes={c.on ? "smug" : "happy"} hat={c.on ? "m1" : "none"} hatDrop={c.drop} scale={c.scale} look={0.6} sword={c.bt >= 0 ? -30 : undefined} />
         </>
       );
     },
@@ -311,7 +269,7 @@ const SHOTS: Shot[] = [
     from: { lon: 10.2, lat: 51.2, zoom: 1.9 },
     to: { lon: 10.2, lat: 51.2, zoom: 2.05 },
     draw: ({ t, proj }) => (
-      <Ball id="de10" x={at(proj, DE)[0] + Math.sin(t * 40) * 3} y={at(proj, DE)[1]} r={235} flag="naziGermany" eyes="shock" hat="stahlhelm" look={-0.3} />
+      <Ball id="de10" x={at(proj, DE)[0] + Math.sin(t * 40) * 3} y={at(proj, DE)[1]} r={235} flag="naziGermany" speaker="GER" eyes="shock" hat="stahlhelm" look={-0.3} />
     ),
   },
   // 11 WHO WINS? Germany against America. Every clash floods a country free again.
@@ -328,9 +286,12 @@ const SHOTS: Shot[] = [
           <Takeover id="e-lc" proj={proj} ids={["056", "442"]} color="#f7e36b" t={t - CLASHES[1]} origin={at(proj, [3.0, 50.8])} />
           <Takeover id="e-nl" proj={proj} ids={["528"]} color={COLORS["528"] ?? "#f08a3c"} t={t - CLASHES[1]} origin={at(proj, [4.5, 52.6])} />
           <Takeover id="e-pl" proj={proj} ids={["616"]} color={PL_C} t={t - CLASHES[2]} origin={at(proj, [23.5, 52.2])} />
-          <Ball id="de11" x={230 + lunge} y={1180} r={190} flag="naziGermany" eyes="angry" hat="stahlhelm" look={1} sword={ang} />
-          <Ball id="us11" x={850 - lunge} y={1180} r={190} flag="usa" eyes="angry" hat="m1" look={-1} sword={ang} swordSide={-1} />
-          {n >= 0 ? <ClashSparks x={540} y={1084} t={since} seed={n + 1} /> : null}
+          <Ball id="de11" x={230 + lunge} y={1180} r={190} flag="naziGermany" speaker="GER" eyes="angry" hat="stahlhelm" look={1} sword={ang} />
+          <Ball id="us11" x={850 - lunge} y={1180} r={190} flag="usa" speaker="USA" eyes="angry" hat="m1" look={-1} sword={ang} swordSide={-1} />
+          {n >= 0 ? <ClashFlash x={540} y={1084} t={since} seed={n + 1} big={n === CLASHES.length - 1} /> : null}
+          {CLASHES.map((c, j) => (
+            <Swoosh key={j} cx={j % 2 ? 850 - lunge - 161 : 230 + lunge + 161} cy={1256} R={300} a0={j % 2 ? 20 : -20} a1={j % 2 ? -38 : 38} t={t - c} />
+          ))}
         </>
       );
     },
@@ -373,10 +334,148 @@ const applyFocus = (base: View, t: number, keys: Focus): View => {
   return cur;
 };
 
+/* ---------- the GERMANY VS ... sword duels (copied from the owner's second reference) ---------- */
+
+type Duel = {
+  id: string;
+  name: string;
+  start: number;
+  end: number;
+  /** camera on the border: the attacker stands on its own land, the defender on its land */
+  view: View;
+  /** +1: Germany on the right, the defender on the left */
+  side: 1 | -1;
+  flag: Flag;
+  hat?: Hat;
+  ids: string[];
+};
+const [D1, D2, D3] = timing.duels as [number, number][];
+const D2_MID = D2[0] + (D2[1] - D2[0]) / 2;
+const DUELS: Duel[] = [
+  { id: "pl", name: "POLAND", start: D1[0], end: D1[1], view: { lon: 16.8, lat: 52.2, zoom: 1.55 }, side: -1, flag: "poland", ids: ["616"] },
+  { id: "nl", name: "NETHERLANDS", start: D2[0], end: D2_MID, view: { lon: 6.4, lat: 52.0, zoom: 3.0 }, side: 1, flag: "netherlands", ids: ["528"] },
+  { id: "be", name: "BELGIUM", start: D2_MID, end: D2[1], view: { lon: 5.6, lat: 50.4, zoom: 3.0 }, side: 1, flag: "belgium", ids: ["056", "442"] },
+  { id: "fr", name: "FRANCE", start: D3[0], end: D3[1], view: { lon: 4.6, lat: 48.2, zoom: 1.45 }, side: 1, flag: "france", hat: "adrian", ids: ["250"] },
+];
+const WHIP = 0.28;
+/** Clash times (seconds into the duel) on the music's beats, and the final winning hit on the last one. */
+function duelBeats(du: Duel) {
+  const dur = du.end - du.start;
+  const bs = BEATS.filter((b) => b >= du.start + WHIP + 0.12 && b <= du.end - 0.5).map((b) => b - du.start);
+  const final = bs.length ? bs[bs.length - 1] : dur - 0.6;
+  return { clashes: bs.slice(0, -1), final };
+}
+/** Everything Germany has taken by video time t stays German. */
+function takenAt(t: number): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const du of DUELS) {
+    if (t >= du.start + duelBeats(du).final) du.ids.forEach((id) => (out[id] = DE_C));
+  }
+  return out;
+}
+const R_DUEL = 215;
+const GAP = 268;
+const C_ANG = 52; // blade angle at the clash
+const W_ANG = -38; // wound back
+/** Blade angle (screen degrees, before the side flip) of one fighter at duel time t. */
+function bladeAngle(t: number, hits: number[], mine: boolean[], finalIdx: number) {
+  let prev = WHIP;
+  for (let n = 0; n < hits.length; n++) {
+    const c = hits[n];
+    if (t < c) {
+      const big = n === finalIdx;
+      const wind = big ? -75 : W_ANG;
+      if (!mine[n]) return C_ANG - 14 + 14 * Math.max(0, 1 - (c - t) / 0.1); // blocks: steady, meets the blade
+      const swingStart = c - (big ? 0.11 : 0.085);
+      if (t >= swingStart) {
+        const u = (t - swingStart) / (c - swingStart);
+        return wind + ((big ? 95 : C_ANG) - wind) * u * u;
+      }
+      const u = Math.min(1, Math.max(0, (t - prev - 0.05) / Math.max(0.05, swingStart - prev - 0.05)));
+      return C_ANG + (wind - C_ANG) * (1 - Math.pow(1 - u, 2));
+    }
+    prev = c;
+  }
+  return C_ANG;
+}
+const DuelScene: React.FC<{ du: Duel; t: number; proj: Proj }> = ({ du, t, proj }) => {
+  const { clashes, final } = duelBeats(du);
+  const hits = [...clashes, final];
+  const finalIdx = hits.length - 1;
+  // Germany swings first, then they trade; Germany always lands the last, winning hit.
+  const gerSwings = hits.map((_, n) => n === finalIdx || n % 2 === 0);
+  const s = du.side;
+  const lunge = hits.reduce((acc, c) => acc + 26 * Math.exp(-Math.pow((t - c) / 0.07, 2)), 0);
+  const ax = 540 + s * GAP - s * lunge - s * bump(t, final) * 40;
+  const ay = 1150;
+  const bx = 540 - s * GAP + s * lunge;
+  const by = 1120;
+  const aAng = t > final ? 95 : bladeAngle(t, hits, gerSwings, finalIdx);
+  const bAng = bladeAngle(t, hits, gerSwings.map((g) => !g), finalIdx);
+  const len = R_DUEL * 1.7;
+  const gripA: [number, number] = [ax - s * R_DUEL * 0.85, ay + R_DUEL * 0.4];
+  const gripB: [number, number] = [bx + s * R_DUEL * 0.85, by + R_DUEL * 0.4];
+  // where the blades cross at the clash angle
+  const dirA = [-s * Math.sin((C_ANG * Math.PI) / 180), -Math.cos((C_ANG * Math.PI) / 180)];
+  const dirB = [s * Math.sin((C_ANG * Math.PI) / 180), -Math.cos((C_ANG * Math.PI) / 180)];
+  const den = dirA[0] * dirB[1] - dirA[1] * dirB[0];
+  const ua = ((gripB[0] - gripA[0]) * dirB[1] - (gripB[1] - gripA[1]) * dirB[0]) / den;
+  const cx = gripA[0] + dirA[0] * ua;
+  const cy = gripA[1] + dirA[1] * ua;
+  const won = t >= final;
+  return (
+    <>
+      <Takeover id={`du-${du.id}`} proj={proj} ids={du.ids} color={DE_C} t={(t - final) * 3} origin={[cx, cy]} />
+      <Knocked t={t} start={final + 0.02} x={bx} y={by} r={R_DUEL} dir={(-s) as 1 | -1}>
+        <Ball id={`du-${du.id}-d`} x={bx} y={by} r={R_DUEL} flag={du.flag} hat={du.hat ?? "none"} eyes={won ? "shock" : "angry"} look={s} sword={won ? undefined : bAng} swordSide={s} />
+      </Knocked>
+      <Ball id={`du-${du.id}-g`} x={ax} y={ay} r={R_DUEL + 10} flag="naziGermany" hat="stahlhelm" eyes={won ? "smug" : "angry"} look={-s} sword={aAng} swordSide={(-s) as 1 | -1} />
+      {hits.map((c, n) => (
+        <Swoosh
+          key={`w${n}`}
+          cx={gerSwings[n] ? gripA[0] : gripB[0]}
+          cy={gerSwings[n] ? gripA[1] : gripB[1]}
+          R={len * 0.95}
+          a0={(gerSwings[n] ? -s : s) * (n === finalIdx ? -75 : W_ANG)}
+          a1={(gerSwings[n] ? -s : s) * (n === finalIdx ? 95 : C_ANG)}
+          t={t - c}
+        />
+      ))}
+      {hits.map((c, n) => (
+        <ClashFlash key={`f${n}`} x={cx} y={cy} t={t - c} big={n === finalIdx} seed={n + 2} />
+      ))}
+      <SpeedStreaks t={t} dir={s} />
+    </>
+  );
+};
+const duelAt = (t: number) => DUELS.find((du) => t >= du.start && t < du.end);
+/** Camera for a duel: whips in from the previous place, then a slow push. */
+function duelView(du: Duel, t: number): View {
+  const u = Math.min(1, t / WHIP);
+  const e = 1 - Math.pow(1 - u, 3);
+  const k = Math.min(1, t / (du.end - du.start));
+  const v = { ...du.view, zoom: du.view.zoom * (1 + 0.05 * k) };
+  return { lon: v.lon + du.side * 3.2 * (1 - e), lat: v.lat + 1.4 * (1 - e), zoom: v.zoom * (0.85 + 0.15 * e) };
+}
+
 export const WW2Video: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
+  const du = duelAt(t);
+  if (du) {
+    const dt = t - du.start;
+    return (
+      <AbsoluteFill style={{ background: "#5b6276" }}>
+        <MapLayer view={duelView(du, dt)} overrides={{ ...BASE, ...takenAt(t) }}>
+          {(proj) => <DuelScene du={du} t={dt} proj={proj} />}
+        </MapLayer>
+        <Watermark text="CONQUERED KINGDOM" />
+        <DuelTitle vs="GERMANY VS" name={du.name} t={dt} />
+        <Soundtrack voice="vo-countryball/ww2.mp3" />
+      </AbsoluteFill>
+    );
+  }
   const found = timing.lines.findIndex((l) => t >= l.start && t < l.end);
   const i = found < 0 ? timing.lines.length - 1 : found;
   const line = timing.lines[i];
@@ -387,14 +486,13 @@ export const WW2Video: React.FC = () => {
   const ease = k * k * (3 - 2 * k);
   const base: View = { lon: lerp(shot.from.lon, shot.to.lon, ease), lat: lerp(shot.from.lat, shot.to.lat, ease), zoom: lerp(shot.from.zoom, shot.to.zoom, ease) };
   const view = applyFocus(base, lt, shot.focus ? shot.focus() : []);
-  // What Germany has taken stays German in every later shot.
-  const poland: Record<string, string> = i >= 3 ? { "616": DE_C } : {};
-  const west: Record<string, string> = i >= 6 ? Object.fromEntries([...LOWLANDS, "250"].map((id) => [id, DE_C])) : {};
   return (
     <AbsoluteFill style={{ background: "#5b6276" }}>
-      <MapLayer view={view} overrides={{ ...BASE, ...poland, ...west }}>
-        {(proj) => <>{shot.draw({ t: lt, d, proj })}</>}
-      </MapLayer>
+      <TalkProvider t={t} words={timing.words}>
+        <MapLayer view={view} overrides={{ ...BASE, ...takenAt(t) }}>
+          {(proj) => <>{shot.draw({ t: lt, d, proj })}</>}
+        </MapLayer>
+      </TalkProvider>
       <Watermark text="CONQUERED KINGDOM" />
       <BigCaptions words={timing.words} />
       <EndQuestion text="WHO WINS?" start={lineStart(END) + 0.6} />
