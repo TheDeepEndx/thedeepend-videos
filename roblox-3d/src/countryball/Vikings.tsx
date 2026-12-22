@@ -4,7 +4,7 @@ import { geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import { Ball, BigCaptions, COLORS, ClashSparks, EndQuestion, Longship, MapLayer, Soundtrack, Watermark, makeProjection } from "./Countryball";
-import type { Sfx, View } from "./Countryball";
+import type { View } from "./Countryball";
 import timing from "./vikings-timing.json";
 
 export const VIKINGS_FPS = 30;
@@ -238,14 +238,7 @@ function clashState(t: number) {
   return { pull, since, n };
 }
 const END = timing.lines.length - 1;
-const swordAt = (shot: number, inShot: number) => lineStart(shot) + inShot;
-const SFX: Sfx[] = [
-  { src: "sfx/shing.wav", at: swordAt(3, Math.max(0.05, wordIn(3, W_FINE_DK) + 0.45)) - 0.1, volume: 0.45 },
-  { src: "sfx/shing.wav", at: swordAt(6, 0.75) - 0.1, volume: 0.45 },
-  { src: "sfx/shing.wav", at: swordAt(7, 0.55) - 0.1, volume: 0.45 },
-  { src: "sfx/shing.wav", at: swordAt(9, wordIn(9, W_EMPIRE) - 0.05) - 0.1, volume: 0.45 },
-  ...CLASHES.map((c, i) => ({ src: `sfx/clang${i + 1}.wav`, at: lineStart(END) + c, volume: 0.7 })),
-];
+
 
 export const VikingsVideo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -279,7 +272,7 @@ export const VikingsVideo: React.FC = () => {
       <Watermark text="CONQUERED KINGDOM" />
       <BigCaptions words={timing.words} />
       <EndQuestion text="WHO WINS?" start={lineStart(END) + 0.2} />
-      <Soundtrack voice="vo-countryball/vikings.mp3" sfx={SFX} />
+      <Soundtrack voice="vo-countryball/vikings.mp3" />
     </AbsoluteFill>
   );
 };

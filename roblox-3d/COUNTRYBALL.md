@@ -19,9 +19,9 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   speaking the English lines, so the accent is real (see Voices).
 - **Swords:** the detailed `Sword` in Countryball.tsx. Fights end with the blades crossed.
   Owner: "Those clanging effects look bad" → "Just a few sparks": only `ClashSparks` (6 small
-  sparks), NO flash, NO glow circle, NO screen shake. Clang sounds `public/sfx/clang1-4.wav` at
-  each hit and `public/sfx/shing.wav` when a sword appears are fine (synthesized by
-  `scripts/make_sword_sfx.py`; never use ElevenLabs for sound effects).
+  sparks), NO flash, NO glow circle, NO screen shake.
+- **NO sword sound effects** (owner, Dec 22: "The sound effects for the swords are not good" → "Remove the
+  sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music.
 - ElevenLabs is for voices only.
 
 ## Story shape (24-30 s, 9-11 spoken lines)
