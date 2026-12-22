@@ -159,3 +159,40 @@ The background music (the reference video's instrumental) has sword clangs on th
 Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; light blur and speed streaks. Every move starts and lands on beats of the music (the soundtrack is beat-continuous from frame 0, so beats are k x beat): one beat long, two beats for far-apart shots (pulls back over the map). It lands on the beat nearest the next speaker's first word, before a fight's first clash, after the previous fight's winning hit, and moves never overlap. Between two fights on the same side, one Germany ball stays fixed on screen.
 
 - Audio sync: render_chunked.mjs renders the soundtrack as wav and encodes AAC in the final mux (raw .aac copy played ~44 ms late). Videos rendered before Dec 22 2026 have audio ~44 ms late.
+
+## Idea bank (owner, Dec 22 2026: "just make new ideas"; no Vikings remake)
+The daily run takes the FIRST idea below that has not been made yet (check src/countryball/*.tsx and NOTES.md),
+writes its lines from the beats given (keep the quoted lines, they are the hooks), and strikes nothing out here:
+NOTES.md records what was made. Every idea has 3-4 duels plus the WHO WINS fight. Ideas are ranked by
+"would the comments argue" first. Insults are about history and empires, never stereotypes about a people.
+
+1. **Ottoman Empire vs Austria (Siege of Vienna)** — Greece: "Turkey, your empire is long gone." Turkey: "I used to be
+   the Ottoman Empire." Duels: TURKEY VS GREECE, VS BULGARIA, VS SERBIA, VS HUNGARY. Austria: "Vienna again? You
+   lost last time." Poland arrives (the winged hussars, 1683): "Did someone call for wings?" WHO WINS: Ottoman
+   Empire vs Austria + Poland. Hats: fez/turban helmet, winged hussar helmet.
+2. **Mongol Empire vs Japan** — China: "Mongolia, you are just grass and horses." Mongolia: "Grass and horses
+   took the world." Duels: MONGOLIA VS CHINA, VS RUSSIA, VS IRAN (Persia), VS POLAND. Japan: "Come by sea. I have a
+   wind for you." WHO WINS: Mongol Empire vs Japan (the kamikaze storms). Needs an east-Asia camera.
+3. **Napoleon's France vs Britain** — Britain: "France, your empire is gone." France: "I used to be Napoleon."
+   Duels: FRANCE VS SPAIN, VS AUSTRIA, VS PRUSSIA (Germany), VS ITALY. Russia: "Come visit. Bring a coat." France
+   skips Russia. Britain: "Waterloo is right there." WHO WINS: Napoleon vs Britain. Hat: bicorne.
+4. **Roman Empire vs Persia** — France: "Italy, you were Rome. Now look at you." Italy: "I used to be Rome." Duels:
+   ITALY VS FRANCE (Gaul), VS SPAIN (Hispania), VS UK (Britannia), VS EGYPT. Iran: "I stopped Rome before. Ask
+   Crassus." WHO WINS: Rome vs Persia. Hats: legionary helmet, Persian helmet.
+5. **Swedish Empire vs Russia** — Russia: "Sweden, you are a quiet little country now." Sweden: "I used to own the Baltic."
+   Duels: SWEDEN VS FINLAND, VS ESTONIA, VS LATVIA, VS POLAND. Russia: "Come to Poltava." WHO WINS: Swedish
+   Empire vs Russia (1709). Uses the owner's Mattias voice for Sweden.
+6. **Polish-Lithuanian Commonwealth vs Sweden** — Germany: "Poland, you are always in the middle." Poland: "I used
+   to be the biggest country in Europe." Lithuania joins: "Together again?" Duels: POLAND VS BELARUS, VS UKRAINE,
+   VS RUSSIA (Moscow, 1610). Sweden: "I flood things. They call it the Deluge." WHO WINS: Commonwealth vs Sweden.
+7. **Prussia vs France (1870)** — Austria: "Germany, you are not even one country." Germany: "I used to be
+   Prussia." Duels: PRUSSIA VS DENMARK (1864), VS AUSTRIA (1866), VS BAVARIA (joins), VS FRANCE. Russia: "Do not
+   look east." WHO WINS: Prussia vs Russia.
+8. **Byzantium vs Ottomans** — Italy: "Greece, you used to matter." Greece: "I used to be
+   Byzantium." Duels: GREECE VS BULGARIA, VS SERBIA, VS ITALY (Ravenna). Turkey: "Constantinople is Istanbul now."
+   WHO WINS: Byzantium vs Ottoman Empire.
+9. **Spanish Empire vs England (the Armada)** — Portugal: "Spain, your empire is long gone." Spain: "The sun never set on me."
+   Duels: SPAIN VS PORTUGAL, VS NETHERLANDS, VS NAPLES (Italy), VS FLANDERS (Belgium). Keep it to Europe. England:
+   "Bring your boats. I have weather." WHO WINS: Spanish Empire vs England.
+10. **Macedonia vs Rome** — Iran: "Greece, you are only islands." Greece: "I used to be Alexander." Duels: GREECE
+    VS TURKEY (Anatolia), VS EGYPT, VS IRAN. Italy: "Nice empire. I will take it." WHO WINS: Macedonia vs Rome.
