@@ -151,6 +151,12 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Hungary | Erik - Deep Hungarian Baritone (owner's Austria-Hungary pick; he is Hungarian) | A9fIUjJSvi6o6ft9W7Eh | `[firm]`; pitch down ~1 semitone |
 | Austria (alone) | Viennese Dandy - Arrogant & Cool (picked by Claude, Dec 22) | EHTxz8eIknhFQeMgNsM6 | `[smug]`, `[calmly]`; pitch down ~1 semitone |
 | Prussia | (silent so far; if it speaks use Germany's Marcus) | 3mGjh1Ujzta5Mr4shzgM | as Germany |
+| China | Wayne (Chinese-accented English) | dbSS2g4pdZBBa47xDqsF | a little deeper |
+| Mongolia | Sokoo (Mongolian storyteller) | ZY2eShwTXxMs91i4OIqr | a little deeper |
+| Persia / Iran | Peyman (deep Persian) | r1cYfgOxuf5xxbibU2hI | a little deeper |
+| Japan | Hiro / Manato (Japanese-accented English) | GEu8gO3mtnzo1WzOahBv | a little deeper |
+| Rome / Italy | Gianmarco (Roman Italian accent) | 5Tx1MD6uSVkbnlQz0OkN | a little deeper |
+| Carthage / Tunisia | Rayan (light Arabic accent, calm) | 7UsSKSrq1KQIERpStCBd | a little deeper |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
@@ -214,7 +220,7 @@ A. (MADE Dec 22: Mongol.tsx) Mongol Empire vs Japan (flags, helmet and voices re
    Japan "Come by sea. I have a wind for you." / Mongolia "Wind? I have a thousand ships." / Japan "That is
    the wind." (storm) / WHO WINS. Voices: China Wayne dbSS2g4pdZBBa47xDqsF, Mongolia Sokoo ZY2eShwTXxMs91i4OIqr,
    Persia Peyman r1cYfgOxuf5xxbibU2hI, Japan Hiro GEu8gO3mtnzo1WzOahBv.)
-B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1.
+B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1. **MADE Dec 24 2026 (Carthage.tsx, first video built to the HOOK RULES).**
 C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2.
 D. "Austria Said Germany Wasn't Even One Country…" (Prussia vs France 1870) — premise 3.
 E. "Persia Brought A Million. Greece Brought 300…" (Persia vs Greece) — premise 5.

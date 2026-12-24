@@ -74,9 +74,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan" | "rome" | "carthage";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -139,6 +139,33 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "austria") return hstripes(["#ed2939", "#fff", "#ed2939"]);
   if (flag === "italy") return vstripes(["#009246", "#fff", "#ce2b37"]);
   if (flag === "persia") return hstripes(["#239f40", "#fff", "#da0000"]);
+  if (flag === "rome")
+    // Rome: deep red field, a gold laurel wreath around "SPQR"
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#9b1b1e" />
+        <path d={`M ${x0 + s * 0.24} ${y0 + s * 0.66} Q ${x0 + s * 0.14} ${y0 + s * 0.42} ${x0 + s * 0.34} ${y0 + s * 0.24}`} fill="none" stroke="#e2b53c" strokeWidth={s * 0.035} strokeLinecap="round" />
+        <path d={`M ${x0 + s * 0.76} ${y0 + s * 0.66} Q ${x0 + s * 0.86} ${y0 + s * 0.42} ${x0 + s * 0.66} ${y0 + s * 0.24}`} fill="none" stroke="#e2b53c" strokeWidth={s * 0.035} strokeLinecap="round" />
+        {[0.3, 0.42, 0.54].map((k) => (
+          <g key={k}>
+            <ellipse cx={x0 + s * (0.2 + (k - 0.3) * -0.12)} cy={y0 + s * (0.88 - k)} rx={s * 0.045} ry={s * 0.022} fill="#e2b53c" transform={`rotate(-40 ${x0 + s * (0.2 + (k - 0.3) * -0.12)} ${y0 + s * (0.88 - k)})`} />
+            <ellipse cx={x0 + s * (0.8 - (k - 0.3) * -0.12)} cy={y0 + s * (0.88 - k)} rx={s * 0.045} ry={s * 0.022} fill="#e2b53c" transform={`rotate(40 ${x0 + s * (0.8 - (k - 0.3) * -0.12)} ${y0 + s * (0.88 - k)})`} />
+          </g>
+        ))}
+        <text x={x0 + s * 0.5} y={y0 + s * 0.56} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={s * 0.17} fill="#e2b53c">SPQR</text>
+      </>
+    );
+  if (flag === "carthage")
+    // Carthage: Tyrian purple with a gold sign of Tanit (circle, bar, triangle)
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#5b2a86" />
+        <rect x={x0} y={y0 + s * 0.8} width={s} height={s * 0.2} fill="#3f1b60" />
+        <path d={`M ${x0 + s * 0.5} ${y0 + s * 0.42} L ${x0 + s * 0.33} ${y0 + s * 0.74} L ${x0 + s * 0.67} ${y0 + s * 0.74} Z`} fill="#e2b53c" />
+        <rect x={x0 + s * 0.3} y={y0 + s * 0.38} width={s * 0.4} height={s * 0.05} rx={s * 0.02} fill="#e2b53c" />
+        <circle cx={x0 + s * 0.5} cy={y0 + s * 0.29} r={s * 0.075} fill="#e2b53c" />
+      </>
+    );
   if (flag === "japan")
     return (
       <>
@@ -337,6 +364,33 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M 0 ${-r * 1.56} L 0 ${-r * 0.6}`} stroke="#c9a227" strokeWidth={r * 0.07} />
         <path d={`M ${-r * 0.4} ${-r * 1.18} Q ${-r * 0.1} ${-r * 1.38} ${r * 0.25} ${-r * 1.3}`} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={r * 0.05} strokeLinecap="round" />
         <path d={`M ${-r * 0.95} ${-r * 0.4} Q 0 ${-r * 0.8} ${r * 0.95} ${-r * 0.4} Q ${r * 0.9} ${-r * 0.62} ${r * 0.8} ${-r * 0.66} Q 0 ${-r * 0.98} ${-r * 0.8} ${-r * 0.66} Q ${-r * 0.9} ${-r * 0.62} ${-r * 0.95} ${-r * 0.4} Z`} fill="#7b5534" stroke="#3a2414" strokeWidth={r * 0.035} />
+      </g>
+    );
+  if (hat === "galea")
+    // Roman legionary helmet: steel bowl, neck guard, cheek guards, red transverse crest
+    return (
+      <g>
+        <path d={`M ${-r * 0.62} ${-r * 1.42} Q 0 ${-r * 1.92} ${r * 0.62} ${-r * 1.42} L ${r * 0.62} ${-r * 1.28} Q 0 ${-r * 1.7} ${-r * 0.62} ${-r * 1.28} Z`} fill="#c0262b" stroke="#5e0f12" strokeWidth={r * 0.03} />
+        {[-0.45, -0.25, -0.05, 0.15, 0.35, 0.52].map((k) => (
+          <path key={k} d={`M ${r * k} ${-r * (1.62 - Math.abs(k) * 0.45)} L ${r * (k + 0.02)} ${-r * (1.36 - Math.abs(k) * 0.2)}`} stroke="#7d1418" strokeWidth={r * 0.025} />
+        ))}
+        <path d={`M ${-r * 0.82} ${-r * 0.42} Q ${-r * 0.78} ${-r * 1.18} 0 ${-r * 1.34} Q ${r * 0.78} ${-r * 1.18} ${r * 0.82} ${-r * 0.42} Z`} fill="#b7bec6" stroke="#2a2e33" strokeWidth={r * 0.04} />
+        <path d={`M ${-r * 0.86} ${-r * 0.46} Q 0 ${-r * 0.72} ${r * 0.86} ${-r * 0.46}`} fill="none" stroke="#c9a227" strokeWidth={r * 0.07} strokeLinecap="round" />
+        <path d={`M ${-r * 0.84} ${-r * 0.5} L ${-r * 0.88} ${-r * 0.02} Q ${-r * 0.72} ${r * 0.04} ${-r * 0.66} ${-r * 0.1} L ${-r * 0.66} ${-r * 0.48} Z`} fill="#a9b1ba" stroke="#2a2e33" strokeWidth={r * 0.03} />
+        <path d={`M ${r * 0.84} ${-r * 0.5} L ${r * 0.88} ${-r * 0.02} Q ${r * 0.72} ${r * 0.04} ${r * 0.66} ${-r * 0.1} L ${r * 0.66} ${-r * 0.48} Z`} fill="#a9b1ba" stroke="#2a2e33" strokeWidth={r * 0.03} />
+        <path d={`M ${-r * 0.4} ${-r * 1.08} Q ${-r * 0.1} ${-r * 1.22} ${r * 0.22} ${-r * 1.16}`} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={r * 0.05} strokeLinecap="round" />
+      </g>
+    );
+  if (hat === "punic")
+    // Carthaginian bronze helmet with a tall purple-and-white horsehair plume running front to back
+    return (
+      <g>
+        <path d={`M ${-r * 0.1} ${-r * 1.3} Q ${-r * 0.35} ${-r * 2.05} ${r * 0.55} ${-r * 2.0} Q ${r * 0.95} ${-r * 1.9} ${r * 0.78} ${-r * 1.4} Q ${r * 0.45} ${-r * 1.6} ${r * 0.1} ${-r * 1.3} Z`} fill="#6c2fa0" stroke="#2e1146" strokeWidth={r * 0.03} />
+        <path d={`M ${-r * 0.02} ${-r * 1.42} Q ${r * 0.1} ${-r * 1.88} ${r * 0.62} ${-r * 1.82}`} fill="none" stroke="#f2ecf8" strokeWidth={r * 0.06} strokeLinecap="round" />
+        <path d={`M ${-r * 0.8} ${-r * 0.45} Q ${-r * 0.76} ${-r * 1.2} 0 ${-r * 1.38} Q ${r * 0.76} ${-r * 1.2} ${r * 0.8} ${-r * 0.45} Z`} fill="#c98a3a" stroke="#4a2a0c" strokeWidth={r * 0.04} />
+        <circle cx={0} cy={-r * 1.38} r={r * 0.08} fill="#e2b53c" stroke="#4a2a0c" strokeWidth={r * 0.02} />
+        <path d={`M ${-r * 0.88} ${-r * 0.42} Q 0 ${-r * 0.66} ${r * 0.88} ${-r * 0.42}`} fill="none" stroke="#e2b53c" strokeWidth={r * 0.08} strokeLinecap="round" />
+        <path d={`M ${-r * 0.38} ${-r * 1.08} Q ${-r * 0.08} ${-r * 1.24} ${r * 0.24} ${-r * 1.18}`} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={r * 0.05} strokeLinecap="round" />
       </g>
     );
   if (hat === "bicorne")
@@ -667,11 +721,13 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
       }
       chunks.forEach((c) => out.push({ text: c.map((x) => x.text).join(" "), start: c[0].start, end: c[c.length - 1].end }));
     });
+    // HOOK RULES: the first caption is already on screen, full size, on frame 0
+    if (out.length && out[0].start < 0.6) out[0].start = 0;
     return out.map((g, i) => ({ ...g, end: i < out.length - 1 ? Math.min(out[i + 1].start, g.end + 0.9) : g.end + 0.5 }));
   }, [words]);
   const g = groups.find((x) => t >= x.start && t < x.end);
   if (!g) return null;
-  const pop = interpolate(t - g.start, [0, 0.07, 0.14], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
+  const pop = g.start === 0 ? 1 : interpolate(t - g.start, [0, 0.07, 0.14], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
   return <div style={{ ...capStyle(top, 112), transform: `scale(${pop})` }}>{g.text.replace(/\.\.\.$/, "").replace(/[,.]$/, "")}</div>;
 };
 

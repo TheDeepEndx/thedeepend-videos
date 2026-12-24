@@ -1,0 +1,215 @@
+{
+ "words": [
+  {
+   "text": "Eighty",
+   "start": 0.06,
+   "end": 0.3,
+   "speaker": "ROM"
+  },
+  {
+   "text": "thousand",
+   "start": 0.46,
+   "end": 0.86,
+   "speaker": "ROM"
+  },
+  {
+   "text": "men,",
+   "start": 1.02,
+   "end": 1.3,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Carthage.",
+   "start": 1.34,
+   "end": 2.1,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Kneel.",
+   "start": 2.3,
+   "end": 2.98,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Then",
+   "start": 3.43,
+   "end": 3.67,
+   "speaker": "CAR"
+  },
+  {
+   "text": "stand",
+   "start": 3.91,
+   "end": 4.15,
+   "speaker": "CAR"
+  },
+  {
+   "text": "closer",
+   "start": 4.23,
+   "end": 4.55,
+   "speaker": "CAR"
+  },
+  {
+   "text": "together.",
+   "start": 4.63,
+   "end": 5.15,
+   "speaker": "CAR"
+  },
+  {
+   "text": "But",
+   "start": 5.47,
+   "end": 5.49,
+   "speaker": "ROM"
+  },
+  {
+   "text": "nobody",
+   "start": 5.57,
+   "end": 5.97,
+   "speaker": "ROM"
+  },
+  {
+   "text": "crosses",
+   "start": 6.05,
+   "end": 6.37,
+   "speaker": "ROM"
+  },
+  {
+   "text": "the",
+   "start": 6.45,
+   "end": 6.53,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Alps.",
+   "start": 6.61,
+   "end": 7.25,
+   "speaker": "ROM"
+  },
+  {
+   "text": "My",
+   "start": 7.7,
+   "end": 7.86,
+   "speaker": "CAR"
+  },
+  {
+   "text": "elephants",
+   "start": 7.98,
+   "end": 8.34,
+   "speaker": "CAR"
+  },
+  {
+   "text": "just",
+   "start": 8.42,
+   "end": 8.58,
+   "speaker": "CAR"
+  },
+  {
+   "text": "did.",
+   "start": 8.74,
+   "end": 9.18,
+   "speaker": "CAR"
+  },
+  {
+   "text": "Rome",
+   "start": 9.63,
+   "end": 9.95,
+   "speaker": "ROM"
+  },
+  {
+   "text": "does",
+   "start": 10.07,
+   "end": 10.19,
+   "speaker": "ROM"
+  },
+  {
+   "text": "not",
+   "start": 10.27,
+   "end": 10.51,
+   "speaker": "ROM"
+  },
+  {
+   "text": "count",
+   "start": 10.67,
+   "end": 10.83,
+   "speaker": "ROM"
+  },
+  {
+   "text": "losses.",
+   "start": 10.91,
+   "end": 11.61,
+   "speaker": "ROM"
+  },
+  {
+   "text": "How",
+   "start": 11.904,
+   "end": 12.064,
+   "speaker": "CAR"
+  },
+  {
+   "text": "many",
+   "start": 12.144,
+   "end": 12.304,
+   "speaker": "CAR"
+  },
+  {
+   "text": "men",
+   "start": 12.384,
+   "end": 12.544,
+   "speaker": "CAR"
+  },
+  {
+   "text": "did",
+   "start": 12.624,
+   "end": 12.704,
+   "speaker": "CAR"
+  },
+  {
+   "text": "you",
+   "start": 12.784,
+   "end": 12.864,
+   "speaker": "CAR"
+  },
+  {
+   "text": "bring?",
+   "start": 13.024,
+   "end": 13.524,
+   "speaker": "CAR"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "speaker": "ROM",
+   "end": 3.37
+  },
+  {
+   "start": 3.37,
+   "speaker": "CAR",
+   "end": 5.41
+  },
+  {
+   "start": 5.41,
+   "speaker": "ROM",
+   "end": 7.64
+  },
+  {
+   "start": 7.64,
+   "speaker": "CAR",
+   "end": 9.57
+  },
+  {
+   "start": 9.57,
+   "speaker": "ROM",
+   "end": 11.844
+  },
+  {
+   "start": 11.844,
+   "speaker": "CAR",
+   "end": 13.796
+  },
+  {
+   "start": 13.796,
+   "end": 15.296,
+   "speaker": "END"
+  }
+ ]
+}
