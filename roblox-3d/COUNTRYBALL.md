@@ -225,13 +225,23 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
   Do not snap to a beat grid: it drifts off the audible hits.
 
-## Music: original song only, no swooshes, clangs only on clashes (owner, Dec 22 2026)
-The background music (the reference video's instrumental) has sword clangs on the beats of its fight sections, a riser ("swoosh") right before each fight section (13.4-13.87 s and 20.9-21.37 s) and a siren-like build-up (4.6-9.4 s). The owner: no siren, no swoosh on transitions, no distortion, clangs must match the swords, smooth into the fights.
-- Talking and camera moves: one clean bar of the ORIGINAL song, 19.027-20.903 s, looped. Its clang at 19.027 is swapped for the separated clean stem (`public/stems-countryball/clean.wav`) in a 0.22 s window. Do not use separated stems anywhere else: they sound distorted.
-- Fights: the ORIGINAL song from 12 ms before the fight's first clang (so the riser never plays) to the winning clang plus up to 0.32 s, fading out before the next clang. Every clang in that span is a sword clash.
-- Every join keeps the bar (source jumps are whole bars); groove to fight crossfades 10 ms under the first clang, fight to groove 60 ms. The fight picture starts one beat before its first clash.
-- Build with `scripts/build_cb_audio.py <config.json>` (any number of duels; WW2's config gives exactly the old `build_ww2_audio.py` result). It writes `public/music-<video>.wav`, the gapped voice, the timing json and `<video>-music.json` (beat, clash times). Check: every clash has a clang within 15 ms, no other hit near clang strength, no sample jump bigger than the song's own.
-- Never use the song's 4.6-13.86 s or 20.9-21.37 s. No added sound effects of any kind.
+## Music: an original score per video (owner, Dec 24 2026: "Change up the music and make it a lot better")
+Every video gets its own orchestral battle track, written to its timing by `scripts/score_cb_music.py`. It replaces the
+song cut out of the reference video (do not use `music-countryball.mp3` as the soundtrack any more; `build_cb_audio.py` still
+uses its beat grid for the timing).
+- Order: `build_cb_audio.py <config>` (voice gaps + timing) -> `score_cb_music.py <slug>` (needs numpy, scipy, soundfile; ~15 s).
+  It writes `public/music-<slug>.wav` (music alone) and `public/mix-<slug>.wav` (levelled voices + music, mastered to
+  -14 LUFS). The composition plays only the mix: `mix: "mix-<slug>.wav"` next to `music:` in makeDuelStory. The mix is not in git:
+  run the script again if it is missing.
+- Config `"score": {"theme": 0-2, "key": -3..3, "dip_lines": [n]}`: a theme/key pair different from the last two videos
+  (used: carthage 0/0, ottoman 1/+2, mongol 2/-2); dip_lines = the deadpan line, where the drums stop.
+- What it does: talking = low string pulse, heartbeat drums, one low hit on each line's punch word, music ducked so speech is
+  about 10 dB over it; fights = full orchestra, war drums, kick, bass and the theme; anvil + cymbal + drums + brass exactly on every
+  clash; last fight = trumpets and choir; the last bar (VI-VII) resolves into frame 0, so the loop is musical.
+- Still true: no siren, no riser, no swoosh, no distortion, no added sound effects; the anvil plays ONLY on clashes.
+- Read its printout: "limiter over 1 dB" near 0 %, final mix -14.0 LUFS, every line "music down" under ~6 dB.
+- Instruments: `music-kit/` (real recordings from VSCO 2 CE and VCSL, both CC0; choir from MuseScore General, MIT), so there is
+  nothing to credit and no copyright claim to expect. `make_music_kit.py` rebuilds it.
 
 ## Scene changes: never a cut
 Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; light blur and speed streaks. Every move starts and lands on beats of the music (the soundtrack is beat-continuous from frame 0, so beats are k x beat): one beat long, two beats for far-apart shots (pulls back over the map). It lands on the beat nearest the next speaker's first word, before a fight's first clash, after the previous fight's winning hit, and moves never overlap. Between two fights on the same side, one Germany ball stays fixed on screen.

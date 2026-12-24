@@ -315,4 +315,5 @@ export const CarthageVideo = makeDuelStory({
   base: BASE,
   voice: "vo-countryball/carthage.mp3",
   music: "music-carthage.wav",
+  mix: "mix-carthage.wav",
 });

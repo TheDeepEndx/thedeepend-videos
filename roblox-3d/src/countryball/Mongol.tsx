@@ -225,4 +225,5 @@ export const MongolVideo = makeDuelStory({
   base: BASE,
   voice: "vo-countryball/mongol.mp3",
   music: "music-mongol.wav",
+  mix: "mix-mongol.wav",
 });

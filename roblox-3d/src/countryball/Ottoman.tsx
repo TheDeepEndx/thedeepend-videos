@@ -221,4 +221,5 @@ export const OttomanVideo = makeDuelStory({
   base: BASE,
   voice: "vo-countryball/ottoman.mp3",
   music: "music-ottoman.wav",
+  mix: "mix-ottoman.wav",
 });

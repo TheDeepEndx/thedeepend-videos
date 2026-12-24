@@ -1,0 +1,3913 @@
+{
+"bass_spic": [
+{
+"file": "bass_spic_00.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_A#0_v3_rr1.wav",
+"rms": 0.3425,
+"cents": 10,
+"name": "A#0",
+"midi": 34.1
+},
+{
+"file": "bass_spic_01.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_A#0_v3_rr2.wav",
+"rms": 0.3265,
+"cents": 5,
+"name": "A#0",
+"midi": 34.05
+},
+{
+"file": "bass_spic_02.flac",
+"onset": 0.0247,
+"src": "BKCtbss_Spic_C1_v3_rr1.wav",
+"rms": 0.275,
+"cents": 10,
+"name": "C1",
+"midi": 24.1
+},
+{
+"file": "bass_spic_03.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_C1_v3_rr2.wav",
+"rms": 0.3346,
+"cents": 5,
+"name": "C1",
+"midi": 36.05
+},
+{
+"file": "bass_spic_04.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_D1_v3_rr1.wav",
+"rms": 0.3385,
+"cents": -5,
+"name": "D1",
+"midi": 37.95
+},
+{
+"file": "bass_spic_05.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_D1_v3_rr2.wav",
+"rms": 0.3286,
+"cents": -5,
+"name": "D1",
+"midi": 37.95
+},
+{
+"file": "bass_spic_06.flac",
+"onset": 0.029,
+"src": "BKCtbss_Spic_E0_v3_rr1.wav",
+"rms": 0.2783,
+"cents": 10,
+"name": "E0",
+"midi": 28.1
+},
+{
+"file": "bass_spic_07.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_E0_v3_rr2.wav",
+"rms": 0.2693,
+"cents": 0,
+"name": "E0",
+"midi": 28.0
+},
+{
+"file": "bass_spic_08.flac",
+"onset": 0.029,
+"src": "BKCtbss_Spic_E1_v3_rr1.wav",
+"rms": 0.2247,
+"cents": 0,
+"name": "E1",
+"midi": 40.0
+},
+{
+"file": "bass_spic_09.flac",
+"onset": 0.0261,
+"src": "BKCtbss_Spic_E1_v3_rr2.wav",
+"rms": 0.2342,
+"cents": 5,
+"name": "E1",
+"midi": 40.05
+},
+{
+"file": "bass_spic_10.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_F#0_v3_rr1.wav",
+"rms": 0.2539,
+"cents": 5,
+"name": "F#0",
+"midi": 30.05
+},
+{
+"file": "bass_spic_11.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_F#0_v3_rr2.wav",
+"rms": 0.3314,
+"cents": 10,
+"name": "F#0",
+"midi": 30.1
+},
+{
+"file": "bass_spic_12.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_G0_v3_rr1.wav",
+"rms": 0.3,
+"cents": 15,
+"name": "G0",
+"midi": 31.15
+},
+{
+"file": "bass_spic_13.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_G0_v3_rr2.wav",
+"rms": 0.2217,
+"cents": 25,
+"name": "G0",
+"midi": 31.25
+},
+{
+"file": "bass_spic_14.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_A#0_v1_rr1.wav",
+"rms": 0.3841,
+"cents": 15,
+"name": "A#0",
+"midi": 34.15
+},
+{
+"file": "bass_spic_15.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_A#0_v1_rr2.wav",
+"rms": 0.3774,
+"cents": 20,
+"name": "A#0",
+"midi": 34.2
+},
+{
+"file": "bass_spic_16.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_A1_v1_rr1.wav",
+"rms": 0.2466,
+"cents": 10,
+"name": "A1",
+"midi": 45.1
+},
+{
+"file": "bass_spic_17.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_A1_v1_rr2.wav",
+"rms": 0.3161,
+"cents": 0,
+"name": "A1",
+"midi": 33.0
+},
+{
+"file": "bass_spic_18.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_B2_v1_rr1.wav",
+"rms": 0.2624,
+"cents": 20,
+"name": "B2",
+"midi": 59.2
+},
+{
+"file": "bass_spic_19.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_B2_v1_rr2.wav",
+"rms": 0.2808,
+"cents": 5,
+"name": "B2",
+"midi": 59.05
+},
+{
+"file": "bass_spic_20.flac",
+"onset": 0.0261,
+"src": "BKCtbss_Spic_C#2_v1_rr1.wav",
+"rms": 0.1932,
+"cents": 20,
+"name": "C#2",
+"midi": 49.2
+},
+{
+"file": "bass_spic_21.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_C#2_v1_rr2.wav",
+"rms": 0.2139,
+"cents": 15,
+"name": "C#2",
+"midi": 49.15
+},
+{
+"file": "bass_spic_22.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_C1_v1_rr1.wav",
+"rms": 0.299,
+"cents": 0,
+"name": "C1",
+"midi": 36.0
+},
+{
+"file": "bass_spic_23.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_C1_v1_rr2.wav",
+"rms": 0.2814,
+"cents": 5,
+"name": "C1",
+"midi": 36.05
+},
+{
+"file": "bass_spic_24.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_D1_v1_rr1.wav",
+"rms": 0.339,
+"cents": 5,
+"name": "D1",
+"midi": 26.05
+},
+{
+"file": "bass_spic_25.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_D1_v1_rr2.wav",
+"rms": 0.3645,
+"cents": 5,
+"name": "D1",
+"midi": 38.05
+},
+{
+"file": "bass_spic_26.flac",
+"onset": 0.029,
+"src": "BKCtbss_Spic_E0_v1_rr1.wav",
+"rms": 0.2139,
+"cents": 0,
+"name": "E0",
+"midi": 28.0
+},
+{
+"file": "bass_spic_27.flac",
+"onset": 0.0116,
+"src": "BKCtbss_Spic_E0_v1_rr2.wav",
+"rms": 0.264,
+"cents": -490,
+"name": "E0",
+"bad": true,
+"midi": 47.1
+},
+{
+"file": "bass_spic_28.flac",
+"onset": 0.0276,
+"src": "BKCtbss_Spic_E1_v1_rr1.wav",
+"rms": 0.2218,
+"cents": -10,
+"name": "E1",
+"midi": 39.9
+},
+{
+"file": "bass_spic_29.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_E1_v1_rr2.wav",
+"rms": 0.2695,
+"cents": 5,
+"name": "E1",
+"midi": 40.05
+},
+{
+"file": "bass_spic_30.flac",
+"onset": 0.0276,
+"src": "BKCtbss_Spic_E2_v1_rr1.wav",
+"rms": 0.2343,
+"cents": 20,
+"name": "E2",
+"midi": 52.2
+},
+{
+"file": "bass_spic_31.flac",
+"onset": 0.029,
+"src": "BKCtbss_Spic_E2_v1_rr2.wav",
+"rms": 0.233,
+"cents": 25,
+"name": "E2",
+"midi": 52.25
+},
+{
+"file": "bass_spic_32.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_F#0_v1_rr1.wav",
+"rms": 0.3036,
+"cents": -20,
+"name": "F#0",
+"midi": 29.8
+},
+{
+"file": "bass_spic_33.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_F#0_v1_rr2.wav",
+"rms": 0.3107,
+"cents": 5,
+"name": "F#0",
+"midi": 30.05
+},
+{
+"file": "bass_spic_34.flac",
+"onset": 0.0102,
+"src": "BKCtbss_Spic_F#1_v1_rr1.wav",
+"rms": 0.299,
+"cents": 5,
+"name": "F#1",
+"midi": 30.05
+},
+{
+"file": "bass_spic_35.flac",
+"onset": 0.0044,
+"src": "BKCtbss_Spic_F#1_v1_rr2.wav",
+"rms": 0.2741,
+"cents": 0,
+"name": "F#1",
+"midi": 42.0
+},
+{
+"file": "bass_spic_36.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_G#1_v1_rr1.wav",
+"rms": 0.368,
+"cents": 20,
+"name": "G#1",
+"midi": 44.2
+},
+{
+"file": "bass_spic_37.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_G#1_v1_rr2.wav",
+"rms": 0.3464,
+"cents": 15,
+"name": "G#1",
+"midi": 32.15
+},
+{
+"file": "bass_spic_38.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_G#2_v1_rr1.wav",
+"rms": 0.2202,
+"cents": 15,
+"name": "G#2",
+"midi": 56.15
+},
+{
+"file": "bass_spic_39.flac",
+"onset": 0.03,
+"src": "BKCtbss_Spic_G#2_v1_rr2.wav",
+"rms": 0.2691,
+"cents": 0,
+"name": "G#2",
+"midi": 56.0
+}
+],
+"cello_spic": [
+{
+"file": "cello_spic_00.flac",
+"onset": 0.03,
+"src": "spic_A2_v2_RR1.wav",
+"rms": 0.254,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "cello_spic_01.flac",
+"onset": 0.03,
+"src": "spic_A2_v2_RR2.wav",
+"rms": 0.3128,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "cello_spic_02.flac",
+"onset": 0.03,
+"src": "spic_B1_v2_RR1.wav",
+"rms": 0.2451,
+"cents": 5,
+"name": "B1",
+"midi": 47.05
+},
+{
+"file": "cello_spic_03.flac",
+"onset": 0.03,
+"src": "spic_B1_v2_RR2.wav",
+"rms": 0.2852,
+"cents": 5,
+"name": "B1",
+"midi": 47.05
+},
+{
+"file": "cello_spic_04.flac",
+"onset": 0.03,
+"src": "spic_B3_v2_RR1.wav",
+"rms": 0.3031,
+"cents": 0,
+"name": "B3",
+"midi": 71.0
+},
+{
+"file": "cello_spic_05.flac",
+"onset": 0.03,
+"src": "spic_B3_v2_RR2.wav",
+"rms": 0.2188,
+"cents": 5,
+"name": "B3",
+"midi": 71.05
+},
+{
+"file": "cello_spic_06.flac",
+"onset": 0.03,
+"src": "spic_C1_v2_RR1.wav",
+"rms": 0.3005,
+"cents": 20,
+"name": "C1",
+"midi": 36.2
+},
+{
+"file": "cello_spic_07.flac",
+"onset": 0.03,
+"src": "spic_C1_v2_RR2.wav",
+"rms": 0.2837,
+"cents": 10,
+"name": "C1",
+"midi": 36.1
+},
+{
+"file": "cello_spic_08.flac",
+"onset": 0.03,
+"src": "spic_C3_v2_RR1.wav",
+"rms": 0.2171,
+"cents": 0,
+"name": "C3",
+"midi": 60.0
+},
+{
+"file": "cello_spic_09.flac",
+"onset": 0.03,
+"src": "spic_C3_v2_RR2.wav",
+"rms": 0.2465,
+"cents": 5,
+"name": "C3",
+"midi": 60.05
+},
+{
+"file": "cello_spic_10.flac",
+"onset": 0.03,
+"src": "spic_D2_v2_RR1.wav",
+"rms": 0.2492,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "cello_spic_11.flac",
+"onset": 0.03,
+"src": "spic_D2_v2_RR2.wav",
+"rms": 0.2137,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "cello_spic_12.flac",
+"onset": 0.03,
+"src": "spic_D4_v2_RR1.wav",
+"rms": 0.1754,
+"cents": 10,
+"name": "D4",
+"midi": 74.1
+},
+{
+"file": "cello_spic_13.flac",
+"onset": 0.03,
+"src": "spic_D4_v2_RR2.wav",
+"rms": 0.1509,
+"cents": 0,
+"name": "D4",
+"midi": 74.0
+},
+{
+"file": "cello_spic_14.flac",
+"onset": 0.03,
+"src": "spic_E1_v2_RR1.wav",
+"rms": 0.2077,
+"cents": 5,
+"name": "E1",
+"midi": 40.05
+},
+{
+"file": "cello_spic_15.flac",
+"onset": 0.03,
+"src": "spic_E1_v2_RR2.wav",
+"rms": 0.2091,
+"cents": 5,
+"name": "E1",
+"midi": 40.05
+},
+{
+"file": "cello_spic_16.flac",
+"onset": 0.0247,
+"src": "spic_E3_v2_RR1.wav",
+"rms": 0.2588,
+"cents": 5,
+"name": "E3",
+"midi": 64.05
+},
+{
+"file": "cello_spic_17.flac",
+"onset": 0.0247,
+"src": "spic_E3_v2_RR2.wav",
+"rms": 0.292,
+"cents": 5,
+"name": "E3",
+"midi": 64.05
+},
+{
+"file": "cello_spic_18.flac",
+"onset": 0.03,
+"src": "spic_F2_v2_RR1.wav",
+"rms": 0.2081,
+"cents": 5,
+"name": "F2",
+"midi": 53.05
+},
+{
+"file": "cello_spic_19.flac",
+"onset": 0.03,
+"src": "spic_F2_v2_RR2.wav",
+"rms": 0.1786,
+"cents": 5,
+"name": "F2",
+"midi": 53.05
+},
+{
+"file": "cello_spic_20.flac",
+"onset": 0.03,
+"src": "spic_F4_v2_RR1.wav",
+"rms": 0.1879,
+"cents": 5,
+"name": "F4",
+"midi": 77.05
+},
+{
+"file": "cello_spic_21.flac",
+"onset": 0.03,
+"src": "spic_F4_v2_RR2.wav",
+"rms": 0.2084,
+"cents": 0,
+"name": "F4",
+"midi": 77.0
+},
+{
+"file": "cello_spic_22.flac",
+"onset": 0.03,
+"src": "spic_G1_v2_RR1.wav",
+"rms": 0.2513,
+"cents": -5,
+"name": "G1",
+"midi": 42.95
+},
+{
+"file": "cello_spic_23.flac",
+"onset": 0.03,
+"src": "spic_G1_v2_RR2.wav",
+"rms": 0.238,
+"cents": 0,
+"name": "G1",
+"midi": 43.0
+},
+{
+"file": "cello_spic_24.flac",
+"onset": 0.03,
+"src": "spic_G3_v2_RR1.wav",
+"rms": 0.273,
+"cents": -15,
+"name": "G3",
+"midi": 66.85
+},
+{
+"file": "cello_spic_25.flac",
+"onset": 0.03,
+"src": "spic_G3_v2_RR2.wav",
+"rms": 0.2464,
+"cents": -10,
+"name": "G3",
+"midi": 66.9
+}
+],
+"viola_spic": [
+{
+"file": "viola_spic_00.flac",
+"onset": 0.03,
+"src": "Violas_spic_A3_v2_rr1.wav",
+"rms": 0.1779,
+"cents": 0,
+"name": "A3",
+"midi": 57.0
+},
+{
+"file": "viola_spic_01.flac",
+"onset": 0.03,
+"src": "Violas_spic_A3_v2_rr2.wav",
+"rms": 0.2549,
+"cents": -5,
+"name": "A3",
+"midi": 68.95
+},
+{
+"file": "viola_spic_02.flac",
+"onset": 0.0247,
+"src": "Violas_spic_B2_v2_rr1.wav",
+"rms": 0.2747,
+"cents": 0,
+"name": "B2",
+"midi": 59.0
+},
+{
+"file": "viola_spic_03.flac",
+"onset": 0.0145,
+"src": "Violas_spic_B2_v2_rr2.wav",
+"rms": 0.2982,
+"cents": -10,
+"name": "B2",
+"midi": 58.9
+},
+{
+"file": "viola_spic_04.flac",
+"onset": 0.0261,
+"src": "Violas_spic_B4_v2_rr1.wav",
+"rms": 0.1964,
+"cents": 5,
+"name": "B4",
+"midi": 83.05
+},
+{
+"file": "viola_spic_05.flac",
+"onset": 0.0232,
+"src": "Violas_spic_B4_v2_rr2.wav",
+"rms": 0.1851,
+"cents": 10,
+"name": "B4",
+"midi": 83.1
+},
+{
+"file": "viola_spic_06.flac",
+"onset": 0.03,
+"src": "Violas_spic_C2_v2_rr1.wav",
+"rms": 0.2759,
+"cents": 10,
+"name": "C2",
+"midi": 48.1
+},
+{
+"file": "viola_spic_07.flac",
+"onset": 0.03,
+"src": "Violas_spic_C2_v2_rr2.wav",
+"rms": 0.2102,
+"cents": 5,
+"name": "C2",
+"midi": 48.05
+},
+{
+"file": "viola_spic_08.flac",
+"onset": 0.0203,
+"src": "Violas_spic_C4_v2_rr1.wav",
+"rms": 0.2684,
+"cents": 5,
+"name": "C4",
+"midi": 72.05
+},
+{
+"file": "viola_spic_09.flac",
+"onset": 0.03,
+"src": "Violas_spic_C4_v2_rr2.wav",
+"rms": 0.1883,
+"cents": 5,
+"name": "C4",
+"midi": 72.05
+},
+{
+"file": "viola_spic_10.flac",
+"onset": 0.03,
+"src": "Violas_spic_D3_v2_rr1.wav",
+"rms": 0.245,
+"cents": 0,
+"name": "D3",
+"midi": 62.0
+},
+{
+"file": "viola_spic_11.flac",
+"onset": 0.03,
+"src": "Violas_spic_D3_v2_rr2.wav",
+"rms": 0.3184,
+"cents": 0,
+"name": "D3",
+"midi": 62.0
+},
+{
+"file": "viola_spic_12.flac",
+"onset": 0.03,
+"src": "Violas_spic_D5_v2_rr1.wav",
+"rms": 0.1905,
+"cents": -15,
+"name": "D5",
+"midi": 85.85
+},
+{
+"file": "viola_spic_13.flac",
+"onset": 0.03,
+"src": "Violas_spic_D5_v2_rr2.wav",
+"rms": 0.1939,
+"cents": -5,
+"name": "D5",
+"midi": 85.95
+},
+{
+"file": "viola_spic_14.flac",
+"onset": 0.0247,
+"src": "Violas_spic_E2_v2_rr1.wav",
+"rms": 0.2759,
+"cents": -10,
+"name": "E2",
+"midi": 51.9
+},
+{
+"file": "viola_spic_15.flac",
+"onset": 0.0247,
+"src": "Violas_spic_E2_v2_rr2.wav",
+"rms": 0.2819,
+"cents": -25,
+"name": "E2",
+"midi": 51.75
+},
+{
+"file": "viola_spic_16.flac",
+"onset": 0.03,
+"src": "Violas_spic_E4_v2_rr1.wav",
+"rms": 0.2087,
+"cents": 0,
+"name": "E4",
+"midi": 76.0
+},
+{
+"file": "viola_spic_17.flac",
+"onset": 0.03,
+"src": "Violas_spic_E4_v2_rr2.wav",
+"rms": 0.1944,
+"cents": -5,
+"name": "E4",
+"midi": 63.95
+},
+{
+"file": "viola_spic_18.flac",
+"onset": 0.03,
+"src": "Violas_spic_F3_v2_rr1.wav",
+"rms": 0.2412,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+},
+{
+"file": "viola_spic_19.flac",
+"onset": 0.029,
+"src": "Violas_spic_F3_v2_rr2.wav",
+"rms": 0.2071,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+},
+{
+"file": "viola_spic_20.flac",
+"onset": 0.0116,
+"src": "Violas_spic_G2_v2_rr1.wav",
+"rms": 0.2276,
+"cents": 5,
+"name": "G2",
+"midi": 55.05
+},
+{
+"file": "viola_spic_21.flac",
+"onset": 0.03,
+"src": "Violas_spic_G2_v2_rr2.wav",
+"rms": 0.216,
+"cents": 10,
+"name": "G2",
+"midi": 55.1
+},
+{
+"file": "viola_spic_22.flac",
+"onset": 0.03,
+"src": "Violas_spic_G4_v2_rr1.wav",
+"rms": 0.2402,
+"cents": 5,
+"name": "G4",
+"midi": 79.05
+},
+{
+"file": "viola_spic_23.flac",
+"onset": 0.03,
+"src": "Violas_spic_G4_v2_rr2.wav",
+"rms": 0.3054,
+"cents": 5,
+"name": "G4",
+"midi": 79.05
+}
+],
+"violin_spic": [
+{
+"file": "violin_spic_00.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_A2_v2_rr1.wav",
+"rms": 0.2459,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "violin_spic_01.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_A2_v2_rr2.wav",
+"rms": 0.2512,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "violin_spic_02.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_A3_v2_rr1.wav",
+"rms": 0.2156,
+"cents": 5,
+"name": "A3",
+"midi": 69.05
+},
+{
+"file": "violin_spic_03.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_A3_v2_rr2.wav",
+"rms": 0.2731,
+"cents": -10,
+"name": "A3",
+"midi": 68.9
+},
+{
+"file": "violin_spic_04.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_B2_v2_rr1.wav",
+"rms": 0.2347,
+"cents": 0,
+"name": "B2",
+"midi": 59.0
+},
+{
+"file": "violin_spic_05.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_B2_v2_rr2.wav",
+"rms": 0.2172,
+"cents": 10,
+"name": "B2",
+"midi": 59.1
+},
+{
+"file": "violin_spic_06.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_B4_v2_rr1.wav",
+"rms": 0.1814,
+"cents": -5,
+"name": "B4",
+"midi": 82.95
+},
+{
+"file": "violin_spic_07.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_B4_v2_rr2.wav",
+"rms": 0.2485,
+"cents": 20,
+"name": "B4",
+"midi": 83.2
+},
+{
+"file": "violin_spic_08.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_C4_v2_rr1.wav",
+"rms": 0.3024,
+"cents": -5,
+"name": "C4",
+"midi": 71.95
+},
+{
+"file": "violin_spic_09.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_C4_v2_rr2.wav",
+"rms": 0.3002,
+"cents": 5,
+"name": "C4",
+"midi": 72.05
+},
+{
+"file": "violin_spic_10.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_D3_v2_rr1.wav",
+"rms": 0.2409,
+"cents": 5,
+"name": "D3",
+"midi": 62.05
+},
+{
+"file": "violin_spic_11.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_D3_v2_rr2.wav",
+"rms": 0.2663,
+"cents": 5,
+"name": "D3",
+"midi": 62.05
+},
+{
+"file": "violin_spic_12.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_D5_v2_rr1.wav",
+"rms": 0.223,
+"cents": 10,
+"name": "D5",
+"midi": 86.1
+},
+{
+"file": "violin_spic_13.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_D5_v2_rr2.wav",
+"rms": 0.2528,
+"cents": -20,
+"name": "D5",
+"midi": 85.8
+},
+{
+"file": "violin_spic_14.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_E4_v2_rr1.wav",
+"rms": 0.2119,
+"cents": -5,
+"name": "E4",
+"midi": 75.95
+},
+{
+"file": "violin_spic_15.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_E4_v2_rr2.wav",
+"rms": 0.2235,
+"cents": -5,
+"name": "E4",
+"midi": 75.95
+},
+{
+"file": "violin_spic_16.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_F#3_v2_rr1.wav",
+"rms": 0.2999,
+"cents": 5,
+"name": "F#3",
+"midi": 66.05
+},
+{
+"file": "violin_spic_17.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_F#3_v2_rr2.wav",
+"rms": 0.2778,
+"cents": 10,
+"name": "F#3",
+"midi": 66.1
+},
+{
+"file": "violin_spic_18.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_G2_v2_rr1.wav",
+"rms": 0.2601,
+"cents": 0,
+"name": "G2",
+"midi": 55.0
+},
+{
+"file": "violin_spic_19.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_G2_v2_rr2.wav",
+"rms": 0.2813,
+"cents": 10,
+"name": "G2",
+"midi": 55.1
+},
+{
+"file": "violin_spic_20.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_G4_v2_rr1.wav",
+"rms": 0.2723,
+"cents": -5,
+"name": "G4",
+"midi": 78.95
+},
+{
+"file": "violin_spic_21.flac",
+"onset": 0.03,
+"src": "VlnEns_Spic_G4_v2_rr2.wav",
+"rms": 0.1707,
+"cents": -5,
+"name": "G4",
+"midi": 78.95
+}
+],
+"bass_sus": [
+{
+"file": "bass_sus_00.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_A#0_v3_rr1.wav",
+"rms": 0.2875,
+"cents": 0,
+"name": "A#0",
+"midi": 34.0
+},
+{
+"file": "bass_sus_01.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_A1_v3_rr1.wav",
+"rms": 0.1928,
+"cents": 0,
+"name": "A1",
+"midi": 45.0
+},
+{
+"file": "bass_sus_02.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_B2_v3_rr1.wav",
+"rms": 0.3069,
+"cents": -5,
+"name": "B2",
+"midi": 58.95
+},
+{
+"file": "bass_sus_03.flac",
+"onset": 0.0261,
+"src": "BKCtbss_SusNV_C#2_v3_rr1.wav",
+"rms": 0.1155,
+"cents": 0,
+"name": "C#2",
+"midi": 49.0
+},
+{
+"file": "bass_sus_04.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_C1_v3_rr1.wav",
+"rms": 0.1864,
+"cents": 0,
+"name": "C1",
+"midi": 36.0
+},
+{
+"file": "bass_sus_05.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_D1_v3_rr1.wav",
+"rms": 0.1919,
+"cents": 0,
+"name": "D1",
+"midi": 38.0
+},
+{
+"file": "bass_sus_06.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_E0_v3_rr1.wav",
+"rms": 0.1983,
+"cents": -500,
+"name": "E0",
+"bad": true,
+"midi": 47.0
+},
+{
+"file": "bass_sus_07.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_E1_v3_rr1.wav",
+"rms": 0.2603,
+"cents": 0,
+"name": "E1",
+"midi": 40.0
+},
+{
+"file": "bass_sus_08.flac",
+"onset": 0.0232,
+"src": "BKCtbss_SusNV_E2_v3_rr1.wav",
+"rms": 0.1939,
+"cents": 0,
+"name": "E2",
+"midi": 52.0
+},
+{
+"file": "bass_sus_09.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_F#0_v3_rr1.wav",
+"rms": 0.2623,
+"cents": -500,
+"name": "F#0",
+"bad": true,
+"midi": 49.0
+},
+{
+"file": "bass_sus_10.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_F#1_v3_rr1.wav",
+"rms": 0.1579,
+"cents": -5,
+"name": "F#1",
+"midi": 29.95
+},
+{
+"file": "bass_sus_11.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_G#1_v3_rr1.wav",
+"rms": 0.2431,
+"cents": 0,
+"name": "G#1",
+"midi": 44.0
+},
+{
+"file": "bass_sus_12.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_G#2_v3_rr1.wav",
+"rms": 0.1769,
+"cents": 0,
+"name": "G#2",
+"midi": 56.0
+},
+{
+"file": "bass_sus_13.flac",
+"onset": 0.03,
+"src": "BKCtbss_SusNV_G0_v3_rr1.wav",
+"rms": 0.2137,
+"cents": 0,
+"name": "G0",
+"midi": 31.0
+}
+],
+"cello_sus": [
+{
+"file": "cello_sus_00.flac",
+"onset": 0.03,
+"src": "susvib_A2_v3_1.wav",
+"rms": 0.2275,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "cello_sus_01.flac",
+"onset": 0.03,
+"src": "susvib_B1_v3_1.wav",
+"rms": 0.2649,
+"cents": 5,
+"name": "B1",
+"midi": 47.05
+},
+{
+"file": "cello_sus_02.flac",
+"onset": 0.0189,
+"src": "susvib_B3_v3_1.wav",
+"rms": 0.1659,
+"cents": 5,
+"name": "B3",
+"midi": 71.05
+},
+{
+"file": "cello_sus_03.flac",
+"onset": 0.03,
+"src": "susvib_C1_v3_1.wav",
+"rms": 0.1664,
+"cents": 5,
+"name": "C1",
+"midi": 36.05
+},
+{
+"file": "cello_sus_04.flac",
+"onset": 0.03,
+"src": "susvib_C3_v3_1.wav",
+"rms": 0.2499,
+"cents": 10,
+"name": "C3",
+"midi": 60.1
+},
+{
+"file": "cello_sus_05.flac",
+"onset": 0.03,
+"src": "susvib_D2_v3_1.wav",
+"rms": 0.3169,
+"cents": 5,
+"name": "D2",
+"midi": 50.05
+},
+{
+"file": "cello_sus_06.flac",
+"onset": 0.03,
+"src": "susvib_D4_v3_1.wav",
+"rms": 0.2276,
+"cents": 10,
+"name": "D4",
+"midi": 74.1
+},
+{
+"file": "cello_sus_07.flac",
+"onset": 0.03,
+"src": "susvib_E1_v3_1.wav",
+"rms": 0.1882,
+"cents": -10,
+"name": "E1",
+"midi": 39.9
+},
+{
+"file": "cello_sus_08.flac",
+"onset": 0.03,
+"src": "susvib_E3_v3_1.wav",
+"rms": 0.2043,
+"cents": 15,
+"name": "E3",
+"midi": 64.15
+},
+{
+"file": "cello_sus_09.flac",
+"onset": 0.03,
+"src": "susvib_F2_v3_1.wav",
+"rms": 0.1681,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "cello_sus_10.flac",
+"onset": 0.03,
+"src": "susvib_F4_v3_1.wav",
+"rms": 0.1903,
+"cents": -5,
+"name": "F4",
+"midi": 76.95
+},
+{
+"file": "cello_sus_11.flac",
+"onset": 0.03,
+"src": "susvib_G1_v3_1.wav",
+"rms": 0.2765,
+"cents": 0,
+"name": "G1",
+"midi": 43.0
+},
+{
+"file": "cello_sus_12.flac",
+"onset": 0.03,
+"src": "susvib_G3_v3_1.wav",
+"rms": 0.2498,
+"cents": -5,
+"name": "G3",
+"midi": 66.95
+}
+],
+"viola_sus": [
+{
+"file": "viola_sus_00.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_A3_v2_1.wav",
+"rms": 0.3535,
+"cents": 0,
+"name": "A3",
+"midi": 69.0
+},
+{
+"file": "viola_sus_01.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_B2_v2_1.wav",
+"rms": 0.222,
+"cents": 0,
+"name": "B2",
+"midi": 59.0
+},
+{
+"file": "viola_sus_02.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_B4_v2_1.wav",
+"rms": 0.2685,
+"cents": -5,
+"name": "B4",
+"midi": 82.95
+},
+{
+"file": "viola_sus_03.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_C2_v2_1.wav",
+"rms": 0.1908,
+"cents": 0,
+"name": "C2",
+"midi": 48.0
+},
+{
+"file": "viola_sus_04.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_C4_v2_1.wav",
+"rms": 0.247,
+"cents": -5,
+"name": "C4",
+"midi": 71.95
+},
+{
+"file": "viola_sus_05.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_D2_v2_1.wav",
+"rms": 0.2023,
+"cents": 5,
+"name": "D2",
+"midi": 50.05
+},
+{
+"file": "viola_sus_06.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_D3_v2_1.wav",
+"rms": 0.231,
+"cents": 0,
+"name": "D3",
+"midi": 62.0
+},
+{
+"file": "viola_sus_07.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_D5_v2_1.wav",
+"rms": 0.2475,
+"cents": 0,
+"name": "D5",
+"midi": 86.0
+},
+{
+"file": "viola_sus_08.flac",
+"onset": 0.0261,
+"src": "ViolaEns_susvib_E2_v2_1.wav",
+"rms": 0.1933,
+"cents": 5,
+"name": "E2",
+"midi": 52.05
+},
+{
+"file": "viola_sus_09.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_E4_v2_1.wav",
+"rms": 0.1769,
+"cents": 0,
+"name": "E4",
+"midi": 76.0
+},
+{
+"file": "viola_sus_10.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_F3_v2_1.wav",
+"rms": 0.243,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+},
+{
+"file": "viola_sus_11.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_G2_v2_1.wav",
+"rms": 0.2935,
+"cents": 5,
+"name": "G2",
+"midi": 55.05
+},
+{
+"file": "viola_sus_12.flac",
+"onset": 0.03,
+"src": "ViolaEns_susvib_G4_v2_1.wav",
+"rms": 0.2707,
+"cents": 0,
+"name": "G4",
+"midi": 79.0
+}
+],
+"violin_sus": [
+{
+"file": "violin_sus_00.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_A2_v2.wav",
+"rms": 0.1134,
+"cents": -5,
+"name": "A2",
+"midi": 56.95
+},
+{
+"file": "violin_sus_01.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_A3_v2.wav",
+"rms": 0.1423,
+"cents": 5,
+"name": "A3",
+"midi": 69.05
+},
+{
+"file": "violin_sus_02.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_B2_v2.wav",
+"rms": 0.0875,
+"cents": 0,
+"name": "B2",
+"midi": 59.0
+},
+{
+"file": "violin_sus_03.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_B4_v2.wav",
+"rms": 0.0969,
+"cents": 5,
+"name": "B4",
+"midi": 83.05
+},
+{
+"file": "violin_sus_04.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_C4_v2.wav",
+"rms": 0.1773,
+"cents": 0,
+"name": "C4",
+"midi": 72.0
+},
+{
+"file": "violin_sus_05.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_D3_v2.wav",
+"rms": 0.1595,
+"cents": 0,
+"name": "D3",
+"midi": 62.0
+},
+{
+"file": "violin_sus_06.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_D5_v2.wav",
+"rms": 0.1513,
+"cents": 25,
+"name": "D5",
+"midi": 86.25
+},
+{
+"file": "violin_sus_07.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_E4_v2.wav",
+"rms": 0.1538,
+"cents": 5,
+"name": "E4",
+"midi": 76.05
+},
+{
+"file": "violin_sus_08.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_F#3_v2.wav",
+"rms": 0.0952,
+"cents": 15,
+"name": "F#3",
+"midi": 66.15
+},
+{
+"file": "violin_sus_09.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_G2_v2.wav",
+"rms": 0.099,
+"cents": 5,
+"name": "G2",
+"midi": 55.05
+},
+{
+"file": "violin_sus_10.flac",
+"onset": 0.03,
+"src": "VlnEns_susVib_G4_v2.wav",
+"rms": 0.0899,
+"cents": 10,
+"name": "G4",
+"midi": 79.1
+}
+],
+"horn_stac": [
+{
+"file": "horn_stac_00.flac",
+"onset": 0.03,
+"src": "MOHorn_stac_A#1_v3_rr1.wav",
+"rms": 0.2535,
+"cents": 10,
+"name": "A#1",
+"midi": 46.1
+},
+{
+"file": "horn_stac_01.flac",
+"onset": 0.03,
+"src": "MOHorn_stac_A#1_v3_rr2.wav",
+"rms": 0.2799,
+"cents": 10,
+"name": "A#1",
+"midi": 46.1
+},
+{
+"file": "horn_stac_02.flac",
+"onset": 0.0189,
+"src": "MOHorn_stac_A2_v3_rr1.wav",
+"rms": 0.2784,
+"cents": 5,
+"name": "A2",
+"midi": 57.05
+},
+{
+"file": "horn_stac_03.flac",
+"onset": 0.0174,
+"src": "MOHorn_stac_A2_v3_rr2.wav",
+"rms": 0.2793,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "horn_stac_04.flac",
+"onset": 0.0276,
+"src": "MOHorn_stac_C3_v3_rr1.wav",
+"rms": 0.4035,
+"cents": 5,
+"name": "C3",
+"midi": 60.05
+},
+{
+"file": "horn_stac_05.flac",
+"onset": 0.0232,
+"src": "MOHorn_stac_C3_v3_rr2.wav",
+"rms": 0.3354,
+"cents": 20,
+"name": "C3",
+"midi": 60.2
+},
+{
+"file": "horn_stac_06.flac",
+"onset": 0.0276,
+"src": "MOHorn_stac_D2_v3_rr1.wav",
+"rms": 0.2634,
+"cents": 5,
+"name": "D2",
+"midi": 50.05
+},
+{
+"file": "horn_stac_07.flac",
+"onset": 0.03,
+"src": "MOHorn_stac_D2_v3_rr2.wav",
+"rms": 0.273,
+"cents": -5,
+"name": "D2",
+"midi": 49.95
+},
+{
+"file": "horn_stac_08.flac",
+"onset": 0.0102,
+"src": "MOHorn_stac_D4_v3_rr1.wav",
+"rms": 0.3017,
+"cents": -5,
+"name": "D4",
+"midi": 73.95
+},
+{
+"file": "horn_stac_09.flac",
+"onset": 0.0247,
+"src": "MOHorn_stac_D4_v3_rr2.wav",
+"rms": 0.2973,
+"cents": 0,
+"name": "D4",
+"midi": 74.0
+},
+{
+"file": "horn_stac_10.flac",
+"onset": 0.0232,
+"src": "MOHorn_stac_F2_v3_rr1.wav",
+"rms": 0.3143,
+"cents": 5,
+"name": "F2",
+"midi": 53.05
+},
+{
+"file": "horn_stac_11.flac",
+"onset": 0.03,
+"src": "MOHorn_stac_F2_v3_rr2.wav",
+"rms": 0.3089,
+"cents": 10,
+"name": "F2",
+"midi": 53.1
+},
+{
+"file": "horn_stac_12.flac",
+"onset": 0.0102,
+"src": "MOHorn_stac_F4_v3_rr1.wav",
+"rms": 0.4069,
+"cents": 10,
+"name": "F4",
+"midi": 77.1
+}
+],
+"horn_sus": [
+{
+"file": "horn_sus_00.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_A#1_v3_1.wav",
+"rms": 0.2345,
+"cents": -5,
+"name": "A#1",
+"midi": 45.95
+},
+{
+"file": "horn_sus_01.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_A2_v3_1.wav",
+"rms": 0.294,
+"cents": -5,
+"name": "A2",
+"midi": 56.95
+},
+{
+"file": "horn_sus_02.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_C1_v3_1.wav",
+"rms": 0.1856,
+"cents": -495,
+"name": "C1",
+"bad": true,
+"midi": 55.05
+},
+{
+"file": "horn_sus_03.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_C3_v3_1.wav",
+"rms": 0.3553,
+"cents": 0,
+"name": "C3",
+"midi": 48.0
+},
+{
+"file": "horn_sus_04.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_D#1_v3_1.wav",
+"rms": 0.2606,
+"cents": 0,
+"name": "D#1",
+"midi": 39.0
+},
+{
+"file": "horn_sus_05.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_D2_v3_1.wav",
+"rms": 0.2866,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "horn_sus_06.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_F2_v3_1.wav",
+"rms": 0.2757,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "horn_sus_07.flac",
+"onset": 0.03,
+"src": "MOHorn_sus_G1_v3_1.wav",
+"rms": 0.2621,
+"cents": -20,
+"name": "G1",
+"midi": 42.8
+}
+],
+"trumpet_stac": [
+{
+"file": "trumpet_stac_00.flac",
+"onset": 0.0073,
+"src": "Sum_SHTrumpet_stac_A#3_v3_rr1.wav",
+"rms": 0.2598,
+"cents": -500,
+"name": "A#3",
+"bad": true,
+"midi": 89.0
+},
+{
+"file": "trumpet_stac_01.flac",
+"onset": 0.0116,
+"src": "Sum_SHTrumpet_stac_A#3_v3_rr2.wav",
+"rms": 0.1602,
+"cents": 15,
+"name": "A#3",
+"midi": 70.15
+},
+{
+"file": "trumpet_stac_02.flac",
+"onset": 0.0218,
+"src": "Sum_SHTrumpet_stac_A2_v3_rr1.wav",
+"rms": 0.1735,
+"cents": -35,
+"name": "A2",
+"midi": 56.65
+},
+{
+"file": "trumpet_stac_03.flac",
+"onset": 0.016,
+"src": "Sum_SHTrumpet_stac_A2_v3_rr2.wav",
+"rms": 0.1812,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "trumpet_stac_04.flac",
+"onset": 0.0044,
+"src": "Sum_SHTrumpet_stac_A4_v3_rr1.wav",
+"rms": 0.227,
+"cents": 15,
+"name": "A4",
+"midi": 81.15
+},
+{
+"file": "trumpet_stac_05.flac",
+"onset": 0.0073,
+"src": "Sum_SHTrumpet_stac_A4_v3_rr2.wav",
+"rms": 0.1946,
+"cents": 0,
+"name": "A4",
+"midi": 81.0
+},
+{
+"file": "trumpet_stac_06.flac",
+"onset": 0.0145,
+"src": "Sum_SHTrumpet_stac_C3_v3_rr1.wav",
+"rms": 0.1949,
+"cents": 15,
+"name": "C3",
+"midi": 60.15
+},
+{
+"file": "trumpet_stac_07.flac",
+"onset": 0.016,
+"src": "Sum_SHTrumpet_stac_C3_v3_rr2.wav",
+"rms": 0.1911,
+"cents": 5,
+"name": "C3",
+"midi": 60.05
+},
+{
+"file": "trumpet_stac_08.flac",
+"onset": 0.0102,
+"src": "Sum_SHTrumpet_stac_C5_v3_rr1.wav",
+"rms": 0.2008,
+"cents": 0,
+"name": "C5",
+"midi": 84.0
+},
+{
+"file": "trumpet_stac_09.flac",
+"onset": 0.0102,
+"src": "Sum_SHTrumpet_stac_C5_v3_rr2.wav",
+"rms": 0.2583,
+"cents": 0,
+"name": "C5",
+"midi": 84.0
+},
+{
+"file": "trumpet_stac_10.flac",
+"onset": 0.0189,
+"src": "Sum_SHTrumpet_stac_D#3_v3_rr1.wav",
+"rms": 0.1971,
+"cents": 5,
+"name": "D#3",
+"midi": 63.05
+},
+{
+"file": "trumpet_stac_11.flac",
+"onset": 0.0102,
+"src": "Sum_SHTrumpet_stac_D#3_v3_rr2.wav",
+"rms": 0.194,
+"cents": 0,
+"name": "D#3",
+"midi": 63.0
+},
+{
+"file": "trumpet_stac_12.flac",
+"onset": 0.0131,
+"src": "Sum_SHTrumpet_stac_D4_v3_rr1.wav",
+"rms": 0.1676,
+"cents": 10,
+"name": "D4",
+"midi": 74.1
+},
+{
+"file": "trumpet_stac_13.flac",
+"onset": 0.0174,
+"src": "Sum_SHTrumpet_stac_D4_v3_rr2.wav",
+"rms": 0.19,
+"cents": 5,
+"name": "D4",
+"midi": 74.05
+},
+{
+"file": "trumpet_stac_14.flac",
+"onset": 0.0203,
+"src": "Sum_SHTrumpet_stac_F2_v3_rr1.wav",
+"rms": 0.2299,
+"cents": 20,
+"name": "F2",
+"midi": 53.2
+},
+{
+"file": "trumpet_stac_15.flac",
+"onset": 0.0203,
+"src": "Sum_SHTrumpet_stac_F2_v3_rr2.wav",
+"rms": 0.2016,
+"cents": 90,
+"name": "F2",
+"bad": true,
+"midi": 53.9
+},
+{
+"file": "trumpet_stac_16.flac",
+"onset": 0.0189,
+"src": "Sum_SHTrumpet_stac_F3_v3_rr1.wav",
+"rms": 0.2219,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+},
+{
+"file": "trumpet_stac_17.flac",
+"onset": 0.0203,
+"src": "Sum_SHTrumpet_stac_F3_v3_rr2.wav",
+"rms": 0.2807,
+"cents": -5,
+"name": "F3",
+"midi": 64.95
+},
+{
+"file": "trumpet_stac_18.flac",
+"onset": 0.0087,
+"src": "Sum_SHTrumpet_stac_F4_v3_rr1.wav",
+"rms": 0.2688,
+"cents": 15,
+"name": "F4",
+"midi": 77.15
+},
+{
+"file": "trumpet_stac_19.flac",
+"onset": 0.0087,
+"src": "Sum_SHTrumpet_stac_F4_v3_rr2.wav",
+"rms": 0.2277,
+"cents": 15,
+"name": "F4",
+"midi": 77.15
+},
+{
+"file": "trumpet_stac_20.flac",
+"onset": 0.0131,
+"src": "Sum_SHTrumpet_stac_G3_v3_rr1.wav",
+"rms": 0.2352,
+"cents": 5,
+"name": "G3",
+"midi": 67.05
+},
+{
+"file": "trumpet_stac_21.flac",
+"onset": 0.0145,
+"src": "Sum_SHTrumpet_stac_G3_v3_rr2.wav",
+"rms": 0.231,
+"cents": 10,
+"name": "G3",
+"midi": 67.1
+}
+],
+"trumpet_sus": [
+{
+"file": "trumpet_sus_00.flac",
+"onset": 0.0087,
+"src": "Sum_SHTrumpet_sus_A#3_v3_rr1.wav",
+"rms": 0.2228,
+"cents": 5,
+"name": "A#3",
+"midi": 70.05
+},
+{
+"file": "trumpet_sus_01.flac",
+"onset": 0.016,
+"src": "Sum_SHTrumpet_sus_A2_v3_rr1.wav",
+"rms": 0.1481,
+"cents": 0,
+"name": "A2",
+"midi": 57.0
+},
+{
+"file": "trumpet_sus_02.flac",
+"onset": 0.03,
+"src": "Sum_SHTrumpet_sus_A4_v3_rr1.wav",
+"rms": 0.304,
+"cents": 0,
+"name": "A4",
+"midi": 81.0
+},
+{
+"file": "trumpet_sus_03.flac",
+"onset": 0.0145,
+"src": "Sum_SHTrumpet_sus_C3_v3_rr1.wav",
+"rms": 0.1756,
+"cents": 0,
+"name": "C3",
+"midi": 60.0
+},
+{
+"file": "trumpet_sus_04.flac",
+"onset": 0.03,
+"src": "Sum_SHTrumpet_sus_C5_v3_rr1.wav",
+"rms": 0.3484,
+"cents": 0,
+"name": "C5",
+"midi": 84.0
+},
+{
+"file": "trumpet_sus_05.flac",
+"onset": 0.0102,
+"src": "Sum_SHTrumpet_sus_D#3_v3_rr1.wav",
+"rms": 0.1557,
+"cents": 0,
+"name": "D#3",
+"midi": 63.0
+},
+{
+"file": "trumpet_sus_06.flac",
+"onset": 0.0087,
+"src": "Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+"rms": 0.3029,
+"cents": 10,
+"name": "D4",
+"midi": 74.1
+},
+{
+"file": "trumpet_sus_07.flac",
+"onset": 0.03,
+"src": "Sum_SHTrumpet_sus_F2_v3_rr1.wav",
+"rms": 0.1678,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "trumpet_sus_08.flac",
+"onset": 0.0247,
+"src": "Sum_SHTrumpet_sus_F4_v3_rr1.wav",
+"rms": 0.2871,
+"cents": 0,
+"name": "F4",
+"midi": 77.0
+},
+{
+"file": "trumpet_sus_09.flac",
+"onset": 0.0131,
+"src": "Sum_SHTrumpet_sus_G3_v3_rr1.wav",
+"rms": 0.1902,
+"cents": 10,
+"name": "G3",
+"midi": 67.1
+}
+],
+"trombone_stac": [
+{
+"file": "trombone_stac_00.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_A#0_v3_rr1.wav",
+"rms": 0.1109,
+"cents": -25,
+"name": "A#0",
+"midi": 33.75
+},
+{
+"file": "trombone_stac_01.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_A#0_v3_rr2.wav",
+"rms": 0.1273,
+"cents": -45,
+"name": "A#0",
+"midi": 33.55
+},
+{
+"file": "trombone_stac_02.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_A#0_v4_rr1.wav",
+"rms": 0.1427,
+"cents": 0,
+"name": "A#0",
+"midi": 34.0
+},
+{
+"file": "trombone_stac_03.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_A#0_v4_rr2.wav",
+"rms": 0.1295,
+"cents": -15,
+"name": "A#0",
+"midi": 33.85
+},
+{
+"file": "trombone_stac_04.flac",
+"onset": 0.0189,
+"src": "tenortbn_stac_A#1_v3_rr1.wav",
+"rms": 0.0995,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "trombone_stac_05.flac",
+"onset": 0.0261,
+"src": "tenortbn_stac_A#1_v3_rr2.wav",
+"rms": 0.0954,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "trombone_stac_06.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_A#1_v4_rr1.wav",
+"rms": 0.078,
+"cents": 10,
+"name": "A#1",
+"midi": 46.1
+},
+{
+"file": "trombone_stac_07.flac",
+"onset": 0.0174,
+"src": "tenortbn_stac_A#1_v4_rr2.wav",
+"rms": 0.0839,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "trombone_stac_08.flac",
+"onset": 0.0189,
+"src": "tenortbn_stac_A#2_v3_rr1.wav",
+"rms": 0.147,
+"cents": 0,
+"name": "A#2",
+"midi": 58.0
+},
+{
+"file": "trombone_stac_09.flac",
+"onset": 0.016,
+"src": "tenortbn_stac_A#2_v3_rr2.wav",
+"rms": 0.1417,
+"cents": 5,
+"name": "A#2",
+"midi": 58.05
+},
+{
+"file": "trombone_stac_10.flac",
+"onset": 0.0247,
+"src": "tenortbn_stac_A#2_v4_r2.wav",
+"rms": 0.0827,
+"cents": 0,
+"name": "A#2",
+"midi": 58.0
+},
+{
+"file": "trombone_stac_11.flac",
+"onset": 0.0189,
+"src": "tenortbn_stac_A#2_v4_rr1.wav",
+"rms": 0.1013,
+"cents": -5,
+"name": "A#2",
+"midi": 57.95
+},
+{
+"file": "trombone_stac_12.flac",
+"onset": 0.029,
+"src": "tenortbn_stac_D3_v3_rr1.wav",
+"rms": 0.2396,
+"cents": 0,
+"name": "D3",
+"midi": 62.0
+},
+{
+"file": "trombone_stac_13.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_D3_v3_rr2.wav",
+"rms": 0.2328,
+"cents": 0,
+"name": "D3",
+"midi": 62.0
+},
+{
+"file": "trombone_stac_14.flac",
+"onset": 0.0261,
+"src": "tenortbn_stac_D3_v4_rr1.wav",
+"rms": 0.1268,
+"cents": -10,
+"name": "D3",
+"midi": 61.9
+},
+{
+"file": "trombone_stac_15.flac",
+"onset": 0.0174,
+"src": "tenortbn_stac_D3_v4_rr2.wav",
+"rms": 0.1174,
+"cents": -10,
+"name": "D3",
+"midi": 61.9
+},
+{
+"file": "trombone_stac_16.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_F1_v3_rr1.wav",
+"rms": 0.111,
+"cents": -10,
+"name": "F1",
+"midi": 40.9
+},
+{
+"file": "trombone_stac_17.flac",
+"onset": 0.0174,
+"src": "tenortbn_stac_F1_v3_rr2.wav",
+"rms": 0.1246,
+"cents": -10,
+"name": "F1",
+"midi": 40.9
+},
+{
+"file": "trombone_stac_18.flac",
+"onset": 0.0174,
+"src": "tenortbn_stac_F1_v4_rr1.wav",
+"rms": 0.1138,
+"cents": -5,
+"name": "F1",
+"midi": 40.95
+},
+{
+"file": "trombone_stac_19.flac",
+"onset": 0.0203,
+"src": "tenortbn_stac_F1_v4_rr2.wav",
+"rms": 0.1039,
+"cents": 0,
+"name": "F1",
+"midi": 41.0
+},
+{
+"file": "trombone_stac_20.flac",
+"onset": 0.0203,
+"src": "tenortbn_stac_F2_v3_rr1.wav",
+"rms": 0.1987,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "trombone_stac_21.flac",
+"onset": 0.0131,
+"src": "tenortbn_stac_F2_v3_rr2.wav",
+"rms": 0.1848,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+},
+{
+"file": "trombone_stac_22.flac",
+"onset": 0.0189,
+"src": "tenortbn_stac_F2_v4_rr1.wav",
+"rms": 0.1185,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "trombone_stac_23.flac",
+"onset": 0.0232,
+"src": "tenortbn_stac_F2_v4_rr2.wav",
+"rms": 0.0849,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+},
+{
+"file": "trombone_stac_24.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_F3_v3_rr1.wav",
+"rms": 0.1896,
+"cents": -5,
+"name": "F3",
+"midi": 64.95
+},
+{
+"file": "trombone_stac_25.flac",
+"onset": 0.0218,
+"src": "tenortbn_stac_F3_v3_rr2.wav",
+"rms": 0.1429,
+"cents": -5,
+"name": "F3",
+"midi": 64.95
+},
+{
+"file": "trombone_stac_26.flac",
+"onset": 0.03,
+"src": "tenortbn_stac_F3_v4_rr1.wav",
+"rms": 0.1066,
+"cents": -5,
+"name": "F3",
+"midi": 64.95
+},
+{
+"file": "trombone_stac_27.flac",
+"onset": 0.029,
+"src": "tenortbn_stac_F3_v4_rr2.wav",
+"rms": 0.1056,
+"cents": -10,
+"name": "F3",
+"midi": 64.9
+}
+],
+"trombone_sus": [
+{
+"file": "trombone_sus_00.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_A#0_v1_1.wav",
+"rms": 0.1668,
+"cents": 0,
+"name": "A#0",
+"midi": 34.0
+},
+{
+"file": "trombone_sus_01.flac",
+"onset": 0.0232,
+"src": "tenortbn_sus_A#0_v2_1.wav",
+"rms": 0.0954,
+"cents": 0,
+"name": "A#0",
+"midi": 34.0
+},
+{
+"file": "trombone_sus_02.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_A#1_v1_1.wav",
+"rms": 0.1173,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "trombone_sus_03.flac",
+"onset": 0.0218,
+"src": "tenortbn_sus_A#1_v2_1.wav",
+"rms": 0.1539,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "trombone_sus_04.flac",
+"onset": 0.0232,
+"src": "tenortbn_sus_A#1_v3_1.wav",
+"rms": 0.1128,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "trombone_sus_05.flac",
+"onset": 0.0276,
+"src": "tenortbn_sus_C#1_v1_1.wav",
+"rms": 0.2289,
+"cents": 0,
+"name": "C#1",
+"midi": 37.0
+},
+{
+"file": "trombone_sus_06.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C#1_v2_1.wav",
+"rms": 0.1721,
+"cents": 0,
+"name": "C#1",
+"midi": 37.0
+},
+{
+"file": "trombone_sus_07.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C#3_v1_1.wav",
+"rms": 0.3506,
+"cents": 0,
+"name": "C#3",
+"midi": 61.0
+},
+{
+"file": "trombone_sus_08.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C#3_v2_1.wav",
+"rms": 0.2168,
+"cents": 0,
+"name": "C#3",
+"midi": 61.0
+},
+{
+"file": "trombone_sus_09.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C#3_v3_1.wav",
+"rms": 0.2464,
+"cents": 0,
+"name": "C#3",
+"midi": 61.0
+},
+{
+"file": "trombone_sus_10.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C3_v1_1.wav",
+"rms": 0.2942,
+"cents": 0,
+"name": "C3",
+"midi": 60.0
+},
+{
+"file": "trombone_sus_11.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C3_v2_1.wav",
+"rms": 0.2254,
+"cents": 0,
+"name": "C3",
+"midi": 60.0
+},
+{
+"file": "trombone_sus_12.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_C3_v3_1.wav",
+"rms": 0.1401,
+"cents": 0,
+"name": "C3",
+"midi": 60.0
+},
+{
+"file": "trombone_sus_13.flac",
+"onset": 0.0174,
+"src": "tenortbn_sus_D#1_v1_1.wav",
+"rms": 0.1838,
+"cents": -5,
+"name": "D#1",
+"midi": 38.95
+},
+{
+"file": "trombone_sus_14.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D#1_v2_1.wav",
+"rms": 0.1006,
+"cents": 5,
+"name": "D#1",
+"midi": 39.05
+},
+{
+"file": "trombone_sus_15.flac",
+"onset": 0.0145,
+"src": "tenortbn_sus_D#1_v3_1.wav",
+"rms": 0.1574,
+"cents": 0,
+"name": "D#1",
+"midi": 39.0
+},
+{
+"file": "trombone_sus_16.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D#3_v1_1.wav",
+"rms": 0.2976,
+"cents": 0,
+"name": "D#3",
+"midi": 63.0
+},
+{
+"file": "trombone_sus_17.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D#3_v2_1.wav",
+"rms": 0.1861,
+"cents": 0,
+"name": "D#3",
+"midi": 63.0
+},
+{
+"file": "trombone_sus_18.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D#3_v3_1.wav",
+"rms": 0.2537,
+"cents": 0,
+"name": "D#3",
+"midi": 63.0
+},
+{
+"file": "trombone_sus_19.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D2_v1_1.wav",
+"rms": 0.2273,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "trombone_sus_20.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D2_v2_1.wav",
+"rms": 0.147,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "trombone_sus_21.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_D2_v3_1.wav",
+"rms": 0.2504,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "trombone_sus_22.flac",
+"onset": 0.0145,
+"src": "tenortbn_sus_F1_v1_1.wav",
+"rms": 0.1473,
+"cents": 0,
+"name": "F1",
+"midi": 41.0
+},
+{
+"file": "trombone_sus_23.flac",
+"onset": 0.0247,
+"src": "tenortbn_sus_F1_v2_1.wav",
+"rms": 0.1552,
+"cents": 0,
+"name": "F1",
+"midi": 41.0
+},
+{
+"file": "trombone_sus_24.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F1_v3_1.wav",
+"rms": 0.2134,
+"cents": 0,
+"name": "F1",
+"midi": 41.0
+},
+{
+"file": "trombone_sus_25.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F2_v1_1.wav",
+"rms": 0.2795,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+},
+{
+"file": "trombone_sus_26.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F2_v2_1.wav",
+"rms": 0.1626,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+},
+{
+"file": "trombone_sus_27.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F2_v3_1.wav",
+"rms": 0.1882,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+},
+{
+"file": "trombone_sus_28.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F3_v1_1.wav",
+"rms": 0.3066,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+},
+{
+"file": "trombone_sus_29.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F3_v2_1.wav",
+"rms": 0.2689,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+},
+{
+"file": "trombone_sus_30.flac",
+"onset": 0.03,
+"src": "tenortbn_sus_F3_v3_1.wav",
+"rms": 0.2321,
+"cents": 0,
+"name": "F3",
+"midi": 65.0
+}
+],
+"tuba_stac": [
+{
+"file": "tuba_stac_00.flac",
+"onset": 0.029,
+"src": "Tuba3_stac_A#0_v2_rr1_Sum.wav",
+"rms": 0.2467,
+"cents": -5,
+"name": "A#0",
+"midi": 33.95
+},
+{
+"file": "tuba_stac_01.flac",
+"onset": 0.03,
+"src": "Tuba3_stac_A#0_v2_rr2_Sum.wav",
+"rms": 0.1887,
+"cents": -15,
+"name": "A#0",
+"midi": 33.85
+},
+{
+"file": "tuba_stac_02.flac",
+"onset": 0.03,
+"src": "Tuba3_stac_A#1_v2_rr1_Sum.wav",
+"rms": 0.2136,
+"cents": -10,
+"name": "A#1",
+"midi": 45.9
+},
+{
+"file": "tuba_stac_03.flac",
+"onset": 0.0261,
+"src": "Tuba3_stac_A#1_v2_rr2_Sum.wav",
+"rms": 0.2209,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "tuba_stac_04.flac",
+"onset": 0.03,
+"src": "Tuba3_stac_A#2_v2_rr1_Sum.wav",
+"rms": 0.3989,
+"cents": 5,
+"name": "A#2",
+"midi": 58.05
+},
+{
+"file": "tuba_stac_05.flac",
+"onset": 0.03,
+"src": "Tuba3_stac_A#2_v2_rr2_Sum.wav",
+"rms": 0.4137,
+"cents": 10,
+"name": "A#2",
+"midi": 58.1
+},
+{
+"file": "tuba_stac_06.flac",
+"onset": 0.0203,
+"src": "Tuba3_stac_D#1_v2_rr1_Sum.wav",
+"rms": 0.2399,
+"cents": 0,
+"name": "D#1",
+"midi": 39.0
+},
+{
+"file": "tuba_stac_07.flac",
+"onset": 0.0276,
+"src": "Tuba3_stac_D#1_v2_rr2_Sum.wav",
+"rms": 0.2605,
+"cents": -495,
+"name": "D#1",
+"bad": true,
+"midi": 58.05
+},
+{
+"file": "tuba_stac_08.flac",
+"onset": 0.0203,
+"src": "Tuba3_stac_D2_v2_rr1_Sum.wav",
+"rms": 0.3082,
+"cents": -10,
+"name": "D2",
+"midi": 49.9
+},
+{
+"file": "tuba_stac_09.flac",
+"onset": 0.0131,
+"src": "Tuba3_stac_D2_v2_rr2_Sum.wav",
+"rms": 0.2919,
+"cents": 0,
+"name": "D2",
+"midi": 50.0
+},
+{
+"file": "tuba_stac_10.flac",
+"onset": 0.0015,
+"src": "Tuba3_stac_D3_v2_rr1_Sum.wav",
+"rms": 0.3313,
+"cents": -5,
+"name": "D3",
+"midi": 61.95
+},
+{
+"file": "tuba_stac_11.flac",
+"onset": 0.03,
+"src": "Tuba3_stac_D3_v2_rr2_Sum.wav",
+"rms": 0.28,
+"cents": 45,
+"name": "D3",
+"midi": 62.45
+},
+{
+"file": "tuba_stac_12.flac",
+"onset": 0.0189,
+"src": "Tuba3_stac_F1_v2_rr1_Sum.wav",
+"rms": 0.2365,
+"cents": -15,
+"name": "F1",
+"midi": 40.85
+},
+{
+"file": "tuba_stac_13.flac",
+"onset": 0.0189,
+"src": "Tuba3_stac_F1_v2_rr2_Sum.wav",
+"rms": 0.2273,
+"cents": 30,
+"name": "F1",
+"midi": 29.3
+},
+{
+"file": "tuba_stac_14.flac",
+"onset": 0.03,
+"src": "Tuba3_stac_F2_v2_rr1_Sum.wav",
+"rms": 0.2655,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "tuba_stac_15.flac",
+"onset": 0.0203,
+"src": "Tuba3_stac_F2_v2_rr2_Sum.wav",
+"rms": 0.2395,
+"cents": 20,
+"name": "F2",
+"midi": 53.2
+}
+],
+"tuba_sus": [
+{
+"file": "tuba_sus_00.flac",
+"onset": 0.0247,
+"src": "Tuba3_sus_A#0_v1_rr1_Mid.wav",
+"rms": 0.2218,
+"cents": -10,
+"name": "A#0",
+"midi": 33.9
+},
+{
+"file": "tuba_sus_01.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#0_v2_rr1_Mid.wav",
+"rms": 0.2444,
+"cents": 10,
+"name": "A#0",
+"midi": 34.1
+},
+{
+"file": "tuba_sus_02.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#0_v3_rr1_Mid.wav",
+"rms": 0.1443,
+"cents": 10,
+"name": "A#0",
+"midi": 34.1
+},
+{
+"file": "tuba_sus_03.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#1_v1_rr1_Mid.wav",
+"rms": 0.3354,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "tuba_sus_04.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#1_v2_rr1_Mid.wav",
+"rms": 0.3318,
+"cents": 5,
+"name": "A#1",
+"midi": 46.05
+},
+{
+"file": "tuba_sus_05.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#1_v3_rr1_Mid.wav",
+"rms": 0.2176,
+"cents": 0,
+"name": "A#1",
+"midi": 46.0
+},
+{
+"file": "tuba_sus_06.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#2_v1_rr1_Mid.wav",
+"rms": 0.4889,
+"cents": -5,
+"name": "A#2",
+"midi": 57.95
+},
+{
+"file": "tuba_sus_07.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#2_v2_rr1_Mid.wav",
+"rms": 0.4189,
+"cents": 10,
+"name": "A#2",
+"midi": 58.1
+},
+{
+"file": "tuba_sus_08.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_A#2_v3_rr1_Mid.wav",
+"rms": 0.2959,
+"cents": 0,
+"name": "A#2",
+"midi": 58.0
+},
+{
+"file": "tuba_sus_09.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D#1_v1_rr1_Mid.wav",
+"rms": 0.2435,
+"cents": 0,
+"name": "D#1",
+"midi": 39.0
+},
+{
+"file": "tuba_sus_10.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D#1_v2_rr1_Mid.wav",
+"rms": 0.2541,
+"cents": 0,
+"name": "D#1",
+"midi": 39.0
+},
+{
+"file": "tuba_sus_11.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D#1_v3_rr1_Mid.wav",
+"rms": 0.1558,
+"cents": 5,
+"name": "D#1",
+"midi": 39.05
+},
+{
+"file": "tuba_sus_12.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D2_v1_rr1_Mid.wav",
+"rms": 0.409,
+"cents": -5,
+"name": "D2",
+"midi": 49.95
+},
+{
+"file": "tuba_sus_13.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D2_v2_rr1_Mid.wav",
+"rms": 0.3179,
+"cents": -5,
+"name": "D2",
+"midi": 49.95
+},
+{
+"file": "tuba_sus_14.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D2_v3_rr1_Mid.wav",
+"rms": 0.1968,
+"cents": -5,
+"name": "D2",
+"midi": 49.95
+},
+{
+"file": "tuba_sus_15.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_D3_v1_rr1_Mid.wav",
+"rms": 0.4033,
+"cents": -5,
+"name": "D3",
+"midi": 61.95
+},
+{
+"file": "tuba_sus_16.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F0_v1_rr1_Mid.wav",
+"rms": 0.1631,
+"cents": -40,
+"name": "F0",
+"midi": 28.6
+},
+{
+"file": "tuba_sus_17.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F1_v1_rr1_Mid.wav",
+"rms": 0.2919,
+"cents": -5,
+"name": "F1",
+"midi": 40.95
+},
+{
+"file": "tuba_sus_18.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F1_v2_rr1_Mid.wav",
+"rms": 0.2423,
+"cents": -5,
+"name": "F1",
+"midi": 40.95
+},
+{
+"file": "tuba_sus_19.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F1_v3_rr1_Mid.wav",
+"rms": 0.1588,
+"cents": 5,
+"name": "F1",
+"midi": 41.05
+},
+{
+"file": "tuba_sus_20.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F2_v1_rr1_Mid.wav",
+"rms": 0.3936,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+},
+{
+"file": "tuba_sus_21.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F2_v2_rr1_Mid.wav",
+"rms": 0.3137,
+"cents": -5,
+"name": "F2",
+"midi": 52.95
+},
+{
+"file": "tuba_sus_22.flac",
+"onset": 0.03,
+"src": "Tuba3_sus_F2_v3_rr1_Mid.wav",
+"rms": 0.2292,
+"cents": 0,
+"name": "F2",
+"midi": 53.0
+}
+],
+"timpani": [
+{
+"file": "timpani_00.flac",
+"onset": 0.0044,
+"src": "Timpani1_Hit_v3_rr1_Sum.wav",
+"rms": 0.2932,
+"midi": 29.6
+},
+{
+"file": "timpani_01.flac",
+"onset": 0.0029,
+"src": "Timpani1_Hit_v3_rr2_Sum.wav",
+"rms": 0.2745,
+"midi": 41.4
+},
+{
+"file": "timpani_02.flac",
+"onset": 0.0015,
+"src": "Timpani2_Hit_v3_rr1_Sum.wav",
+"rms": 0.1569,
+"midi": 53.5
+},
+{
+"file": "timpani_03.flac",
+"onset": 0.0015,
+"src": "Timpani2_Hit_v3_rr2_Sum.wav",
+"rms": 0.1671,
+"midi": 53.5
+},
+{
+"file": "timpani_04.flac",
+"onset": 0.0015,
+"src": "Timpani2_Hit_v4_rr1_Sum.wav",
+"rms": 0.1732,
+"midi": 62.1
+},
+{
+"file": "timpani_05.flac",
+"onset": 0.0015,
+"src": "Timpani2_Hit_v4_rr2_Sum.wav",
+"rms": 0.1518,
+"midi": 50.7
+},
+{
+"file": "timpani_06.flac",
+"onset": 0.0087,
+"src": "Timpani3_Hit_v3_rr1_Sum.wav",
+"rms": 0.242,
+"midi": 25.45
+},
+{
+"file": "timpani_07.flac",
+"onset": 0.0102,
+"src": "Timpani3_Hit_v3_rr2_Sum.wav",
+"rms": 0.2538,
+"midi": 25.45
+},
+{
+"file": "timpani_08.flac",
+"onset": 0.0087,
+"src": "Timpani3_Hit_v4_rr1_Sum.wav",
+"rms": 0.1827,
+"midi": 44.4
+},
+{
+"file": "timpani_09.flac",
+"onset": 0.0087,
+"src": "Timpani3_Hit_v4_rr2_Sum.wav",
+"rms": 0.2019,
+"midi": 44.4
+},
+{
+"file": "timpani_10.flac",
+"onset": 0.0029,
+"src": "Timpani4_Hit_v3_rr1_Sum.wav",
+"rms": 0.2064,
+"midi": 51.75
+},
+{
+"file": "timpani_11.flac",
+"onset": 0.0029,
+"src": "Timpani4_Hit_v3_rr2_Sum.wav",
+"rms": 0.1826,
+"midi": 52.55
+},
+{
+"file": "timpani_12.flac",
+"onset": 0.0015,
+"src": "Timpani4_Hit_v4_rr1_Sum.wav",
+"rms": 0.1874,
+"midi": 30.25
+},
+{
+"file": "timpani_13.flac",
+"onset": 0.0029,
+"src": "Timpani4_Hit_v4_rr2_Sum.wav",
+"rms": 0.1796,
+"midi": 59.1
+},
+{
+"file": "timpani_14.flac",
+"onset": 0.0029,
+"src": "Timpani5_Hit_v3_rr1_Sum.wav",
+"rms": 0.1903,
+"midi": 59.35
+},
+{
+"file": "timpani_15.flac",
+"onset": 0.0087,
+"src": "Timpani5_Hit_v3_rr2_Sum.wav",
+"rms": 0.2121,
+"midi": 50.4
+},
+{
+"file": "timpani_16.flac",
+"onset": 0.0015,
+"src": "Timpani5_Hit_v4_rr1_Sum.wav",
+"rms": 0.1556,
+"midi": 59.35
+},
+{
+"file": "timpani_17.flac",
+"onset": 0.0029,
+"src": "Timpani5_Hit_v4_rr2_Sum.wav",
+"rms": 0.1413,
+"midi": 49.4
+}
+],
+"taiko_big": [
+{
+"file": "taiko_big_00.flac",
+"onset": 0.0232,
+"src": "EthnicLargeMallet_hit_ff_1.wav",
+"rms": 0.154
+},
+{
+"file": "taiko_big_01.flac",
+"onset": 0.0203,
+"src": "EthnicLargeMallet_hit_ff_2.wav",
+"rms": 0.1469
+},
+{
+"file": "taiko_big_02.flac",
+"onset": 0.0102,
+"src": "EthnicLargeMallet_hit_f_1.wav",
+"rms": 0.1268
+}
+],
+"taiko_stick": [
+{
+"file": "taiko_stick_00.flac",
+"onset": 0.0145,
+"src": "EthnicLargeSticks_hit_f_1.wav",
+"rms": 0.1143
+},
+{
+"file": "taiko_stick_01.flac",
+"onset": 0.0218,
+"src": "EthnicLargeSticks_hit_f_2.wav",
+"rms": 0.1696
+},
+{
+"file": "taiko_stick_02.flac",
+"onset": 0.0203,
+"src": "EthnicLargeSticks_hit_fff_1.wav",
+"rms": 0.122
+},
+{
+"file": "taiko_stick_03.flac",
+"onset": 0.0087,
+"src": "EthnicLargeSticks_hit_mf_1.wav",
+"rms": 0.1213
+},
+{
+"file": "taiko_stick_04.flac",
+"onset": 0.0131,
+"src": "EthnicLargeSticks_hit_mf_2.wav",
+"rms": 0.1695
+}
+],
+"bassdrum": [
+{
+"file": "bassdrum_00.flac",
+"onset": 0.0015,
+"src": "BDrumNewhit_v6_rr1_Sum.wav",
+"rms": 0.2058
+},
+{
+"file": "bassdrum_01.flac",
+"onset": 0.0015,
+"src": "BDrumNewhit_v6_rr2_Sum.wav",
+"rms": 0.2117
+},
+{
+"file": "bassdrum_02.flac",
+"onset": 0.0015,
+"src": "BDrumNewhit_v7_rr1_Sum.wav",
+"rms": 0.2117
+},
+{
+"file": "bassdrum_03.flac",
+"onset": 0.0015,
+"src": "BDrumNewhit_v7_rr2_Sum.wav",
+"rms": 0.21
+},
+{
+"file": "bassdrum_04.flac",
+"onset": 0.029,
+"src": "bassdrum_hit_f.wav",
+"rms": 0.2199
+},
+{
+"file": "bassdrum_05.flac",
+"onset": 0.0044,
+"src": "bassdrum_hit_ff.wav",
+"rms": 0.2269
+}
+],
+"tenor": [
+{
+"file": "tenor_00.flac",
+"onset": 0.03,
+"src": "tenor_ff_1.wav",
+"rms": 0.1418
+},
+{
+"file": "tenor_01.flac",
+"onset": 0.0247,
+"src": "tenor_ff_2.wav",
+"rms": 0.1361
+},
+{
+"file": "tenor_02.flac",
+"onset": 0.0203,
+"src": "tenor_ff_3.wav",
+"rms": 0.1221
+},
+{
+"file": "tenor_03.flac",
+"onset": 0.03,
+"src": "tenor_fff_1.wav",
+"rms": 0.1166
+},
+{
+"file": "tenor_04.flac",
+"onset": 0.0203,
+"src": "tenor_fff_2.wav",
+"rms": 0.115
+},
+{
+"file": "tenor_05.flac",
+"onset": 0.03,
+"src": "tenor_fff_3.wav",
+"rms": 0.1279
+},
+{
+"file": "tenor_06.flac",
+"onset": 0.0189,
+"src": "tenor_fff_4.wav",
+"rms": 0.1211
+},
+{
+"file": "tenor_07.flac",
+"onset": 0.0218,
+"src": "tenor_f_1.wav",
+"rms": 0.1203
+},
+{
+"file": "tenor_08.flac",
+"onset": 0.03,
+"src": "tenor_f_2.wav",
+"rms": 0.1144
+}
+],
+"tenor_soft": [
+{
+"file": "tenor_soft_00.flac",
+"onset": 0.0218,
+"src": "tenor_mf_1.wav",
+"rms": 0.183
+},
+{
+"file": "tenor_soft_01.flac",
+"onset": 0.0131,
+"src": "tenor_mf_2.wav",
+"rms": 0.2079
+},
+{
+"file": "tenor_soft_02.flac",
+"onset": 0.03,
+"src": "tenor_mf_3.wav",
+"rms": 0.1361
+},
+{
+"file": "tenor_soft_03.flac",
+"onset": 0.0189,
+"src": "tenor_mf_4.wav",
+"rms": 0.1375
+}
+],
+"tenor_hi": [
+{
+"file": "tenor_hi_00.flac",
+"onset": 0.0247,
+"src": "tenorH_ff_1.wav",
+"rms": 0.1041
+},
+{
+"file": "tenor_hi_01.flac",
+"onset": 0.0189,
+"src": "tenorH_ff_2.wav",
+"rms": 0.0992
+},
+{
+"file": "tenor_hi_02.flac",
+"onset": 0.0174,
+"src": "tenorH_ff_3.wav",
+"rms": 0.0974
+},
+{
+"file": "tenor_hi_03.flac",
+"onset": 0.029,
+"src": "tenorH_ff_4.wav",
+"rms": 0.1147
+},
+{
+"file": "tenor_hi_04.flac",
+"onset": 0.03,
+"src": "tenorH_ff_5.wav",
+"rms": 0.1517
+},
+{
+"file": "tenor_hi_05.flac",
+"onset": 0.03,
+"src": "tenorH_ff_6.wav",
+"rms": 0.1541
+},
+{
+"file": "tenor_hi_06.flac",
+"onset": 0.0174,
+"src": "tenorH_fff_1.wav",
+"rms": 0.121
+},
+{
+"file": "tenor_hi_07.flac",
+"onset": 0.0203,
+"src": "tenorH_fff_2.wav",
+"rms": 0.1066
+},
+{
+"file": "tenor_hi_08.flac",
+"onset": 0.0232,
+"src": "tenorH_fff_3.wav",
+"rms": 0.1161
+},
+{
+"file": "tenor_hi_09.flac",
+"onset": 0.03,
+"src": "tenorH_fff_4.wav",
+"rms": 0.1198
+},
+{
+"file": "tenor_hi_10.flac",
+"onset": 0.0174,
+"src": "tenorH_f_1.wav",
+"rms": 0.1144
+},
+{
+"file": "tenor_hi_11.flac",
+"onset": 0.03,
+"src": "tenorH_f_2.wav",
+"rms": 0.1414
+},
+{
+"file": "tenor_hi_12.flac",
+"onset": 0.016,
+"src": "tenorH_f_3.wav",
+"rms": 0.1473
+}
+],
+"snare": [
+{
+"file": "snare_00.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v7_rr1_Sum.wav",
+"rms": 0.1298
+},
+{
+"file": "snare_01.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v7_rr2_Sum.wav",
+"rms": 0.1235
+},
+{
+"file": "snare_02.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v9_rr1_Sum.wav",
+"rms": 0.1461
+},
+{
+"file": "snare_03.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v9_rr2_Sum.wav",
+"rms": 0.1361
+}
+],
+"snare_soft": [
+{
+"file": "snare_soft_00.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v3_rr1_Sum.wav",
+"rms": 0.1458
+},
+{
+"file": "snare_soft_01.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v3_rr2_Sum.wav",
+"rms": 0.1428
+},
+{
+"file": "snare_soft_02.flac",
+"onset": 0.0,
+"src": "Snare2-HitSN_v5_rr1_Sum.wav",
+"rms": 0.1191
+},
+{
+"file": "snare_soft_03.flac",
+"onset": 0.0015,
+"src": "Snare2-HitSN_v5_rr2_Sum.wav",
+"rms": 0.1182
+}
+],
+"rope": [
+{
+"file": "rope_00.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_ns_Main_vl1_rr2.wav",
+"rms": 0.2923
+},
+{
+"file": "rope_01.flac",
+"onset": 0.0,
+"src": "RopeSnare_low_ns_Main_vl1_rr3.wav",
+"rms": 0.276
+},
+{
+"file": "rope_02.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_ns_Main_vl2_rr1.wav",
+"rms": 0.2051
+},
+{
+"file": "rope_03.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_ns_Main_vl2_rr2.wav",
+"rms": 0.244
+},
+{
+"file": "rope_04.flac",
+"onset": 0.0,
+"src": "RopeSnare_low_ns_Main_vl3_rr1.wav",
+"rms": 0.1571
+},
+{
+"file": "rope_05.flac",
+"onset": 0.0,
+"src": "RopeSnare_low_ns_Main_vl3_rr2.wav",
+"rms": 0.1559
+},
+{
+"file": "rope_06.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_sn_Main_vl1_rr1.wav",
+"rms": 0.2327
+},
+{
+"file": "rope_07.flac",
+"onset": 0.0029,
+"src": "RopeSnare_low_sn_Main_vl1_rr2.wav",
+"rms": 0.2227
+},
+{
+"file": "rope_08.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_sn_Main_vl2_rr1.wav",
+"rms": 0.2025
+},
+{
+"file": "rope_09.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_sn_Main_vl2_rr2.wav",
+"rms": 0.2347
+},
+{
+"file": "rope_10.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_sn_Main_vl3_rr1.wav",
+"rms": 0.1392
+},
+{
+"file": "rope_11.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_sn_Main_vl3_rr3.wav",
+"rms": 0.1514
+},
+{
+"file": "rope_12.flac",
+"onset": 0.0029,
+"src": "RopeSnare_low_tsn_Main_vl1_rr1.wav",
+"rms": 0.2501
+},
+{
+"file": "rope_13.flac",
+"onset": 0.0,
+"src": "RopeSnare_low_tsn_Main_vl1_rr2.wav",
+"rms": 0.2919
+},
+{
+"file": "rope_14.flac",
+"onset": 0.0,
+"src": "RopeSnare_low_tsn_Main_vl2_rr1.wav",
+"rms": 0.2683
+},
+{
+"file": "rope_15.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_tsn_Main_vl2_rr2.wav",
+"rms": 0.2098
+},
+{
+"file": "rope_16.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_tsn_Main_vl3_rr1.wav",
+"rms": 0.172
+},
+{
+"file": "rope_17.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_tsn_Main_vl3_rr2.wav",
+"rms": 0.1604
+},
+{
+"file": "rope_18.flac",
+"onset": 0.0,
+"src": "RopeSnare_low_tsn_Main_vl4_rr1.wav",
+"rms": 0.1324
+},
+{
+"file": "rope_19.flac",
+"onset": 0.0015,
+"src": "RopeSnare_low_tsn_Main_vl4_rr4.wav",
+"rms": 0.1515
+}
+],
+"frame": [
+{
+"file": "frame_00.flac",
+"onset": 0.03,
+"src": "HDrumL_Hand_rr1_Sum.wav",
+"rms": 0.1464
+},
+{
+"file": "frame_01.flac",
+"onset": 0.0058,
+"src": "HDrumL_HitMuted_v2_rr1_Sum.wav",
+"rms": 0.1613
+},
+{
+"file": "frame_02.flac",
+"onset": 0.0044,
+"src": "HDrumL_HitMuted_v2_rr2_Sum.wav",
+"rms": 0.1404
+},
+{
+"file": "frame_03.flac",
+"onset": 0.0029,
+"src": "HDrumL_HitMuted_v3_rr1_Sum.wav",
+"rms": 0.0813
+},
+{
+"file": "frame_04.flac",
+"onset": 0.0029,
+"src": "HDrumL_HitMuted_v3_rr2_Sum.wav",
+"rms": 0.105
+},
+{
+"file": "frame_05.flac",
+"onset": 0.0073,
+"src": "HDrumL_Hit_v2_rr1_Sum.wav",
+"rms": 0.2217
+},
+{
+"file": "frame_06.flac",
+"onset": 0.0058,
+"src": "HDrumL_Hit_v2_rr2_Sum.wav",
+"rms": 0.2714
+},
+{
+"file": "frame_07.flac",
+"onset": 0.0029,
+"src": "HDrumL_Hit_v3_rr1_Sum.wav",
+"rms": 0.228
+},
+{
+"file": "frame_08.flac",
+"onset": 0.0044,
+"src": "HDrumL_Hit_v3_rr2_Sum.wav",
+"rms": 0.1629
+},
+{
+"file": "frame_09.flac",
+"onset": 0.03,
+"src": "HDrumS_Hand_v1_rr1_Sum.wav",
+"rms": 0.109
+},
+{
+"file": "frame_10.flac",
+"onset": 0.0,
+"src": "HDrumS_HitMuted_v2_rr1_Sum.wav",
+"rms": 0.1824
+},
+{
+"file": "frame_11.flac",
+"onset": 0.0,
+"src": "HDrumS_HitMuted_v2_rr2_Sum.wav",
+"rms": 0.1829
+},
+{
+"file": "frame_12.flac",
+"onset": 0.0073,
+"src": "HDrumS_HitMuted_v3_rr1_Sum.wav",
+"rms": 0.0998
+},
+{
+"file": "frame_13.flac",
+"onset": 0.0058,
+"src": "HDrumS_HitMuted_v3_rr2_Sum.wav",
+"rms": 0.1217
+},
+{
+"file": "frame_14.flac",
+"onset": 0.0029,
+"src": "HDrumS_Hit_v2_rr1_Sum.wav",
+"rms": 0.2754
+},
+{
+"file": "frame_15.flac",
+"onset": 0.0044,
+"src": "HDrumS_Hit_v2_rr2_Sum.wav",
+"rms": 0.2367
+},
+{
+"file": "frame_16.flac",
+"onset": 0.0073,
+"src": "HDrumS_Hit_v3_rr1_Sum.wav",
+"rms": 0.1193
+},
+{
+"file": "frame_17.flac",
+"onset": 0.0044,
+"src": "HDrumS_Hit_v3_rr2_Sum.wav",
+"rms": 0.1211
+}
+],
+"darbuka": [
+{
+"file": "darbuka_00.flac",
+"onset": 0.0,
+"src": "Darbuka_1_hit_vl1_rr1.wav",
+"rms": 0.3184
+},
+{
+"file": "darbuka_01.flac",
+"onset": 0.0,
+"src": "Darbuka_1_hit_vl1_rr2.wav",
+"rms": 0.306
+},
+{
+"file": "darbuka_02.flac",
+"onset": 0.0,
+"src": "Darbuka_1_hit_vl2_rr1.wav",
+"rms": 0.2265
+},
+{
+"file": "darbuka_03.flac",
+"onset": 0.0,
+"src": "Darbuka_1_hit_vl2_rr2.wav",
+"rms": 0.1946
+},
+{
+"file": "darbuka_04.flac",
+"onset": 0.0,
+"src": "Darbuka_2_hit_vl1_rr1.wav",
+"rms": 0.0821
+},
+{
+"file": "darbuka_05.flac",
+"onset": 0.0,
+"src": "Darbuka_2_hit_vl1_rr2.wav",
+"rms": 0.0893
+},
+{
+"file": "darbuka_06.flac",
+"onset": 0.0015,
+"src": "Darbuka_2_hit_vl2_rr1.wav",
+"rms": 0.085
+},
+{
+"file": "darbuka_07.flac",
+"onset": 0.0,
+"src": "Darbuka_2_hit_vl2_rr2.wav",
+"rms": 0.0981
+},
+{
+"file": "darbuka_08.flac",
+"onset": 0.0,
+"src": "Darbuka_3_hit_vl1_rr1.wav",
+"rms": 0.1009
+},
+{
+"file": "darbuka_09.flac",
+"onset": 0.0,
+"src": "Darbuka_3_hit_vl1_rr2.wav",
+"rms": 0.0934
+},
+{
+"file": "darbuka_10.flac",
+"onset": 0.0,
+"src": "Darbuka_3_hit_vl2_rr1.wav",
+"rms": 0.0792
+},
+{
+"file": "darbuka_11.flac",
+"onset": 0.0,
+"src": "Darbuka_3_hit_vl2_rr2.wav",
+"rms": 0.0884
+},
+{
+"file": "darbuka_12.flac",
+"onset": 0.0,
+"src": "Darbuka_4_hit_vl1_rr1.wav",
+"rms": 0.081
+},
+{
+"file": "darbuka_13.flac",
+"onset": 0.0015,
+"src": "Darbuka_4_hit_vl1_rr2.wav",
+"rms": 0.0865
+},
+{
+"file": "darbuka_14.flac",
+"onset": 0.0,
+"src": "Darbuka_4_hit_vl2_rr1.wav",
+"rms": 0.0973
+},
+{
+"file": "darbuka_15.flac",
+"onset": 0.0,
+"src": "Darbuka_4_hit_vl2_rr2.wav",
+"rms": 0.066
+},
+{
+"file": "darbuka_16.flac",
+"onset": 0.03,
+"src": "Darbuka_5_hit_vl1_rr1.wav",
+"rms": 0.0968
+},
+{
+"file": "darbuka_17.flac",
+"onset": 0.0015,
+"src": "Darbuka_5_hit_vl1_rr2.wav",
+"rms": 0.1205
+},
+{
+"file": "darbuka_18.flac",
+"onset": 0.03,
+"src": "Darbuka_5_hit_vl2_rr1.wav",
+"rms": 0.079
+},
+{
+"file": "darbuka_19.flac",
+"onset": 0.03,
+"src": "Darbuka_5_hit_vl2_rr2.wav",
+"rms": 0.0647
+}
+],
+"tamb": [
+{
+"file": "tamb_00.flac",
+"onset": 0.0044,
+"src": "Tamb1-Hit_v2_rr1_Sum.wav",
+"rms": 0.1632
+},
+{
+"file": "tamb_01.flac",
+"onset": 0.0015,
+"src": "Tamb1-Hit_v2_rr2_Sum.wav",
+"rms": 0.1365
+},
+{
+"file": "tamb_02.flac",
+"onset": 0.0131,
+"src": "Tamb1-Hit_v1_rr1_Sum.wav",
+"rms": 0.162
+},
+{
+"file": "tamb_03.flac",
+"onset": 0.0131,
+"src": "Tamb1-Hit_v1_rr2_Sum.wav",
+"rms": 0.1607
+}
+],
+"tamb_shake": [
+{
+"file": "tamb_shake_00.flac",
+"onset": 0.03,
+"src": "Tamb1-Shake_v1_rr1_Sum.wav",
+"rms": 0.157
+},
+{
+"file": "tamb_shake_01.flac",
+"onset": 0.03,
+"src": "Tamb1-Shake_v1_rr2_Sum.wav",
+"rms": 0.129
+}
+],
+"anvil": [
+{
+"file": "anvil_00.flac",
+"onset": 0.0102,
+"src": "Anvil_Hit1_v3_rr1_Mid.wav",
+"rms": 0.1845
+},
+{
+"file": "anvil_01.flac",
+"onset": 0.0102,
+"src": "Anvil_Hit2_v3_rr1_Mid.wav",
+"rms": 0.1441
+},
+{
+"file": "anvil_02.flac",
+"onset": 0.0102,
+"src": "Anvil_Hit3_v3_rr1_Mid.wav",
+"rms": 0.1898
+},
+{
+"file": "anvil_03.flac",
+"onset": 0.0102,
+"src": "Anvil_Hit1_v2_rr1_Mid.wav",
+"rms": 0.1752
+},
+{
+"file": "anvil_04.flac",
+"onset": 0.0102,
+"src": "Anvil_Hit2_v2_rr1_Mid.wav",
+"rms": 0.1529
+},
+{
+"file": "anvil_05.flac",
+"onset": 0.0102,
+"src": "Anvil_Hit3_v2_rr1_Mid.wav",
+"rms": 0.1284
+}
+],
+"brake": [
+{
+"file": "brake_00.flac",
+"onset": 0.0102,
+"src": "BrakeDrum1_Hammer_v2_rr1_Mid.wav",
+"rms": 0.1411
+},
+{
+"file": "brake_01.flac",
+"onset": 0.0102,
+"src": "BrakeDrum1_Hammer_v3_rr1_Mid.wav",
+"rms": 0.1408
+},
+{
+"file": "brake_02.flac",
+"onset": 0.0102,
+"src": "BrakeDrum2_Hammer1_v2_rr1_Mid.wav",
+"rms": 0.1199
+},
+{
+"file": "brake_03.flac",
+"onset": 0.0102,
+"src": "BrakeDrum2_Hammer3_v2_rr1_Mid.wav",
+"rms": 0.1141
+},
+{
+"file": "brake_04.flac",
+"onset": 0.0087,
+"src": "BrakeDrum2_Hammer3_v3_rr1_Mid.wav",
+"rms": 0.0818
+}
+],
+"crash": [
+{
+"file": "crash_00.flac",
+"onset": 0.03,
+"src": "crash_hit_ff_tight.wav",
+"rms": 0.1999
+},
+{
+"file": "crash_01.flac",
+"onset": 0.03,
+"src": "crash_hit_ff_loose.wav",
+"rms": 0.186
+},
+{
+"file": "crash_02.flac",
+"onset": 0.03,
+"src": "crash_hit_fff_loose.wav",
+"rms": 0.1351
+},
+{
+"file": "crash_03.flac",
+"onset": 0.03,
+"src": "crash_hit_fff_loose_2.wav",
+"rms": 0.1556
+},
+{
+"file": "crash_04.flac",
+"onset": 0.0015,
+"src": "cymbal_crash2_fff1.wav",
+"rms": 0.239
+},
+{
+"file": "crash_05.flac",
+"onset": 0.0044,
+"src": "cymbal_crash2_fff2.wav",
+"rms": 0.2834
+},
+{
+"file": "crash_06.flac",
+"onset": 0.0087,
+"src": "cymbal_crash1_short1.wav",
+"rms": 0.141
+},
+{
+"file": "crash_07.flac",
+"onset": 0.0015,
+"src": "cymbal_crash1_short2.wav",
+"rms": 0.1185
+}
+],
+"gong": [
+{
+"file": "gong_00.flac",
+"onset": 0.03,
+"src": "gong_hit_ff.wav",
+"rms": 0.2095
+},
+{
+"file": "gong_01.flac",
+"onset": 0.03,
+"src": "gong_hit_fff.wav",
+"rms": 0.1778
+}
+],
+"choir": [
+{
+"file": "choir_00.flac",
+"onset": 0.1055,
+"midi": 45.0,
+"rms": 0.2079,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_01.flac",
+"onset": 0.0356,
+"midi": 48.0,
+"rms": 0.2097,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_02.flac",
+"onset": 0.1074,
+"midi": 51.0,
+"rms": 0.2224,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_03.flac",
+"onset": 0.1109,
+"midi": 54.0,
+"rms": 0.2057,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_04.flac",
+"onset": 0.0869,
+"midi": 57.0,
+"rms": 0.225,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_05.flac",
+"onset": 0.0871,
+"midi": 60.0,
+"rms": 0.1987,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_06.flac",
+"onset": 0.0882,
+"midi": 63.0,
+"rms": 0.1654,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_07.flac",
+"onset": 0.0775,
+"midi": 66.0,
+"rms": 0.2265,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_08.flac",
+"onset": 0.0929,
+"midi": 69.0,
+"rms": 0.1897,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_09.flac",
+"onset": 0.0533,
+"midi": 72.0,
+"rms": 0.2417,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_10.flac",
+"onset": 0.0997,
+"midi": 75.0,
+"rms": 0.2327,
+"src": "MuseScore General choir"
+},
+{
+"file": "choir_11.flac",
+"onset": 0.0671,
+"midi": 78.0,
+"rms": 0.2198,
+"src": "MuseScore General choir"
+}
+]
+}

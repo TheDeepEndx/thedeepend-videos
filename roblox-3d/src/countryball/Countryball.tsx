@@ -1046,8 +1046,10 @@ export const FlashFx: React.FC<{ at: number }> = ({ at }) => {
 
 export type Sfx = { src: string; at: number; volume?: number };
 
-export const Soundtrack: React.FC<{ voice: string; sfx?: Sfx[]; music?: string; loopMusic?: boolean }> = ({ voice, sfx = [], music = "music-countryball.mp3", loopMusic = true }) => {
+/** `mix` = the finished soundtrack from scripts/score_cb_music.py (voices + music, mastered); it plays alone. */
+export const Soundtrack: React.FC<{ voice: string; sfx?: Sfx[]; music?: string; loopMusic?: boolean; mix?: string }> = ({ voice, sfx = [], music = "music-countryball.mp3", loopMusic = true, mix }) => {
   const { fps } = useVideoConfig();
+  if (mix) return <Audio src={staticFile(mix)} />;
   return (
     <>
       <Audio src={staticFile(music)} loop={loopMusic} volume={0.6} />

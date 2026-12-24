@@ -210,6 +210,8 @@ export type StoryConfig = {
   floods?: { at: number; ids: string[]; color: string; dir: 1 | -1 }[];
   voice: string;
   music: string;
+  /** Finished soundtrack from scripts/score_cb_music.py; plays instead of voice + music. */
+  mix?: string;
   endText?: string;
   endAt?: number;
 };
@@ -490,7 +492,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
         <Watermark text="CONQUERED KINGDOM" />
         {titleSeg.duel ? <DuelTitle vs={`${titleSeg.duel.attacker.name} VS`} name={titleSeg.duel.name} t={t - titleFrom(titleSeg)} /> : <BigCaptions words={timing.words} tags={cfg.tags} />}
         <EndQuestion text={cfg.endText ?? "WHO WINS?"} start={endStart + (cfg.endAt ?? 0.6)} />
-        <Soundtrack voice={cfg.voice} music={cfg.music} loopMusic={false} />
+        <Soundtrack voice={cfg.voice} music={cfg.music} mix={cfg.mix} loopMusic={false} />
       </AbsoluteFill>
     );
   };
