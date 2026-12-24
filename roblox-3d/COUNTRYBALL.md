@@ -200,7 +200,7 @@ Buffer YouTube Short on `6b29bf8901be4a856ca6f5af` only, at 3:00 PM America/Detr
 before 3:00 PM, post at that sentAt + 24 h 30 min). Title: a story setup cut off with "…" plus one emoji,
 under ~10 words, e.g. "Rome Called Carthage A Trading Post… 🐘" (NOT the matchup as a question; "Who wins?"
 goes in the description, never the title; avoid the copied strings "THEY WOKE UP X" / "THEY CALLED X WEAK").
-Text: one line of setup, then "Who wins in their prime? 👇", then "Original fictional animation.", blank
+Text: one line of setup, then "Who wins in their prime? 👇", then "Original fictional animation. Terrain data: Mapzen, USGS, NOAA.", blank
 line, "#shorts #countryballs #history #map #<countries>".
 metadata.youtube {"type":"short","title":...,"categoryId":"27","privacy":"public","madeForKids":false}.
 
