@@ -1,11 +1,19 @@
 import React, { useId, useMemo } from "react";
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { geoMercator, geoPath } from "d3-geo";
+import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { geoArea, geoMercator, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-50m.json";
 import { loadFont } from "@remotion/google-fonts/Montserrat";
+import { loadFont as loadAnton } from "@remotion/google-fonts/Anton";
+import { loadFont as loadBarlow } from "@remotion/google-fonts/BarlowCondensed";
+import reliefEurope from "./relief-europe.json";
+import reliefAsia from "./relief-asia.json";
+import reliefWorld from "./relief-world.json";
 
 const { fontFamily: MONT } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
+const { fontFamily: ANTON } = loadAnton("normal", { weights: ["400"], subsets: ["latin"] });
+const { fontFamily: BARLOW } = loadBarlow("normal", { weights: ["700"], subsets: ["latin"] });
+export const FONTS = { MONT, ANTON, BARLOW };
 
 /* ---------- map ---------- */
 
@@ -51,24 +59,151 @@ const BASE_SCALE = 4000;
 
 export const makeProjection = (v: View) => geoMercator().scale(BASE_SCALE * v.zoom).center([v.lon, v.lat]).translate([540, 1100]);
 
-export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>; children?: (proj: ReturnType<typeof makeProjection>) => React.ReactNode }> = ({
+/** Deep, saturated land colors as in the reference (flat pastel in, rich out). */
+export const rich = (hex: string): string => {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  const mx = Math.max(r, g, b);
+  const mn = Math.min(r, g, b);
+  let h = 0;
+  const l = (mx + mn) / 2;
+  const d = mx - mn;
+  const s0 = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+  if (d) h = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  const sat = Math.min(0.8, s0 * 1.1 + (d ? 0.03 : 0));
+  const li = Math.min(0.56, l * 0.86);
+  return `hsl(${(h * 60).toFixed(1)} ${(sat * 100).toFixed(1)}% ${(li * 100).toFixed(1)}%)`;
+};
+/** Countries without a color of their own get one of these, so the whole map is colorful. */
+const EXTRA = ["#2f8f86", "#b8863a", "#4a78b8", "#7d9140", "#b0623c", "#5f7590", "#a8803e", "#3f8a5e"];
+const landColor = (id: string) => COLORS[id] ?? EXTRA[(Number(id) * 7) % EXTRA.length] ?? LAND;
+
+type Relief = { region: string; z: number; x0: number; y0: number; tile: number; cols: number; rows: number; lon: number[]; lat: number[] };
+const pickRelief = (v: View): Relief => {
+  const inside = (r: Relief, m: number) => v.lon - m > r.lon[0] && v.lon + m < r.lon[1] && v.lat - m > r.lat[0] && v.lat + m * 0.6 < r.lat[1];
+  if (inside(reliefEurope, 6)) return reliefEurope;
+  if (inside(reliefAsia, 6)) return reliefAsia;
+  return reliefWorld;
+};
+const ReliefTiles: React.FC<{ view: View; kind: "sea" | "shade"; style?: React.CSSProperties }> = ({ view, kind, style }) => {
+  const R = pickRelief(view);
+  const proj = makeProjection(view);
+  const f = (2 * Math.PI * BASE_SCALE * view.zoom) / (256 * 2 ** R.z);
+  const [gx] = proj([(R.x0 / 2 ** R.z) * 360 - 180, 0]) as [number, number];
+  const latTop = (Math.atan(Math.sinh(Math.PI * (1 - (2 * R.y0) / 2 ** R.z))) * 180) / Math.PI;
+  const [, gy] = proj([0, latTop]) as [number, number];
+  const T = R.tile * f;
+  const out: React.ReactNode[] = [];
+  for (let c = 0; c < R.cols; c++)
+    for (let r = 0; r < R.rows; r++) {
+      const x = gx + c * T;
+      const y = gy + r * T;
+      if (x > 1090 || y > 1930 || x + T < -10 || y + T < -10) continue;
+      out.push(<Img key={`${c}_${r}`} src={staticFile(`relief/${R.region}/${kind}_${c}_${r}.webp`)} style={{ position: "absolute", left: x, top: y, width: T + 1, height: T + 1, maxWidth: "none" }} />);
+    }
+  return <div style={{ position: "absolute", inset: 0, overflow: "hidden", ...style }}>{out}</div>;
+};
+
+/** A country being conquered: the winner's color sweeps over the WHOLE country behind a jagged, glowing front. */
+export type Flood = { ids: string[]; color: string; /** seconds since the winning hit */ t: number; /** +1 = sweeps from right to left */ dir: 1 | -1 };
+const MAIN: Record<string, unknown> = {};
+/** The biggest piece of a country (France without French Guiana), used to time the sweep. */
+const mainPiece = (id: string) => {
+  if (!(id in MAIN)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const f = COUNTRIES.find((c) => String(c.id) === id) as any;
+    if (!f) MAIN[id] = null;
+    else if (f.geometry.type !== "MultiPolygon") MAIN[id] = f;
+    else {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const polys = f.geometry.coordinates.map((c: any) => ({ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: c } }));
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      MAIN[id] = polys.reduce((m: any, q: any) => (geoArea(q) > geoArea(m) ? q : m));
+    }
+  }
+  return MAIN[id];
+};
+export const FLOOD_SECONDS = 0.5;
+const FloodLayer: React.FC<{ flood: Flood; proj: ReturnType<typeof makeProjection>; n: number }> = ({ flood, proj, n }) => {
+  const { t, dir, ids, color } = flood;
+  if (t <= 0) return null;
+  const path = geoPath(proj);
+  const d = ids.map((id) => path(COUNTRIES.find((c) => String(c.id) === id) as never) ?? "").join(" ");
+  const b = ids.map((id) => path.bounds(mainPiece(id) as never));
+  const x0 = Math.min(...b.map((q) => q[0][0])) - 60;
+  const x1 = Math.max(...b.map((q) => q[1][0])) + 60;
+  const y0 = Math.min(...b.map((q) => q[0][1])) - 80;
+  const y1 = Math.max(...b.map((q) => q[1][1])) + 80;
+  const u = Math.min(1, t / FLOOD_SECONDS);
+  const e = 1 - Math.pow(1 - u, 1.8);
+  const front = dir > 0 ? x1 + (x0 - x1) * e : x0 + (x1 - x0) * e;
+  const step = 34;
+  const pts: string[] = [];
+  let i = 0;
+  for (let y = y0; y <= y1 + step; y += step, i++) {
+    const wave = Math.sin(y * 0.011 + 1.3) * 60 + Math.sin(y * 0.031) * 26;
+    pts.push(`${front + wave * dir * 0.8 + (i % 2 ? 22 : -22)},${y}`);
+  }
+  const far = dir > 0 ? x1 + 3000 : x0 - 3000;
+  const flash = Math.max(0, 1 - t / 0.55);
+  const rim = t < 1 ? Math.max(0, 1 - Math.max(0, t - 0.2) / 0.8) : 0;
+  return (
+    <g>
+      <defs>
+        <clipPath id={`fl${n}`}>
+          <polygon points={`${far},${y0 - 3000} ${front},${y0 - 3000} ${pts.join(" ")} ${front},${y1 + 3000} ${far},${y1 + 3000}`} />
+        </clipPath>
+        <clipPath id={`fc${n}`}>
+          <path d={d} />
+        </clipPath>
+      </defs>
+      <path d={d} fill={rich(color)} clipPath={u < 1 ? `url(#fl${n})` : undefined} />
+      <path d={d} fill="#fff2b0" opacity={0.6 * flash * flash} clipPath={u < 1 ? `url(#fl${n})` : undefined} />
+      {u < 1 ? (
+        <g clipPath={`url(#fc${n})`}>
+          <polyline points={pts.join(" ")} fill="none" stroke="#ffd84d" strokeWidth={46} strokeLinejoin="round" opacity={0.45} />
+          <polyline points={pts.join(" ")} fill="none" stroke="#fffbe0" strokeWidth={14} strokeLinejoin="miter" />
+        </g>
+      ) : null}
+      {rim > 0 ? <path d={d} fill="none" stroke="#ffe27a" strokeWidth={4 + 12 * rim} strokeLinejoin="round" opacity={rim} /> : null}
+    </g>
+  );
+};
+
+export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>; floods?: Flood[]; /** CSS filter for the map only (motion blur while the camera flies) */ mapFilter?: string; children?: (proj: ReturnType<typeof makeProjection>) => React.ReactNode }> = ({
   view,
   overrides = {},
+  floods = [],
+  mapFilter,
   children,
 }) => {
   const proj = makeProjection(view);
-  const path = geoPath(proj);
+  // only what is near the frame is drawn
+  const path = geoPath(geoMercator().scale(BASE_SCALE * view.zoom).center([view.lon, view.lat]).translate([540, 1100]).clipExtent([[-60, -60], [1140, 1980]]));
+  const shapes = COUNTRIES.map((f) => ({ id: String(f.id), d: path(f as never) })).filter((x) => x.d);
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-      <rect width={1080} height={1920} fill={SEA} />
-      {COUNTRIES.map((f) => {
-        const d = path(f as never);
-        if (!d) return null;
-        const id = String(f.id);
-        return <path key={id} d={d} fill={overrides[id] ?? COLORS[id] ?? LAND} stroke="#262a36" strokeWidth={3} strokeLinejoin="round" />;
-      })}
-      {children ? children(proj) : null}
-    </svg>
+    <div style={{ position: "absolute", inset: 0, overflow: "hidden", isolation: "isolate", background: "#0c1630" }}>
+      <div style={{ position: "absolute", inset: 0, isolation: "isolate", filter: mapFilter }}>
+      <ReliefTiles view={view} kind="sea" />
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {shapes.map(({ id, d }) => (
+          <path key={id} d={d as string} fill={rich(overrides[id] ?? landColor(id))} />
+        ))}
+        {floods.map((fl, i) => (
+          <FloodLayer key={i} flood={fl} proj={proj} n={i} />
+        ))}
+      </svg>
+      <ReliefTiles view={view} kind="shade" style={{ mixBlendMode: "hard-light", opacity: 0.8 }} />
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {shapes.map(({ id, d }) => (
+          <path key={id} d={d as string} fill="none" stroke="#0b0d18" strokeWidth={3.5} strokeLinejoin="round" />
+        ))}
+      </svg>
+      </div>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        {children ? children(proj) : null}
+      </svg>
+    </div>
   );
 };
 
@@ -140,30 +275,34 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   if (flag === "italy") return vstripes(["#009246", "#fff", "#ce2b37"]);
   if (flag === "persia") return hstripes(["#239f40", "#fff", "#da0000"]);
   if (flag === "rome")
-    // Rome: deep red field, a gold laurel wreath around "SPQR"
+    // Rome: deep red field, a gold wreath around "SPQR", low on the ball so the eyes do not cover it
     return (
       <>
-        <rect x={x0} y={y0} width={s} height={s} fill="#9b1b1e" />
-        <path d={`M ${x0 + s * 0.24} ${y0 + s * 0.66} Q ${x0 + s * 0.14} ${y0 + s * 0.42} ${x0 + s * 0.34} ${y0 + s * 0.24}`} fill="none" stroke="#e2b53c" strokeWidth={s * 0.035} strokeLinecap="round" />
-        <path d={`M ${x0 + s * 0.76} ${y0 + s * 0.66} Q ${x0 + s * 0.86} ${y0 + s * 0.42} ${x0 + s * 0.66} ${y0 + s * 0.24}`} fill="none" stroke="#e2b53c" strokeWidth={s * 0.035} strokeLinecap="round" />
-        {[0.3, 0.42, 0.54].map((k) => (
-          <g key={k}>
-            <ellipse cx={x0 + s * (0.2 + (k - 0.3) * -0.12)} cy={y0 + s * (0.88 - k)} rx={s * 0.045} ry={s * 0.022} fill="#e2b53c" transform={`rotate(-40 ${x0 + s * (0.2 + (k - 0.3) * -0.12)} ${y0 + s * (0.88 - k)})`} />
-            <ellipse cx={x0 + s * (0.8 - (k - 0.3) * -0.12)} cy={y0 + s * (0.88 - k)} rx={s * 0.045} ry={s * 0.022} fill="#e2b53c" transform={`rotate(40 ${x0 + s * (0.8 - (k - 0.3) * -0.12)} ${y0 + s * (0.88 - k)})`} />
+        <rect x={x0} y={y0} width={s} height={s} fill="#b3161c" />
+        <rect x={x0} y={y0 + s * 0.9} width={s} height={s * 0.1} fill="#7d0e13" />
+        <text x={x0 + s * 0.5} y={y0 + s * 0.85} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={s * 0.165} fill="#f2c24a">SPQR</text>
+        {[-1, 1].map((sd) => (
+          <g key={sd}>
+            <path d={`M ${x0 + s * (0.5 + sd * 0.12)} ${y0 + s * 0.94} Q ${x0 + s * (0.5 + sd * 0.36)} ${y0 + s * 0.9} ${x0 + s * (0.5 + sd * 0.4)} ${y0 + s * 0.62}`} fill="none" stroke="#f2c24a" strokeWidth={s * 0.018} strokeLinecap="round" />
+            {[0.1, 0.35, 0.6, 0.85].map((k) => {
+              const lx = x0 + s * (0.5 + sd * (0.17 + 0.23 * Math.sin((k * Math.PI) / 2)));
+              const ly = y0 + s * (0.93 - 0.28 * k * k - 0.04 * k);
+              return <ellipse key={k} cx={lx} cy={ly} rx={s * 0.038} ry={s * 0.016} fill="#f2c24a" transform={`rotate(${sd * (-20 - 60 * k)} ${lx} ${ly})`} />;
+            })}
           </g>
         ))}
-        <text x={x0 + s * 0.5} y={y0 + s * 0.56} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={s * 0.17} fill="#e2b53c">SPQR</text>
       </>
     );
   if (flag === "carthage")
-    // Carthage: Tyrian purple with a gold sign of Tanit (circle, bar, triangle)
+    // Carthage: Tyrian purple with a gold sign of Tanit, low on the ball so the eyes do not cover it
     return (
       <>
-        <rect x={x0} y={y0} width={s} height={s} fill="#5b2a86" />
-        <rect x={x0} y={y0 + s * 0.8} width={s} height={s * 0.2} fill="#3f1b60" />
-        <path d={`M ${x0 + s * 0.5} ${y0 + s * 0.42} L ${x0 + s * 0.33} ${y0 + s * 0.74} L ${x0 + s * 0.67} ${y0 + s * 0.74} Z`} fill="#e2b53c" />
-        <rect x={x0 + s * 0.3} y={y0 + s * 0.38} width={s * 0.4} height={s * 0.05} rx={s * 0.02} fill="#e2b53c" />
-        <circle cx={x0 + s * 0.5} cy={y0 + s * 0.29} r={s * 0.075} fill="#e2b53c" />
+        <rect x={x0} y={y0} width={s} height={s} fill="#6a2fa8" />
+        <rect x={x0} y={y0 + s * 0.62} width={s} height={s * 0.38} fill="#4a1c7c" />
+        <rect x={x0} y={y0 + s * 0.605} width={s} height={s * 0.022} fill="#f2c24a" />
+        <path d={`M ${x0 + s * 0.5} ${y0 + s * 0.76} L ${x0 + s * 0.4} ${y0 + s * 0.94} L ${x0 + s * 0.6} ${y0 + s * 0.94} Z`} fill="#f2c24a" />
+        <rect x={x0 + s * 0.38} y={y0 + s * 0.735} width={s * 0.24} height={s * 0.032} rx={s * 0.014} fill="#f2c24a" />
+        <circle cx={x0 + s * 0.5} cy={y0 + s * 0.69} r={s * 0.043} fill="#f2c24a" />
       </>
     );
   if (flag === "japan")
@@ -314,27 +453,30 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
   );
 };
 
-const EyeShapes: React.FC<{ eyes: Eyes; r: number; look: number }> = ({ eyes, r, look }) => {
-  const ex = r * 0.3;
-  const ey = -r * 0.08;
-  const w = r * 0.2;
-  const h = r * 0.26;
-  const dx = look * r * 0.12;
+const EyeShapes: React.FC<{ eyes: Eyes; r: number; look: number; low?: boolean }> = ({ eyes, r, look, low }) => {
+  const ex = r * 0.31;
+  const ey = low ? r * 0.06 : -r * 0.03;
+  const w = r * 0.235;
+  const h = r * 0.3;
+  const dx = look * r * 0.17;
   const one = (side: number) => {
     const cx = side * ex + dx;
-    const stroke = { stroke: "#111", strokeWidth: r * 0.035 };
-    if (eyes === "happy")
-      return <path key={side} d={`M ${cx - w} ${ey + h * 0.2} A ${w} ${h} 0 0 1 ${cx + w} ${ey + h * 0.2} Z`} fill="#fff" {...stroke} />;
-    if (eyes === "flat") return <rect key={side} x={cx - w} y={ey - h * 0.15} width={w * 2} height={h * 0.45} rx={h * 0.1} fill="#fff" {...stroke} />;
-    if (eyes === "angry") {
-      const inner = side < 0 ? cx + w : cx - w;
-      const outer = side < 0 ? cx - w : cx + w;
-      return <path key={side} d={`M ${outer} ${ey - h * 0.45} L ${inner} ${ey + h * 0.05} L ${inner} ${ey + h * 0.55} L ${outer} ${ey + h * 0.55} Z`} fill="#fff" {...stroke} />;
-    }
-    if (eyes === "smug") {
-      return <path key={side} d={`M ${cx - w} ${ey} L ${cx + w} ${ey} A ${w} ${h * 0.8} 0 0 1 ${cx - w} ${ey} Z`} fill="#fff" {...stroke} />;
-    }
-    return <ellipse key={side} cx={cx} cy={ey} rx={w * 1.05} ry={h * 1.1} fill="#fff" {...stroke} />;
+    const stroke = { stroke: "#0a0a0d", strokeWidth: r * 0.055, strokeLinejoin: "round" as const };
+    const outer = cx + side * w;
+    const inner = cx - side * w;
+    if (eyes === "happy") return <path key={side} d={`M ${cx - w} ${ey + h * 0.2} A ${w} ${h} 0 0 1 ${cx + w} ${ey + h * 0.2} Z`} fill="#fff" {...stroke} />;
+    if (eyes === "flat") return <path key={side} d={`M ${cx - w} ${ey - h * 0.2} L ${cx + w} ${ey - h * 0.2} L ${cx + w * 0.92} ${ey + h * 0.2} Q ${cx} ${ey + h * 0.5} ${cx - w * 0.92} ${ey + h * 0.2} Z`} fill="#fff" {...stroke} />;
+    if (eyes === "angry")
+      return (
+        <path
+          key={side}
+          d={`M ${outer} ${ey - h * 0.82} L ${inner} ${ey - h * 0.02} Q ${inner - side * w * 0.02} ${ey + h * 0.62} ${cx} ${ey + h * 0.72} Q ${outer + side * w * 0.12} ${ey + h * 0.62} ${outer} ${ey - h * 0.82} Z`}
+          fill="#fff"
+          {...stroke}
+        />
+      );
+    if (eyes === "smug") return <path key={side} d={`M ${outer} ${ey - h * 0.28} L ${inner} ${ey + h * 0.02} Q ${cx} ${ey + h * 0.85} ${outer} ${ey - h * 0.28} Z`} fill="#fff" {...stroke} />;
+    return <ellipse key={side} cx={cx} cy={ey} rx={w * 1.08} ry={h * 1.12} fill="#fff" {...stroke} />;
   };
   return (
     <>
@@ -366,33 +508,85 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M ${-r * 0.95} ${-r * 0.4} Q 0 ${-r * 0.8} ${r * 0.95} ${-r * 0.4} Q ${r * 0.9} ${-r * 0.62} ${r * 0.8} ${-r * 0.66} Q 0 ${-r * 0.98} ${-r * 0.8} ${-r * 0.66} Q ${-r * 0.9} ${-r * 0.62} ${-r * 0.95} ${-r * 0.4} Z`} fill="#7b5534" stroke="#3a2414" strokeWidth={r * 0.035} />
       </g>
     );
-  if (hat === "galea")
-    // Roman legionary helmet: steel bowl, neck guard, cheek guards, red transverse crest
+  if (hat === "galea") {
+    // Roman officer's helmet: polished steel bowl, gold brow band with rosettes, cheek guards, a fanned red crest
+    const O = "#0a0a0d";
+    const fan = (k: number, R: number) => `${Math.sin(k) * R * r} ${-r * 0.3 - Math.cos(k) * R * r * 0.98}`;
+    const N = 13;
     return (
-      <g>
-        <path d={`M ${-r * 0.62} ${-r * 1.42} Q 0 ${-r * 1.92} ${r * 0.62} ${-r * 1.42} L ${r * 0.62} ${-r * 1.28} Q 0 ${-r * 1.7} ${-r * 0.62} ${-r * 1.28} Z`} fill="#c0262b" stroke="#5e0f12" strokeWidth={r * 0.03} />
-        {[-0.45, -0.25, -0.05, 0.15, 0.35, 0.52].map((k) => (
-          <path key={k} d={`M ${r * k} ${-r * (1.62 - Math.abs(k) * 0.45)} L ${r * (k + 0.02)} ${-r * (1.36 - Math.abs(k) * 0.2)}`} stroke="#7d1418" strokeWidth={r * 0.025} />
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="hg-steel" x1="0" x2="1" y1="0" y2="0.35">
+            <stop offset="0" stopColor="#8d97a5" />
+            <stop offset="0.35" stopColor="#f1f5fa" />
+            <stop offset="0.62" stopColor="#aab4c2" />
+            <stop offset="1" stopColor="#5d6674" />
+          </linearGradient>
+          <linearGradient id="hg-crest" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#ff4a3d" />
+            <stop offset="1" stopColor="#a5121a" />
+          </linearGradient>
+          <linearGradient id="hg-gold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#b07a1c" />
+            <stop offset="0.4" stopColor="#ffe08a" />
+            <stop offset="1" stopColor="#a86f16" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${fan(-0.86, 0.95)} ${Array.from({ length: N * 2 + 1 }, (_, i) => `L ${fan(-0.86 + (1.72 * i) / (N * 2), i % 2 ? 1.34 : 1.27)}`).join(" ")} L ${fan(0.86, 0.95)} Z`} fill="url(#hg-crest)" stroke={O} strokeWidth={r * 0.05} />
+        {Array.from({ length: N - 1 }, (_, i) => {
+          const k = -0.86 + (1.72 * (i + 1)) / N;
+          return <path key={i} d={`M ${fan(k, 0.98)} L ${fan(k, 1.24)}`} stroke="rgba(80,0,8,0.65)" strokeWidth={r * 0.02} strokeLinecap="round" />;
+        })}
+        <path d={`M ${-r * 0.95} ${-r * 0.36} C ${-r * 0.96} ${-r * 0.95} ${-r * 0.55} ${-r * 1.27} 0 ${-r * 1.27} C ${r * 0.55} ${-r * 1.27} ${r * 0.96} ${-r * 0.95} ${r * 0.95} ${-r * 0.36} Q 0 ${-r * 0.62} ${-r * 0.95} ${-r * 0.36} Z`} fill="url(#hg-steel)" stroke={O} strokeWidth={r * 0.055} />
+        <path d={`M ${-r * 0.68} ${-r * 0.8} Q 0 ${-r * 1.02} ${r * 0.68} ${-r * 0.8}`} fill="none" stroke="rgba(40,48,60,0.55)" strokeWidth={r * 0.028} />
+        <path d={`M 0 ${-r * 1.24} L 0 ${-r * 0.55}`} stroke="rgba(40,48,60,0.35)" strokeWidth={r * 0.03} />
+        {[-1, 1].map((sd) => (
+          <path key={sd} d={`M ${sd * r * 0.99} ${-r * 0.4} Q ${sd * r * 1.08} ${-r * 0.02} ${sd * r * 0.92} ${r * 0.3} Q ${sd * r * 0.8} ${r * 0.34} ${sd * r * 0.74} ${r * 0.16} Q ${sd * r * 0.82} ${-r * 0.08} ${sd * r * 0.74} ${-r * 0.42} Z`} fill="url(#hg-steel)" stroke={O} strokeWidth={r * 0.05} />
         ))}
-        <path d={`M ${-r * 0.82} ${-r * 0.42} Q ${-r * 0.78} ${-r * 1.18} 0 ${-r * 1.34} Q ${r * 0.78} ${-r * 1.18} ${r * 0.82} ${-r * 0.42} Z`} fill="#b7bec6" stroke="#2a2e33" strokeWidth={r * 0.04} />
-        <path d={`M ${-r * 0.86} ${-r * 0.46} Q 0 ${-r * 0.72} ${r * 0.86} ${-r * 0.46}`} fill="none" stroke="#c9a227" strokeWidth={r * 0.07} strokeLinecap="round" />
-        <path d={`M ${-r * 0.84} ${-r * 0.5} L ${-r * 0.88} ${-r * 0.02} Q ${-r * 0.72} ${r * 0.04} ${-r * 0.66} ${-r * 0.1} L ${-r * 0.66} ${-r * 0.48} Z`} fill="#a9b1ba" stroke="#2a2e33" strokeWidth={r * 0.03} />
-        <path d={`M ${r * 0.84} ${-r * 0.5} L ${r * 0.88} ${-r * 0.02} Q ${r * 0.72} ${r * 0.04} ${r * 0.66} ${-r * 0.1} L ${r * 0.66} ${-r * 0.48} Z`} fill="#a9b1ba" stroke="#2a2e33" strokeWidth={r * 0.03} />
-        <path d={`M ${-r * 0.4} ${-r * 1.08} Q ${-r * 0.1} ${-r * 1.22} ${r * 0.22} ${-r * 1.16}`} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={r * 0.05} strokeLinecap="round" />
+        <path d={`M ${-r * 1.0} ${-r * 0.3} Q 0 ${-r * 0.6} ${r * 1.0} ${-r * 0.3} L ${r * 0.98} ${-r * 0.47} Q 0 ${-r * 0.77} ${-r * 0.98} ${-r * 0.47} Z`} fill="url(#hg-gold)" stroke={O} strokeWidth={r * 0.045} />
+        {[-0.66, -0.34, 0, 0.34, 0.66].map((k) => (
+          <circle key={k} cx={r * k} cy={-r * (0.59 - k * k * 0.21)} r={r * 0.042} fill="#a5121a" stroke={O} strokeWidth={r * 0.018} />
+        ))}
+        <path d={`M ${-r * 0.5} ${-r * 0.95} Q ${-r * 0.3} ${-r * 1.14} ${-r * 0.02} ${-r * 1.16}`} fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth={r * 0.055} strokeLinecap="round" />
       </g>
     );
-  if (hat === "punic")
-    // Carthaginian bronze helmet with a tall purple-and-white horsehair plume running front to back
+  }
+  if (hat === "punic") {
+    // Carthaginian bronze helmet: pointed bowl, gold brow band, cheek guards, a purple horsehair tail
+    const O = "#0a0a0d";
     return (
-      <g>
-        <path d={`M ${-r * 0.1} ${-r * 1.3} Q ${-r * 0.35} ${-r * 2.05} ${r * 0.55} ${-r * 2.0} Q ${r * 0.95} ${-r * 1.9} ${r * 0.78} ${-r * 1.4} Q ${r * 0.45} ${-r * 1.6} ${r * 0.1} ${-r * 1.3} Z`} fill="#6c2fa0" stroke="#2e1146" strokeWidth={r * 0.03} />
-        <path d={`M ${-r * 0.02} ${-r * 1.42} Q ${r * 0.1} ${-r * 1.88} ${r * 0.62} ${-r * 1.82}`} fill="none" stroke="#f2ecf8" strokeWidth={r * 0.06} strokeLinecap="round" />
-        <path d={`M ${-r * 0.8} ${-r * 0.45} Q ${-r * 0.76} ${-r * 1.2} 0 ${-r * 1.38} Q ${r * 0.76} ${-r * 1.2} ${r * 0.8} ${-r * 0.45} Z`} fill="#c98a3a" stroke="#4a2a0c" strokeWidth={r * 0.04} />
-        <circle cx={0} cy={-r * 1.38} r={r * 0.08} fill="#e2b53c" stroke="#4a2a0c" strokeWidth={r * 0.02} />
-        <path d={`M ${-r * 0.88} ${-r * 0.42} Q 0 ${-r * 0.66} ${r * 0.88} ${-r * 0.42}`} fill="none" stroke="#e2b53c" strokeWidth={r * 0.08} strokeLinecap="round" />
-        <path d={`M ${-r * 0.38} ${-r * 1.08} Q ${-r * 0.08} ${-r * 1.24} ${r * 0.24} ${-r * 1.18}`} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={r * 0.05} strokeLinecap="round" />
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="hp-bronze" x1="0" x2="1" y1="0" y2="0.35">
+            <stop offset="0" stopColor="#8a4f16" />
+            <stop offset="0.35" stopColor="#f7c47a" />
+            <stop offset="0.64" stopColor="#c07a2c" />
+            <stop offset="1" stopColor="#70400f" />
+          </linearGradient>
+          <linearGradient id="hp-plume" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stopColor="#b56bf5" />
+            <stop offset="1" stopColor="#5a1f94" />
+          </linearGradient>
+          <linearGradient id="hp-gold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#b07a1c" />
+            <stop offset="0.4" stopColor="#ffe08a" />
+            <stop offset="1" stopColor="#a86f16" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${-r * 0.06} ${-r * 1.34} Q ${r * 0.02} ${-r * 1.78} ${r * 0.5} ${-r * 1.7} Q ${r * 0.98} ${-r * 1.6} ${r * 1.12} ${-r * 0.98} L ${r * 0.98} ${-r * 1.08} L ${r * 0.96} ${-r * 0.88} L ${r * 0.82} ${-r * 1.06} Q ${r * 0.62} ${-r * 1.42} ${r * 0.34} ${-r * 1.4} Q ${r * 0.14} ${-r * 1.38} ${r * 0.08} ${-r * 1.3} Z`} fill="url(#hp-plume)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${r * 0.08} ${-r * 1.46} Q ${r * 0.24} ${-r * 1.64} ${r * 0.54} ${-r * 1.56} Q ${r * 0.84} ${-r * 1.44} ${r * 0.98} ${-r * 1.16}`} fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth={r * 0.04} strokeLinecap="round" />
+        <path d={`M ${-r * 0.95} ${-r * 0.36} C ${-r * 0.98} ${-r * 0.9} ${-r * 0.5} ${-r * 1.14} 0 ${-r * 1.36} C ${r * 0.5} ${-r * 1.14} ${r * 0.98} ${-r * 0.9} ${r * 0.95} ${-r * 0.36} Q 0 ${-r * 0.62} ${-r * 0.95} ${-r * 0.36} Z`} fill="url(#hp-bronze)" stroke={O} strokeWidth={r * 0.055} />
+        <path d={`M ${-r * 0.7} ${-r * 0.78} Q 0 ${-r * 1.0} ${r * 0.7} ${-r * 0.78}`} fill="none" stroke="rgba(60,28,4,0.55)" strokeWidth={r * 0.028} />
+        <path d={`M ${-r * 0.3} ${-r * 0.88} Q 0 ${-r * 1.22} ${r * 0.3} ${-r * 0.88} Q 0 ${-r * 1.0} ${-r * 0.3} ${-r * 0.88} Z`} fill="url(#hp-gold)" stroke={O} strokeWidth={r * 0.022} />
+        {[-1, 1].map((sd) => (
+          <path key={sd} d={`M ${sd * r * 0.99} ${-r * 0.4} Q ${sd * r * 1.06} ${-r * 0.06} ${sd * r * 0.9} ${r * 0.2} Q ${sd * r * 0.78} ${r * 0.2} ${sd * r * 0.76} ${r * 0.04} Q ${sd * r * 0.82} ${-r * 0.14} ${sd * r * 0.76} ${-r * 0.42} Z`} fill="url(#hp-bronze)" stroke={O} strokeWidth={r * 0.05} />
+        ))}
+        <path d={`M ${-r * 1.0} ${-r * 0.3} Q 0 ${-r * 0.6} ${r * 1.0} ${-r * 0.3} L ${r * 0.98} ${-r * 0.47} Q 0 ${-r * 0.77} ${-r * 0.98} ${-r * 0.47} Z`} fill="url(#hp-gold)" stroke={O} strokeWidth={r * 0.045} />
+        <circle cx={0} cy={-r * 1.36} r={r * 0.09} fill="url(#hp-gold)" stroke={O} strokeWidth={r * 0.035} />
+        <path d={`M ${-r * 0.56} ${-r * 0.9} Q ${-r * 0.38} ${-r * 1.06} ${-r * 0.16} ${-r * 1.14}`} fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth={r * 0.055} strokeLinecap="round" />
       </g>
     );
+  }
   if (hat === "bicorne")
     // Napoleon's black bicorne worn sideways, with the blue-white-red cockade
     return (
@@ -551,7 +745,7 @@ export const Sword: React.FC<{ x: number; y: number; angle: number; len: number 
       />
       <circle cx={-L * 0.208} cy={-L * 0.2} r={L * 0.022} fill={`url(#pm${uid})`} stroke="#262b35" strokeWidth={sw * 0.8} />
       <circle cx={L * 0.208} cy={-L * 0.2} r={L * 0.022} fill={`url(#pm${uid})`} stroke="#262b35" strokeWidth={sw * 0.8} />
-      <circle cx={0} cy={-L * 0.165} r={L * 0.03} fill="#c8102e" stroke="#262b35" strokeWidth={sw * 0.8} />
+      <circle cx={0} cy={-L * 0.165} r={L * 0.042} fill="#d3122b" stroke="#262b35" strokeWidth={sw * 0.8} />
       <circle cx={-L * 0.009} cy={-L * 0.174} r={L * 0.009} fill="#ffd0d6" />
       {/* wrapped grip */}
       <rect x={-w * 0.36} y={-L * 0.145} width={w * 0.72} height={L * 0.15} rx={w * 0.12} fill="#5a341a" stroke="#262b35" strokeWidth={sw} />
@@ -610,6 +804,62 @@ const talkMotion = (t: number, words: TalkWord[], speaker?: string) => {
   return { hop: hop * amt, sx: 1 - 0.045 * wob * amt, sy: 1 + 0.06 * wob * amt, tilt: 5 * Math.sin(t * Math.PI * 2 * 1.6) * amt };
 };
 
+/** The ball itself (no shadow, no sword), centred on 0,0: flag, shading, gloss, eyes, hat. */
+export const BallBody: React.FC<{ r: number; flag: Flag; eyes?: Eyes; hat?: Hat; look?: number; hatDrop?: number; id: string }> = ({ r, flag, eyes = "happy", hat = "none", look = 0, hatDrop = 1, id }) => {
+  const clip = `ball-${id}`;
+  const on = hat !== "none" && hatDrop > 0.6;
+  return (
+    <>
+      <defs>
+        <clipPath id={clip}>
+          <circle r={r} />
+        </clipPath>
+        <radialGradient id={`${clip}-g`} cx="36%" cy="28%" r="78%">
+          <stop offset="0%" stopColor="rgba(255,255,255,0.3)" />
+          <stop offset="45%" stopColor="rgba(255,255,255,0)" />
+          <stop offset="78%" stopColor="rgba(8,4,24,0.24)" />
+          <stop offset="100%" stopColor="rgba(8,4,24,0.58)" />
+        </radialGradient>
+      </defs>
+      <g clipPath={`url(#${clip})`}>
+        <FlagFill flag={flag} r={r} />
+      </g>
+      <circle r={r} fill={`url(#${clip}-g)`} />
+      {/* rim light along the bottom, gloss at the top */}
+      <path d={`M ${-r * 0.62} ${r * 0.68} A ${r * 0.92} ${r * 0.92} 0 0 0 ${r * 0.62} ${r * 0.68}`} fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth={r * 0.05} strokeLinecap="round" />
+      {hat === "none" || hatDrop < 0.6 ? (
+        <>
+          <path d={`M ${-r * 0.62} ${-r * 0.56} A ${r * 0.84} ${r * 0.84} 0 0 1 ${-r * 0.08} ${-r * 0.83}`} fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth={r * 0.075} strokeLinecap="round" />
+          <circle cx={r * 0.12} cy={-r * 0.81} r={r * 0.04} fill="rgba(255,255,255,0.6)" />
+        </>
+      ) : null}
+      <circle r={r} fill="none" stroke="#0a0a0d" strokeWidth={r * 0.062} />
+      <EyeShapes eyes={eyes} r={r} look={look} low={on} />
+      <g transform={`translate(0 ${-(1 - hatDrop) * r * 1.6})`} opacity={Math.min(1, hatDrop * 3)}>
+        <HatShape hat={hat} r={r} />
+      </g>
+    </>
+  );
+};
+
+/** Soft dark shadow under a ball that floats over the map. */
+export const BallShadow: React.FC<{ r: number; id: string; k?: number }> = ({ r, id, k = 1 }) => (
+  <>
+    <defs>
+      <radialGradient id={`sh-${id}`}>
+        <stop offset="0.62" stopColor="rgba(4,4,14,0.62)" />
+        <stop offset="1" stopColor="rgba(4,4,14,0)" />
+      </radialGradient>
+    </defs>
+    <circle cx={r * 0.05} cy={r * 0.22} r={r * 1.18} fill={`url(#sh-${id})`} opacity={k} />
+  </>
+);
+
+export const useTalk = (speaker?: string) => {
+  const talk = React.useContext(TalkContext);
+  return talkMotion(talk.t, talk.words, speaker);
+};
+
 export const Ball: React.FC<{
   x: number;
   y: number;
@@ -628,32 +878,13 @@ export const Ball: React.FC<{
   speaker?: string;
   id: string;
 }> = ({ x, y, r, flag, eyes = "happy", hat = "none", look = 0, bob = 0, scale = 1, sword, swordSide = 1, hatDrop = 1, speaker, id }) => {
-  const clip = `ball-${id}`;
-  const talk = React.useContext(TalkContext);
-  const m = talkMotion(talk.t, talk.words, speaker);
+  const m = useTalk(speaker);
   return (
     <g transform={`translate(${x} ${y - Math.abs(Math.sin(bob)) * r * 0.12}) scale(${scale})`}>
-      <ellipse cx={0} cy={r * 1.02} rx={r * 0.8 * (1 - m.hop * 0.15)} ry={r * 0.16} fill="rgba(0,0,0,0.28)" />
+      <BallShadow r={r} id={id} />
       <g transform={`translate(0 ${r - m.hop * r * 0.14}) rotate(${m.tilt}) scale(${m.sx} ${m.sy}) translate(0 ${-r})`}>
-      <defs>
-        <clipPath id={clip}>
-          <circle r={r} />
-        </clipPath>
-        <radialGradient id={`${clip}-g`} cx="35%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.35)" />
-          <stop offset="60%" stopColor="rgba(255,255,255,0)" />
-          <stop offset="100%" stopColor="rgba(0,0,0,0.3)" />
-        </radialGradient>
-      </defs>
-      <g clipPath={`url(#${clip})`}>
-        <FlagFill flag={flag} r={r} />
-      </g>
-      <circle r={r} fill={`url(#${clip}-g)`} stroke="#111" strokeWidth={r * 0.05} />
-      <EyeShapes eyes={eyes} r={r} look={look} />
-      <g transform={`translate(0 ${-(1 - hatDrop) * r * 1.6})`} opacity={Math.min(1, hatDrop * 3)}>
-        <HatShape hat={hat} r={r} />
-      </g>
-      {sword !== undefined ? <Sword x={swordSide * r * 0.85} y={r * 0.4} angle={swordSide * sword} len={r * 1.7} /> : null}
+        <BallBody r={r} flag={flag} eyes={eyes} hat={hat} look={look} hatDrop={hatDrop} id={id} />
+        {sword !== undefined ? <Sword x={swordSide * r * 0.85} y={r * 0.4} angle={swordSide * sword} len={r * 1.7} /> : null}
       </g>
     </g>
   );
@@ -677,23 +908,46 @@ export type Word = { text: string; start: number; end: number; color?: string };
 const capStyle = (top: number, size: number): React.CSSProperties => ({
   position: "absolute",
   top,
-  left: 30,
-  right: 30,
+  left: 24,
+  right: 24,
   textAlign: "center",
-  fontFamily: MONT,
-  fontWeight: 900,
+  fontFamily: ANTON,
+  fontWeight: 400,
   fontSize: size,
-  lineHeight: 1.05,
+  lineHeight: 1.04,
   color: "#fff",
   textTransform: "uppercase",
-  WebkitTextStroke: "9px #15171f",
+  WebkitTextStroke: "15px #0b0b10",
   paintOrder: "stroke fill",
-  textShadow: "0 7px 0 #15171f, 0 10px 18px rgba(0,0,0,0.45)",
+  textShadow: "0 9px 0 #0b0b10, 0 16px 26px rgba(0,0,0,0.55)",
   letterSpacing: 1,
 });
+const YELLOW = "#ffe14a";
+const TILT = "rotate(-2deg)";
+
+export type SpeakerTag = { name: string; flag: Flag };
+/** The small flag + name over the captions, as in the reference: who is talking. */
+const Tag: React.FC<{ tag: SpeakerTag; top: number }> = ({ tag, top }) => (
+  <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 16 }}>
+    <svg width={62} height={42} viewBox="-31 -21 62 42">
+      <defs>
+        <clipPath id="tagflag">
+          <rect x={-29} y={-19} width={58} height={38} rx={6} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#tagflag)">
+        <g transform="translate(0 -8)">
+          <FlagFill flag={tag.flag} r={31} />
+        </g>
+      </g>
+      <rect x={-29} y={-19} width={58} height={38} rx={6} fill="none" stroke="#0b0b10" strokeWidth={4} />
+    </svg>
+    <span style={{ fontFamily: BARLOW, fontWeight: 700, fontSize: 54, letterSpacing: 6, color: "#fff", WebkitTextStroke: "9px #0b0b10", paintOrder: "stroke fill" }}>{tag.name}</span>
+  </div>
+);
 
 /** Spoken captions as in the reference: 1-2 words at a time, white, above the ball. */
-export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, top = 330 }) => {
+export const BigCaptions: React.FC<{ words: Word[]; top?: number; tags?: Record<string, SpeakerTag> }> = ({ words, top = 306, tags }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -710,7 +964,7 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
         cur = [];
       }
     });
-    const out: { text: string; start: number; end: number }[] = [];
+    const out: { text: string; start: number; end: number; last: boolean; speaker?: string }[] = [];
     sentences.forEach((sen) => {
       const chunks: W2[][] = [];
       for (let i = 0; i < sen.length; i += 2) chunks.push(sen.slice(i, i + 2));
@@ -719,7 +973,7 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
         chunks[chunks.length - 2].push(last[0]);
         chunks.pop();
       }
-      chunks.forEach((c) => out.push({ text: c.map((x) => x.text).join(" "), start: c[0].start, end: c[c.length - 1].end }));
+      chunks.forEach((c, i) => out.push({ text: c.map((x) => x.text).join(" "), start: c[0].start, end: c[c.length - 1].end, last: i === chunks.length - 1 && /[.?!]$/.test(c[c.length - 1].text), speaker: c[0].speaker }));
     });
     // HOOK RULES: the first caption is already on screen, full size, on frame 0
     if (out.length && out[0].start < 0.6) out[0].start = 0;
@@ -727,18 +981,26 @@ export const BigCaptions: React.FC<{ words: Word[]; top?: number }> = ({ words, 
   }, [words]);
   const g = groups.find((x) => t >= x.start && t < x.end);
   if (!g) return null;
-  const pop = g.start === 0 ? 1 : interpolate(t - g.start, [0, 0.07, 0.14], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
-  return <div style={{ ...capStyle(top, 112), transform: `scale(${pop})` }}>{g.text.replace(/\.\.\.$/, "").replace(/[,.]$/, "")}</div>;
+  const pop = g.start === 0 ? 1 : interpolate(t - g.start, [0, 0.07, 0.14], [0.7, 1.1, 1], { extrapolateRight: "clamp" });
+  const text = g.text.replace(/\.\.\.$/, "").replace(/,$/, "");
+  const tag = g.speaker && tags ? tags[g.speaker] : undefined;
+  const size = Math.min(176, Math.round((176 * 13) / Math.max(13, text.length)));
+  return (
+    <>
+      {tag ? <Tag tag={tag} top={top - 76} /> : null}
+      <div style={{ ...capStyle(top, size), color: g.last ? YELLOW : "#fff", transform: `${TILT} scale(${pop})` }}>{text}</div>
+    </>
+  );
 };
 
 /** A caption-style line that appears on its own (the closing question). */
-export const EndQuestion: React.FC<{ text: string; start: number; top?: number }> = ({ text, start, top = 330 }) => {
+export const EndQuestion: React.FC<{ text: string; start: number; top?: number }> = ({ text, start, top = 270 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps - start;
   if (t < 0) return null;
-  const pop = interpolate(t, [0, 0.08, 0.16], [0.82, 1.06, 1], { extrapolateRight: "clamp" });
-  return <div style={{ ...capStyle(top, 124), transform: `scale(${pop})` }}>{text}</div>;
+  const pop = interpolate(t, [0, 0.08, 0.16], [0.6, 1.14, 1], { extrapolateRight: "clamp" });
+  return <div style={{ ...capStyle(top, 200), color: YELLOW, transform: `${TILT} scale(${pop})` }}>{text}</div>;
 };
 
 /** Faint channel watermark low in the frame, as the reference has. */
@@ -990,7 +1252,7 @@ export const ConquerFill: React.FC<{ proj: (ll: [number, number]) => [number, nu
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const path = geoPath(proj as any);
   return (
-    <g opacity={Math.min(1, k)}>
+    <g opacity={Math.min(1, k)} style={{ mixBlendMode: "color" }}>
       {ids.map((id) => {
         const f = COUNTRIES.find((c) => String(c.id) === id);
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -1101,21 +1363,26 @@ export const Swoosh: React.FC<{ cx: number; cy: number; R: number; a0: number; a
   );
 };
 
-/** Diagonal white speed streaks for the fast camera whip to the next fight. t = seconds since the whip. */
+/** Wide pale-gold light bars that rake across the frame while the camera flies to the next place. k = 0..1. */
 export const SpeedStreaks: React.FC<{ t: number; dir?: 1 | -1 }> = ({ t, dir = 1 }) => {
   const D = 0.34;
   if (t < 0 || t > D) return null;
   const k = t / D;
   return (
-    <g opacity={1 - k}>
-      {Array.from({ length: 9 }, (_, i) => {
-        const y = 200 + ((i * 223) % 1500);
-        const len = 700 + ((i * 97) % 500);
-        const x = dir > 0 ? -len + k * 2400 - (i % 3) * 260 : 1080 + len - k * 2400 + (i % 3) * 260;
-        const w = 6 + (i % 3) * 5;
-        return (
-          <line key={i} x1={x} y1={y} x2={x + dir * len} y2={y - len * 0.28} stroke="rgba(255,255,240,0.75)" strokeWidth={w} strokeLinecap="round" />
-        );
+    <g opacity={Math.sin(Math.PI * Math.min(1, k * 1.05)) * 0.95} transform={dir > 0 ? undefined : "translate(1080 0) scale(-1 1)"}>
+      <defs>
+        <linearGradient id="streak" x1="0" x2="1">
+          <stop offset="0" stopColor="#fff3b8" stopOpacity={0} />
+          <stop offset="0.55" stopColor="#fff3b8" stopOpacity={0.55} />
+          <stop offset="1" stopColor="#ffffff" stopOpacity={0.85} />
+        </linearGradient>
+      </defs>
+      {Array.from({ length: 8 }, (_, i) => {
+        const y = 60 + i * 250 + ((i * 71) % 90);
+        const len = 900 + ((i * 197) % 700);
+        const w = 14 + ((i * 53) % 46);
+        const x = -len - (i % 3) * 320 + k * (2700 + (i % 2) * 500);
+        return <rect key={i} x={x} y={y} width={len} height={w} rx={w / 2} fill="url(#streak)" transform={`rotate(-16 540 960)`} />;
       })}
     </g>
   );
@@ -1124,11 +1391,11 @@ export const SpeedStreaks: React.FC<{ t: number; dir?: 1 | -1 }> = ({ t, dir = 1
 /** The fight title: small "GERMANY VS" over the big yellow name of the country being fought. */
 export const DuelTitle: React.FC<{ vs: string; name: string; t: number }> = ({ vs, name, t }) => {
   if (t < 0) return null;
-  const pop = interpolate(t, [0, 0.07, 0.14], [0.8, 1.08, 1], { extrapolateRight: "clamp" });
+  const pop = interpolate(t, [0, 0.07, 0.15], [0.5, 1.16, 1], { extrapolateRight: "clamp" });
   return (
     <>
-      <div style={{ ...capStyle(250, 52), WebkitTextStroke: "7px #15171f", textShadow: "0 5px 0 #15171f" }}>{vs}</div>
-      <div style={{ ...capStyle(320, name.length > 8 ? Math.round((124 * 8) / name.length) : 124), color: "#ffd23f", transform: `scale(${pop})` }}>{name}</div>
+      <div style={{ position: "absolute", top: 226, left: 0, right: 0, textAlign: "center", fontFamily: BARLOW, fontWeight: 700, fontSize: 58, letterSpacing: 8, color: "#fff", WebkitTextStroke: "10px #0b0b10", paintOrder: "stroke fill" }}>{vs}</div>
+      <div style={{ ...capStyle(302, name.length > 9 ? Math.round((186 * 9) / name.length) : 186), color: YELLOW, transform: `${TILT} scale(${pop})` }}>{name}</div>
     </>
   );
 };

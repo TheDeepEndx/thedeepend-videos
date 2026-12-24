@@ -54,6 +54,37 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music.
 - ElevenLabs is for voices only.
 
+## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
+make it exactly like the video I sent you") — overrides older notes below where they differ
+**Copy `src/countryball/Carthage.tsx`** (not WW1/WW2/Ottoman/Mongol, which are the old look). The engine does the hard part:
+- **Map** (`MapLayer`): real terrain relief (public/relief/{europe,asia,world}, built by `scripts/build_relief.py`), navy sea, teal
+  coast glow, rich colors (`rich()` deepens every hex you give it; use mid-tone hexes), vignette. The region is picked by the camera.
+- **One continuous world** (`DuelStory.tsx`): every ball has a place on the map (`actors` in a shot, `crowd` for countries that watch).
+  Between shots the camera flies there on the beat and the SAME balls travel with it. Never cut, cross-fade or pop a ball in.
+  The last beat flies back to frame 0, so the video loops with no visible seam (needs `endDuel`).
+- **Fights** (`Battle.tsx`): just give `view`, `side`, flags, hats, `ids`. One fighter dives from above, the other swings up from
+  below, swapping every hit; both blades are solved to cross exactly at the flash; teal trail = attacker, orange = defender;
+  golden flash with long light streaks; the camera pushes in through the fight, punches in on every hit, goes face to face once,
+  and pulls out as the jagged, glowing front sweeps the WHOLE country (0.5 s) and the loser is thrown off the map
+  (`fall: "down"` = knocked flat, `survives: true` = comes back later). `view` = the middle of the country being taken, zoom ~1.0-1.05.
+- **Talking shots**: `cam` is a list of camera moves timed to words with `said(line, "Word")`: at least 2 framings per line
+  (face -> the thing or person the line is about -> back). Hero ball r about 200-220 at zoom 1.0, camera zoom 1.3-1.7 on faces.
+  Never a still camera. Reveal the joke with a pull-back (elephants, legion). Props go in `behind`/`front`.
+- **Text**: captions in Anton, tilted, white; the last words of a sentence yellow; small flag + name of the speaker above (`tags`,
+  as in the reference). Fight title "CARTHAGE VS" / big yellow name. Nothing else besides the watermark and WHO WINS?.
+- **Watching countries** (`crowd`): 5-9 small balls on their own land; they look at the action and gasp on every hit. Keep them out of
+  the caption area (screen y 200-500) in the main shots. `gone` is automatic for conquered countries.
+- Hats need thick black outlines and shading like `galea` / `punic` in Countryball.tsx; the hat covers the top third only, flag marks
+  sit low on the ball so eyes and hat do not cover them.
+- Check like this: dense sheets (every 2nd-5th frame) of every fight and flight next to the reference sheets, not only single stills.
+- Render: `CONCURRENCY=4 node scripts/render_chunked.mjs <Id> raw.mp4 <workDir>` (about 5 min), then ALWAYS
+  `python3 scripts/finish.py raw.mp4 out.mp4 <Id>`: it finds scrambled frames (Chrome sometimes returns the corner of the picture
+  repeated as tiles; deglitch.py misses them during camera flights), draws those frames again, compresses for upload and checks again.
+  Then `python3 scripts/check_clashes.py out.mp4 src/countryball/<slug>-timing.json` must say "to check 0"
+  (every flash on its own frame, every clang with it). Look at the dense sheets of the FINISHED file too.
+- Terrain data: public/relief is made from the AWS "Terrain Tiles" open data (Mapzen/Tilezen; sources include SRTM, GMTED2010 and
+  ETOPO1, courtesy of the U.S. Geological Survey and NOAA). Keep this credit here.
+
 ## HOOK RULES (Dec 24 2026, owner: "People aren't staying to watch make really good hooks")
 Research: reports/Countryball Shorts hooks and retention.md. Our videos lose viewers in the first second: frame 0 was a
 near-still map, the hero ball a tiny dot, the first caption a bare country name, the first fight at 7-9 s, then an
@@ -118,18 +149,15 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
    `python3 scripts/build_cb_audio.py countryball-configs/<slug>.json`. It gaps the voice, builds the
    music and writes `<slug>-timing.json` and `<slug>-music.json`. Keep the ungapped voice and timing
    as `<slug>-orig` copies so it can be re-run.
-   Then copy `src/countryball/WW1.tsx` (built on the shared engine `DuelStory.tsx` →
+   Then copy `src/countryball/Carthage.tsx` (CURRENT LOOK; built on the shared engine `DuelStory.tsx` →
    `makeDuelStory`) to `src/countryball/<Name>.tsx` and rewrite SHOTS: one shot
-   per spoken line plus the END shot. Camera zoom about 1.2-2.0 (several countries visible), the
-   speaker's ball r≈230-240 near the middle of the screen over its own land, neighbours r≈85-95 at
-   their real places. New flags go in `FlagFill`, new hats (Roman helmet, bicorne, fez, etc.) in
-   `HatShape` in Countryball.tsx. Conquered land: `ConquerFill` for the whole conquered country, then
-   keep it in the conqueror's color (map `overrides`) in every later shot. Zoom out enough that the
-   whole conquered country is on screen when it changes color.
+   per spoken line plus the END shot. Framing as in CURRENT LOOK. New flags go in `FlagFill`, new hats (Roman helmet, bicorne, fez, etc.) in
+   `HatShape` in Countryball.tsx. Conquered land is automatic (`ids` of the duel); land that is won
+   back without a duel goes in `floods`.
    Register the composition in `src/Root.tsx` inside the Countryball folder.
 4. Check stills: `node scripts/qa.mjs <Id> <dir> 1.0 0.4` (or FRAMES=a,b,c), then a contact sheet.
    Fix captions that join two speakers, balls cut off badly, swords that don't meet at a hit.
-5. Render: `node scripts/render_chunked.mjs <Id> out.mp4 <workDir>`; `python3 scripts/deglitch.py out.mp4 x --dry` → 0 glitched.
+5. Render and finish as in CURRENT LOOK (render_chunked.mjs → finish.py → check_clashes.py).
 
 ## Voices (owner's picks, Dec 22, 2026 — model `eleven_v4` with audio tags)
 | Country | Voice | voice_id | How it must sound |

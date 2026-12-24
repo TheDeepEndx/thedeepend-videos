@@ -1,22 +1,42 @@
-/* Shared engine for countryball "WHO WINS?" Shorts with many sword duels (owner rules, Dec 22 2026):
- *  - every takeover is an "<ATTACKER> VS <COUNTRY>" sword duel; every clash is on a clang of the music;
- *  - one continuous timeline: every change of place is a camera move on the beat, never a hard cut;
+/* Shared engine for countryball "WHO WINS?" Shorts with many sword duels.
+ *  - every takeover is an "<ATTACKER> VS <COUNTRY>" sword duel (Battle.tsx); every clash is on a clang of the music;
+ *  - ONE continuous world: every ball lives at a place on the map. When the story moves on, the camera flies there
+ *    and the same balls travel with it (the speaker of a line walks into his fight, a bystander grows into the
+ *    next opponent). Nothing is ever cut, cross-faded or popped in on top of itself;
+ *  - the other countries stay on the map and watch;
  *  - the soundtrack, gapped voice, timing and clash times come from scripts/build_cb_audio.py.
- * A video gives its talking shots (one per line, the last one is the WHO WINS fight), how each duel looks,
- * and its 1-line map overrides. */
+ * A video gives its talking shots (one per line), how each duel looks, who is watching, and the closing fight. */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { TalkProvider, Ball, BigCaptions, ClashFlash, DuelTitle, EndQuestion, Knocked, MapLayer, SpeedStreaks, Soundtrack, Swoosh, Takeover, Watermark, bump, makeProjection } from "./Countryball";
-import type { Flag, Hat, View } from "./Countryball";
+import { BallBody, BallShadow, BigCaptions, DuelTitle, EndQuestion, FLOOD_SECONDS, MapLayer, SpeedStreaks, Soundtrack, Sword, TalkProvider, Watermark, makeProjection, useTalk } from "./Countryball";
+import type { Flag, Flood, Hat, SpeakerTag, View } from "./Countryball";
+import { BattleLight, BattleTrails, battleActors, battleCam } from "./Battle";
+import type { Actor, BattleSpec } from "./Battle";
 
+export type { Actor } from "./Battle";
 export const STORY_FPS = 30;
 export type Proj = ReturnType<typeof makeProjection>;
-export type ShotFn = (p: { t: number; d: number; proj: Proj }) => React.ReactNode;
-export type Shot = { from: View; to: View; draw: ShotFn };
+export type ShotFn = (p: { t: number; d: number; proj: Proj; view: View }) => React.ReactNode;
+/** A camera move inside a talking shot: at `t` (seconds into the shot) fly to `view` in `dur` seconds. */
+export type CamKey = { t: number; view: View; dur?: number };
+export type Shot = {
+  /** simple shots: a slow move from one view to another */
+  from?: View;
+  to?: View;
+  /** edited shots: a list of camera moves (first one = where the shot starts) */
+  cam?: CamKey[];
+  /** the balls in the shot, in pixels of its own view at that moment */
+  actors?: (p: { t: number; d: number; proj: Proj; view: View }) => Actor[];
+  /** props under / over the balls */
+  behind?: ShotFn;
+  front?: ShotFn;
+  /** old-style shots draw everything themselves */
+  draw?: ShotFn;
+};
 export type Attacker = { name: string; flag: Flag; hat: Hat; color: string };
 export type DuelLook = {
   id: string;
-  /** camera on the border: the attacker stands on its own land, the defender on its land */
+  /** where the fight happens: the border between the two */
   view: View;
   /** +1: attacker on the right, the defender on the left */
   side: 1 | -1;
@@ -24,7 +44,13 @@ export type DuelLook = {
   hat?: Hat;
   ids: string[];
   attacker: Attacker;
+  /** "down" = knocked flat instead of thrown off the map */
+  fall?: "launch" | "down";
+  /** the loser comes back later in the story */
+  survives?: boolean;
 };
+/** A country that watches from its own land. */
+export type Watcher = { flag: Flag; at: [number, number]; r?: number; hat?: Hat };
 type Word = { text: string; start: number; end: number; speaker?: string };
 export type StoryTiming = {
   words: Word[];
@@ -36,7 +62,7 @@ export type StoryTiming = {
 /** The start of the video frame that contains time h: a clash is drawn on the frame of its clang, never late. */
 export const onFrame = (h: number) => Math.floor(h * STORY_FPS + 1e-6) / STORY_FPS - 1e-4;
 
-/** Sword state for the WHO WINS shot: clashes (seconds into the shot) are the clangs of the end fight. */
+/** Sword state for old-style WHO WINS shots: clashes (seconds into the shot) are the clangs of the end fight. */
 export function makeClashState(timing: StoryTiming) {
   const endStart = timing.lines[timing.lines.length - 1].start;
   const CLASHES = timing.endClashes.map((c) => onFrame(endStart + c) - endStart);
@@ -60,113 +86,109 @@ export function makeClashState(timing: StoryTiming) {
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-const R_DUEL = 215;
-const GAP = 268;
-const C_ANG = 30;
-const W_ANG = -38;
-
-function bladeAngle(t: number, hits: number[], mine: boolean[], finalIdx: number) {
-  let prev = 0.15;
-  for (let n = 0; n < hits.length; n++) {
-    const c = hits[n];
-    if (t < c) {
-      const big = n === finalIdx;
-      const wind = big ? -75 : W_ANG;
-      if (!mine[n]) return C_ANG - 14 + 14 * Math.max(0, 1 - (c - t) / 0.1);
-      const swingStart = c - (big ? 0.11 : 0.085);
-      if (t >= swingStart) {
-        const u = (t - swingStart) / (c - swingStart);
-        return wind + ((big ? 95 : C_ANG) - wind) * u * u;
-      }
-      const u = Math.min(1, Math.max(0, (t - prev - 0.05) / Math.max(0.05, swingStart - prev - 0.05)));
-      return C_ANG + (wind - C_ANG) * (1 - Math.pow(1 - u, 2));
-    }
-    prev = c;
-  }
-  return C_ANG;
-}
-
-type Duel = DuelLook & { name: string; start: number; end: number; hits: number[] };
-
-const DuelScene: React.FC<{ du: Duel; t: number; proj: Proj; hideAttacker?: boolean }> = ({ du, t, proj, hideAttacker = false }) => {
-  const hits = du.hits;
-  const final = hits[hits.length - 1];
-  const finalIdx = hits.length - 1;
-  // the attacker swings first, then they trade; the attacker always lands the last, winning hit
-  const aSwings = hits.map((_, n) => n === finalIdx || n % 2 === 0);
-  const s = du.side;
-  const lunge = hits.reduce((acc, c) => acc + 30 * Math.exp(-Math.pow((t - c) / 0.07, 2)), 0);
-  const press = Math.min(1, t / (du.end - du.start));
-  const hop = (mine: boolean[]) => hits.reduce((acc, c, n) => acc + (mine[n] ? 46 * Math.max(0, Math.sin(Math.PI * Math.min(1, Math.max(0, (t - c + 0.2) / 0.32)))) : 0), 0);
-  const recoil = hits.reduce((acc, c, n) => acc + (aSwings[n] && t > c ? 22 * Math.min(1, (t - c) / 0.12) : 0), 0);
-  const ax = 540 + s * GAP - s * lunge - s * bump(t, final) * 40 - s * 40 * press;
-  const ay = 1150 - hop(aSwings) + Math.sin(t * 7) * 6;
-  const bx = 540 - s * GAP + s * lunge - s * Math.min(60, recoil * 0.5);
-  const by = 1120 - hop(aSwings.map((g) => !g)) + Math.sin(t * 7 + 2) * 6;
-  const aAng = t > final ? 95 : bladeAngle(t, hits, aSwings, finalIdx);
-  const bAng = bladeAngle(t, hits, aSwings.map((g) => !g), finalIdx);
-  const len = R_DUEL * 1.7;
-  const gripA: [number, number] = [ax - s * R_DUEL * 0.85, ay + R_DUEL * 0.4];
-  const gripB: [number, number] = [bx + s * R_DUEL * 0.85, by + R_DUEL * 0.4];
-  const dirA = [-s * Math.sin((C_ANG * Math.PI) / 180), -Math.cos((C_ANG * Math.PI) / 180)];
-  const dirB = [s * Math.sin((C_ANG * Math.PI) / 180), -Math.cos((C_ANG * Math.PI) / 180)];
-  const den = dirA[0] * dirB[1] - dirA[1] * dirB[0];
-  const ua = ((gripB[0] - gripA[0]) * dirB[1] - (gripB[1] - gripA[1]) * dirB[0]) / den;
-  const cx = gripA[0] + dirA[0] * ua;
-  const cy = gripA[1] + dirA[1] * ua;
-  const won = t >= final;
-  const A = du.attacker;
-  return (
-    <>
-      <Takeover id={`du-${du.id}`} proj={proj} ids={du.ids} color={A.color} t={(t - final) * 3} origin={[cx, cy]} />
-      <Knocked t={t} start={final + 0.02} x={bx} y={by} r={R_DUEL} dir={(-s) as 1 | -1}>
-        <Ball id={`du-${du.id}-d`} x={bx} y={by} r={R_DUEL} flag={du.flag} hat={du.hat ?? "none"} eyes={won ? "shock" : "angry"} look={s} sword={won ? undefined : bAng} swordSide={s} />
-      </Knocked>
-      {hideAttacker ? null : <Ball id={`du-${du.id}-a`} x={ax} y={ay} r={R_DUEL + 10} flag={A.flag} hat={A.hat} eyes={won ? "smug" : "angry"} look={-s} sword={aAng} swordSide={(-s) as 1 | -1} />}
-      {hits.map((c, n) => (
-        <Swoosh
-          key={`w${n}`}
-          cx={aSwings[n] ? gripA[0] : gripB[0]}
-          cy={aSwings[n] ? gripA[1] : gripB[1]}
-          R={len * 0.95}
-          a0={(aSwings[n] ? -s : s) * (n === finalIdx ? -75 : W_ANG)}
-          a1={(aSwings[n] ? -s : s) * (n === finalIdx ? 95 : C_ANG)}
-          t={t - c}
-        />
-      ))}
-      {hits.map((c, n) => (
-        <ClashFlash key={`f${n}`} x={cx} y={cy} t={t - c} big={n === finalIdx} seed={n + 2} />
-      ))}
-    </>
-  );
-};
-
-function duelView(du: Duel, t: number): View {
-  const k = Math.min(1, t / (du.end - du.start));
-  return { ...du.view, lon: du.view.lon - du.side * 0.25 * k, zoom: du.view.zoom * (1 + 0.06 * k) };
-}
-
-type Seg = { start: number; end: number; view: (lt: number) => View; draw: (lt: number, proj: Proj, hideAttacker?: boolean) => React.ReactNode; duel?: Duel };
-
-const mixView = (a: View, b: View, u: number): View => ({
-  lon: lerp(a.lon, b.lon, u),
-  lat: lerp(a.lat, b.lat, u),
-  zoom: Math.exp(lerp(Math.log(a.zoom), Math.log(b.zoom), u)),
-});
-const shotDistance = (a: View, b: View) => {
-  const [x, y] = makeProjection(a)([b.lon, b.lat]) as [number, number];
-  return Math.hypot(x - 540, y - 1100);
-};
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const ease3 = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-const Reframe: React.FC<{ native: View; cur: View; opacity: number; children: (proj: Proj) => React.ReactNode }> = ({ native, cur, opacity, children }) => {
-  if (opacity <= 0.001) return null;
-  const s = cur.zoom / native.zoom;
-  const [px, py] = makeProjection(cur)([native.lon, native.lat]) as [number, number];
+
+/* ---------- one flat world: everything has a place and a size on the map ---------- */
+const BASE = 4000;
+type Cam = { x: number; y: number; s: number };
+const toCam = (v: View): Cam => ({ x: (v.lon * Math.PI) / 180, y: -Math.asinh(Math.tan((v.lat * Math.PI) / 180)), s: BASE * v.zoom });
+const toView = (c: Cam): View => ({ lon: (c.x * 180) / Math.PI, lat: (Math.atan(Math.sinh(-c.y)) * 180) / Math.PI, zoom: c.s / BASE });
+const mixCam = (a: Cam, b: Cam, u: number): Cam => ({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), s: Math.exp(lerp(Math.log(a.s), Math.log(b.s), u)) });
+/** The same move seen from another view: turns "zoom z on pixel fx, fy" of a fight into a camera. */
+const zoomed = (v: View, z: number, fx: number, fy: number): Cam => {
+  const c = toCam(v);
+  return { x: c.x + (fx - 540) / c.s, y: c.y + (fy - 1100) / c.s, s: c.s * z };
+};
+
+/** An actor with its position and size on the map instead of in pixels. */
+type Placed = Actor & { wx: number; wy: number; wr: number; grow: number };
+const place = (a: Actor, native: Cam): Placed => ({ ...a, wx: native.x + (a.x - 540) / native.s, wy: native.y + (a.y - 1100) / native.s, wr: a.r / native.s, grow: 1 });
+const mixPlaced = (a: Placed, b: Placed, u: number): Placed => {
+  const near = u < 0.5 ? a : b;
+  const num = (p: number | undefined, q: number | undefined, d: number) => lerp(p ?? d, q ?? d, u);
+  // walk with a hop
+  const hop = Math.sin(Math.PI * u) * 0.5;
+  const blade =
+    a.blade && b.blade
+      ? { phi: lerp(a.blade.phi, b.blade.phi, u), hf: lerp(a.blade.hf, b.blade.hf, u), hy: lerp(a.blade.hy, b.blade.hy, u), len: lerp(a.blade.len ?? 1.62, b.blade.len ?? 1.62, u) }
+      : near.blade;
+  return {
+    ...near,
+    wx: lerp(a.wx, b.wx, u),
+    wy: lerp(a.wy, b.wy, u) - hop * Math.min(a.wr, b.wr) * 0.35,
+    wr: Math.exp(lerp(Math.log(a.wr), Math.log(b.wr), u)),
+    look: num(a.look, b.look, 0),
+    lean: num(a.lean, b.lean, 0),
+    sx: num(a.sx, b.sx, 1),
+    sy: num(a.sy, b.sy, 1),
+    hatDrop: num(a.hat && a.hat !== "none" ? (a.hatDrop ?? 1) : 1, b.hat && b.hat !== "none" ? (b.hatDrop ?? 1) : 1, 1),
+    blade,
+    grow: 1,
+  };
+};
+
+const Body: React.FC<{ a: Placed; cam: Cam }> = ({ a, cam }) => {
+  const m = useTalk(a.speaker);
+  const r = a.wr * cam.s;
+  const x = 540 + (a.wx - cam.x) * cam.s;
+  const y = 1100 + (a.wy - cam.y) * cam.s;
+  if (a.grow <= 0.01 || x < -r * 3 || x > 1080 + r * 3 || y < -r * 3 || y > 1920 + r * 3) return null;
   return (
-    <g transform={`translate(${px} ${py}) scale(${s}) translate(-540 -1100)`} opacity={opacity}>
-      {children(makeProjection(native))}
+    <g transform={`translate(${x} ${y}) scale(${a.grow})`}>
+      {a.noShadow ? null : <BallShadow r={r} id={`s-${a.key}`} />}
+      <g transform={`translate(0 ${r - m.hop * r * 0.16}) rotate(${m.tilt}) scale(${m.sx} ${m.sy}) translate(0 ${-r}) rotate(${a.lean ?? 0}) scale(${a.sx ?? 1} ${a.sy ?? 1})`}>
+        <BallBody r={r} flag={a.flag} eyes={a.eyes} hat={a.hat} look={a.look} hatDrop={a.hatDrop} id={`b-${a.key}`} />
+      </g>
     </g>
   );
+};
+const Weapon: React.FC<{ a: Placed; cam: Cam }> = ({ a, cam }) => {
+  const m = useTalk(a.speaker);
+  if (!a.blade || a.grow < 0.05) return null;
+  const r = a.wr * cam.s;
+  const x = 540 + (a.wx - cam.x) * cam.s;
+  const y = 1100 + (a.wy - cam.y) * cam.s;
+  const face = a.face ?? 1;
+  const { phi, hf, hy, len = 1.62, ghosts } = a.blade;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${a.grow}) translate(0 ${r - m.hop * r * 0.16}) rotate(${m.tilt}) scale(${m.sx} ${m.sy}) translate(0 ${-r})`}>
+      {ghosts
+        ? ghosts.map((g, i) => (
+            <g key={i} opacity={0.32 - i * 0.09}>
+              <Sword x={face * hf * r} y={hy * r} angle={face * g} len={r * len} />
+            </g>
+          ))
+        : null}
+      <Sword x={face * hf * r} y={hy * r} angle={face * phi} len={r * len} />
+    </g>
+  );
+};
+
+/** Things drawn in the pixels of one scene's own view, shown through the current camera. */
+const Through: React.FC<{ native: Cam; cam: Cam; opacity?: number; children: React.ReactNode }> = ({ native, cam, opacity = 1, children }) => {
+  if (opacity <= 0.001) return null;
+  const s = cam.s / native.s;
+  const px = 540 + (native.x - cam.x) * cam.s;
+  const py = 1100 + (native.y - cam.y) * cam.s;
+  return (
+    <g transform={`translate(${px} ${py}) scale(${s}) translate(-540 -1100)`} opacity={opacity}>
+      {children}
+    </g>
+  );
+};
+
+type Duel = DuelLook & { name: string; start: number; end: number; spec: BattleSpec };
+type Seg = {
+  start: number;
+  end: number;
+  cam: (lt: number) => Cam;
+  native: (lt: number) => Cam;
+  actors: (lt: number) => Actor[];
+  behind?: (lt: number) => React.ReactNode;
+  front?: (lt: number) => React.ReactNode;
+  duel?: Duel;
+  spec?: BattleSpec;
 };
 
 export type StoryConfig = {
@@ -174,10 +196,18 @@ export type StoryConfig = {
   beat: number;
   shots: Shot[];
   duels: Record<string, DuelLook>;
+  /** the WHO WINS fight; without it the last shot draws its own */
+  endDuel?: { view: View; side: 1 | -1; attacker: { flag: Flag; hat: Hat }; defender: { flag: Flag; hat: Hat }; behind?: ShotFn; front?: ShotFn };
+  /** the other countries, always on the map */
+  crowd?: Watcher[];
+  /** flag + name over the captions, by speaker code */
+  tags?: Record<string, SpeakerTag>;
   /** map colors at the start */
   base: Record<string, string>;
   /** extra map colors by video time (on top of base and everything taken in duels) */
   overrides?: (t: number) => Record<string, string>;
+  /** extra land changes: at (video seconds) this land sweeps to this color */
+  floods?: { at: number; ids: string[]; color: string; dir: 1 | -1 }[];
   voice: string;
   music: string;
   endText?: string;
@@ -189,50 +219,171 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
   const BEAT = cfg.beat;
   const END = timing.lines.length - 1;
   const endStart = timing.lines[END].start;
-  const DUELS: Duel[] = timing.duels.map((d) => ({ ...cfg.duels[d.name], name: d.name, start: d.start, end: d.end, hits: d.clashes.map((c) => onFrame(d.start + c) - d.start) }));
-  const takenAt = (t: number) => {
-    const out: Record<string, string> = {};
-    for (const du of DUELS) if (t >= du.start + du.hits[du.hits.length - 1]) du.ids.forEach((id) => (out[id] = du.attacker.color));
-    return out;
+  const DUELS: Duel[] = timing.duels.map((d) => {
+    const look = cfg.duels[d.name];
+    const spec: BattleSpec = {
+      id: look.id,
+      side: look.side,
+      attacker: look.attacker,
+      defender: { flag: look.flag, hat: look.hat ?? "none" },
+      hits: d.clashes.map((c) => onFrame(d.start + c) - d.start),
+      dur: d.end - d.start,
+      win: true,
+      fall: look.fall,
+    };
+    return { ...look, name: d.name, start: d.start, end: d.end, spec };
+  });
+  const lastHit = (s: BattleSpec) => s.hits[s.hits.length - 1];
+  const LAND: { at: number; ids: string[]; color: string; dir: 1 | -1 }[] = [
+    ...DUELS.filter((d) => d.ids.length).map((d) => ({ at: d.start + lastHit(d.spec), ids: d.ids, color: d.attacker.color, dir: d.side })),
+    ...(cfg.floods ?? []),
+  ].sort((a, b) => a.at - b.at);
+  const landAt = (t: number) => {
+    const taken: Record<string, string> = {};
+    const floods: Flood[] = [];
+    for (const l of LAND) {
+      if (t >= l.at + FLOOD_SECONDS) l.ids.forEach((id) => (taken[id] = l.color));
+      if (t >= l.at && t < l.at + 1) floods.push({ ids: l.ids, color: l.color, t: t - l.at, dir: l.dir });
+    }
+    return { taken, floods };
   };
+
+  // ---- a small push on the last word of every sentence
+  const PUNCH = timing.words.filter((w) => /[.?!]$/.test(w.text) && !w.text.endsWith("...")).map((w) => w.start);
+  const punch = (t: number) => PUNCH.reduce((z, p) => (t >= p && t < p + 0.8 ? z * (1 + 0.055 * Math.exp(-(t - p) / 0.16)) : z), 1);
+
   const SEGS: Seg[] = [];
   timing.lines.forEach((l, i) => {
-    const shot = cfg.shots[i];
     const d = l.end - l.start;
+    if (i === END && cfg.endDuel) {
+      const e = cfg.endDuel;
+      const spec: BattleSpec = { id: "end", side: e.side, attacker: e.attacker, defender: e.defender, hits: timing.endClashes.map((c) => onFrame(l.start + c) - l.start), dur: d, win: false };
+      const native = toCam(e.view);
+      const proj = makeProjection(e.view);
+      SEGS.push({
+        start: l.start,
+        end: l.end,
+        cam: (lt) => {
+          const c = battleCam(spec, lt);
+          return zoomed(e.view, c.z, c.fx, c.fy);
+        },
+        native: () => native,
+        actors: (lt) => battleActors(spec, lt),
+        behind: (lt) => e.behind?.({ t: lt, d, proj, view: e.view }),
+        front: (lt) => e.front?.({ t: lt, d, proj, view: e.view }),
+        spec,
+      });
+      return;
+    }
+    const shot = cfg.shots[i];
+    const base = (lt: number): Cam => {
+      if (shot.cam) {
+        let c = toCam(shot.cam[0].view);
+        for (const k of shot.cam.slice(1)) c = mixCam(c, toCam(k.view), ease3(clamp01((lt - k.t) / (k.dur ?? 0.45))));
+        // never a dead camera: always creeping in
+        return { ...c, s: c.s * (1 + 0.018 * Math.max(0, lt)) };
+      }
+      const k = clamp01(lt / d);
+      return mixCam(toCam(shot.from as View), toCam(shot.to as View), k * k * (3 - 2 * k));
+    };
+    const cam = (lt: number): Cam => {
+      const c = base(lt);
+      return { ...c, s: c.s * punch(l.start + lt) };
+    };
+    const at = (lt: number) => ({ t: lt, d, proj: makeProjection(toView(base(lt))), view: toView(base(lt)) });
     SEGS.push({
       start: l.start,
       end: l.end,
-      view: (lt) => {
-        const k = Math.min(1, Math.max(0, lt / d));
-        const e = k * k * (3 - 2 * k);
-        return { lon: lerp(shot.from.lon, shot.to.lon, e), lat: lerp(shot.from.lat, shot.to.lat, e), zoom: lerp(shot.from.zoom, shot.to.zoom, e) };
-      },
-      draw: (lt, proj) => shot.draw({ t: lt, d, proj }),
+      cam,
+      native: base,
+      actors: (lt) => shot.actors?.(at(lt)) ?? [],
+      behind: (lt) => shot.behind?.(at(lt)),
+      front: (lt) => (shot.draw ? shot.draw(at(lt)) : shot.front?.(at(lt))),
     });
   });
-  DUELS.forEach((du) => SEGS.push({ start: du.start, end: du.end, view: (lt) => duelView(du, lt), draw: (lt, proj, hide) => <DuelScene du={du} t={lt} proj={proj} hideAttacker={hide} />, duel: du }));
+  DUELS.forEach((du) => {
+    const native = toCam(du.view);
+    SEGS.push({
+      start: du.start,
+      end: du.end,
+      cam: (lt) => {
+        const c = battleCam(du.spec, lt);
+        return zoomed(du.view, c.z, c.fx, c.fy);
+      },
+      native: () => native,
+      actors: (lt) => battleActors(du.spec, lt),
+      duel: du,
+      spec: du.spec,
+    });
+  });
   SEGS.sort((x, y) => x.start - y.start);
-  const hitsOf = (g: Seg) => (g.duel ? g.duel.hits : []);
-  // camera moves on the beat: one beat (two for far shots), landing on the next speaker's first word,
+
+  // ---- camera flights on the beat: one beat (two for far places), landing on the next speaker's first word or
   // before a duel's first clash, after the previous duel's winning hit; never overlapping
   const WHIPS: { A: Seg; B: Seg; len: number; dist: number; t0: number; t1: number }[] = [];
   let prev = 0;
   SEGS.slice(1).forEach((B, k) => {
     const A = SEGS[k];
     const b = B.start;
-    const dist = shotDistance(A.view(b - A.start), B.view(0));
-    const len = (dist > 900 ? 2 : 1) * BEAT;
+    const cA = A.cam(b - A.start);
+    const cB = B.cam(0);
+    const dist = Math.hypot(cB.x - cA.x, cB.y - cA.y) * Math.sqrt(cA.s * cB.s);
+    const len = (dist > 1500 ? 2 : 1) * BEAT;
     const first = timing.words.find((w) => w.start >= b - 0.15);
     const target = !B.duel && B.start < endStart && first ? first.start : b + len / 2;
     let t1 = Math.round(target / BEAT) * BEAT;
-    const hB = hitsOf(B);
-    if (hB.length) while (t1 > B.start + hB[0] - 0.12) t1 -= BEAT;
-    const hA = hitsOf(A);
-    if (hA.length) while (t1 - len < A.start + hA[hA.length - 1] + 0.3) t1 += BEAT;
+    if (B.spec) while (t1 > B.start + B.spec.hits[0] - 0.12) t1 -= BEAT;
+    if (A.spec) while (t1 - len < A.start + lastHit(A.spec) + 0.34) t1 += BEAT;
     while (t1 - len < prev) t1 += BEAT;
     prev = t1;
     WHIPS.push({ A, B, len, dist, t0: t1 - len, t1 });
   });
+
+  // ---- the loop: in the last beat the camera flies from the closing fight back to the opening shot
+  if (cfg.endDuel) {
+    const TOTAL = timing.lines[END].end;
+    const A = SEGS[SEGS.length - 1];
+    WHIPS.push({ A, B: { ...SEGS[0], start: TOTAL }, len: BEAT, dist: 600, t0: TOTAL - BEAT, t1: TOTAL + 1 / STORY_FPS });
+  }
+
+  // ---- who is on the map at time t in a scene: its own balls + everyone who is only watching
+  const gone = (flag: Flag, t: number) => DUELS.some((d) => d.flag === flag && !d.survives && t > d.start + lastHit(d.spec) + 0.05);
+  const HITS = [...DUELS.flatMap((d) => d.spec.hits.map((h) => d.start + h)), ...timing.endClashes.map((c) => endStart + c)];
+  const cast = (seg: Seg, t: number): Placed[] => {
+    const lt = t - seg.start;
+    const own = seg.actors(lt).map((a) => place(a, seg.native(lt)));
+    const c = seg.cam(lt);
+    const keys = new Set(own.map((a) => a.flag));
+    const crowd = (cfg.crowd ?? [])
+      .filter((w) => !keys.has(w.flag) && !gone(w.flag, t))
+      .map((w, i): Placed => {
+        const p = toCam({ lon: w.at[0], lat: w.at[1], zoom: 1 });
+        const near = HITS.reduce((m, h) => (t >= h && t < h + 0.5 ? Math.max(m, Math.exp(-(t - h) / 0.16)) : m), 0);
+        const r = (w.r ?? 74) / BASE;
+        return {
+          key: `w-${w.flag}`,
+          flag: w.flag,
+          hat: w.hat,
+          eyes: near > 0.25 ? "shock" : i % 3 === 0 ? "angry" : "flat",
+          look: Math.max(-1, Math.min(1, (c.x - p.x) * 9)),
+          x: 0,
+          y: 0,
+          r: 0,
+          lean: Math.sin(t * 2.4 + i * 1.7) * 4,
+          wx: p.x,
+          wy: p.y - r * (0.22 * near + 0.05 * Math.abs(Math.sin(t * 4.2 + i))),
+          wr: r,
+          grow: 1,
+        };
+      });
+    return [...crowd, ...own];
+  };
+
+  /** a fight's title pops up in the middle of the flight into it */
+  const titleFrom = (seg: Seg) => {
+    const f = WHIPS.find((q) => q.B === seg);
+    return f ? f.t0 + 0.45 * f.len : seg.start;
+  };
 
   const Story: React.FC = () => {
     const frame = useCurrentFrame();
@@ -241,62 +392,103 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
     const w = WHIPS.find((x) => t >= x.t0 && t < x.t1);
     let seg = SEGS[0];
     for (const x of WHIPS) if (t >= x.t1) seg = x.B;
-    let view = seg.view(t - seg.start);
-    let layers: { s: Seg; native: View; opacity: number }[] = [{ s: seg, native: view, opacity: 1 }];
-    let fixed: React.ReactNode = null;
+    let cam = seg.cam(t - seg.start);
+    let people = cast(seg, t);
+    let layers: { s: Seg; o: number }[] = [{ s: seg, o: 1 }];
+    // the flash of the last hit may still be dying while the camera leaves
+    const from = WHIPS.filter((x) => t >= x.t1).pop();
+    if (from && t - from.t1 < 0.3 && from.A.spec) layers = [{ s: from.A, o: 0 }, ...layers];
     let titleSeg = seg;
     let streak = -1;
     let dir: 1 | -1 = 1;
-    let blur = 0;
+    let mapFilter: string | undefined;
+    let blur: [number, number] = [0, 0];
     if (w) {
-      const u = Math.min(1, Math.max(0, (t - w.t0) / w.len));
+      const u = clamp01((t - w.t0) / w.len);
       const e = ease3(u);
-      const vA = w.A.view(Math.max(0, w.t0 - w.A.start));
-      const vB = w.B.view(Math.max(0, w.t1 - w.B.start));
-      view = mixView(vA, vB, e);
-      const pull = Math.min(0.5, w.dist / 4200) * Math.sin(Math.PI * u);
-      view = { ...view, zoom: view.zoom * (1 - pull) };
-      const fade = Math.min(1, Math.max(0, (u - 0.3) / 0.4));
-      layers = [
-        { s: w.A, native: w.A.view(t - w.A.start), opacity: 1 - fade },
-        { s: w.B, native: w.B.view(Math.max(0, t - w.B.start)), opacity: fade },
-      ];
-      titleSeg = u < 0.5 ? w.A : w.B;
-      const dA = w.A.duel;
-      const dB = w.B.duel;
-      if (dA && dB && dA.side === dB.side && dA.attacker.flag === dB.attacker.flag) {
-        const sd = dA.side;
-        fixed = <Ball id="du-fixed-a" x={540 + sd * (GAP - 40 + 40 * e)} y={1150} r={R_DUEL + 10} flag={dA.attacker.flag} hat={dA.attacker.hat} eyes={u < 0.5 ? "smug" : "angry"} look={-sd} sword={95 + (C_ANG - 95) * e} swordSide={(-sd) as 1 | -1} />;
+      const camAt = (q: number, tt: number) => {
+        const k = ease3(clamp01(q));
+        const m = mixCam(w.A.cam(tt - w.A.start), w.B.cam(tt - w.B.start), k);
+        return { ...m, s: m.s * (1 - Math.min(0.42, w.dist / 5200) * Math.sin(Math.PI * clamp01(q))) };
+      };
+      cam = camAt(u, t);
+      const before = camAt(u - 1 / (fps * w.len), t - 1 / fps);
+      blur = [Math.min(24, Math.abs(cam.x - before.x) * cam.s * 0.2), Math.min(24, Math.abs(cam.y - before.y) * cam.s * 0.2)];
+      if (blur[0] + blur[1] > 1) mapFilter = "url(#fly)";
+      const A = cast(w.A, t);
+      const B = cast(w.B, t);
+      const out: Placed[] = [];
+      for (const a of A) {
+        const b = B.find((q) => q.flag === a.flag && !q.key.includes("#") && !a.key.includes("#"));
+        if (b) out.push({ ...mixPlaced(a, b, e), key: a.flag });
+        else out.push({ ...a, grow: 1 - ease3(clamp01(u / 0.6)) });
       }
+      for (const b of B) if (!A.some((q) => q.flag === b.flag && !q.key.includes("#") && !b.key.includes("#"))) out.push({ ...b, key: `${b.key}-in`, grow: ease3(clamp01((u - 0.4) / 0.6)) });
+      people = out;
+      layers = [
+        { s: w.A, o: 1 - clamp01((u - 0.15) / 0.45) },
+        { s: w.B, o: clamp01((u - 0.4) / 0.45) },
+      ];
+      titleSeg = u < 0.45 ? w.A : w.B;
       streak = u * 0.34;
-      dir = (vB.lon >= vA.lon ? -1 : 1) as 1 | -1;
-      blur = 6 * Math.sin(Math.PI * u);
+      dir = cam.x >= before.x ? -1 : 1;
     }
+    const order = [...people].sort((a, b) => (a.key.startsWith("w-") ? 0 : 1) - (b.key.startsWith("w-") ? 0 : 1) || a.wy - b.wy);
+    const { taken, floods } = landAt(t);
+    const fight = titleSeg.spec ? 1 : 0;
     return (
-      <AbsoluteFill style={{ background: "#5b6276" }}>
-        <AbsoluteFill style={{ filter: blur > 0.5 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
-          <TalkProvider t={t} words={timing.words as never}>
-            <MapLayer view={view} overrides={{ ...cfg.base, ...takenAt(t), ...(cfg.overrides ? cfg.overrides(t) : {}) }}>
-              {() => (
-                <>
-                  {layers.map((L, k) => (
-                    <Reframe key={k} native={L.native} cur={view} opacity={L.opacity}>
-                      {(proj) => L.s.draw(t - L.s.start, proj, fixed !== null)}
-                    </Reframe>
-                  ))}
-                  {fixed}
-                </>
-              )}
-            </MapLayer>
-          </TalkProvider>
-        </AbsoluteFill>
+      <AbsoluteFill style={{ background: "#0c1630" }}>
+        <svg width={0} height={0} style={{ position: "absolute" }}>
+          <filter id="fly" x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation={`${blur[0].toFixed(1)} ${blur[1].toFixed(1)}`} />
+          </filter>
+        </svg>
+        <TalkProvider t={t} words={timing.words as never}>
+          <MapLayer view={toView(cam)} overrides={{ ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) }} floods={floods} mapFilter={mapFilter}>
+            {() => (
+              <>
+                {layers.map((L, k) => (
+                  <Through key={`b${k}`} native={L.s.native(t - L.s.start)} cam={cam} opacity={L.o}>
+                    {L.s.behind?.(t - L.s.start)}
+                  </Through>
+                ))}
+                {order.map((a) => (
+                  <Body key={a.key} a={a} cam={cam} />
+                ))}
+                {layers.map((L, k) =>
+                  L.s.spec && L.o > 0 ? (
+                    <Through key={`t${k}`} native={L.s.native(0)} cam={cam}>
+                      <BattleTrails spec={L.s.spec} t={t - L.s.start} />
+                    </Through>
+                  ) : null,
+                )}
+                {order.map((a) => (
+                  <Weapon key={a.key} a={a} cam={cam} />
+                ))}
+                {layers.map((L, k) => (
+                  <Through key={`f${k}`} native={L.s.native(t - L.s.start)} cam={cam} opacity={L.o}>
+                    {L.s.front?.(t - L.s.start)}
+                  </Through>
+                ))}
+                {layers.map((L, k) =>
+                  L.s.spec ? (
+                    <Through key={`l${k}`} native={L.s.native(0)} cam={cam}>
+                      <BattleLight spec={L.s.spec} t={t - L.s.start} />
+                    </Through>
+                  ) : null,
+                )}
+              </>
+            )}
+          </MapLayer>
+        </TalkProvider>
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 78% 62% at 50% 54%, rgba(4,6,18,0) 55%, rgba(4,6,18,${fight ? 0.62 : 0.5}) 100%), linear-gradient(180deg, rgba(4,6,18,0.62) 0%, rgba(4,6,18,0) 30%)` }} />
         {streak >= 0 ? (
           <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
             <SpeedStreaks t={streak} dir={dir} />
           </svg>
         ) : null}
         <Watermark text="CONQUERED KINGDOM" />
-        {titleSeg.duel ? <DuelTitle vs={`${titleSeg.duel.attacker.name} VS`} name={titleSeg.duel.name} t={Math.max(0.2, t - titleSeg.start)} /> : <BigCaptions words={timing.words} />}
+        {titleSeg.duel ? <DuelTitle vs={`${titleSeg.duel.attacker.name} VS`} name={titleSeg.duel.name} t={t - titleFrom(titleSeg)} /> : <BigCaptions words={timing.words} tags={cfg.tags} />}
         <EndQuestion text={cfg.endText ?? "WHO WINS?"} start={endStart + (cfg.endAt ?? 0.6)} />
         <Soundtrack voice={cfg.voice} music={cfg.music} loopMusic={false} />
       </AbsoluteFill>

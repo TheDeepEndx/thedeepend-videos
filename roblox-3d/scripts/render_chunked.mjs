@@ -27,7 +27,7 @@ for (let start = 0; start < total; start += CHUNK) {
   parts.push(file);
   if (fs.existsSync(`${file}.done`)) continue;
   const t = Date.now();
-  await renderMedia({ ...base, composition, codec: "h264", outputLocation: file, frameRange: [start, end], muted: true, concurrency: 1, overwrite: true });
+  await renderMedia({ ...base, composition, codec: "h264", outputLocation: file, frameRange: [start, end], muted: true, concurrency: Number(process.env.CONCURRENCY ?? 1), overwrite: true });
   fs.writeFileSync(`${file}.done`, "");
   console.log(`${id}: frames ${start}-${end} of ${total} in ${Math.round((Date.now() - t) / 1000)}s`);
 }
