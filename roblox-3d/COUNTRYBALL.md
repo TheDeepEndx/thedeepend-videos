@@ -54,6 +54,38 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music.
 - ElevenLabs is for voices only.
 
+## HOOK RULES (Dec 24 2026, owner: "People aren't staying to watch make really good hooks")
+Research: reports/Countryball Shorts hooks and retention.md. Our videos lose viewers in the first second: frame 0 was a
+near-still map, the hero ball a tiny dot, the first caption a bare country name, the first fight at 7-9 s, then an
+11-15 s talk block at the end and no loop. Every new video MUST follow these (all inside the owner's rules):
+1. FRAME 0: the aggressor (who speaks line 1) close up (r 205-230), ALREADY holding its sword, smug/angry eyes; the target
+   country's ball large and half-cropped at the frame edge (r >= 150), face readable. Camera already moving: 15-25% push-in
+   over the line (not 6-10%). Saturated map, no more than a third of the frame flat colour (no zoom below ~0.8 for line 1).
+2. LINE 1 = 4-8 words, aggressor speaks first, ends on the STAKES WORD (a number, threat or impossibility). Never open on a
+   bare country name, a personal name (Xerxes, Hannibal...) or a date. Its first word must already be the caption at 0.00 s.
+   Never reuse the "[Country], your empire is gone" template; every opener different.
+3. LINE 2 = the underdog's flip, <= 6 words, landing by ~4 s; the hat/prop drops on the flip word. Whip to the target by ~1.1 s.
+4. FIRST DUEL BY ~6 s (only lines 1-2, plus at most one <= 4-word line, before duel 1).
+5. Beat map for a 30-35 s cut: L1 0-1.6 / L2 1.1-3.5 / duel 1 / duel 2 / L4 "BUT" re-hook (third country or odds rise)
+   ~9 s / duel 3 / ~0.3 s music dip + the ONE quotable deadpan line ~14 s / transformation + drop at ~50% / WORDLESS
+   gauntlet of 2-3 quick takebacks (~2-2.5 s each) / L6 loop line (<= 5 words, a question or prompt that line 1 answers)
+   / final clash framed like frame 0 (same two balls, same sides) / WHO WINS? held ~1 s (spec "end" 1.5, not 3.0).
+   No talk stretch longer than ~2.5 s after the midpoint. Lines are linked by "but"/"therefore", never "and then".
+6. Write line 1 and the loop line (L6) together first. Titles state the premise (conflict in the first 10 s), never repeat line 1,
+   never promise a moment that comes after the 50% mark.
+Ready openers (check exact numbers before scripting):
+- Carthage vs Rome: Rome "Eighty thousand men, Carthage. Kneel." / Carthage "Then stand closer together." (elephant) / loop "How many men did you bring?"
+- Spanish Armada: Spain "Over a hundred ships, England." / England "I only need eight. Burning." (fire ships) / loop "How many ships now, Spain?"
+- Prussia vs France 1870: France "Berlin in one month, Prussia." / Prussia "Bring your emperor. I will keep him." / loop "Still one month, France?"
+- Persia vs Sparta: Persia "Our arrows will blot out the sun." / Sparta "Then we fight in the shade." (300 shields) / loop "Shoot your arrows, Persia."
+- Sweden vs Russia: Russia "Sweden, your king is eighteen." / Sweden "Eighteen. And he brought a snowstorm." / loop "Say my king's age again."
+- Netherlands 1672: France "Four armies, Netherlands. Run." / Netherlands "Run? I will flood my own land." (water) / loop "Ask me again, France."
+- Byzantium 1453: Byzantium "My walls stood a thousand years." / Ottomans "My cannon is new." (cannon) / loop "How many years now?"
+The owner's "go back" idea is kept by the hat drop: the underdog puts on its old-empire hat on its flip word (line 2), so
+no separate "I used to be X" line is needed before the first duel.
+NEEDS THE OWNER'S OK (do not do yet): two-ball opening frame bigger than above, a separate on-screen text hook, a "VS"
+label in the first second, a cold open on the climax, any sound effect.
+
 ## Story shape (30-40 s, 7-8 spoken lines, A LOT OF SWORD FIGHTS)
 Research Dec 22 2026 (reports/Top performing countryball Shorts.md): the winning countryball Shorts are 20-37 s
 "underdog payback" story duels; our 44-46 s cuts are too long. Target 30-40 s: 7-8 spoken lines of ~2 s each,
