@@ -209,9 +209,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan" | "rome" | "carthage";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan" | "rome" | "carthage" | "korea" | "vietnam" | "india" | "thailand" | "philippines";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic" | "kabuto";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -310,6 +310,54 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
       <>
         <rect x={x0} y={y0} width={s} height={s} fill="#fff" />
         <circle cx={x0 + s * 0.5} cy={y0 + s * 0.5} r={s * 0.27} fill="#bc002d" />
+      </>
+    );
+  if (flag === "korea") {
+    // the taegeuk and four trigrams sit low, so the eyes and a helmet do not cover them
+    const cx = x0 + s * 0.5;
+    const cy = y0 + s * 0.735;
+    const R = s * 0.13;
+    const tri = (fx: number, fy: number, rot: number, broken: number[]) => (
+      <g key={`${fx}`} transform={`translate(${x0 + s * fx} ${y0 + s * fy}) rotate(${rot})`}>
+        {[-1, 0, 1].map((k) => (broken.includes(k) ? [-1, 1].map((q) => <rect key={`${k}${q}`} x={q < 0 ? -s * 0.062 : s * 0.008} y={k * s * 0.03 - s * 0.01} width={s * 0.054} height={s * 0.02} fill="#111" />) : <rect key={k} x={-s * 0.062} y={k * s * 0.03 - s * 0.01} width={s * 0.124} height={s * 0.02} fill="#111" />))}
+      </g>
+    );
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#fff" />
+        <g transform={`rotate(33 ${cx} ${cy})`}>
+          <circle cx={cx} cy={cy} r={R} fill="#0047a0" />
+          <path d={`M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy} A ${R / 2} ${R / 2} 0 0 1 ${cx} ${cy} A ${R / 2} ${R / 2} 0 0 0 ${cx - R} ${cy} Z`} fill="#cd2e3a" />
+        </g>
+        {tri(0.17, 0.62, -56, [])}
+        {tri(0.83, 0.62, 56, [0])}
+        {tri(0.27, 0.83, 56, [-1, 1])}
+        {tri(0.73, 0.83, -56, [-1, 0, 1])}
+      </>
+    );
+  }
+  if (flag === "vietnam")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#da251d" />
+        <path d={starPath(x0 + s * 0.5, y0 + s * 0.53, s * 0.3)} fill="#ffdd00" />
+      </>
+    );
+  if (flag === "india")
+    return (
+      <>
+        {hstripes(["#ff9933", "#ffffff", "#138808"])}
+        <circle cx={x0 + s * 0.5} cy={y0 + s * 0.5} r={s * 0.11} fill="none" stroke="#000080" strokeWidth={s * 0.018} />
+      </>
+    );
+  if (flag === "thailand") return hstripes(["#a51931", "#f4f5f8", "#2d2a4a", "#2d2a4a", "#f4f5f8", "#a51931"]);
+  if (flag === "philippines")
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s * 0.5} fill="#0038a8" />
+        <rect x={x0} y={y0 + s * 0.5} width={s} height={s * 0.5} fill="#ce1126" />
+        <path d={`M ${x0} ${y0} L ${x0 + s * 0.5} ${y0 + s * 0.5} L ${x0} ${y0 + s} Z`} fill="#fff" />
+        <circle cx={x0 + s * 0.2} cy={y0 + s * 0.5} r={s * 0.07} fill="#fcd116" />
       </>
     );
   if (flag === "china")
@@ -497,17 +545,116 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
         <path d={`M ${-r * 0.06} ${-r * 1.22} L 0 ${-r * 1.62} L ${r * 0.06} ${-r * 1.22} Z`} fill="#e3b341" stroke="#7a5a00" strokeWidth={r * 0.02} />
       </g>
     );
-  if (hat === "mongol")
-    // Mongol steel helmet: pointed bowl, fur brim, a red horsehair plume on the spike
+  if (hat === "mongol") {
+    // Mongol rider's helmet: pointed steel bowl with gold ribs, leather ear flaps, thick fur brim, a red horsehair plume
+    const O = "#0a0a0d";
     return (
-      <g>
-        <path d={`M ${-r * 0.05} ${-r * 1.55} Q ${-r * 0.55} ${-r * 1.9} ${-r * 0.7} ${-r * 2.15} Q ${-r * 0.2} ${-r * 1.95} ${r * 0.05} ${-r * 1.6} Z`} fill="#c0392b" stroke="#5a1a12" strokeWidth={r * 0.025} />
-        <path d={`M ${-r * 0.8} ${-r * 0.5} Q ${-r * 0.74} ${-r * 1.18} 0 ${-r * 1.58} Q ${r * 0.74} ${-r * 1.18} ${r * 0.8} ${-r * 0.5} Z`} fill="#9aa3ad" stroke="#2a2e33" strokeWidth={r * 0.04} />
-        <path d={`M 0 ${-r * 1.56} L 0 ${-r * 0.6}`} stroke="#c9a227" strokeWidth={r * 0.07} />
-        <path d={`M ${-r * 0.4} ${-r * 1.18} Q ${-r * 0.1} ${-r * 1.38} ${r * 0.25} ${-r * 1.3}`} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth={r * 0.05} strokeLinecap="round" />
-        <path d={`M ${-r * 0.95} ${-r * 0.4} Q 0 ${-r * 0.8} ${r * 0.95} ${-r * 0.4} Q ${r * 0.9} ${-r * 0.62} ${r * 0.8} ${-r * 0.66} Q 0 ${-r * 0.98} ${-r * 0.8} ${-r * 0.66} Q ${-r * 0.9} ${-r * 0.62} ${-r * 0.95} ${-r * 0.4} Z`} fill="#7b5534" stroke="#3a2414" strokeWidth={r * 0.035} />
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="hm-steel" x1="0" x2="1" y1="0" y2="0.35">
+            <stop offset="0" stopColor="#7f8a99" />
+            <stop offset="0.35" stopColor="#eef3f9" />
+            <stop offset="0.64" stopColor="#a3aebd" />
+            <stop offset="1" stopColor="#525c6b" />
+          </linearGradient>
+          <linearGradient id="hm-gold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#b07a1c" />
+            <stop offset="0.4" stopColor="#ffe08a" />
+            <stop offset="1" stopColor="#a86f16" />
+          </linearGradient>
+          <linearGradient id="hm-fur" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#a8723f" />
+            <stop offset="1" stopColor="#5d3719" />
+          </linearGradient>
+          <linearGradient id="hm-plume" x1="1" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#ff5a48" />
+            <stop offset="1" stopColor="#8f1218" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${r * 0.05} ${-r * 1.6} Q ${-r * 0.2} ${-r * 1.98} ${-r * 0.62} ${-r * 1.86} Q ${-r * 1.02} ${-r * 1.72} ${-r * 1.14} ${-r * 1.14} L ${-r * 0.99} ${-r * 1.28} L ${-r * 0.95} ${-r * 1.06} L ${-r * 0.82} ${-r * 1.28} Q ${-r * 0.6} ${-r * 1.6} ${-r * 0.36} ${-r * 1.56} Q ${-r * 0.16} ${-r * 1.52} ${-r * 0.07} ${-r * 1.46} Z`} fill="url(#hm-plume)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 0.16} ${-r * 1.68} Q ${-r * 0.4} ${-r * 1.82} ${-r * 0.66} ${-r * 1.7} Q ${-r * 0.88} ${-r * 1.56} ${-r * 0.98} ${-r * 1.36}`} fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth={r * 0.04} strokeLinecap="round" />
+        <path d={`M ${-r * 0.93} ${-r * 0.42} C ${-r * 0.92} ${-r * 0.92} ${-r * 0.42} ${-r * 1.12} 0 ${-r * 1.56} C ${r * 0.42} ${-r * 1.12} ${r * 0.92} ${-r * 0.92} ${r * 0.93} ${-r * 0.42} Z`} fill="url(#hm-steel)" stroke={O} strokeWidth={r * 0.055} />
+        {[-1, 1].map((sd) => (
+          <path key={sd} d={`M ${sd * r * 0.05} ${-r * 1.42} Q ${sd * r * 0.46} ${-r * 1.02} ${sd * r * 0.55} ${-r * 0.55}`} fill="none" stroke={O} strokeWidth={r * 0.08} />
+        ))}
+        {[-1, 1].map((sd) => (
+          <path key={sd} d={`M ${sd * r * 0.05} ${-r * 1.42} Q ${sd * r * 0.46} ${-r * 1.02} ${sd * r * 0.55} ${-r * 0.55}`} fill="none" stroke="url(#hm-gold)" strokeWidth={r * 0.045} />
+        ))}
+        <path d={`M ${-r * 0.13} ${-r * 0.6} L ${-r * 0.09} ${-r * 1.36} L ${r * 0.09} ${-r * 1.36} L ${r * 0.13} ${-r * 0.6} Z`} fill="url(#hm-gold)" stroke={O} strokeWidth={r * 0.035} />
+        <path d={`M ${-r * 0.62} ${-r * 0.86} Q ${-r * 0.44} ${-r * 1.04} ${-r * 0.24} ${-r * 1.18}`} fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth={r * 0.055} strokeLinecap="round" />
+        {[-1, 1].map((sd) => (
+          <path key={sd} d={`M ${sd * r * 1.0} ${-r * 0.36} Q ${sd * r * 1.14} ${r * 0.02} ${sd * r * 0.98} ${r * 0.32} Q ${sd * r * 0.84} ${r * 0.36} ${sd * r * 0.79} ${r * 0.14} Q ${sd * r * 0.87} ${-r * 0.1} ${sd * r * 0.8} ${-r * 0.36} Z`} fill="#8a4b22" stroke={O} strokeWidth={r * 0.05} />
+        ))}
+        <path
+          d={`M ${-r * 1.06} ${-r * 0.24} ${Array.from({ length: 13 }, (_, i) => {
+            const x = -1 + (2 * (i + 0.5)) / 13;
+            const e = -1 + (2 * (i + 1)) / 13;
+            const y = (k: number) => -0.5 + 0.24 * k * k;
+            return `Q ${r * x * 1.05} ${r * (y(x) + 0.13)} ${r * e * 1.05} ${r * y(e)}`;
+          }).join(" ")} Q ${r * 1.16} ${-r * 0.5} ${r * 0.98} ${-r * 0.6} Q 0 ${-r * 0.98} ${-r * 0.98} ${-r * 0.6} Q ${-r * 1.16} ${-r * 0.5} ${-r * 1.06} ${-r * 0.24} Z`}
+          fill="url(#hm-fur)"
+          stroke={O}
+          strokeWidth={r * 0.05}
+        />
+        {Array.from({ length: 11 }, (_, i) => {
+          const k = -0.86 + (1.72 * i) / 10;
+          return <path key={i} d={`M ${r * k} ${-r * (0.74 - 0.2 * k * k)} l ${r * 0.035} ${r * 0.13}`} stroke="rgba(48,24,8,0.6)" strokeWidth={r * 0.03} strokeLinecap="round" />;
+        })}
+        <circle cx={0} cy={-r * 1.52} r={r * 0.085} fill="url(#hm-gold)" stroke={O} strokeWidth={r * 0.035} />
       </g>
     );
+  }
+  if (hat === "kabuto") {
+    // Samurai helmet: ribbed black lacquer bowl, red-lined neck guard sweeping out at the sides, gold horns on the brow
+    const O = "#0a0a0d";
+    return (
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="hk-bowl" x1="0" x2="1" y1="0" y2="0.4">
+            <stop offset="0" stopColor="#2b2f45" />
+            <stop offset="0.34" stopColor="#77809f" />
+            <stop offset="0.6" stopColor="#2d3148" />
+            <stop offset="1" stopColor="#12141f" />
+          </linearGradient>
+          <linearGradient id="hk-red" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#e2303a" />
+            <stop offset="1" stopColor="#8c0f1c" />
+          </linearGradient>
+          <linearGradient id="hk-gold" x1="0" x2="1" y1="0" y2="0.6">
+            <stop offset="0" stopColor="#c58a1f" />
+            <stop offset="0.42" stopColor="#fff0a8" />
+            <stop offset="1" stopColor="#b2761a" />
+          </linearGradient>
+        </defs>
+        {[-1, 1].map((sd) => (
+          <g key={sd}>
+            <path d={`M ${sd * r * 0.8} ${-r * 0.62} L ${sd * r * 1.3} ${-r * 0.34} L ${sd * r * 1.4} ${r * 0.12} L ${sd * r * 0.98} ${r * 0.24} Q ${sd * r * 1.0} ${-r * 0.14} ${sd * r * 0.8} ${-r * 0.36} Z`} fill="url(#hk-red)" stroke={O} strokeWidth={r * 0.05} />
+            {[0.33, 0.66].map((k) => (
+              <path key={k} d={`M ${sd * r * (0.86 + 0.1 * k)} ${r * (-0.44 + 0.62 * k)} L ${sd * r * (1.29 + 0.1 * k)} ${r * (-0.36 + 0.46 * k)}`} stroke={O} strokeWidth={r * 0.045} />
+            ))}
+            {[0.33, 0.66].map((k) => (
+              <path key={`g${k}`} d={`M ${sd * r * (0.88 + 0.1 * k)} ${r * (-0.475 + 0.62 * k)} L ${sd * r * (1.27 + 0.1 * k)} ${r * (-0.395 + 0.46 * k)}`} stroke="#f2c24a" strokeWidth={r * 0.02} />
+            ))}
+          </g>
+        ))}
+        <path d={`M ${-r * 0.97} ${-r * 0.36} C ${-r * 1.02} ${-r * 0.98} ${-r * 0.58} ${-r * 1.3} 0 ${-r * 1.3} C ${r * 0.58} ${-r * 1.3} ${r * 1.02} ${-r * 0.98} ${r * 0.97} ${-r * 0.36} Q 0 ${-r * 0.66} ${-r * 0.97} ${-r * 0.36} Z`} fill="url(#hk-bowl)" stroke={O} strokeWidth={r * 0.055} />
+        {[-0.66, -0.34, 0.34, 0.66].map((k) => (
+          <path key={k} d={`M ${r * k * 0.16} ${-r * 1.27} Q ${r * k * 1.02} ${-r * 1.12} ${r * k * 1.12} ${-r * 0.52}`} fill="none" stroke="rgba(4,5,12,0.7)" strokeWidth={r * 0.032} />
+        ))}
+        <path d={`M ${-r * 0.62} ${-r * 0.92} Q ${-r * 0.42} ${-r * 1.14} ${-r * 0.18} ${-r * 1.19}`} fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth={r * 0.055} strokeLinecap="round" />
+        <path d={`M ${-r * 1.06} ${-r * 0.22} Q 0 ${-r * 0.6} ${r * 1.06} ${-r * 0.22} L ${r * 0.99} ${-r * 0.46} Q 0 ${-r * 0.8} ${-r * 0.99} ${-r * 0.46} Z`} fill="url(#hk-bowl)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 1.0} ${-r * 0.29} Q 0 ${-r * 0.655} ${r * 1.0} ${-r * 0.29}`} fill="none" stroke="#f2c24a" strokeWidth={r * 0.035} />
+        <path
+          d={`M 0 ${-r * 0.66} C ${-r * 0.3} ${-r * 0.72} ${-r * 0.42} ${-r * 0.98} ${-r * 0.5} ${-r * 1.3} C ${-r * 0.56} ${-r * 1.56} ${-r * 0.68} ${-r * 1.72} ${-r * 0.86} ${-r * 1.84} C ${-r * 0.5} ${-r * 1.78} ${-r * 0.32} ${-r * 1.58} ${-r * 0.24} ${-r * 1.26} C ${-r * 0.19} ${-r * 1.06} ${-r * 0.12} ${-r * 0.95} 0 ${-r * 0.93} C ${r * 0.12} ${-r * 0.95} ${r * 0.19} ${-r * 1.06} ${r * 0.24} ${-r * 1.26} C ${r * 0.32} ${-r * 1.58} ${r * 0.5} ${-r * 1.78} ${r * 0.86} ${-r * 1.84} C ${r * 0.68} ${-r * 1.72} ${r * 0.56} ${-r * 1.56} ${r * 0.5} ${-r * 1.3} C ${r * 0.42} ${-r * 0.98} ${r * 0.3} ${-r * 0.72} 0 ${-r * 0.66} Z`}
+          fill="url(#hk-gold)"
+          stroke={O}
+          strokeWidth={r * 0.05}
+        />
+        <circle cx={0} cy={-r * 0.79} r={r * 0.14} fill="url(#hk-red)" stroke={O} strokeWidth={r * 0.045} />
+        <circle cx={-r * 0.04} cy={-r * 0.83} r={r * 0.04} fill="rgba(255,255,255,0.6)" />
+      </g>
+    );
+  }
   if (hat === "galea") {
     // Roman officer's helmet: polished steel bowl, gold brow band with rosettes, cheek guards, a fanned red crest
     const O = "#0a0a0d";

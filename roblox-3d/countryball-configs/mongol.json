@@ -6,27 +6,41 @@
   {
    "after_line": 1,
    "fights": [
-    "CHINA",
-    "RUSSIA"
-   ]
+    "KOREA",
+    "CHINA"
+   ],
+   "pause": 1.15
   },
   {
-   "after_line": 2,
+   "after_line": 3,
    "fights": [
-    "PERSIA",
-    "POLAND"
-   ]
+    "STORM"
+   ],
+   "pause": 1.3,
+   "settle": 0.3
+  },
+  {
+   "after_line": 4,
+   "fights": [
+    "FREE CHINA",
+    "FREE KOREA"
+   ],
+   "pause": 0.45
   }
  ],
  "fights": {
-  "CHINA": "A",
-  "RUSSIA": "B",
-  "PERSIA": "C",
-  "POLAND": "D"
+  "KOREA": "B",
+  "CHINA": "C",
+  "STORM": "A",
+  "FREE CHINA": "D",
+  "FREE KOREA": "B"
  },
  "end_fight": "END",
  "score": {
   "theme": 2,
-  "key": -2
+  "key": -2,
+  "dip_lines": [
+   3
+  ]
  }
 }

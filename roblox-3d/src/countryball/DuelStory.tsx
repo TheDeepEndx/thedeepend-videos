@@ -48,6 +48,11 @@ export type DuelLook = {
   fall?: "launch" | "down";
   /** the loser comes back later in the story */
   survives?: boolean;
+  /** big yellow name in the title, when it is not the duel's own name (a country fought twice) */
+  title?: string;
+  /** props under / over the fighters, in pixels of the fight's own view */
+  behind?: ShotFn;
+  front?: ShotFn;
 };
 /** A country that watches from its own land. */
 export type Watcher = { flag: Flag; at: [number, number]; r?: number; hat?: Hat };
@@ -314,6 +319,8 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
       },
       native: () => native,
       actors: (lt) => battleActors(du.spec, lt),
+      behind: (lt) => du.behind?.({ t: lt, d: du.end - du.start, proj: makeProjection(du.view), view: du.view }),
+      front: (lt) => du.front?.({ t: lt, d: du.end - du.start, proj: makeProjection(du.view), view: du.view }),
       duel: du,
       spec: du.spec,
     });
@@ -349,7 +356,9 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
   }
 
   // ---- who is on the map at time t in a scene: its own balls + everyone who is only watching
-  const gone = (flag: Flag, t: number) => DUELS.some((d) => d.flag === flag && !d.survives && t > d.start + lastHit(d.spec) + 0.05);
+  // (a country that was taken is gone until it attacks again itself)
+  const back = (flag: Flag, d: Duel, t: number) => DUELS.some((e) => e.attacker.flag === flag && e.start > d.start && t >= e.start + e.spec.hits[0] - 0.1);
+  const gone = (flag: Flag, t: number) => DUELS.some((d) => d.flag === flag && !d.survives && t > d.start + lastHit(d.spec) + 0.05 && !back(flag, d, t));
   const HITS = [...DUELS.flatMap((d) => d.spec.hits.map((h) => d.start + h)), ...timing.endClashes.map((c) => endStart + c)];
   const cast = (seg: Seg, t: number): Placed[] => {
     const lt = t - seg.start;
@@ -490,7 +499,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
           </svg>
         ) : null}
         <Watermark text="CONQUERED KINGDOM" />
-        {titleSeg.duel ? <DuelTitle vs={`${titleSeg.duel.attacker.name} VS`} name={titleSeg.duel.name} t={t - titleFrom(titleSeg)} /> : <BigCaptions words={timing.words} tags={cfg.tags} />}
+        {titleSeg.duel ? <DuelTitle vs={`${titleSeg.duel.attacker.name} VS`} name={titleSeg.duel.title ?? titleSeg.duel.name} t={t - titleFrom(titleSeg)} /> : <BigCaptions words={timing.words} tags={cfg.tags} />}
         <EndQuestion text={cfg.endText ?? "WHO WINS?"} start={endStart + (cfg.endAt ?? 0.6)} />
         <Soundtrack voice={cfg.voice} music={cfg.music} mix={cfg.mix} loopMusic={false} />
       </AbsoluteFill>

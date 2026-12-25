@@ -56,7 +56,8 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
 
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
 make it exactly like the video I sent you") — overrides older notes below where they differ
-**Copy `src/countryball/Carthage.tsx`** (not WW1/WW2/Ottoman/Mongol, which are the old look). The engine does the hard part:
+**Copy `src/countryball/Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
+the old look). Mongol.tsx was remade on Dec 25 2026, so ignore any older text (also in the daily task) that calls it the old look. The engine does the hard part:
 - **Map** (`MapLayer`): real terrain relief (public/relief/{europe,asia,world}, built by `scripts/build_relief.py`), navy sea, teal
   coast glow, rich colors (`rich()` deepens every hex you give it; use mid-tone hexes), vignette. The region is picked by the camera.
 - **One continuous world** (`DuelStory.tsx`): every ball has a place on the map (`actors` in a shot, `crowd` for countries that watch).
@@ -76,6 +77,9 @@ make it exactly like the video I sent you") — overrides older notes below wher
   the caption area (screen y 200-500) in the main shots. `gone` is automatic for conquered countries.
 - Hats need thick black outlines and shading like `galea` / `punic` in Countryball.tsx; the hat covers the top third only, flag marks
   sit low on the ball so eyes and hat do not cover them.
+- A fight can have `title` (name on screen when it differs from the key), `behind` / `front` (props in the fight's own pixels, e.g. rain),
+  `ids: []` (a fight at sea, nobody loses land). A country that was taken comes back by itself when it is the `attacker` later.
+- A ball must not have the color of the land it stands on (China's red ball on red land vanished: its land is gold now).
 - Check like this: dense sheets (every 2nd-5th frame) of every fight and flight next to the reference sheets, not only single stills.
 - Render: `CONCURRENCY=4 node scripts/render_chunked.mjs <Id> raw.mp4 <workDir>` (about 5 min), then ALWAYS
   `python3 scripts/finish.py raw.mp4 out.mp4 <Id>`: it finds scrambled frames (Chrome sometimes returns the corner of the picture
@@ -141,6 +145,9 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
    `creative_generate_speech`, model `eleven_v4`, generations_count 1, the speaker's
    lines joined by " ... ", with the audio tags from the Voices table. Poll `creative_get_flow_run_status`; the result's `media[].words` gives
    word timings. Download each mp3 (`media[].url`).
+   ElevenLabs word times are often 0.1-0.3 s off on the punch word, so measure the true ones:
+   `python3 scripts/align_words.py take.mp3 "sentence 1" "sentence 2" ...` (needs `pip install pocketsphinx`) prints the words list
+   for spec.json. If the last word of a line is much quieter than the rest, lift it in the take (+3 to +10 dB).
 2. Write `spec.json` for `scripts/build_dialogue.py` (speakers → mp3 + words; lines in speaking
    order as [speaker, firstWordIndex, lastWordIndex] counting the "..." entries; "end": 3.0) and run
    `python3 scripts/build_dialogue.py spec.json public/vo-countryball/<slug>.mp3 src/countryball/<slug>-timing.json`.
@@ -148,7 +155,7 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
    which line and which fight section of the song each uses) and run
    `python3 scripts/build_cb_audio.py countryball-configs/<slug>.json`. It gaps the voice, builds the
    music and writes `<slug>-timing.json` and `<slug>-music.json`. Keep the ungapped voice and timing
-   as `<slug>-orig` copies so it can be re-run.
+   as `<slug>-orig` copies so it can be re-run. In a group, `"pause"` = quiet seconds before its first fight, `"settle"` = quiet seconds after its last one.
    Then copy `src/countryball/Carthage.tsx` (CURRENT LOOK; built on the shared engine `DuelStory.tsx` →
    `makeDuelStory`) to `src/countryball/<Name>.tsx` and rewrite SHOTS: one shot
    per spoken line plus the END shot. Framing as in CURRENT LOOK. New flags go in `FlagFill`, new hats (Roman helmet, bicorne, fez, etc.) in
@@ -252,7 +259,9 @@ Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn o
 RESEARCH-RANKED LIST FIRST (Dec 22, owner: "find the videos that are performing the best and make videos
 similar to that"). Full beats, draft lines and pinned questions are in reports/Top performing countryball
 Shorts.md, section "Ten ready-to-make premises": use them. Order:
-A. (MADE Dec 22: Mongol.tsx) Mongol Empire vs Japan (flags, helmet and voices ready; 7 lines: China "Mongolia, you are just grass and
+A. **MADE, and REMADE Dec 25 2026 in the new look with the HOOK RULES** (Mongol.tsx): "Nobody has ever stopped my horses!" / "Can they
+   swim?" / KOREA, CHINA / "But now I have four thousand ships." / "And I have one wind." / typhoon, JAPAN VS MONGOLIA / "The wind
+   cheated." / CHINA and KOREA free themselves / "So, who stopped your horses?" / WHO WINS. Old version (flags, helmet and voices ready; 7 lines: China "Mongolia, you are just grass and
    horses." / Mongolia "Grass and horses took the world." [duels CHINA, RUSSIA] / Persia "Stop. Persia has
    stopped empires before." [duels PERSIA, POLAND] / Mongolia "Everything is mine. Except one island." /
    Japan "Come by sea. I have a wind for you." / Mongolia "Wind? I have a thousand ships." / Japan "That is

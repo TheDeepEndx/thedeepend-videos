@@ -10,7 +10,9 @@ Rules (owner, Dec 22 2026): clear music, no swooshes, every sword clash on a cla
 
 Config (json):
   {"name": "ww1", "voice": "<original voice mp3>", "timing": "<original timing json>",
-   "groups": [{"after_line": 2, "fights": ["SERBIA"]}, ...],      # duels after that line, in order
+   "groups": [{"after_line": 2, "fights": ["SERBIA"], "pause": 0.5}, ...],  # duels after that line, in order;
+                                                                   # pause = silent seconds before the first one (a joke or a reveal);
+                                                                   # settle = silent seconds after the last one
    "fights": {"SERBIA": "A", ...},                                 # which fight section of the song
    "end_fight": "END"}                                             # the WHO WINS fight (last line)
 Sections: A 13.868-16.218 (7 clashes), B 17.62-19.027 (4), C 21.371-22.778 (5), D 23.242-25.123 (5),
@@ -66,6 +68,10 @@ def main(cfg_path):
     def cut_after(i):
         return (max(w["end"] for w in words_of(i)) + min(w["start"] for w in words_of(i + 1))) / 2
 
+    # The old song had to resume on the same beat of its bar; the original score (score_cb_music.py) only needs the beat, so
+    # videos with a "score" block have no dead waits.
+    GRID = P if cfg.get("score") else BAR
+
     cuts = [cut_after(g["after_line"]) for g in cfg["groups"]]
     p_end = max(w["end"] for w in words) + 0.25
     bounds = [0.0] + cuts + [p_end]
@@ -80,7 +86,7 @@ def main(cfg_path):
     def groove_until(t_min, next_src):
         nonlocal out, src
         need = max(0.0, t_min - out)
-        length = need + (((next_src - src) - need) % BAR)
+        length = need + (((next_src - src) - need) % GRID)
         t = 0.0
         while t < length - 1e-9:
             e = min(LOOP[1], src + (length - t))
@@ -108,7 +114,7 @@ def main(cfg_path):
     for k, g in enumerate(cfg["groups"]):
         s0, s1 = bounds[k], bounds[k + 1]
         voice.append((v_out, s0, s1))
-        t_min = v_out + (s1 - s0) + 0.1 + LEAD - PRE
+        t_min = v_out + (s1 - s0) + 0.1 + g.get("pause", 0) + LEAD - PRE
         for j, fname in enumerate(g["fights"]):
             first, final = SECTIONS[cfg["fights"][fname]]
             groove_until(t_min, first - PRE)
@@ -116,7 +122,7 @@ def main(cfg_path):
             last = j == len(g["fights"]) - 1
             duels.append({"name": fname, "start": o1 - LEAD, "end": out + (HOLD if last else 0.2), "clashes": [LEAD + c for c in cl]})
             t_min = out + GAP + LEAD
-        v_out = out + HOLD
+        v_out = out + HOLD + g.get("settle", 0)
     s0, s1 = bounds[-2], bounds[-1]
     voice.append((v_out, s0, s1))
     first, final = SECTIONS[cfg.get("end_fight", "END")]
