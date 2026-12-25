@@ -1,0 +1,483 @@
+{
+ "speakers": {
+  "CAR": {
+   "mp3": "carthage-CAR.wav",
+   "words": [
+    {
+     "text": "Then",
+     "start": 0.074,
+     "end": 0.296
+    },
+    {
+     "text": "stand",
+     "start": 0.519,
+     "end": 0.741
+    },
+    {
+     "text": "closer",
+     "start": 0.815,
+     "end": 1.111
+    },
+    {
+     "text": "together.",
+     "start": 1.185,
+     "end": 1.667
+    },
+    {
+     "text": "...",
+     "start": 1.704,
+     "end": 1.926
+    },
+    {
+     "text": "My",
+     "start": 2.296,
+     "end": 2.444
+    },
+    {
+     "text": "elephants",
+     "start": 2.556,
+     "end": 2.889
+    },
+    {
+     "text": "just",
+     "start": 2.963,
+     "end": 3.111
+    },
+    {
+     "text": "did.",
+     "start": 3.259,
+     "end": 3.667
+    },
+    {
+     "text": "...",
+     "start": 3.926,
+     "end": 3.957
+    },
+    {
+     "text": "How",
+     "start": 4.148,
+     "end": 4.296
+    },
+    {
+     "text": "many",
+     "start": 4.37,
+     "end": 4.519
+    },
+    {
+     "text": "men",
+     "start": 4.593,
+     "end": 4.741
+    },
+    {
+     "text": "did",
+     "start": 4.815,
+     "end": 4.889
+    },
+    {
+     "text": "you",
+     "start": 4.963,
+     "end": 5.037
+    },
+    {
+     "text": "bring?",
+     "start": 5.185,
+     "end": 5.648
+    },
+    {
+     "text": "...",
+     "start": 5.648,
+     "end": 6.261
+    },
+    {
+     "text": "Fine.",
+     "start": 6.261,
+     "end": 6.798
+    },
+    {
+     "text": "I",
+     "start": 7.169,
+     "end": 7.243
+    },
+    {
+     "text": "will",
+     "start": 7.243,
+     "end": 7.419
+    },
+    {
+     "text": "walk.",
+     "start": 7.419,
+     "end": 7.835
+    },
+    {
+     "text": "...",
+     "start": 7.835,
+     "end": 8.289
+    },
+    {
+     "text": "Rome",
+     "start": 8.289,
+     "end": 8.659
+    },
+    {
+     "text": "is",
+     "start": 8.659,
+     "end": 8.826
+    },
+    {
+     "text": "late.",
+     "start": 8.826,
+     "end": 9.428
+    },
+    {
+     "text": "...",
+     "start": 9.428,
+     "end": 9.706
+    },
+    {
+     "text": "We",
+     "start": 9.706,
+     "end": 9.835
+    },
+    {
+     "text": "are",
+     "start": 9.835,
+     "end": 9.974
+    },
+    {
+     "text": "only",
+     "start": 9.974,
+     "end": 10.215
+    },
+    {
+     "text": "passing",
+     "start": 10.215,
+     "end": 10.585
+    },
+    {
+     "text": "through.",
+     "start": 10.585,
+     "end": 11.002
+    },
+    {
+     "text": "...",
+     "start": 11.002,
+     "end": 11.252
+    },
+    {
+     "text": "Hey!",
+     "start": 11.252,
+     "end": 11.641
+    },
+    {
+     "text": "Come",
+     "start": 11.715,
+     "end": 11.891
+    },
+    {
+     "text": "back",
+     "start": 11.891,
+     "end": 12.169
+    },
+    {
+     "text": "here!",
+     "start": 12.169,
+     "end": 12.539
+    }
+   ]
+  },
+  "FRA": {
+   "mp3": "carthage-FRA.wav",
+   "words": [
+    {
+     "text": "Wait.",
+     "start": 0.167,
+     "end": 0.574
+    },
+    {
+     "text": "Are",
+     "start": 0.843,
+     "end": 0.944
+    },
+    {
+     "text": "those",
+     "start": 0.944,
+     "end": 1.278
+    },
+    {
+     "text": "elephants?",
+     "start": 1.278,
+     "end": 2.074
+    }
+   ]
+  },
+  "SPA": {
+   "mp3": "carthage-SPA.wav",
+   "words": [
+    {
+     "text": "Stop!",
+     "start": 0.0,
+     "end": 0.935
+    },
+    {
+     "text": "Rome",
+     "start": 0.935,
+     "end": 1.306
+    },
+    {
+     "text": "will",
+     "start": 1.306,
+     "end": 1.444
+    },
+    {
+     "text": "protect",
+     "start": 1.444,
+     "end": 1.954
+    },
+    {
+     "text": "me!",
+     "start": 1.954,
+     "end": 2.444
+    }
+   ]
+  },
+  "ROM": {
+   "mp3": "carthage-ROM.wav",
+   "words": [
+    {
+     "text": "Eighty",
+     "start": 0.074,
+     "end": 0.296
+    },
+    {
+     "text": "thousand",
+     "start": 0.444,
+     "end": 0.815
+    },
+    {
+     "text": "men,",
+     "start": 0.963,
+     "end": 1.222
+    },
+    {
+     "text": "Carthage.",
+     "start": 1.259,
+     "end": 1.963
+    },
+    {
+     "text": "Kneel.",
+     "start": 2.148,
+     "end": 2.778
+    },
+    {
+     "text": "...",
+     "start": 3.037,
+     "end": 3.056
+    },
+    {
+     "text": "But",
+     "start": 3.167,
+     "end": 3.185
+    },
+    {
+     "text": "nobody",
+     "start": 3.259,
+     "end": 3.63
+    },
+    {
+     "text": "crosses",
+     "start": 3.704,
+     "end": 4.0
+    },
+    {
+     "text": "the",
+     "start": 4.074,
+     "end": 4.148
+    },
+    {
+     "text": "Alps.",
+     "start": 4.222,
+     "end": 4.815
+    },
+    {
+     "text": "...",
+     "start": 5.037,
+     "end": 5.049
+    },
+    {
+     "text": "Rome",
+     "start": 5.111,
+     "end": 5.407
+    },
+    {
+     "text": "does",
+     "start": 5.519,
+     "end": 5.63
+    },
+    {
+     "text": "not",
+     "start": 5.704,
+     "end": 5.926
+    },
+    {
+     "text": "count",
+     "start": 6.074,
+     "end": 6.222
+    },
+    {
+     "text": "losses.",
+     "start": 6.296,
+     "end": 6.944
+    },
+    {
+     "text": "...",
+     "start": 6.944,
+     "end": 7.523
+    },
+    {
+     "text": "You",
+     "start": 7.522,
+     "end": 7.726
+    },
+    {
+     "text": "still",
+     "start": 7.726,
+     "end": 8.041
+    },
+    {
+     "text": "have",
+     "start": 8.041,
+     "end": 8.207
+    },
+    {
+     "text": "to",
+     "start": 8.207,
+     "end": 8.319
+    },
+    {
+     "text": "cross",
+     "start": 8.319,
+     "end": 8.652
+    },
+    {
+     "text": "my",
+     "start": 8.652,
+     "end": 8.8
+    },
+    {
+     "text": "sea.",
+     "start": 8.8,
+     "end": 9.309
+    },
+    {
+     "text": "...",
+     "start": 9.309,
+     "end": 9.883
+    },
+    {
+     "text": "You",
+     "start": 9.883,
+     "end": 10.013
+    },
+    {
+     "text": "are",
+     "start": 10.013,
+     "end": 10.087
+    },
+    {
+     "text": "here.",
+     "start": 10.087,
+     "end": 10.513
+    },
+    {
+     "text": "So",
+     "start": 10.809,
+     "end": 11.152
+    },
+    {
+     "text": "who",
+     "start": 11.152,
+     "end": 11.42
+    },
+    {
+     "text": "guards",
+     "start": 11.42,
+     "end": 11.689
+    },
+    {
+     "text": "Spain?",
+     "start": 11.689,
+     "end": 12.346
+    }
+   ]
+  }
+ },
+ "lines": [
+  [
+   "ROM",
+   0,
+   4
+  ],
+  [
+   "CAR",
+   0,
+   3
+  ],
+  [
+   "ROM",
+   18,
+   24
+  ],
+  [
+   "CAR",
+   17,
+   20,
+   0.45
+  ],
+  [
+   "SPA",
+   0,
+   4
+  ],
+  [
+   "CAR",
+   22,
+   24
+  ],
+  [
+   "FRA",
+   0,
+   3
+  ],
+  [
+   "CAR",
+   26,
+   30
+  ],
+  [
+   "ROM",
+   6,
+   10
+  ],
+  [
+   "CAR",
+   5,
+   8
+  ],
+  [
+   "ROM",
+   26,
+   32
+  ],
+  [
+   "CAR",
+   32,
+   35
+  ],
+  [
+   "CAR",
+   10,
+   15
+  ]
+ ],
+ "end": 1.5
+}

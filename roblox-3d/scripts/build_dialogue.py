@@ -6,6 +6,7 @@ spec.json:
 {
   "speakers": {"SWE": {"mp3": "SWE.mp3", "words": [{"text": "Denmark,", "start": 0, "end": 0.74}, ...]}, ...},
   "lines": [["SWE", 0, 8], ["DEN", 0, 6], ...],   # speaker, first word index, last word index (inclusive), in speaking order
+                                                   # optional 4th value: silent seconds after that line (something happens on screen)
   "end": 3.0                                       # seconds of silent closing shot ("WHO WINS?")
 }
 Each speaker's take is ONE ElevenLabs generation with that speaker's lines joined by " ... ";
@@ -25,7 +26,7 @@ def dur(f):
 
 t = 0.0; words = []; lines = []; parts = []
 L = spec['lines']
-for n, (sp, a, b) in enumerate(L):
+for n, (sp, a, b, *more) in enumerate(L):
     src = os.path.join(base, spec['speakers'][sp]['mp3'])
     # Decode each take to WAV once: cutting an MP3 close to its last frame can make ffmpeg's loudnorm hang.
     wav = os.path.join(tmp, f'src-{sp}.wav')
@@ -41,7 +42,7 @@ for n, (sp, a, b) in enumerate(L):
     d = dur(out)
     for w in ws[a:b + 1]:
         words.append({'text': w['text'], 'start': round(t + w['start'] - s0, 3), 'end': round(t + w['end'] - s0, 3), 'speaker': sp})
-    gap = 0.38 if n + 1 < len(L) and L[n + 1][0] == sp else 0.24
+    gap = more[0] if more else (0.38 if n + 1 < len(L) and L[n + 1][0] == sp else 0.24)
     lines.append({'start': round(t, 3), 'speaker': sp}); parts.append(out)
     t += d + gap
     g = os.path.join(tmp, f'g{n}.wav')

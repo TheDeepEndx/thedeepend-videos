@@ -532,7 +532,8 @@ def main():
     if "lead2" in B:
         B["lead2"] = hp(B["lead2"], 350)
     B["bell"] = lp(hp(B["bell"], 420), 3200)  # a dull bell: nothing but the swords may sound like metal
-    B["clap"] = lp(hp(B["clap"], 220), 4000)
+    if "clap" in B:  # short fights can have a clash on every off-beat, then nobody claps
+        B["clap"] = lp(hp(B["clap"], 220), 4000)
     B["beat"] = bell_eq(bell_eq(hp(B["beat"], 75), 200, 0.8, -5.0), 1500, 0.7, 5.0)
     B["stab"] = bell_eq(hp(B["stab"], 60), 260, 0.9, -4.0)
     B["drum"] = bell_eq(B["drum"], 220, 0.9, -4.0)
@@ -590,12 +591,12 @@ def main():
     side = sosfiltfilt(butter(2, 200, "high", fs=SR, output="sos"), side) * cfg.get("width", 0.8)
     y = np.stack([mid + side, mid - side], 1)
 
-    # ---- silence before every fight: the whole band stops for 3/4 of a beat
+    # ---- silence before every fight: the band drops away for half a beat (a story fight grows out of the talk, so it is a held breath, not a cut)
     gate = np.ones(n)
     tn_ = np.arange(n) / SR
     for s in spans:
         a = T(s["a"])
-        gate *= 1 - np.clip((tn_ - (a - 0.75 * P)) / 0.05, 0, 1) * (tn_ < a - 0.004)
+        gate *= 1 - 0.9 * np.clip((tn_ - (a - 0.5 * P)) / 0.05, 0, 1) * (tn_ < a - 0.004)
     gate = uniform_filter1d(gate, int(0.004 * SR))
     y = y * gate[:, None]
 

@@ -1,6 +1,10 @@
 """Last step of every video: find scrambled frames, draw them again, compress for upload.
 
-python3 scripts/finish.py <raw.mp4> <out.mp4> <CompositionId>     (add --check to only list suspicious frames)
+python3 scripts/finish.py <raw.mp4> <out.mp4> <CompositionId> [--second small.mp4]   (add --check to only list suspicious frames)
+
+--second: a small copy of the same video, drawn a second time (SCALE=0.25 node scripts/render_chunked.mjs <Id> small.mp4 <otherDir>).
+Drawing faults are random, so they never hit the same frame twice in the same way: every frame where the two copies differ is
+drawn again. This is the only check that sees a ball that is missing for one frame in the middle of a fight (Dec 25 2026). Always use it.
 
 Chrome now and then hands back a scrambled picture (the top-left corner repeated as tiles), about one frame in 500.
 deglitch.py only sees it when the picture is nearly still, so it missed the ones during camera flights (Dec 24 2026).
@@ -43,10 +47,24 @@ def suspects(g):
     return out
 
 
+def blocks(a, b, k=15):
+    """Largest difference of any small block of the picture (a missing ball is local, the mean over the frame hides it)."""
+    d = np.abs(a - b)
+    return d.reshape(*d.shape[:-2], H // k, k, W // k, k).mean((-1, -3)).max((-1, -2))
+
+
 def main():
     src, dst = sys.argv[1], sys.argv[2]
     g = load(src)
     sus = suspects(g)
+    if "--second" in sys.argv:
+        q = load(sys.argv[sys.argv.index("--second") + 1])
+        assert len(q) == len(g), f"the small copy has {len(q)} frames, the video {len(g)}"
+        b = blocks(g, q)
+        far = [int(i) for i in np.where(b > 18)[0]]
+        print(f"second look: usual difference {np.median(b):.1f}, highest of the good frames {b[b <= 18].max():.1f}, frames that differ: {far}")
+        for i in far:
+            sus.setdefault(i, f"differs from the second look by {b[i]:.0f}")
     print(f"{len(g)} frames, suspicious: {sus}")
     if "--check" in sys.argv:
         return
@@ -61,7 +79,7 @@ def main():
             diff = float(np.abs(a - g[f]).mean())
             if tiled(a) > 0.5 and sus[f].startswith("tiles") and diff < 3:
                 print(f"frame {f}: looks tiled but renders the same twice, kept")
-            elif diff > 3:
+            elif diff > 3 or float(blocks(a, g[f])) > 18:
                 bad.append(f)
                 print(f"frame {f}: scrambled (differs by {diff:.0f}), replaced")
     # frame by frame through a pipe: exactly frame f is swapped, nothing else moves
@@ -88,7 +106,7 @@ def main():
     assert len(h) == len(g), (len(h), len(g))
     for f in bad:
         a = load(f"{tmp}/f{f}.png")[0]
-        assert float(np.abs(a - h[f]).mean()) < 4, f"frame {f} was not replaced"
+        assert float(np.abs(a - h[f]).mean()) < 4 and float(blocks(a, h[f])) < 18, f"frame {f} was not replaced"
     left = {k: v for k, v in suspects(h).items() if v.startswith("tiles") and k not in bad}
     print(f"done: {dst} ({os.path.getsize(dst) / 1e6:.0f} MB), replaced {len(bad)}, scrambled frames left: {left or 'none'}")
 

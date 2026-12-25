@@ -1,0 +1,486 @@
+{
+ "speakers": {
+  "JPN": {
+   "mp3": "mongol-JPN.wav",
+   "words": [
+    {
+     "text": "Can",
+     "start": 0.093,
+     "end": 0.259
+    },
+    {
+     "text": "they",
+     "start": 0.259,
+     "end": 0.389
+    },
+    {
+     "text": "swim?",
+     "start": 0.389,
+     "end": 0.889
+    },
+    {
+     "text": "...",
+     "start": 0.889,
+     "end": 1.546
+    },
+    {
+     "text": "And",
+     "start": 1.546,
+     "end": 2.019
+    },
+    {
+     "text": "I",
+     "start": 2.019,
+     "end": 2.148
+    },
+    {
+     "text": "have",
+     "start": 2.148,
+     "end": 2.407
+    },
+    {
+     "text": "one",
+     "start": 2.407,
+     "end": 2.611
+    },
+    {
+     "text": "wind.",
+     "start": 2.611,
+     "end": 2.991
+    },
+    {
+     "text": "...",
+     "start": 2.991,
+     "end": 3.528
+    },
+    {
+     "text": "So,",
+     "start": 3.528,
+     "end": 4.093
+    },
+    {
+     "text": "who",
+     "start": 4.093,
+     "end": 4.435
+    },
+    {
+     "text": "stopped",
+     "start": 4.435,
+     "end": 4.778
+    },
+    {
+     "text": "your",
+     "start": 4.778,
+     "end": 4.926
+    },
+    {
+     "text": "horses?",
+     "start": 4.926,
+     "end": 5.704
+    },
+    {
+     "text": "...",
+     "start": 5.704,
+     "end": 6.262
+    },
+    {
+     "text": "Welcome",
+     "start": 6.262,
+     "end": 6.855
+    },
+    {
+     "text": "to",
+     "start": 6.855,
+     "end": 6.975
+    },
+    {
+     "text": "my",
+     "start": 6.975,
+     "end": 7.132
+    },
+    {
+     "text": "beach.",
+     "start": 7.132,
+     "end": 7.651
+    }
+   ]
+  },
+  "MON": {
+   "mp3": "mongol-MON.wav",
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 0.13,
+     "end": 0.593
+    },
+    {
+     "text": "has",
+     "start": 0.593,
+     "end": 0.778
+    },
+    {
+     "text": "ever",
+     "start": 0.778,
+     "end": 1.231
+    },
+    {
+     "text": "stopped",
+     "start": 1.231,
+     "end": 1.611
+    },
+    {
+     "text": "my",
+     "start": 1.611,
+     "end": 1.806
+    },
+    {
+     "text": "horses!",
+     "start": 1.806,
+     "end": 2.435
+    },
+    {
+     "text": "...",
+     "start": 2.435,
+     "end": 2.769
+    },
+    {
+     "text": "But",
+     "start": 2.769,
+     "end": 2.898
+    },
+    {
+     "text": "now",
+     "start": 2.898,
+     "end": 3.269
+    },
+    {
+     "text": "I",
+     "start": 3.269,
+     "end": 3.38
+    },
+    {
+     "text": "have",
+     "start": 3.38,
+     "end": 3.574
+    },
+    {
+     "text": "four",
+     "start": 3.574,
+     "end": 3.889
+    },
+    {
+     "text": "thousand",
+     "start": 3.889,
+     "end": 4.481
+    },
+    {
+     "text": "ships.",
+     "start": 4.481,
+     "end": 5.028
+    },
+    {
+     "text": "...",
+     "start": 5.028,
+     "end": 5.333
+    },
+    {
+     "text": "The",
+     "start": 5.333,
+     "end": 5.398
+    },
+    {
+     "text": "wind",
+     "start": 5.398,
+     "end": 5.796
+    },
+    {
+     "text": "cheated.",
+     "start": 5.796,
+     "end": 6.519
+    },
+    {
+     "text": "...",
+     "start": 6.519,
+     "end": 7.079
+    },
+    {
+     "text": "Then",
+     "start": 7.079,
+     "end": 7.384
+    },
+    {
+     "text": "I",
+     "start": 7.384,
+     "end": 7.495
+    },
+    {
+     "text": "need",
+     "start": 7.495,
+     "end": 7.662
+    },
+    {
+     "text": "ships.",
+     "start": 7.662,
+     "end": 8.292
+    },
+    {
+     "text": "...",
+     "start": 8.292,
+     "end": 8.764
+    },
+    {
+     "text": "Then",
+     "start": 8.764,
+     "end": 8.949
+    },
+    {
+     "text": "I",
+     "start": 8.949,
+     "end": 9.032
+    },
+    {
+     "text": "will",
+     "start": 9.032,
+     "end": 9.181
+    },
+    {
+     "text": "go",
+     "start": 9.181,
+     "end": 9.366
+    },
+    {
+     "text": "around",
+     "start": 9.366,
+     "end": 9.708
+    },
+    {
+     "text": "it.",
+     "start": 9.708,
+     "end": 9.968
+    },
+    {
+     "text": "...",
+     "start": 9.968,
+     "end": 10.273
+    },
+    {
+     "text": "Korea.",
+     "start": 10.273,
+     "end": 10.894
+    },
+    {
+     "text": "Build",
+     "start": 11.162,
+     "end": 11.468
+    },
+    {
+     "text": "me",
+     "start": 11.468,
+     "end": 11.606
+    },
+    {
+     "text": "ships.",
+     "start": 11.606,
+     "end": 12.264
+    }
+   ]
+  },
+  "KOR": {
+   "mp3": "mongol-KOR.wav",
+   "words": [
+    {
+     "text": "No!",
+     "start": 0.0,
+     "end": 0.593
+    },
+    {
+     "text": "My",
+     "start": 0.787,
+     "end": 0.917
+    },
+    {
+     "text": "king",
+     "start": 0.917,
+     "end": 1.25
+    },
+    {
+     "text": "moved",
+     "start": 1.25,
+     "end": 1.565
+    },
+    {
+     "text": "to",
+     "start": 1.565,
+     "end": 1.722
+    },
+    {
+     "text": "an",
+     "start": 1.722,
+     "end": 1.861
+    },
+    {
+     "text": "island.",
+     "start": 1.861,
+     "end": 2.435
+    },
+    {
+     "text": "...",
+     "start": 2.435,
+     "end": 2.815
+    },
+    {
+     "text": "No",
+     "start": 2.815,
+     "end": 3.019
+    },
+    {
+     "text": "ships",
+     "start": 3.019,
+     "end": 3.352
+    },
+    {
+     "text": "left?",
+     "start": 3.352,
+     "end": 3.759
+    },
+    {
+     "text": "Then",
+     "start": 4.019,
+     "end": 4.167
+    },
+    {
+     "text": "go",
+     "start": 4.167,
+     "end": 4.352
+    },
+    {
+     "text": "home.",
+     "start": 4.352,
+     "end": 4.898
+    }
+   ]
+  },
+  "CHN": {
+   "mp3": "mongol-CHN.wav",
+   "words": [
+    {
+     "text": "Nobody",
+     "start": 0.0,
+     "end": 0.565
+    },
+    {
+     "text": "gets",
+     "start": 0.565,
+     "end": 0.787
+    },
+    {
+     "text": "past",
+     "start": 0.787,
+     "end": 1.093
+    },
+    {
+     "text": "my",
+     "start": 1.093,
+     "end": 1.231
+    },
+    {
+     "text": "wall!",
+     "start": 1.231,
+     "end": 1.796
+    },
+    {
+     "text": "...",
+     "start": 1.796,
+     "end": 2.324
+    },
+    {
+     "text": "My",
+     "start": 2.324,
+     "end": 2.509
+    },
+    {
+     "text": "turn.",
+     "start": 2.509,
+     "end": 3.185
+    }
+   ]
+  }
+ },
+ "lines": [
+  [
+   "MON",
+   0,
+   5
+  ],
+  [
+   "JPN",
+   0,
+   2,
+   0.55
+  ],
+  [
+   "MON",
+   19,
+   22,
+   0.35
+  ],
+  [
+   "CHN",
+   0,
+   4
+  ],
+  [
+   "MON",
+   24,
+   29
+  ],
+  [
+   "MON",
+   31,
+   34
+  ],
+  [
+   "KOR",
+   0,
+   6
+  ],
+  [
+   "MON",
+   7,
+   13
+  ],
+  [
+   "JPN",
+   4,
+   8,
+   1.5
+  ],
+  [
+   "JPN",
+   16,
+   19
+  ],
+  [
+   "MON",
+   15,
+   17,
+   0.75
+  ],
+  [
+   "KOR",
+   8,
+   13
+  ],
+  [
+   "CHN",
+   6,
+   7
+  ],
+  [
+   "JPN",
+   10,
+   14
+  ]
+ ],
+ "end": 1.5
+}

@@ -1,5 +1,9 @@
 /* Shared engine for countryball "WHO WINS?" Shorts with many sword duels.
- *  - every takeover is an "<ATTACKER> VS <COUNTRY>" sword duel (Battle.tsx); every clash is on a clang of the music;
+ *  - every takeover is a sword duel (Battle.tsx); every clash is on a clang of the music;
+ *  - CONTEXT FIRST (owner, Dec 25 2026: "Stop just cutting to the fights without context and don't put the vs stuff just put
+ *    context leading into the fight and expanding"): no "VS" titles. The line before a fight is spoken by the two who fight,
+ *    standing exactly where they will fight (use `stand()`), so the talk turns into the fight in place, with no camera flight.
+ *    After a win the empire lights up and the next shot starts wide enough to show what it now owns;
  *  - ONE continuous world: every ball lives at a place on the map. When the story moves on, the camera flies there
  *    and the same balls travel with it (the speaker of a line walks into his fight, a bystander grows into the
  *    next opponent). Nothing is ever cut, cross-faded or popped in on top of itself;
@@ -8,9 +12,9 @@
  * A video gives its talking shots (one per line), how each duel looks, who is watching, and the closing fight. */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { BallBody, BallShadow, BigCaptions, DuelTitle, EndQuestion, FLOOD_SECONDS, MapLayer, SpeedStreaks, Soundtrack, Sword, TalkProvider, Watermark, makeProjection, useTalk } from "./Countryball";
+import { BallBody, BallShadow, BigCaptions, EndQuestion, FLOOD_SECONDS, MapLayer, Soundtrack, Sword, TalkProvider, Watermark, makeProjection, useTalk } from "./Countryball";
 import type { Flag, Flood, Hat, SpeakerTag, View } from "./Countryball";
-import { BattleLight, BattleTrails, battleActors, battleCam } from "./Battle";
+import { BattleLight, BattleTrails, R_FIGHT, battleActors, battleCam } from "./Battle";
 import type { Actor, BattleSpec } from "./Battle";
 
 export type { Actor } from "./Battle";
@@ -48,8 +52,6 @@ export type DuelLook = {
   fall?: "launch" | "down";
   /** the loser comes back later in the story */
   survives?: boolean;
-  /** big yellow name in the title, when it is not the duel's own name (a country fought twice) */
-  title?: string;
   /** props under / over the fighters, in pixels of the fight's own view */
   behind?: ShotFn;
   front?: ShotFn;
@@ -106,14 +108,24 @@ const zoomed = (v: View, z: number, fx: number, fy: number): Cam => {
   return { x: c.x + (fx - 540) / c.s, y: c.y + (fy - 1100) / c.s, s: c.s * z };
 };
 
+/** Where a fighter stands when its fight starts (place on the map, and radius for a view of zoom 1): put the two balls here
+ *  in the talking shot before the fight and the talk turns into the fight without anyone moving. dx = steps back, in balls. */
+export const stand = (look: { view: View; side: 1 | -1 }, who: "attacker" | "defender", dx = 0): { ll: [number, number]; R: number } => {
+  const c = toCam(look.view);
+  const sd = who === "attacker" ? look.side : -look.side;
+  const v = toView({ x: c.x + (sd * (284 + dx * R_FIGHT)) / c.s, y: c.y - 20 / c.s, s: c.s });
+  return { ll: [v.lon, v.lat], R: R_FIGHT / look.view.zoom };
+};
+
 /** An actor with its position and size on the map instead of in pixels. */
 type Placed = Actor & { wx: number; wy: number; wr: number; grow: number };
 const place = (a: Actor, native: Cam): Placed => ({ ...a, wx: native.x + (a.x - 540) / native.s, wy: native.y + (a.y - 1100) / native.s, wr: a.r / native.s, grow: 1 });
-const mixPlaced = (a: Placed, b: Placed, u: number): Placed => {
+const mixPlaced = (a: Placed, b: Placed, u: number, steps = 1): Placed => {
   const near = u < 0.5 ? a : b;
   const num = (p: number | undefined, q: number | undefined, d: number) => lerp(p ?? d, q ?? d, u);
-  // walk with a hop
-  const hop = Math.sin(Math.PI * u) * 0.5;
+  // walk with hops: one per beat of the way, none for a small shift of the feet
+  const way = Math.hypot(b.wx - a.wx, b.wy - a.wy) / Math.min(a.wr, b.wr);
+  const hop = Math.abs(Math.sin(Math.PI * u * steps)) * 0.5 * clamp01((way - 0.4) / 1.6) * (steps > 1 ? 1.5 : 1);
   const blade =
     a.blade && b.blade
       ? { phi: lerp(a.blade.phi, b.blade.phi, u), hf: lerp(a.blade.hf, b.blade.hf, u), hy: lerp(a.blade.hy, b.blade.hy, u), len: lerp(a.blade.len ?? 1.62, b.blade.len ?? 1.62, u) }
@@ -203,6 +215,9 @@ export type StoryConfig = {
   duels: Record<string, DuelLook>;
   /** the WHO WINS fight; without it the last shot draws its own */
   endDuel?: { view: View; side: 1 | -1; attacker: { flag: Flag; hat: Hat }; defender: { flag: Flag; hat: Hat }; behind?: ShotFn; front?: ShotFn };
+  /** things that stand on the map through several scenes (a wall, an island, a harbour): t = seconds of the video. Drawn once
+   *  with the current camera, so they never fade between scenes */
+  scenery?: (p: { t: number; proj: Proj; view: View }) => React.ReactNode;
   /** the other countries, always on the map */
   crowd?: Watcher[];
   /** flag + name over the captions, by speaker code */
@@ -253,6 +268,15 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
       if (t >= l.at && t < l.at + 1) floods.push({ ids: l.ids, color: l.color, t: t - l.at, dir: l.dir });
     }
     return { taken, floods };
+  };
+  /** right after a win the whole empire of that color lights up once: this is all theirs now */
+  const glow = (t: number, colors: Record<string, string>) => {
+    const l = LAND.filter((q) => t >= q.at + FLOOD_SECONDS * 0.7 && t < q.at + FLOOD_SECONDS * 0.7 + 0.9).pop();
+    if (!l) return colors;
+    const u = (t - l.at - FLOOD_SECONDS * 0.7) / 0.9;
+    const k = 0.42 * Math.sin(Math.PI * Math.pow(u, 0.55));
+    const lit = (hex: string) => `#${[1, 3, 5].map((i) => Math.round(lerp(parseInt(hex.slice(i, i + 2), 16), 255, k)).toString(16).padStart(2, "0")).join("")}`;
+    return Object.fromEntries(Object.entries(colors).map(([id, c]) => [id, c === l.color ? lit(c) : c]));
   };
 
   // ---- a small push on the last word of every sentence
@@ -337,7 +361,8 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
     const cA = A.cam(b - A.start);
     const cB = B.cam(0);
     const dist = Math.hypot(cB.x - cA.x, cB.y - cA.y) * Math.sqrt(cA.s * cB.s);
-    const len = (dist > 1500 ? 2 : 1) * BEAT;
+    // near: one beat; far: slower, so you see the way there
+    const len = (dist > 2600 ? 3 : dist > 900 ? 2 : 1) * BEAT;
     const first = timing.words.find((w) => w.start >= b - 0.15);
     const target = !B.duel && B.start < endStart && first ? first.start : b + len / 2;
     let t1 = Math.round(target / BEAT) * BEAT;
@@ -390,12 +415,6 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
     return [...crowd, ...own];
   };
 
-  /** a fight's title pops up in the middle of the flight into it */
-  const titleFrom = (seg: Seg) => {
-    const f = WHIPS.find((q) => q.B === seg);
-    return f ? f.t0 + 0.45 * f.len : seg.start;
-  };
-
   const Story: React.FC = () => {
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
@@ -410,8 +429,6 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
     const from = WHIPS.filter((x) => t >= x.t1).pop();
     if (from && t - from.t1 < 0.3 && from.A.spec) layers = [{ s: from.A, o: 0 }, ...layers];
     let titleSeg = seg;
-    let streak = -1;
-    let dir: 1 | -1 = 1;
     let mapFilter: string | undefined;
     let blur: [number, number] = [0, 0];
     if (w) {
@@ -420,29 +437,28 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
       const camAt = (q: number, tt: number) => {
         const k = ease3(clamp01(q));
         const m = mixCam(w.A.cam(tt - w.A.start), w.B.cam(tt - w.B.start), k);
-        return { ...m, s: m.s * (1 - Math.min(0.42, w.dist / 5200) * Math.sin(Math.PI * clamp01(q))) };
+        return { ...m, s: m.s * (1 - (w.dist < 700 ? 0 : Math.min(0.42, w.dist / 5200)) * Math.sin(Math.PI * clamp01(q))) };
       };
       cam = camAt(u, t);
       const before = camAt(u - 1 / (fps * w.len), t - 1 / fps);
-      blur = [Math.min(24, Math.abs(cam.x - before.x) * cam.s * 0.2), Math.min(24, Math.abs(cam.y - before.y) * cam.s * 0.2)];
-      if (blur[0] + blur[1] > 1) mapFilter = "url(#fly)";
+      blur = [Math.min(9, Math.abs(cam.x - before.x) * cam.s * 0.08), Math.min(9, Math.abs(cam.y - before.y) * cam.s * 0.08)];
+      if (blur[0] + blur[1] > 1.5) mapFilter = "url(#fly)";
       const A = cast(w.A, t);
       const B = cast(w.B, t);
       const out: Placed[] = [];
       for (const a of A) {
         const b = B.find((q) => q.flag === a.flag && !q.key.includes("#") && !a.key.includes("#"));
-        if (b) out.push({ ...mixPlaced(a, b, e), key: a.flag });
+        if (b) out.push({ ...mixPlaced(a, b, e, Math.round(w.len / BEAT)), key: a.flag });
         else out.push({ ...a, grow: 1 - ease3(clamp01(u / 0.6)) });
       }
       for (const b of B) if (!A.some((q) => q.flag === b.flag && !q.key.includes("#") && !b.key.includes("#"))) out.push({ ...b, key: `${b.key}-in`, grow: ease3(clamp01((u - 0.4) / 0.6)) });
       people = out;
       layers = [
-        { s: w.A, o: 1 - clamp01((u - 0.15) / 0.45) },
-        { s: w.B, o: clamp01((u - 0.4) / 0.45) },
+        // the new props are fully there before the old ones go: something that stands in both scenes never flickers
+        { s: w.A, o: 1 - clamp01((u - 0.5) / 0.4) },
+        { s: w.B, o: clamp01(u / 0.5) },
       ];
       titleSeg = u < 0.45 ? w.A : w.B;
-      streak = u * 0.34;
-      dir = cam.x >= before.x ? -1 : 1;
     }
     const order = [...people].sort((a, b) => (a.key.startsWith("w-") ? 0 : 1) - (b.key.startsWith("w-") ? 0 : 1) || a.wy - b.wy);
     const { taken, floods } = landAt(t);
@@ -455,9 +471,10 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
           </filter>
         </svg>
         <TalkProvider t={t} words={timing.words as never}>
-          <MapLayer view={toView(cam)} overrides={{ ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) }} floods={floods} mapFilter={mapFilter}>
+          <MapLayer view={toView(cam)} overrides={glow(t, { ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) })} floods={floods} mapFilter={mapFilter}>
             {() => (
               <>
+                {cfg.scenery?.({ t, proj: makeProjection(toView(cam)), view: toView(cam) })}
                 {layers.map((L, k) => (
                   <Through key={`b${k}`} native={L.s.native(t - L.s.start)} cam={cam} opacity={L.o}>
                     {L.s.behind?.(t - L.s.start)}
@@ -493,13 +510,8 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
           </MapLayer>
         </TalkProvider>
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 78% 62% at 50% 54%, rgba(4,6,18,0) 55%, rgba(4,6,18,${fight ? 0.62 : 0.5}) 100%), linear-gradient(180deg, rgba(4,6,18,0.62) 0%, rgba(4,6,18,0) 30%)` }} />
-        {streak >= 0 ? (
-          <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-            <SpeedStreaks t={streak} dir={dir} />
-          </svg>
-        ) : null}
         <Watermark text="CONQUERED KINGDOM" />
-        {titleSeg.duel ? <DuelTitle vs={`${titleSeg.duel.attacker.name} VS`} name={titleSeg.duel.title ?? titleSeg.duel.name} t={t - titleFrom(titleSeg)} /> : <BigCaptions words={timing.words} tags={cfg.tags} />}
+        <BigCaptions words={timing.words} tags={cfg.tags} />
         <EndQuestion text={cfg.endText ?? "WHO WINS?"} start={endStart + (cfg.endAt ?? 0.6)} />
         <Soundtrack voice={cfg.voice} music={cfg.music} mix={cfg.mix} loopMusic={false} />
       </AbsoluteFill>

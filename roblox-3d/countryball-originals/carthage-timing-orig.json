@@ -3,175 +3,379 @@
   {
    "text": "Eighty",
    "start": 0.06,
-   "end": 0.3,
+   "end": 0.282,
    "speaker": "ROM"
   },
   {
    "text": "thousand",
-   "start": 0.46,
-   "end": 0.86,
+   "start": 0.43,
+   "end": 0.801,
    "speaker": "ROM"
   },
   {
    "text": "men,",
-   "start": 1.02,
-   "end": 1.3,
+   "start": 0.949,
+   "end": 1.208,
    "speaker": "ROM"
   },
   {
    "text": "Carthage.",
-   "start": 1.34,
-   "end": 2.1,
+   "start": 1.245,
+   "end": 1.949,
    "speaker": "ROM"
   },
   {
    "text": "Kneel.",
-   "start": 2.3,
-   "end": 2.98,
+   "start": 2.134,
+   "end": 2.764,
    "speaker": "ROM"
   },
   {
    "text": "Then",
-   "start": 3.43,
-   "end": 3.67,
+   "start": 3.214,
+   "end": 3.436,
    "speaker": "CAR"
   },
   {
    "text": "stand",
-   "start": 3.91,
-   "end": 4.15,
+   "start": 3.659,
+   "end": 3.881,
    "speaker": "CAR"
   },
   {
    "text": "closer",
-   "start": 4.23,
-   "end": 4.55,
+   "start": 3.955,
+   "end": 4.251,
    "speaker": "CAR"
   },
   {
    "text": "together.",
-   "start": 4.63,
-   "end": 5.15,
+   "start": 4.325,
+   "end": 4.807,
+   "speaker": "CAR"
+  },
+  {
+   "text": "You",
+   "start": 5.124,
+   "end": 5.328,
+   "speaker": "ROM"
+  },
+  {
+   "text": "still",
+   "start": 5.328,
+   "end": 5.643,
+   "speaker": "ROM"
+  },
+  {
+   "text": "have",
+   "start": 5.643,
+   "end": 5.809,
+   "speaker": "ROM"
+  },
+  {
+   "text": "to",
+   "start": 5.809,
+   "end": 5.921,
+   "speaker": "ROM"
+  },
+  {
+   "text": "cross",
+   "start": 5.921,
+   "end": 6.254,
+   "speaker": "ROM"
+  },
+  {
+   "text": "my",
+   "start": 6.254,
+   "end": 6.402,
+   "speaker": "ROM"
+  },
+  {
+   "text": "sea.",
+   "start": 6.402,
+   "end": 6.911,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Fine.",
+   "start": 7.191,
+   "end": 7.728,
+   "speaker": "CAR"
+  },
+  {
+   "text": "I",
+   "start": 8.099,
+   "end": 8.173,
+   "speaker": "CAR"
+  },
+  {
+   "text": "will",
+   "start": 8.173,
+   "end": 8.349,
+   "speaker": "CAR"
+  },
+  {
+   "text": "walk.",
+   "start": 8.349,
+   "end": 8.765,
+   "speaker": "CAR"
+  },
+  {
+   "text": "Stop!",
+   "start": 9.195,
+   "end": 10.13,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Rome",
+   "start": 10.13,
+   "end": 10.501,
+   "speaker": "SPA"
+  },
+  {
+   "text": "will",
+   "start": 10.501,
+   "end": 10.639,
+   "speaker": "SPA"
+  },
+  {
+   "text": "protect",
+   "start": 10.639,
+   "end": 11.149,
+   "speaker": "SPA"
+  },
+  {
+   "text": "me!",
+   "start": 11.149,
+   "end": 11.639,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Rome",
+   "start": 11.983,
+   "end": 12.353,
+   "speaker": "CAR"
+  },
+  {
+   "text": "is",
+   "start": 12.353,
+   "end": 12.52,
+   "speaker": "CAR"
+  },
+  {
+   "text": "late.",
+   "start": 12.52,
+   "end": 13.122,
+   "speaker": "CAR"
+  },
+  {
+   "text": "Wait.",
+   "start": 13.402,
+   "end": 13.809,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Are",
+   "start": 14.078,
+   "end": 14.179,
+   "speaker": "FRA"
+  },
+  {
+   "text": "those",
+   "start": 14.179,
+   "end": 14.513,
+   "speaker": "FRA"
+  },
+  {
+   "text": "elephants?",
+   "start": 14.513,
+   "end": 15.309,
+   "speaker": "FRA"
+  },
+  {
+   "text": "We",
+   "start": 15.653,
+   "end": 15.782,
+   "speaker": "CAR"
+  },
+  {
+   "text": "are",
+   "start": 15.782,
+   "end": 15.921,
+   "speaker": "CAR"
+  },
+  {
+   "text": "only",
+   "start": 15.921,
+   "end": 16.162,
+   "speaker": "CAR"
+  },
+  {
+   "text": "passing",
+   "start": 16.162,
+   "end": 16.532,
+   "speaker": "CAR"
+  },
+  {
+   "text": "through.",
+   "start": 16.532,
+   "end": 16.949,
    "speaker": "CAR"
   },
   {
    "text": "But",
-   "start": 5.47,
-   "end": 5.49,
+   "start": 17.229,
+   "end": 17.247,
    "speaker": "ROM"
   },
   {
    "text": "nobody",
-   "start": 5.57,
-   "end": 5.97,
+   "start": 17.321,
+   "end": 17.692,
    "speaker": "ROM"
   },
   {
    "text": "crosses",
-   "start": 6.05,
-   "end": 6.37,
+   "start": 17.766,
+   "end": 18.062,
    "speaker": "ROM"
   },
   {
    "text": "the",
-   "start": 6.45,
-   "end": 6.53,
+   "start": 18.136,
+   "end": 18.21,
    "speaker": "ROM"
   },
   {
    "text": "Alps.",
-   "start": 6.61,
-   "end": 7.25,
+   "start": 18.284,
+   "end": 18.877,
    "speaker": "ROM"
   },
   {
    "text": "My",
-   "start": 7.7,
-   "end": 7.86,
+   "start": 19.327,
+   "end": 19.475,
    "speaker": "CAR"
   },
   {
    "text": "elephants",
-   "start": 7.98,
-   "end": 8.34,
+   "start": 19.587,
+   "end": 19.92,
    "speaker": "CAR"
   },
   {
    "text": "just",
-   "start": 8.42,
-   "end": 8.58,
+   "start": 19.994,
+   "end": 20.142,
    "speaker": "CAR"
   },
   {
    "text": "did.",
-   "start": 8.74,
-   "end": 9.18,
+   "start": 20.29,
+   "end": 20.698,
    "speaker": "CAR"
   },
   {
-   "text": "Rome",
-   "start": 9.63,
-   "end": 9.95,
+   "text": "You",
+   "start": 21.148,
+   "end": 21.278,
    "speaker": "ROM"
   },
   {
-   "text": "does",
-   "start": 10.07,
-   "end": 10.19,
+   "text": "are",
+   "start": 21.278,
+   "end": 21.352,
    "speaker": "ROM"
   },
   {
-   "text": "not",
-   "start": 10.27,
-   "end": 10.51,
+   "text": "here.",
+   "start": 21.352,
+   "end": 21.778,
    "speaker": "ROM"
   },
   {
-   "text": "count",
-   "start": 10.67,
-   "end": 10.83,
+   "text": "So",
+   "start": 22.074,
+   "end": 22.417,
    "speaker": "ROM"
   },
   {
-   "text": "losses.",
-   "start": 10.91,
-   "end": 11.61,
+   "text": "who",
+   "start": 22.417,
+   "end": 22.685,
    "speaker": "ROM"
+  },
+  {
+   "text": "guards",
+   "start": 22.685,
+   "end": 22.954,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Spain?",
+   "start": 22.954,
+   "end": 23.611,
+   "speaker": "ROM"
+  },
+  {
+   "text": "Hey!",
+   "start": 23.944,
+   "end": 24.333,
+   "speaker": "CAR"
+  },
+  {
+   "text": "Come",
+   "start": 24.407,
+   "end": 24.583,
+   "speaker": "CAR"
+  },
+  {
+   "text": "back",
+   "start": 24.583,
+   "end": 24.861,
+   "speaker": "CAR"
+  },
+  {
+   "text": "here!",
+   "start": 24.861,
+   "end": 25.231,
+   "speaker": "CAR"
   },
   {
    "text": "How",
-   "start": 11.904,
-   "end": 12.064,
+   "start": 25.821,
+   "end": 25.969,
    "speaker": "CAR"
   },
   {
    "text": "many",
-   "start": 12.144,
-   "end": 12.304,
+   "start": 26.043,
+   "end": 26.192,
    "speaker": "CAR"
   },
   {
    "text": "men",
-   "start": 12.384,
-   "end": 12.544,
+   "start": 26.266,
+   "end": 26.414,
    "speaker": "CAR"
   },
   {
    "text": "did",
-   "start": 12.624,
-   "end": 12.704,
+   "start": 26.488,
+   "end": 26.562,
    "speaker": "CAR"
   },
   {
    "text": "you",
-   "start": 12.784,
-   "end": 12.864,
+   "start": 26.636,
+   "end": 26.71,
    "speaker": "CAR"
   },
   {
    "text": "bring?",
-   "start": 13.024,
-   "end": 13.524,
+   "start": 26.858,
+   "end": 27.321,
    "speaker": "CAR"
   }
  ],
@@ -179,36 +383,71 @@
   {
    "start": 0.0,
    "speaker": "ROM",
-   "end": 3.37
+   "end": 3.154
   },
   {
-   "start": 3.37,
+   "start": 3.154,
    "speaker": "CAR",
-   "end": 5.41
+   "end": 5.064
   },
   {
-   "start": 5.41,
+   "start": 5.064,
    "speaker": "ROM",
-   "end": 7.64
+   "end": 7.131
   },
   {
-   "start": 7.64,
+   "start": 7.131,
    "speaker": "CAR",
-   "end": 9.57
+   "end": 9.195
   },
   {
-   "start": 9.57,
+   "start": 9.195,
+   "speaker": "SPA",
+   "end": 11.923
+  },
+  {
+   "start": 11.923,
+   "speaker": "CAR",
+   "end": 13.342
+  },
+  {
+   "start": 13.342,
+   "speaker": "FRA",
+   "end": 15.593
+  },
+  {
+   "start": 15.593,
+   "speaker": "CAR",
+   "end": 17.169
+  },
+  {
+   "start": 17.169,
    "speaker": "ROM",
-   "end": 11.844
+   "end": 19.267
   },
   {
-   "start": 11.844,
+   "start": 19.267,
    "speaker": "CAR",
-   "end": 13.796
+   "end": 21.088
   },
   {
-   "start": 13.796,
-   "end": 15.296,
+   "start": 21.088,
+   "speaker": "ROM",
+   "end": 23.884
+  },
+  {
+   "start": 23.884,
+   "speaker": "CAR",
+   "end": 25.761
+  },
+  {
+   "start": 25.761,
+   "speaker": "CAR",
+   "end": 27.541
+  },
+  {
+   "start": 27.541,
+   "end": 29.041,
    "speaker": "END"
   }
  ]

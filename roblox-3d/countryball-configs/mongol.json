@@ -4,36 +4,49 @@
  "timing": "countryball-originals/mongol-timing-orig.json",
  "groups": [
   {
-   "after_line": 1,
+   "after_line": 4,
    "fights": [
-    "KOREA",
     "CHINA"
    ],
-   "pause": 1.15
+   "pause": 0.25,
+   "settle": 0.5
   },
   {
-   "after_line": 3,
+   "after_line": 6,
+   "fights": [
+    "KOREA"
+   ],
+   "pause": 0.35,
+   "settle": 0.35
+  },
+  {
+   "after_line": 9,
    "fights": [
     "STORM"
    ],
-   "pause": 1.3,
-   "settle": 0.3
+   "settle": 0.1
   },
   {
-   "after_line": 4,
+   "after_line": 11,
    "fights": [
-    "FREE CHINA",
     "FREE KOREA"
    ],
-   "pause": 0.45
+   "settle": 0.4
+  },
+  {
+   "after_line": 12,
+   "fights": [
+    "FREE CHINA"
+   ],
+   "settle": 0.2
   }
  ],
  "fights": {
-  "KOREA": "B",
   "CHINA": "C",
+  "KOREA": "B",
   "STORM": "A",
-  "FREE CHINA": "D",
-  "FREE KOREA": "B"
+  "FREE KOREA": "T",
+  "FREE CHINA": "K"
  },
  "end_fight": "END",
  "score": {
@@ -41,24 +54,26 @@
   "key": 0,
   "leads": {
    "MON": "erhu",
-   "JPN": "shamisen"
+   "JPN": "shamisen",
+   "CHN": "koto",
+   "KOR": "shakuhachi"
   },
   "tunes": {
    "JPN": "b"
   },
   "by": {
-   "KOREA": "MON",
    "CHINA": "MON",
+   "KOREA": "MON",
    "STORM": "JPN",
-   "FREE CHINA": "MON",
-   "FREE KOREA": "MON"
+   "FREE CHINA": "CHN",
+   "FREE KOREA": "KOR"
   },
   "drone": {
    "MON": "throat"
   },
   "blades": "katana",
   "dip_lines": [
-   3
+   8
   ],
   "seed": 3
  }

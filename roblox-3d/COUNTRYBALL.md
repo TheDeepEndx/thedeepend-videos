@@ -4,6 +4,38 @@ Channel: **ConqueredKingdoms** (YouTube, Buffer channel `6b29bf8901be4a856ca6f5a
 These videos NEVER go on TheDeepEnd channels, and Roblox videos never go on this channel.
 Profile picture: `branding/conquered-kingdom-pfp.png` (source `branding/pfp.svg`).
 
+## STORY BEFORE EVERY FIGHT (owner, Dec 25 2026) — THIS SECTION WINS over anything older in this file or in the task prompt
+Owner: "Stop just cutting to the fights without context and don't put the vs stuff just put context leading into the fight and
+expanding." Examples to copy: src/countryball/Mongol.tsx and src/countryball/Carthage.tsx (version 3 of both).
+1. **No "X VS Y" titles, ever.** `DuelTitle` and the `title` field are gone from DuelStory.tsx. On screen: spoken captions with the
+   speaker's flag + name, the watermark, and WHO WINS? at the very end.
+2. **Every fight has a reason that is SPOKEN just before it, by the two who fight** (a demand and a refusal, 1-3 short lines):
+   "Nobody gets past my wall!" / "Then I will go around it." -> fight. "Korea. Build me ships." / "No!" -> fight. No fight may
+   follow another fight directly, takebacks included ("My turn." is enough). The final fight has its own lead-in line too.
+3. **One chain of cause and effect.** Each fight changes what the next line is about (he needs ships -> he needs Korea -> now he
+   has ships -> the wind sinks them). If two fights can be swapped without breaking the story, rewrite. One running joke carries it
+   (the horses, the elephants).
+4. **The fight grows out of the talk, in the same place.** In the talking shot put both balls where the fight starts:
+   `stand({view, side}, "attacker" | "defender")` gives position and size, and use the duel's own `view` for the camera. They argue
+   nose to nose, swords come up, first clash. No camera jump between the last word and the first blade.
+5. **Travel is shown.** A country WALKS, sails or rides to the next one (`walk(t, way)` with a way of map points in video seconds,
+   which may run on from one line into the next). The camera follows; it does not jump.
+6. **Expanding.** The first line after each win starts on the wide map: the winner's whole empire lights up (`glow()` does it by
+   itself) before the camera goes to the next country.
+7. Things that stay on the map (a wall, mountains, an island, a fleet) belong in the config's `scenery`, which is drawn once with
+   the live camera and never fades between scenes. Things that belong to one scene go in the shot's `behind` / `front`.
+8. **Length 40-50 s, 11-14 lines, 3-5 fights + WHO WINS?.** Fights are short (2-3.5 s; sections T = 3 clashes, K = 2 clashes, for quick
+   takebacks). First fight by ~10-14 s is fine as long as something funny or visual happens in every line before it. Talk is brisk:
+   tempo 1.08, about 0.15 s between lines (a dialogue line may have a 4th value: silence after it in seconds).
+9. HOOK RULES 1-3 and 6 still hold (frame 0, the first line, the flip, the loop line). Rules 4 and 5 (first duel by ~6 s, wordless
+   gauntlet, 30-35 s) are REPLACED by this section.
+10. **ALWAYS take the second look** (a ball vanished for single frames in the middle of fights and no older check saw it):
+   `node scripts/render_chunked.mjs <Id> raw.mp4 <dirA>` then `SCALE=0.25 node scripts/render_chunked.mjs <Id> small.mp4 <dirB>` then
+   `python3 scripts/finish.py raw.mp4 out.mp4 <Id> --second small.mp4`. The renderer now runs 4 browsers with ONE page each; several
+   pages in one browser spoil each other's drawing. After any change to the .tsx files delete dirA and dirB first (finished pieces are kept).
+Scripts: `score_cb_music.py` now holds its breath only half a beat before a fight. Per-video files: spec -> build_dialogue.py ->
+build_cb_audio.py -> score_cb_music.py -> check_score.py -> render_chunked.mjs -> finish.py -> check_clashes.py.
+
 ## Owner's rules (Dec 21-22, 2026) — copy the reference exactly
 The reference is a VexorianBall-style Short ("Britain Told Italy to Go Back to Rome", 26 s): balls on a
 map of Europe, each country's land in a soft color, the camera close on ONE big ball per line,
@@ -73,17 +105,17 @@ the old look). Mongol.tsx was remade on Dec 25 2026, so ignore any older text (a
   (face -> the thing or person the line is about -> back). Hero ball r about 200-220 at zoom 1.0, camera zoom 1.3-1.7 on faces.
   Never a still camera. Reveal the joke with a pull-back (elephants, legion). Props go in `behind`/`front`.
 - **Text**: captions in Anton, tilted, white; the last words of a sentence yellow; small flag + name of the speaker above (`tags`,
-  as in the reference). Fight title "CARTHAGE VS" / big yellow name. Nothing else besides the watermark and WHO WINS?.
+  as in the reference). NO fight titles (owner, Dec 25). Nothing else besides the watermark and WHO WINS?.
 - **Watching countries** (`crowd`): 5-9 small balls on their own land; they look at the action and gasp on every hit. Keep them out of
   the caption area (screen y 200-500) in the main shots. `gone` is automatic for conquered countries.
 - Hats need thick black outlines and shading like `galea` / `punic` in Countryball.tsx; the hat covers the top third only, flag marks
   sit low on the ball so eyes and hat do not cover them.
-- A fight can have `title` (name on screen when it differs from the key), `behind` / `front` (props in the fight's own pixels, e.g. rain),
+- A fight can have `behind` / `front` (props in the fight's own pixels, e.g. rain),
   `ids: []` (a fight at sea, nobody loses land). A country that was taken comes back by itself when it is the `attacker` later.
 - A ball must not have the color of the land it stands on (China's red ball on red land vanished: its land is gold now).
 - Check like this: dense sheets (every 2nd-5th frame) of every fight and flight next to the reference sheets, not only single stills.
-- Render: `CONCURRENCY=4 node scripts/render_chunked.mjs <Id> raw.mp4 <workDir>` (about 5 min), then ALWAYS
-  `python3 scripts/finish.py raw.mp4 out.mp4 <Id>`: it finds scrambled frames (Chrome sometimes returns the corner of the picture
+- Render: `CONCURRENCY=4 node scripts/render_chunked.mjs <Id> raw.mp4 <workDir>` (about 4 min), then ALWAYS the small second copy and
+  `python3 scripts/finish.py raw.mp4 out.mp4 <Id> --second small.mp4` (see STORY BEFORE EVERY FIGHT, 10): it finds scrambled frames (Chrome sometimes returns the corner of the picture
   repeated as tiles; deglitch.py misses them during camera flights), draws those frames again, compresses for upload and checks again.
   Then `python3 scripts/check_clashes.py out.mp4 src/countryball/<slug>-timing.json` must say "to check 0"
   (every flash on its own frame, every clang with it). Look at the dense sheets of the FINISHED file too.
@@ -101,8 +133,8 @@ near-still map, the hero ball a tiny dot, the first caption a bare country name,
    bare country name, a personal name (Xerxes, Hannibal...) or a date. Its first word must already be the caption at 0.00 s.
    Never reuse the "[Country], your empire is gone" template; every opener different.
 3. LINE 2 = the underdog's flip, <= 6 words, landing by ~4 s; the hat/prop drops on the flip word. Whip to the target by ~1.1 s.
-4. FIRST DUEL BY ~6 s (only lines 1-2, plus at most one <= 4-word line, before duel 1).
-5. Beat map for a 30-35 s cut: L1 0-1.6 / L2 1.1-3.5 / duel 1 / duel 2 / L4 "BUT" re-hook (third country or odds rise)
+4. (REPLACED Dec 25, see STORY BEFORE EVERY FIGHT) ~~first duel by ~6 s~~
+5. (REPLACED Dec 25, see STORY BEFORE EVERY FIGHT; only the loop line and the final clash framing still hold) Old beat map: L1 0-1.6 / L2 1.1-3.5 / duel 1 / duel 2 / L4 "BUT" re-hook (third country or odds rise)
    ~9 s / duel 3 / ~0.3 s music dip + the ONE quotable deadpan line ~14 s / transformation + drop at ~50% / WORDLESS
    gauntlet of 2-3 quick takebacks (~2-2.5 s each) / L6 loop line (<= 5 words, a question or prompt that line 1 answers)
    / final clash framed like frame 0 (same two balls, same sides) / WHO WINS? held ~1 s (spec "end" 1.5, not 3.0).
@@ -122,7 +154,7 @@ no separate "I used to be X" line is needed before the first duel.
 NEEDS THE OWNER'S OK (do not do yet): two-ball opening frame bigger than above, a separate on-screen text hook, a "VS"
 label in the first second, a cold open on the climax, any sound effect.
 
-## Story shape (30-40 s, 7-8 spoken lines, A LOT OF SWORD FIGHTS)
+## Story shape (older notes; length and fight order: see STORY BEFORE EVERY FIGHT)
 Research Dec 22 2026 (reports/Top performing countryball Shorts.md): the winning countryball Shorts are 20-37 s
 "underdog payback" story duels; our 44-46 s cuts are too long. Target 30-40 s: 7-8 spoken lines of ~2 s each,
 3-4 duels (keep the owner's sword-fight rule), final clash, WHO WINS?. Open on the insult in the FIRST 2 SECONDS,
@@ -130,7 +162,7 @@ in the target's accent, no intro. Put exactly ONE original deadpan comeback line
 the line people quote in the comments). Never reuse another channel's lines, voices or title strings.
 Owner, Dec 22 2026: "Change it so they all have a lot of sword fights." Every video has at least 3
 sword duels plus the WHO WINS fight (WW1 has 4 duels, WW2 has 4): every country that gets taken is
-taken in its own "<ATTACKER> VS <COUNTRY>" duel, never by a color change alone. Like the reference:
+taken in its own duel (no VS title since Dec 25), never by a color change alone. Like the reference:
 one country insults or dares another to "go back" to what it used to be → it does (it puts on its
 old empire's hat and grabs a sword) → duels as it takes land (each loser's whole country floods its
 color) → a third country joins in → the victim answers by going back to ITS old empire too → the two
@@ -192,6 +224,8 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Persia / Iran | Peyman (deep Persian) | r1cYfgOxuf5xxbibU2hI | a little deeper |
 | Japan | Hiro / Manato (Japanese-accented English) | GEu8gO3mtnzo1WzOahBv | a little deeper |
 | Rome / Italy | Gianmarco (Roman Italian accent) | 5Tx1MD6uSVkbnlQz0OkN | a little deeper |
+| Korea | Jay - Energetic Casual Narrator (Korean accent; picked by Claude, Dec 25) | ZWmIju6rHsWa2gdtehxR | a little deeper |
+| Spain | Sebastian - English, Spanish Accent (picked by Claude, Dec 25) | KcKr4ICZEt7dUvSeC7gx | a little deeper |
 | Carthage / Tunisia | Rayan (light Arabic accent, calm) | 7UsSKSrq1KQIERpStCBd | a little deeper |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
@@ -216,18 +250,17 @@ metadata.youtube {"type":"short","title":...,"categoryId":"27","privacy":"public
 ## Takeovers = sword duels (owner, Dec 22: "use this video too, for the sword effects and how I want it to look
 when they take over a country"; second reference = a "GERMANY VS ..." montage)
 - Every takeover is its own short duel scene (about 2.4-2.6 s), inserted as a silent gap in the voice track
-  (cut the dialogue mp3 and shift the timing; see the WW2 build). Title: small white "GERMANY VS" (attacker)
-  over the defender's name, big and yellow. No dialogue captions during a duel.
-- Camera whips in (0.28 s) with diagonal white speed streaks, framed on the border: each big ball (r about
+  (cut the dialogue mp3 and shift the timing; see the WW2 build). NO title over the fight (owner, Dec 25: "don't put the vs
+  stuff"); the last spoken caption may stay up until the first clash.
+- The camera is already there (the two were just arguing on this spot), framed on the border: each big ball (r about
   215) stands on its own land, about 535 px apart, both holding swords.
 - They trade swings on the music's beats; the swinging blade leaves a white crescent swoosh, and every clash
   shows a white-hot star flash with a yellow glow. The attacker lands the last hit: a much bigger flash with
   a warm wash over the frame, the loser is knocked flying, and the WHOLE country floods the winner's color in
-  about 0.15 s and stays that way. Components: `ClashFlash`, `Swoosh`, `SpeedStreaks`, `DuelTitle`; scene:
-  `DuelScene` in src/countryball/DuelStory.tsx (each duel names its attacker: flag, hat, color, title).
+  about 0.15 s and stays that way. Components: `ClashFlash`, `Swoosh`; scene:
+  `DuelScene` in src/countryball/DuelStory.tsx (each duel names its attacker: flag, hat, color).
 - Balls move while they talk (`speaker` + `TalkProvider`).
-- No hard cuts (owner, Dec 22): every change of place is a 0.32 s whip pan (camera eases between the two
-  views, motion blur, white speed streaks); the attacker keeps its screen spot from one duel to the next.
+- No hard cuts (owner, Dec 22): every change of place is a smooth flight of 1-3 beats by distance, light blur, no streaks; the attacker keeps its screen spot from one duel to the next.
   See `SEGS` / `cameraAt` in src/countryball/WW2.tsx.
 - Sword contacts land on the music's REAL hits (percussive onsets in
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
@@ -271,10 +304,11 @@ Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn o
 - Audio sync: render_chunked.mjs renders the soundtrack as wav and encodes AAC in the final mux (raw .aac copy played ~44 ms late). Videos rendered before Dec 22 2026 have audio ~44 ms late.
 
 ## Idea bank (owner, Dec 22 2026: "just make new ideas"; no Vikings remake)
+(In this list "X VS Y" only says who fights whom. Nothing like that goes on screen, and every fight needs its spoken reason.)
 RESEARCH-RANKED LIST FIRST (Dec 22, owner: "find the videos that are performing the best and make videos
 similar to that"). Full beats, draft lines and pinned questions are in reports/Top performing countryball
 Shorts.md, section "Ten ready-to-make premises": use them. Order:
-A. **MADE, and REMADE Dec 25 2026 in the new look with the HOOK RULES** (Mongol.tsx): "Nobody has ever stopped my horses!" / "Can they
+A. **MADE; version 3 of Dec 25 2026 is the example for STORY BEFORE EVERY FIGHT** (Mongol.tsx; the lines here are version 2): "Nobody has ever stopped my horses!" / "Can they
    swim?" / KOREA, CHINA / "But now I have four thousand ships." / "And I have one wind." / typhoon, JAPAN VS MONGOLIA / "The wind
    cheated." / CHINA and KOREA free themselves / "So, who stopped your horses?" / WHO WINS. Old version (flags, helmet and voices ready; 7 lines: China "Mongolia, you are just grass and
    horses." / Mongolia "Grass and horses took the world." [duels CHINA, RUSSIA] / Persia "Stop. Persia has
@@ -282,7 +316,7 @@ A. **MADE, and REMADE Dec 25 2026 in the new look with the HOOK RULES** (Mongol.
    Japan "Come by sea. I have a wind for you." / Mongolia "Wind? I have a thousand ships." / Japan "That is
    the wind." (storm) / WHO WINS. Voices: China Wayne dbSS2g4pdZBBa47xDqsF, Mongolia Sokoo ZY2eShwTXxMs91i4OIqr,
    Persia Peyman r1cYfgOxuf5xxbibU2hI, Japan Hiro GEu8gO3mtnzo1WzOahBv.)
-B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1. **MADE Dec 24 2026 (Carthage.tsx, first video built to the HOOK RULES).**
+B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1. **MADE; version 3 of Dec 25 2026 (Carthage.tsx) is the second example for STORY BEFORE EVERY FIGHT.**
 C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2.
 D. "Austria Said Germany Wasn't Even One Country…" (Prussia vs France 1870) — premise 3.
 E. "Persia Brought A Million. Greece Brought 300…" (Persia vs Greece) — premise 5.

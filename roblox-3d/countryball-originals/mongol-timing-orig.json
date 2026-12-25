@@ -3,175 +3,403 @@
   {
    "text": "Nobody",
    "start": 0.06,
-   "end": 0.56,
+   "end": 0.523,
    "speaker": "MON"
   },
   {
    "text": "has",
-   "start": 0.56,
-   "end": 0.76,
+   "start": 0.523,
+   "end": 0.708,
    "speaker": "MON"
   },
   {
    "text": "ever",
-   "start": 0.76,
-   "end": 1.25,
+   "start": 0.708,
+   "end": 1.161,
    "speaker": "MON"
   },
   {
    "text": "stopped",
-   "start": 1.25,
-   "end": 1.66,
+   "start": 1.161,
+   "end": 1.541,
    "speaker": "MON"
   },
   {
    "text": "my",
-   "start": 1.66,
-   "end": 1.87,
+   "start": 1.541,
+   "end": 1.736,
    "speaker": "MON"
   },
   {
    "text": "horses!",
-   "start": 1.87,
-   "end": 2.55,
+   "start": 1.736,
+   "end": 2.365,
    "speaker": "MON"
   },
   {
    "text": "Can",
-   "start": 2.83,
-   "end": 3.01,
+   "start": 2.645,
+   "end": 2.811,
    "speaker": "JPN"
   },
   {
    "text": "they",
-   "start": 3.01,
-   "end": 3.15,
+   "start": 2.811,
+   "end": 2.941,
    "speaker": "JPN"
   },
   {
    "text": "swim?",
-   "start": 3.15,
-   "end": 3.69,
+   "start": 2.941,
+   "end": 3.441,
    "speaker": "JPN"
   },
   {
-   "text": "But",
-   "start": 3.97,
-   "end": 4.11,
-   "speaker": "MON"
-  },
-  {
-   "text": "now",
-   "start": 4.11,
-   "end": 4.51,
+   "text": "Then",
+   "start": 4.031,
+   "end": 4.336,
    "speaker": "MON"
   },
   {
    "text": "I",
-   "start": 4.51,
-   "end": 4.63,
+   "start": 4.336,
+   "end": 4.447,
    "speaker": "MON"
   },
   {
-   "text": "have",
-   "start": 4.63,
-   "end": 4.84,
-   "speaker": "MON"
-  },
-  {
-   "text": "four",
-   "start": 4.84,
-   "end": 5.18,
-   "speaker": "MON"
-  },
-  {
-   "text": "thousand",
-   "start": 5.18,
-   "end": 5.82,
+   "text": "need",
+   "start": 4.447,
+   "end": 4.614,
    "speaker": "MON"
   },
   {
    "text": "ships.",
-   "start": 5.82,
-   "end": 6.41,
+   "start": 4.614,
+   "end": 5.244,
+   "speaker": "MON"
+  },
+  {
+   "text": "Nobody",
+   "start": 5.574,
+   "end": 6.139,
+   "speaker": "CHN"
+  },
+  {
+   "text": "gets",
+   "start": 6.139,
+   "end": 6.361,
+   "speaker": "CHN"
+  },
+  {
+   "text": "past",
+   "start": 6.361,
+   "end": 6.667,
+   "speaker": "CHN"
+  },
+  {
+   "text": "my",
+   "start": 6.667,
+   "end": 6.805,
+   "speaker": "CHN"
+  },
+  {
+   "text": "wall!",
+   "start": 6.805,
+   "end": 7.37,
+   "speaker": "CHN"
+  },
+  {
+   "text": "Then",
+   "start": 7.65,
+   "end": 7.835,
+   "speaker": "MON"
+  },
+  {
+   "text": "I",
+   "start": 7.835,
+   "end": 7.918,
+   "speaker": "MON"
+  },
+  {
+   "text": "will",
+   "start": 7.918,
+   "end": 8.067,
+   "speaker": "MON"
+  },
+  {
+   "text": "go",
+   "start": 8.067,
+   "end": 8.252,
+   "speaker": "MON"
+  },
+  {
+   "text": "around",
+   "start": 8.252,
+   "end": 8.594,
+   "speaker": "MON"
+  },
+  {
+   "text": "it.",
+   "start": 8.594,
+   "end": 8.854,
+   "speaker": "MON"
+  },
+  {
+   "text": "Korea.",
+   "start": 9.274,
+   "end": 9.895,
+   "speaker": "MON"
+  },
+  {
+   "text": "Build",
+   "start": 10.163,
+   "end": 10.469,
+   "speaker": "MON"
+  },
+  {
+   "text": "me",
+   "start": 10.469,
+   "end": 10.607,
+   "speaker": "MON"
+  },
+  {
+   "text": "ships.",
+   "start": 10.607,
+   "end": 11.265,
+   "speaker": "MON"
+  },
+  {
+   "text": "No!",
+   "start": 11.55,
+   "end": 12.143,
+   "speaker": "KOR"
+  },
+  {
+   "text": "My",
+   "start": 12.337,
+   "end": 12.467,
+   "speaker": "KOR"
+  },
+  {
+   "text": "king",
+   "start": 12.467,
+   "end": 12.8,
+   "speaker": "KOR"
+  },
+  {
+   "text": "moved",
+   "start": 12.8,
+   "end": 13.115,
+   "speaker": "KOR"
+  },
+  {
+   "text": "to",
+   "start": 13.115,
+   "end": 13.272,
+   "speaker": "KOR"
+  },
+  {
+   "text": "an",
+   "start": 13.272,
+   "end": 13.411,
+   "speaker": "KOR"
+  },
+  {
+   "text": "island.",
+   "start": 13.411,
+   "end": 13.985,
+   "speaker": "KOR"
+  },
+  {
+   "text": "But",
+   "start": 14.265,
+   "end": 14.394,
+   "speaker": "MON"
+  },
+  {
+   "text": "now",
+   "start": 14.394,
+   "end": 14.765,
+   "speaker": "MON"
+  },
+  {
+   "text": "I",
+   "start": 14.765,
+   "end": 14.876,
+   "speaker": "MON"
+  },
+  {
+   "text": "have",
+   "start": 14.876,
+   "end": 15.07,
+   "speaker": "MON"
+  },
+  {
+   "text": "four",
+   "start": 15.07,
+   "end": 15.385,
+   "speaker": "MON"
+  },
+  {
+   "text": "thousand",
+   "start": 15.385,
+   "end": 15.977,
+   "speaker": "MON"
+  },
+  {
+   "text": "ships.",
+   "start": 15.977,
+   "end": 16.524,
    "speaker": "MON"
   },
   {
    "text": "And",
-   "start": 6.69,
-   "end": 7.2,
+   "start": 16.804,
+   "end": 17.277,
    "speaker": "JPN"
   },
   {
    "text": "I",
-   "start": 7.2,
-   "end": 7.34,
+   "start": 17.277,
+   "end": 17.406,
    "speaker": "JPN"
   },
   {
    "text": "have",
-   "start": 7.34,
-   "end": 7.62,
+   "start": 17.406,
+   "end": 17.665,
    "speaker": "JPN"
   },
   {
    "text": "one",
-   "start": 7.62,
-   "end": 7.84,
+   "start": 17.665,
+   "end": 17.869,
    "speaker": "JPN"
   },
   {
    "text": "wind.",
-   "start": 7.84,
-   "end": 8.25,
+   "start": 17.869,
+   "end": 18.249,
+   "speaker": "JPN"
+  },
+  {
+   "text": "Welcome",
+   "start": 19.789,
+   "end": 20.382,
+   "speaker": "JPN"
+  },
+  {
+   "text": "to",
+   "start": 20.382,
+   "end": 20.502,
+   "speaker": "JPN"
+  },
+  {
+   "text": "my",
+   "start": 20.502,
+   "end": 20.659,
+   "speaker": "JPN"
+  },
+  {
+   "text": "beach.",
+   "start": 20.659,
+   "end": 21.178,
    "speaker": "JPN"
   },
   {
    "text": "The",
-   "start": 8.53,
-   "end": 8.6,
+   "start": 21.628,
+   "end": 21.693,
    "speaker": "MON"
   },
   {
    "text": "wind",
-   "start": 8.6,
-   "end": 9.03,
+   "start": 21.693,
+   "end": 22.091,
    "speaker": "MON"
   },
   {
    "text": "cheated.",
-   "start": 9.03,
-   "end": 9.81,
+   "start": 22.091,
+   "end": 22.814,
    "speaker": "MON"
   },
   {
+   "text": "No",
+   "start": 23.604,
+   "end": 23.808,
+   "speaker": "KOR"
+  },
+  {
+   "text": "ships",
+   "start": 23.808,
+   "end": 24.141,
+   "speaker": "KOR"
+  },
+  {
+   "text": "left?",
+   "start": 24.141,
+   "end": 24.548,
+   "speaker": "KOR"
+  },
+  {
+   "text": "Then",
+   "start": 24.808,
+   "end": 24.956,
+   "speaker": "KOR"
+  },
+  {
+   "text": "go",
+   "start": 24.956,
+   "end": 25.141,
+   "speaker": "KOR"
+  },
+  {
+   "text": "home.",
+   "start": 25.141,
+   "end": 25.687,
+   "speaker": "KOR"
+  },
+  {
+   "text": "My",
+   "start": 26.031,
+   "end": 26.216,
+   "speaker": "CHN"
+  },
+  {
+   "text": "turn.",
+   "start": 26.216,
+   "end": 26.892,
+   "speaker": "CHN"
+  },
+  {
    "text": "So,",
-   "start": 10.085,
-   "end": 10.695,
+   "start": 27.237,
+   "end": 27.802,
    "speaker": "JPN"
   },
   {
    "text": "who",
-   "start": 10.695,
-   "end": 11.065,
+   "start": 27.802,
+   "end": 28.144,
    "speaker": "JPN"
   },
   {
    "text": "stopped",
-   "start": 11.065,
-   "end": 11.435,
+   "start": 28.144,
+   "end": 28.487,
    "speaker": "JPN"
   },
   {
    "text": "your",
-   "start": 11.435,
-   "end": 11.595,
+   "start": 28.487,
+   "end": 28.635,
    "speaker": "JPN"
   },
   {
    "text": "horses?",
-   "start": 11.595,
-   "end": 12.435,
+   "start": 28.635,
+   "end": 29.413,
    "speaker": "JPN"
   }
  ],
@@ -179,36 +407,76 @@
   {
    "start": 0.0,
    "speaker": "MON",
-   "end": 2.77
+   "end": 2.585
   },
   {
-   "start": 2.77,
+   "start": 2.585,
    "speaker": "JPN",
-   "end": 3.91
+   "end": 3.971
   },
   {
-   "start": 3.91,
+   "start": 3.971,
    "speaker": "MON",
-   "end": 6.63
+   "end": 5.574
   },
   {
-   "start": 6.63,
-   "speaker": "JPN",
-   "end": 8.47
+   "start": 5.574,
+   "speaker": "CHN",
+   "end": 7.59
   },
   {
-   "start": 8.47,
+   "start": 7.59,
    "speaker": "MON",
-   "end": 10.025
+   "end": 9.214
   },
   {
-   "start": 10.025,
+   "start": 9.214,
+   "speaker": "MON",
+   "end": 11.55
+  },
+  {
+   "start": 11.55,
+   "speaker": "KOR",
+   "end": 14.205
+  },
+  {
+   "start": 14.205,
+   "speaker": "MON",
+   "end": 16.744
+  },
+  {
+   "start": 16.744,
    "speaker": "JPN",
-   "end": 12.648
+   "end": 19.729
   },
   {
-   "start": 12.648,
-   "end": 14.148,
+   "start": 19.729,
+   "speaker": "JPN",
+   "end": 21.568
+  },
+  {
+   "start": 21.568,
+   "speaker": "MON",
+   "end": 23.544
+  },
+  {
+   "start": 23.544,
+   "speaker": "KOR",
+   "end": 25.971
+  },
+  {
+   "start": 25.971,
+   "speaker": "CHN",
+   "end": 27.177
+  },
+  {
+   "start": 27.177,
+   "speaker": "JPN",
+   "end": 29.633
+  },
+  {
+   "start": 29.633,
+   "end": 31.133,
    "speaker": "END"
   }
  ]

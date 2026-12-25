@@ -4,28 +4,39 @@
  "timing": "countryball-originals/carthage-timing-orig.json",
  "groups": [
   {
-   "after_line": 1,
+   "after_line": 5,
    "fights": [
-    "SPAIN",
-    "FRANCE"
-   ]
+    "SPAIN"
+   ],
+   "settle": 0.5
   },
   {
-   "after_line": 3,
+   "after_line": 7,
+   "fights": [
+    "FRANCE"
+   ],
+   "settle": 0.4
+  },
+  {
+   "after_line": 9,
    "fights": [
     "ROME"
-   ]
+   ],
+   "pause": 0.3,
+   "settle": 0.2
   },
   {
-   "after_line": 4,
+   "after_line": 11,
    "fights": [
     "HISPANIA"
-   ]
+   ],
+   "pause": 0.25,
+   "settle": 0.3
   }
  ],
  "fights": {
   "SPAIN": "B",
-  "FRANCE": "C",
+  "FRANCE": "T",
   "ROME": "A",
   "HISPANIA": "D"
  },
@@ -35,7 +46,9 @@
   "key": 0,
   "leads": {
    "ROM": "horn",
-   "CAR": "lute"
+   "CAR": "lute",
+   "SPA": "lute",
+   "FRA": "horn"
   },
   "tunes": {
    "CAR": "b"
@@ -51,7 +64,7 @@
   },
   "blades": "gladius",
   "dip_lines": [
-   4
+   10
   ],
   "seed": 5,
   "bite": 4.0,

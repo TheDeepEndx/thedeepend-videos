@@ -16,7 +16,7 @@ Config (json):
    "fights": {"SERBIA": "A", ...},                                 # which fight section of the song
    "end_fight": "END"}                                             # the WHO WINS fight (last line)
 Sections: A 13.868-16.218 (7 clashes), B 17.62-19.027 (4), C 21.371-22.778 (5), D 23.242-25.123 (5),
-          END 15.275-17.151 (6).
+          END 15.275-17.151 (6). Short ones for a story with a lot of talking: T 17.62-18.548 (3), K 18.084-18.548 (2).
 Writes public/music-<name>.wav, public/vo-countryball/<name>.mp3, src/countryball/<name>-timing.json and
 src/countryball/<name>-music.json.
 Usage: python3 scripts/build_cb_audio.py <config.json>
@@ -42,7 +42,7 @@ CLANGS = [
     17.62, 18.084, 18.548, 19.027,
     21.371, 21.84, 22.309, 22.544, 22.778, 23.242, 23.482, 23.716, 24.185, 25.123,
 ]
-SECTIONS = {"A": (13.868, 16.218), "B": (17.62, 19.027), "C": (21.371, 22.778), "D": (23.242, 25.123), "END": (15.275, 17.151)}
+SECTIONS = {"A": (13.868, 16.218), "B": (17.62, 19.027), "C": (21.371, 22.778), "D": (23.242, 25.123), "END": (15.275, 17.151), "T": (17.62, 18.548), "K": (18.084, 18.548)}
 PRE, TAIL = 0.012, 0.32
 LEAD = P
 HOLD = 0.35
@@ -203,7 +203,8 @@ def main(cfg_path):
             if s < c < e:
                 e = c
         for r in resumes:
-            if starts[i] - 0.6 < r <= starts[i] + 0.12 and i > 0:
+            # the first line after a duel gets the whole time from the end of the duel (its shot shows what was won)
+            if r <= starts[i] + 0.12 and i > 0 and starts[i - 1] < r - 0.13:
                 s = r
         out_lines.append({"start": round(s, 3), "end": round(e, 3), "speaker": l["speaker"]})
     out_lines.append({"start": round(t_end, 3), "end": round(total, 3), "speaker": "END"})
