@@ -1,0 +1,230 @@
+{
+ "katana": {
+  "heavy": [
+   {
+    "file": "katana_sabre_katana_12.290.flac",
+    "hit": 0.003560090702947846,
+    "len": 0.504,
+    "crest": 21.4
+   },
+   {
+    "file": "katana_norse_sword_katana_13.864.flac",
+    "hit": 0.004308390022675737,
+    "len": 0.504,
+    "crest": 22.4
+   },
+   {
+    "file": "katana_norse_sword_katana_22.082.flac",
+    "hit": 0.0035147392290249433,
+    "len": 0.387,
+    "crest": 17.9
+   },
+   {
+    "file": "katana_sabre_katana_00.465.flac",
+    "hit": 0.003650793650793651,
+    "len": 0.504,
+    "crest": 22.5
+   },
+   {
+    "file": "katana_sabre_katana_02.653.flac",
+    "hit": 0.004671201814058957,
+    "len": 0.505,
+    "crest": 21.3
+   },
+   {
+    "file": "katana_sabre_katana_01.253.flac",
+    "hit": 0.0037414965986394557,
+    "len": 0.504,
+    "crest": 20.5
+   },
+   {
+    "file": "katana_sabre_katana_13.152.flac",
+    "hit": 0.003696145124716553,
+    "len": 0.504,
+    "crest": 19.2
+   }
+  ],
+  "medium": [
+   {
+    "file": "katana_sabre_katana_04.258.flac",
+    "hit": 0.004671201814058957,
+    "len": 0.505,
+    "crest": 21.7
+   },
+   {
+    "file": "katana_sabre_katana_06.527.flac",
+    "hit": 0.003560090702947846,
+    "len": 0.504,
+    "crest": 21.1
+   },
+   {
+    "file": "katana_norse_sword_katana_07.091.flac",
+    "hit": 0.00598639455782313,
+    "len": 0.506,
+    "crest": 20.1
+   },
+   {
+    "file": "katana_sabre_katana_05.745.flac",
+    "hit": 0.004399092970521542,
+    "len": 0.504,
+    "crest": 20.6
+   },
+   {
+    "file": "katana_sabre_katana_09.498.flac",
+    "hit": 0.003582766439909297,
+    "len": 0.504,
+    "crest": 19.3
+   },
+   {
+    "file": "katana_sabre_katana_10.295.flac",
+    "hit": 0.003696145124716553,
+    "len": 0.504,
+    "crest": 20.6
+   }
+  ],
+  "light": [
+   {
+    "file": "katana_sabre_katana_01.828.flac",
+    "hit": 0.0036054421768707485,
+    "len": 0.504,
+    "crest": 18.6
+   },
+   {
+    "file": "katana_dagger_katana_01.348.flac",
+    "hit": 0.004693877551020408,
+    "len": 0.355,
+    "crest": 19.1
+   },
+   {
+    "file": "katana_dagger_katana_03.422.flac",
+    "hit": 0.0036281179138321997,
+    "len": 0.316,
+    "crest": 20.7
+   }
+  ]
+ },
+ "gladius": {
+  "heavy": [
+   {
+    "file": "gladius_seax_norse_sword_01.383.flac",
+    "hit": 0.0036281179138321997,
+    "len": 0.476,
+    "crest": 19.1
+   },
+   {
+    "file": "gladius_seax_norse_sword_06.049.flac",
+    "hit": 0.005396825396825397,
+    "len": 0.505,
+    "crest": 19.2
+   },
+   {
+    "file": "gladius_seax_norse_sword_01.885.flac",
+    "hit": 0.003696145124716553,
+    "len": 0.504,
+    "crest": 19.8
+   },
+   {
+    "file": "gladius_sabre_norse_sword_12.463.flac",
+    "hit": 0.0036054421768707485,
+    "len": 0.504,
+    "crest": 18.0
+   },
+   {
+    "file": "gladius_seax_katana_00.129.flac",
+    "hit": 0.004149659863945578,
+    "len": 0.504,
+    "crest": 22.2
+   },
+   {
+    "file": "gladius_dagger_norse_sword_00.501.flac",
+    "hit": 0.0036054421768707485,
+    "len": 0.319,
+    "crest": 23.3
+   }
+  ],
+  "medium": [
+   {
+    "file": "gladius_seax_katana_07.480.flac",
+    "hit": 0.004353741496598639,
+    "len": 0.397,
+    "crest": 20.2
+   },
+   {
+    "file": "gladius_sabre_norse_sword_13.393.flac",
+    "hit": 0.0038775510204081634,
+    "len": 0.504,
+    "crest": 19.6
+   },
+   {
+    "file": "gladius_dagger_norse_sword_04.420.flac",
+    "hit": 0.004807256235827664,
+    "len": 0.421,
+    "crest": 20.4
+   },
+   {
+    "file": "gladius_seax_katana_06.541.flac",
+    "hit": 0.004126984126984127,
+    "len": 0.478,
+    "crest": 18.5
+   },
+   {
+    "file": "gladius_seax_katana_07.044.flac",
+    "hit": 0.005011337868480726,
+    "len": 0.411,
+    "crest": 22.7
+   },
+   {
+    "file": "gladius_seax_norse_sword_02.493.flac",
+    "hit": 0.004761904761904762,
+    "len": 0.505,
+    "crest": 17.0
+   }
+  ],
+  "light": [
+   {
+    "file": "gladius_seax_norse_sword_08.522.flac",
+    "hit": 0.003696145124716553,
+    "len": 0.504,
+    "crest": 18.2
+   },
+   {
+    "file": "gladius_dagger_norse_sword_01.519.flac",
+    "hit": 0.003560090702947846,
+    "len": 0.308,
+    "crest": 22.6
+   },
+   {
+    "file": "gladius_seax_katana_01.688.flac",
+    "hit": 0.005306122448979592,
+    "len": 0.398,
+    "crest": 20.9
+   }
+  ]
+ },
+ "ring": [
+  {
+   "file": "ring_01.flac",
+   "hit": 0.00598639455782313,
+   "len": 1.307,
+   "crest": 18.9
+  },
+  {
+   "file": "ring_02.flac",
+   "hit": 0.00598639455782313,
+   "len": 1.406,
+   "crest": 15.4
+  },
+  {
+   "file": "ring_03.flac",
+   "hit": 0.00598639455782313,
+   "len": 1.262,
+   "crest": 13.5
+  },
+  {
+   "file": "ring_05.flac",
+   "hit": 0.00598639455782313,
+   "len": 1.406,
+   "crest": 15.9
+  }
+ ]
+}

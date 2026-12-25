@@ -1,16 +1,25 @@
-"""Score a countryball video: an original orchestral battle track written to its timing (real recorded instruments, music-kit/).
+"""Score a countryball video: an original hard-beat battle track (phonk style) written to its timing, with real sword hits.
 
-Reads src/countryball/<slug>-timing.json (+ the gapped voice) and writes public/music-<slug>.wav (music alone) and
-public/mix-<slug>.wav (voices levelled + music, mastered to -14 LUFS: this is what the video plays):
-  * talking: low string pulse, heartbeat drums, one low hit on each line's punch word, ducked under the voice;
-  * fights: full orchestra, war drums and the theme; anvil + crash + drums + brass land exactly on every sword clash;
-  * last fight: the theme with trumpets and choir; its last bar resolves into the first beat, so the video loops.
-No sirens, no risers, no swooshes, nothing distorted. The anvil only ever plays on a clash.
+Why this style: reports/Countryball battle music and sword sounds.md (the biggest countryball Shorts run on phonk, and the owner
+likes the beat of the reference song). Nothing here is taken from that song: own chords, own tune.
+
+Reads src/countryball/<slug>-timing.json (+ the gapped voice) and writes public/music-<slug>.wav (music and swords, no voice)
+and public/mix-<slug>.wav (voices levelled + music, mastered: this is what the video plays):
+  * fights: kick on every beat, clean deep bass that breathes between the kicks, clap, one hook that starts again with every
+    fight, played by the instrument of the country that attacks; every fight adds a layer, the last one has the choir;
+  * talking: the same song held back; the speaker's own instrument answers in the gaps between the words;
+  * the last 3/4 beat before every fight is silent, then the first clash and the full beat land together;
+  * every clash is a recording of two real blades (music-kit/blades/), its loudest sample exactly on the clash time.
+No sirens, risers, swooshes or distortion. No anvil.
 
 Usage: python3 scripts/score_cb_music.py <slug> [--stems DIR]
-Optional in countryball-configs/<slug>.json:  "score": {"dip_lines": [4], "seed": 1, "key": 0, "theme": 0}
-  dip_lines = spoken lines (0-based) where the drums stop (the deadpan line); key = semitones up or down (-3 to 3).
-  theme = 0, 1 or 2 (melody and string pattern). Give each new video a different theme/key pair from the last two.
+countryball-configs/<slug>.json needs
+  "score": {"hook": "steppe" | "legion" | "crown", "key": 0,          hook = tune + chords; key = semitones up or down (-3 to 3)
+            "leads": {"MON": "erhu", "JPN": "shamisen"},     instrument per speaker (see LEADS)
+            "tunes": {"JPN": "b"},                           "b" = the hook in the second country's scale
+            "by": {"KOREA": "MON", "STORM": "JPN"},          who attacks in each duel
+            "drone": {"MON": "throat"},                      "throat" (Mongol throat singing) or "horn" under that speaker
+            "blades": "katana" | "gladius", "dip_lines": [3], "seed": 1}
 """
 import json, os, sys
 import numpy as np
@@ -22,7 +31,7 @@ SR = 44100
 KIT = "music-kit"
 P = (25.123 - 13.868) / 24  # one beat (127.9 bpm), the beat the pictures are cut to
 
-kit = json.load(open(f"{KIT}/kit.json"))
+kit = {**json.load(open(f"{KIT}/kit.json")), **json.load(open(f"{KIT}/world/world.json"))}
 PC = {"C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5, "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11}
 for inst, items in kit.items():
     named = [x for x in items if "name" in x and x.get("midi")]
@@ -38,7 +47,8 @@ _wav = {}
 
 def wav(x):
     if x["file"] not in _wav:
-        _wav[x["file"]] = sf.read(f"{KIT}/{x['file']}", always_2d=True)[0].astype(np.float32)
+        y = sf.read(f"{KIT}/{x['file']}", always_2d=True)[0].astype(np.float32)
+        _wav[x["file"]] = np.repeat(y, 2, 1) if y.shape[1] == 1 else y
     return _wav[x["file"]]
 
 
@@ -71,15 +81,20 @@ class Mix:
         self.rr[(inst, midi)] = k + 1
         return items[k % len(items)]
 
-    def play(self, bus, inst, t, vel=1.0, midi=None, dur=None, gain=1.0, pan=0.0, human=0.004, rel=0.09, att=0.0, tune=0.0, which=None):
+    def play(self, bus, inst, t, vel=1.0, midi=None, dur=None, gain=1.0, pan=0.0, human=0.004, rel=0.09, att=0.0, tune=0.0, which=None, slide=0.0):
         """Place a recording so its HIT is at time t."""
         x = kit[inst][which % len(kit[inst])] if which is not None else self.pick(inst, midi)
         y = wav(x)
         on = x["onset"]
         ratio = 2 ** (((midi - x["midi"]) if midi is not None else tune) / 12)
-        if abs(ratio - 1) > 1e-4:
+        if abs(ratio - 1) > 1e-4 or slide:
             n = int(len(y) / ratio)
             p = np.arange(n) * ratio
+            if slide:  # the bow arrives from below, like a horse fiddle
+                q = np.maximum(0, np.arange(n) / SR - on / ratio)
+                p = np.cumsum(ratio * 2 ** (-slide * np.exp(-q / 0.045) / 12))
+                p -= p[min(n - 1, int(on / ratio * SR))] - on * SR
+                p = np.clip(p, 0, len(y) - 2)
             i = np.minimum(p.astype(int), len(y) - 2)
             f = (p - i)[:, None].astype(np.float32)
             y = y[i] * (1 - f) + y[i + 1] * f
@@ -101,303 +116,361 @@ class Mix:
         self.add(bus, y, t - on + (self.rng.normal(0, human) if human else 0), gain * level * v ** 1.6, pan)
 
 
-# ---------------------------------------------------------------- harmony (D minor, MIDI)
-CH = {  # root, third, fifth (pitch classes from D = 0)
-    "Dm": (0, 3, 7), "Bb": (8, 12, 15), "Gm": (5, 8, 12), "A": (7, 11, 14), "C": (10, 14, 17), "F": (3, 7, 10), "Eb": (1, 5, 8),
+# ---------------------------------------------------------------- the songs
+# hook: 4 bars of (16th step, length in 16ths, semitones above the tonic); "a" = first country's scale, "b" = the second's
+SONGS = {
+    "steppe": {  # E minor. a = Mongolian five-note scale, galloping 3-3-2; b = the same ride in a Japanese scale
+        "tonic": 40, "bass": [28, 36, 31, 38], "chords": [(0, 3, 7), (8, 12, 15), (3, 7, 10), (10, 14, 17)],
+        "a": [[(0, 3, 0), (3, 3, 0), (6, 2, 3), (8, 3, 5), (11, 3, 3), (14, 2, 0)], [(0, 3, 3), (3, 3, 3), (6, 2, 5), (8, 4, 7), (12, 4, 5)],
+              [(0, 3, 7), (3, 3, 7), (6, 2, 10), (8, 3, 7), (11, 3, 5), (14, 2, 3)], [(0, 3, 5), (3, 3, 5), (6, 2, 3), (8, 4, -2), (12, 4, 2)]],
+        "b": [[(0, 3, 0), (3, 3, 0), (6, 2, 2), (8, 3, 3), (11, 3, 2), (14, 2, 0)], [(0, 3, 8), (3, 3, 8), (6, 2, 7), (8, 4, 3), (12, 4, 0)],
+              [(0, 3, 7), (3, 3, 7), (6, 2, 8), (8, 3, 7), (11, 3, 3), (14, 2, 2)], [(0, 3, 2), (3, 3, 2), (6, 2, 3), (8, 4, 2), (12, 4, -2)]]},
+    "legion": {  # D minor. a = a marching legion; b = the answer from the south
+        "tonic": 38, "bass": [38, 34, 29, 33], "chords": [(0, 3, 7), (8, 12, 15), (3, 7, 10), (7, 11, 14)],
+        "a": [[(0, 4, 0), (4, 2, 0), (6, 2, 3), (8, 4, 7), (12, 2, 5), (14, 2, 3)], [(0, 4, 8), (4, 2, 8), (6, 2, 7), (8, 4, 3), (12, 4, 5)],
+              [(0, 4, 7), (4, 2, 7), (6, 2, 10), (8, 4, 7), (12, 2, 5), (14, 2, 3)], [(0, 4, 2), (4, 2, 2), (6, 2, 3), (8, 4, 5), (12, 4, -1)]],
+        "b": [[(0, 4, 7), (4, 1, 7), (5, 1, 8), (6, 2, 7), (8, 4, 5), (12, 2, 3), (14, 2, 5)], [(0, 4, 3), (4, 1, 3), (5, 1, 5), (6, 2, 7), (8, 4, 8), (12, 4, 7)],
+              [(0, 4, 7), (4, 1, 7), (5, 1, 8), (6, 2, 7), (8, 4, 3), (12, 2, 2), (14, 2, 3)], [(0, 4, 2), (4, 1, 2), (5, 1, 3), (6, 2, 2), (8, 4, 5), (12, 4, -1)]]},
+    "crown": {  # C minor. a = a royal march; b = the answer from the Balkans and Anatolia
+        "tonic": 36, "bass": [36, 29, 32, 31], "chords": [(0, 3, 7), (5, 8, 12), (8, 12, 15), (7, 11, 14)],
+        "a": [[(0, 3, 0), (3, 1, 0), (4, 2, 3), (6, 2, 0), (8, 4, 7), (12, 4, 5)], [(0, 3, 8), (3, 1, 8), (4, 2, 7), (6, 2, 5), (8, 4, 8), (12, 4, 5)],
+              [(0, 3, 12), (3, 1, 12), (4, 2, 10), (6, 2, 8), (8, 4, 7), (12, 4, 3)], [(0, 3, 2), (3, 1, 2), (4, 2, 5), (6, 2, 3), (8, 4, 2), (12, 4, -1)]],
+        "b": [[(0, 2, 7), (2, 1, 8), (3, 1, 7), (4, 2, 5), (6, 2, 7), (8, 4, 3), (12, 4, 0)], [(0, 2, 8), (2, 1, 10), (3, 1, 8), (4, 2, 7), (6, 2, 8), (8, 4, 5), (12, 4, 3)],
+              [(0, 2, 12), (2, 1, 14), (3, 1, 12), (4, 2, 10), (6, 2, 8), (8, 4, 7), (12, 4, 8)], [(0, 2, 7), (2, 1, 8), (3, 1, 7), (4, 2, 5), (6, 2, 2), (8, 4, -1), (12, 4, 2)]]},
 }
-D2 = 38
-THEME = {  # (beat, beats, semitones from D)
-    "Dm": [(0, 1.5, 12), (1.5, 0.5, 7), (2, 0.5, 12), (2.5, 0.5, 14), (3, 1, 15)],
-    "Bb": [(0, 1.5, 15), (1.5, 0.5, 14), (2, 1, 12), (3, 1, 8)],
-    "Gm": [(0, 1.5, 17), (1.5, 0.5, 15), (2, 1, 12), (3, 1, 8)],
-    "A": [(0, 1.5, 19), (1.5, 0.5, 17), (2, 1, 14), (3, 1, 11)],
-    "F": [(0, 1.5, 15), (1.5, 0.5, 10), (2, 0.5, 15), (2.5, 0.5, 17), (3, 1, 19)],
-    "C": [(0, 1.5, 17), (1.5, 0.5, 14), (2, 1, 10), (3, 1, 14)],
+# instrument: (long notes, short notes, octave above the tonic, level, slide in semitones, repeats fast notes)
+LEADS = {
+    "erhu": ("erhu_sus", "erhu_stac", 24, 1.0, 1.6, False), "shamisen": ("shamisen", "shamisen", 24, 1.05, 0, True), "koto": ("koto", "koto", 24, 1.0, 0, True),
+    "lute": ("lute", "lute", 24, 1.05, 0, True), "horn": ("warhorn_sus", "warhorn_stab", 12, 1.0, 0, False), "shakuhachi": ("shakuhachi", "shakuhachi", 24, 0.9, 0.8, False),
+    "trumpet": ("trumpet_sus", "trumpet_stac", 24, 0.9, 0, False), "strings": ("violin_sus", "violin_spic", 36, 0.9, 0, False), "choir": ("choir", "choir", 24, 0.9, 0, False),
 }
-THEMES = [THEME, {  # 1: a march
-    "Dm": [(0, 1, 12), (1, 0.5, 12), (1.5, 0.5, 14), (2, 1.5, 15), (3.5, 0.5, 14)],
-    "Bb": [(0, 1, 15), (1, 0.5, 15), (1.5, 0.5, 17), (2, 1, 19), (3, 1, 15)],
-    "Gm": [(0, 1, 17), (1, 0.5, 17), (1.5, 0.5, 15), (2, 1, 12), (3, 1, 8)],
-    "A": [(0, 1, 14), (1, 1, 11), (2, 1, 14), (3, 1, 19)],
-    "F": [(0, 1, 19), (1, 0.5, 17), (1.5, 0.5, 15), (2, 1, 10), (3, 1, 15)],
-    "C": [(0, 1, 17), (1, 1, 14), (2, 1, 10), (3, 1, 14)],
-}, {  # 2: riders on the steppe
-    "Dm": [(0, 0.5, 7), (0.5, 1.5, 12), (2, 0.5, 10), (2.5, 0.5, 12), (3, 1, 15)],
-    "Bb": [(0, 0.5, 12), (0.5, 1.5, 15), (2, 1, 12), (3, 1, 8)],
-    "Gm": [(0, 0.5, 12), (0.5, 1.5, 17), (2, 1, 15), (3, 1, 12)],
-    "A": [(0, 0.5, 11), (0.5, 1.5, 14), (2, 1, 19), (3, 1, 14)],
-    "F": [(0, 0.5, 10), (0.5, 1.5, 15), (2, 1, 19), (3, 1, 15)],
-    "C": [(0, 0.5, 10), (0.5, 1.5, 14), (2, 1, 17), (3, 1, 14)],
-}]
-OSTINATI = [[0, 0, 12, 0, 0, 7, 0, 0, 0, 0, 12, 0, 0, 7, 3, 0], [0, 0, 7, 12, 0, 0, 7, 0, 12, 0, 0, 7, 0, 0, 3, 7], [0, 12, 0, 7, 0, 0, 12, 0, 0, 12, 0, 7, 0, 0, 3, 7]]
-SPANS = [["Dm", "Bb", "Gm", "A"], ["Dm", "F", "Gm", "A"], ["Gm", "A", "Dm", "Bb"], ["Bb", "C", "Dm", "A"]]
-
-
-def near(pc, lo):
-    """Pitch class (semitones from D) placed at or above lo."""
-    m = 26 + (pc % 12)
-    while m < lo:
-        m += 12
-    return m
 
 
 def main():
     slug = sys.argv[1]
-    cfg = {}
-    if os.path.exists(f"countryball-configs/{slug}.json"):
-        cfg = json.load(open(f"countryball-configs/{slug}.json")).get("score", {})
+    cfg = json.load(open(f"countryball-configs/{slug}.json")).get("score", {})
     tm = json.load(open(f"src/countryball/{slug}-timing.json"))
     lines, words, duels = tm["lines"], tm["words"], tm["duels"]
     total = lines[-1]["end"]
     N = int(round(total / P))
     key = cfg.get("key", 0)
-    theme = cfg.get("theme", sum(map(ord, slug)) % len(THEMES))
+    song = cfg.get("song") or SONGS[cfg.get("hook", "legion")]  # "song": a new one written in the config, same shape as SONGS
+    speakers = [l["speaker"] for l in lines if l["speaker"] != "END"]
+    first = speakers[0]
+    second = next((s for s in speakers if s != first), first)
+    leads = {first: "horn", second: "lute", **cfg.get("leads", {})}
+    tunes = {second: "b", **cfg.get("tunes", {})}
+    by, drones = cfg.get("by", {}), cfg.get("drone", {})
     mx = Mix(total, cfg.get("seed", 1))
     R = mx.rng
     dips = set(cfg.get("dip_lines", []))
+    TON = song["tonic"] + key
+    T = lambda b: b * P
+    S = P / 4
 
-    # ---- the plan: action spans (runs of fights) and talking in between, in beats
+    # ---- the plan, in beats: spans = fights with no talking in between; duel starts restart the song
     fights = [[d["start"] + c for c in d["clashes"]] for d in duels] + [[lines[-1]["start"] + c for c in tm["endClashes"]]]
-    spans = []
-    for f in fights:
-        a, z = round(f[0] / P), f[-1] / P
-        talk_between = spans and any(l["speaker"] != "END" and spans[-1]["z"] * P < l["start"] + 0.4 < a * P for l in lines)
-        if spans and not talk_between:
-            spans[-1]["z"] = z
-            spans[-1]["fights"].append(f)
-        else:
-            spans.append({"a": a, "z": z, "fights": [f]})
-    spans[-1]["final"] = True
+    who = [by.get(d["name"], first) for d in duels] + ["ALL"]
     clashes = sorted(c for f in fights for c in f)
-
-    # ---- one chord per beat; bar lines run from each span's first clash
-    chord, bar, mode, lvl = ["Dm"] * N, [0] * N, ["talk"] * N, [0.0] * N
-    prev_end = 0
+    spans = []
+    for f, w in zip(fights, who):
+        a, z = round(f[0] / P), f[-1] / P
+        talk = spans and any(l["speaker"] != "END" and spans[-1]["z"] * P < l["start"] + 0.4 < a * P for l in lines)
+        if spans and not talk:
+            spans[-1]["z"] = z
+            spans[-1]["duels"].append((a, z, w))
+        else:
+            spans.append({"a": a, "z": z, "duels": [(a, z, w)]})
+    spans[-1]["final"] = True
     for k, s in enumerate(spans):
-        end = N if s.get("final") else int(np.ceil(s["z"] + 0.35))
-        for b in range(prev_end, s["a"]):
-            back = s["a"] - b
-            bar[b] = (4 - back) % 4
-            chord[b] = "A" if back <= 4 else ("Eb" if back <= 8 and s["a"] - prev_end > 9 else "Dm")
-            if back > 12 and b - prev_end >= 4 and ((back - 1) // 4) % 2:  # long talks move around instead of sitting on one chord
-                chord[b] = ("Gm", "Bb")[((back - 1) // 8) % 2]
-            lvl[b] = 0.35 + 0.4 * max(0, 1 - back / 8)
-        prog = SPANS[k % len(SPANS)]
-        for b in range(s["a"], end):
-            q = b - s["a"]
-            bar[b], mode[b], lvl[b] = q % 4, "fight", 0.85 + 0.05 * min(k, 2)
-            chord[b] = prog[(q // 4) % 4]
-            if s.get("final"):
-                left = N - b
-                chord[b] = "C" if left <= 2 else ("Bb" if left <= 4 else "Dm")
-                lvl[b] = 1.0
-        s["end"] = end
-        prev_end = end
+        s["k"], s["end"] = k, (int(np.floor(s["z"])) + 1 if s.get("final") else int(np.ceil(s["z"] + 0.6)))
+    fight = np.zeros(N, bool)
+    seg = [None] * N  # (span, duel, beat inside the duel's own count, beats until the next duel)
+    for s in spans:
+        for j, (a, z, w) in enumerate(s["duels"]):
+            e = s["duels"][j + 1][0] if j + 1 < len(s["duels"]) else s["end"]
+            for b in range(a, min(N, e)):
+                fight[b], seg[b] = True, (s, w, b - a, e - b, j)
+    on_clash = lambda t: any(abs(t - c) < 0.06 for c in clashes)
+
+    def talking(t, before=0.10, after=0.16):
+        return any(w["start"] - before < t < w["end"] + after for w in words)
 
     def line_at(t):
-        for i, l in enumerate(lines):
-            if l["start"] - 1e-3 <= t < l["end"] and l["speaker"] != "END":
-                return i
-        return None
+        return next((i for i, l in enumerate(lines) if l["start"] - 1e-3 <= t < l["end"]), len(lines) - 1)
 
-    dipped = [mode[b] == "talk" and line_at((b + 0.5) * P) in dips for b in range(N)]
-    T = lambda b: b * P
+    # a deadpan line stands almost alone; the band comes back half a beat after its last word, never later
+    hush = {}
+    for i in dips:
+        w = [x["end"] for x in words if lines[i]["start"] - 0.05 <= x["start"] < lines[i]["end"]]
+        hush[i] = float(np.ceil((max(w) + 0.12) / P * 2) / 2 * P) if w else lines[i]["end"]
+    quiet = lambda i, t: i in hush and t < hush[i] - 1e-3
 
-    # ---- strings: the engine
-    OST = OSTINATI[theme]
-    ACC = [1, .55, .8, 1, .55, .75, 1, .55, .95, .55, .8, 1, .55, .75, .95, .6]
-    for b in range(N):
-        r0, th, fi = CH[chord[b]]
-        minor3 = (th - r0) % 12
-        for s in range(4):
-            st = (bar[b] * 4 + s) % 16
-            t = T(b + s / 4)
-            deg = OST[st]
-            pc = r0 + (minor3 if deg == 3 else deg)
-            a = ACC[st]
-            low = near(r0, 36 + key) + (pc - r0) + key
-            if mode[b] == "fight":
-                mx.play("strings", "cello_spic", t, 0.95 * a * lvl[b], low, gain=0.85, pan=0.25)
-                mx.play("strings", "viola_spic", t, 0.9 * a * lvl[b], low + 12, gain=0.62, pan=0.05)
-                hi = [0, 7, 12, 7, 3, 7, 12, 15][st % 8]
-                hp = near(r0, 62 + key) + (hi if hi not in (3, 15) else hi - 3 + minor3) + key
-                mx.play("strings", "violin_spic", t, 0.85 * a * lvl[b], hp, gain=0.42, pan=-0.35)
-                if s in (0, 2):
-                    mx.play("strings", "bass_spic", t, 0.9 * a, near(r0, 28 + key) + key, gain=0.8, pan=0.1)
-            elif not dipped[b]:
-                if s in (0, 2) or lvl[b] > 0.58:
-                    mx.play("strings", "cello_spic", t, (0.72 * a) * (0.75 + 0.5 * lvl[b]), low, gain=0.75, pan=0.22)
-                if s == 0:
-                    mx.play("strings", "bass_spic", t, 0.6, near(r0, 28 + key) + key, gain=0.55, pan=0.08)
+    # ---- machine sounds, all clean
+    def st(y):
+        return np.repeat(np.asarray(y, np.float32)[:, None], 2, 1)
 
-    # ---- sustained strings, brass, choir: runs of the same chord
-    runs, b = [], 0
-    while b < N:
-        e = b
-        while e < N and chord[e] == chord[b] and mode[e] == mode[b] and (e == b or bar[e] != 0 or mode[b] == "talk"):
-            e += 1
-        runs.append((b, e))
-        b = e
-    for a, e in runs:
-        r0, th, fi = CH[chord[a]]
-        d = (e - a) * P
-        if mode[a] == "talk":
-            v = 0.34 + 0.2 * lvl[a]
-            for m, ins, g, p in ((near(r0, 26 + key), "bass_sus", 0.5, 0.1), (near(r0, 36 + key), "cello_sus", 0.45, 0.25), (near(fi, 43 + key), "cello_sus", 0.26, 0.3)):
-                q = a
-                while q < e:  # re-bow before a recording runs out
-                    ln = min(e - q, 8)
-                    mx.play("pads", ins, T(q), v, m + key, dur=ln * P + 0.05, gain=g, pan=p, att=0.12, rel=0.25, human=0)
-                    q += ln
-            continue
-        final = a >= spans[-1]["a"]
-        big = lvl[a]
-        for m, ins, g, p in ((near(r0, 26 + key), "bass_sus", 0.55, 0.1), (near(r0, 38 + key), "cello_sus", 0.5, 0.25), (near(fi, 50 + key), "viola_sus", 0.42, 0.1),
-                             (near(th, 62 + key), "violin_sus", 0.36, -0.3), (near(fi, 67 + key), "violin_sus", 0.30, -0.4)):
-            mx.play("pads", ins, T(a), 0.8 * big, m + key, dur=d, gain=g, pan=p, att=0.03, rel=0.2, human=0)
-        for m, g, p in ((near(r0, 50 + key), 0.5, -0.25), (near(fi, 50 + key), 0.45, 0.25), (near(th, 60 + key), 0.42, -0.1), (near(r0, 62 + key), 0.4, 0.15)):
-            mx.play("choir", "choir", T(a), (0.95 if final else 0.62) * big, m + key, dur=d, gain=g * (1.0 if final else 0.6), pan=p, att=0.02, rel=0.22, human=0)
-        for m, ins, g, p in ((near(r0, 29 + key), "tuba_sus", 0.42, 0.1), (near(r0, 38 + key), "trombone_sus", 0.40, 0.3), (near(fi, 43 + key), "trombone_sus", 0.32, 0.2)):
-            mx.play("brass", ins, T(a), 0.8 * big, m + key, dur=d - 0.04, gain=g, pan=p, att=0.0, rel=0.12, human=0)
-
-    # ---- the theme (horns in every fight, trumpets and high strings join, choir on the last)
-    for k, s in enumerate(spans):
-        q = s["a"]
-        while q < s["end"]:
-            c = chord[q]
-            n = 1
-            while q + n < s["end"] and chord[q + n] == c and n < 4:
-                n += 1
-            for st, ln, sm in THEMES[theme][c]:
-                if st >= n - 1e-6:
-                    continue
-                ln = min(ln, n - st)
-                t, m = T(q + st), 50 + sm + key
-                while m > 69:
-                    m -= 12
-                mx.play("theme", "horn_sus" if ln > 0.6 else "horn_stac", t, 0.95, m - 12, dur=ln * P * 0.94, gain=0.85, pan=-0.3, rel=0.08, human=0.003)
-                mx.play("theme", "trombone_sus" if ln > 0.6 else "trombone_stac", t, 0.9, m - 12, dur=ln * P * 0.94, gain=0.5, pan=0.28, rel=0.08, human=0.003)
-                if k >= 1 or q >= s["a"] + 8 or s.get("final"):
-                    mx.play("theme", "trumpet_sus" if ln > 0.6 else "trumpet_stac", t, 0.9, m, dur=ln * P * 0.92, gain=0.42 + 0.12 * bool(s.get("final")), pan=-0.05, rel=0.07, human=0.003)
-                if s.get("final"):
-                    mx.play("theme", "choir", t, 1.0, m, dur=ln * P * 0.95, gain=0.6, pan=0.1, att=0.01, rel=0.1, human=0)
-                if s.get("final") or k >= 1:
-                    mx.play("theme", "violin_sus", t, 0.95, m + 12, dur=ln * P * 0.98, gain=0.5, pan=-0.35, att=0.0, rel=0.08, human=0)
-            q += n
-
-    # ---- modern low end: a tight kick and a clean bass line under the orchestra
-    def kick(t, g):
-        n = int(0.30 * SR)
+    def env(n, a, d):
         x = np.arange(n) / SR
-        ph = 2 * np.pi * np.cumsum(48 + 150 * np.exp(-x / 0.016) + 400 * np.exp(-x / 0.003)) / SR
-        y = np.sin(ph) * np.exp(-x / 0.11) * np.minimum(1, x / 0.0008) * np.minimum(1, (0.30 - x) / 0.04)
-        mx.add("kick", np.repeat(y[:, None], 2, 1).astype(np.float32), t, g)
+        return np.minimum(1, x / a) * np.exp(-x / d) * np.minimum(1, (n / SR - x) / 0.02)
 
-    def bass(t, dur, m, g):
+    kicks, sung = [], []
+
+    def kick(t, g=1.0, soft=False):
+        n = int(0.34 * SR)
+        x = np.arange(n) / SR
+        ph = 2 * np.pi * np.cumsum(49 + 135 * np.exp(-x / 0.020) + (0 if soft else 700 * np.exp(-x / 0.0022))) / SR
+        y = np.tanh(1.35 * np.sin(ph) * np.exp(-x / 0.12)) * np.minimum(1, x / 0.0006) * np.minimum(1, (0.34 - x) / 0.05)
+        mx.add("kick", st(y), t, g)
+        kicks.append((t, g))
+        if not soft:
+            m = int(0.012 * SR)
+            c = sosfilt(butter(2, [1800, 7000], "band", fs=SR, output="sos"), R.normal(size=m)) * np.exp(-np.arange(m) / SR / 0.0022)
+            mx.add("click", st(c * 0.35), t, g)
+
+    def bass(t, dur, m, g=1.0):
         n = int((dur + 0.03) * SR)
         x = np.arange(n) / SR
         f = 440 * 2 ** ((m - 69) / 12)
-        y = np.sin(2 * np.pi * f * x) + 0.30 * np.sin(4 * np.pi * f * x) + 0.14 * np.sin(6 * np.pi * f * x) + 0.06 * np.sin(8 * np.pi * f * x)
-        y *= np.minimum(1, x / 0.006) * np.minimum(1, (dur + 0.03 - x) / 0.03) * (0.75 + 0.25 * np.exp(-x / 0.12))
-        mx.add("bass", np.repeat(y[:, None], 2, 1).astype(np.float32), t, g)
+        y = sum(h * np.sin(2 * np.pi * f * k * x) for k, h in ((1, 1.0), (2, 0.36), (3, 0.20), (4, 0.11), (5, 0.06)))
+        mx.add("bass", st(y * np.minimum(1, x / 0.008) * np.minimum(1, np.maximum(0, (dur + 0.03 - x)) / 0.03)), t, g)
 
-    span_of = [next((k for k, s in enumerate(spans) if s["a"] <= b < s["end"]), None) for b in range(N)]
+    def bell(t, m, g=1.0, bus="bell", decay=0.22, pan=0.0):
+        """The cowbell voice of the style: two square-ish tones a fifth apart, struck."""
+        n = int(0.55 * SR)
+        x = np.arange(n) / SR
+        f = 440 * 2 ** ((m - 69) / 12)
+        y = np.zeros(n)
+        for r, a in ((1.0, 1.0), (1.4983, 0.62)):
+            for h in range(1, 16, 2):
+                if f * r * h < 9000:
+                    y += a / h ** 1.15 * np.sin(2 * np.pi * f * r * h * x + 0.7 * h)
+        y *= (0.55 * np.exp(-x / 0.028) + 0.45 * np.exp(-x / decay)) * np.minimum(1, x / 0.0012) * np.minimum(1, (0.55 - x) / 0.05)
+        mx.add(bus, st(y * 0.3), t, g, pan)
+
+    def clap(t, g=1.0):
+        n = int(0.24 * SR)
+        x = np.arange(n) / SR
+        e = sum(np.where(x >= d, np.exp(-np.maximum(0, x - d) / 0.006), 0) for d in (0.0, 0.010, 0.019)) * 0.5 + np.where(x >= 0.026, np.exp(-np.maximum(0, x - 0.026) / 0.055), 0)
+        for ch, p in ((0, -0.35), (1, 0.35)):
+            y = sosfilt(butter(2, [950, 5200], "band", fs=SR, output="sos"), R.normal(size=n)) * e * np.minimum(1, (0.24 - x) / 0.03)
+            mx.add("clap", st(y * 0.5), t, g, p)
+        mx.play("clap", "snare", t, 0.95, gain=0.55 * g, human=0)
+
+    def hat(t, g=1.0, d=0.030, pan=0.2):
+        n = int((d * 6 + 0.02) * SR)
+        y = sosfilt(butter(3, 7500, "high", fs=SR, output="sos"), R.normal(size=n)) * env(n, 0.0008, d)
+        mx.add("hats", st(y * 0.4), t, g, pan)
+
+    def tune(who_, bar, b0, beats, k, g=1.0, final=False):
+        """Play one bar of the hook at beat b0 with the instrument of the country that attacks."""
+        names = [first, second] if who_ == "ALL" else [who_]
+        for i, w in enumerate(names):
+            long_, short, up, lev, slide, rolls = LEADS[leads.get(w, "horn")]
+            notes = song[tunes.get(first if who_ == "ALL" else w, "a")][bar]
+            for step, ln, sm in notes:
+                if step >= beats * 4 - 0.01:
+                    continue
+                t, m, acc = T(b0) + step * S, TON + up + sm, 1.0 if step % 4 == 0 else (0.72 if step % 4 == 3 else 0.55)
+                d = min(ln, beats * 4 - step) * S
+                sung.append((round(t, 3), round(d, 3), m, w))
+                ins = long_ if ln >= 2 else short
+                pan = (-0.18, 0.18)[i] if len(names) > 1 else 0.0
+                mx.play("lead", ins, t, acc, m, dur=d * 0.94, gain=lev * g, pan=pan, human=0.003, rel=0.06, slide=slide if step in (0, 8) else 0)
+                if k >= 1:  # a second player, a hair later and slightly out of tune: a group, not one sample
+                    mx.play("lead2", ins, t + 0.013, acc * 0.9, m + 0.06, dur=d * 0.94, gain=lev * g * 0.6, pan=-0.6, human=0.004, rel=0.06)
+                    mx.play("lead2", ins, t + 0.019, acc * 0.9, m - 0.06, dur=d * 0.94, gain=lev * g * 0.6, pan=0.6, human=0.004, rel=0.06)
+                if rolls and ln >= 3:  # plucked strings keep a long note alive by striking it again
+                    for q in range(2, ln, 2):
+                        mx.play("lead", short, t + q * S, 0.36, m, dur=S * 1.8, gain=lev * g, pan=pan, human=0.003, rel=0.05)
+                bell(t, TON + 36 + sm if TON + 36 + sm < 90 else TON + 24 + sm, acc * g)
+                if final:
+                    mx.play("choir", "choir", t, 1.0, TON + 24 + sm, dur=d * 0.95, gain=0.8, att=0.01, rel=0.1, human=0)
+
+    # ---------------------------------------------------------------- fights
     for b in range(N):
-        if mode[b] != "fight":
-            if not dipped[b] and bar[b] in (0, 2):
-                bass(T(b), 0.7 * P, near(CH[chord[b]][0], 28 + key) + key, 0.35)
+        if not fight[b]:
             continue
-        m = near(CH[chord[b]][0], 28 + key) + key
-        k = span_of[b]
-        for x in ([0] if k and k > 0 else {0: [0], 1: [0.5], 2: [0, 0.75], 3: [0.5]}[bar[b]]):
-            kick(T(b + x), 1.0 if x == 0 else 0.8)
-        for x, ln in ((0.0, 0.25), (0.25, 0.25), (0.5, 0.5)) if k and k > 0 else ((0.0, 0.5), (0.5, 0.5)):
-            bass(T(b + x), ln * P * 0.92, m, 0.55 if x == 0 else 0.8)
-
-    # ---- drums
-    for b in range(N):
+        s, w, q, left, j = seg[b]
+        k, final = s["k"], s.get("final", False)
+        lvl = min(3, k + (j > 0)) if not final else 3
         t = T(b)
-        v = lvl[b]
-        if mode[b] == "fight":
-            for s in range(4):  # war-drum gallop
-                st = (bar[b] * 4 + s) % 16
-                acc = [1, .4, .5, .85, .4, .5, .9, .45, .95, .4, .5, .85, .5, .9, .7, .8][st]
-                mx.play("drums", "tenor" if acc > 0.6 else "tenor_soft", t + s * P / 4, acc * v, gain=0.62, pan=[-0.45, 0.45, -0.2, 0.3][s])
-                mx.play("drums", "taiko_stick", t + s * P / 4, acc * v * 0.9, gain=0.36, pan=[0.5, -0.5][s % 2])
-            for x, g in {0: ((0, 1.0),), 1: ((0.5, 0.8),), 2: ((0, 0.9), (0.75, 0.6)), 3: ((0.5, 0.85),)}[bar[b]]:
-                mx.play("drums", "taiko_big", t + x * P, g * v, gain=0.95, pan=0.0)
-                mx.play("low", "bassdrum", t + x * P, g * v, gain=0.7)
-            for s in range(4):  # tambourine and darbuka: brightness and an old-world feel
-                mx.play("ticks", "tamb", t + s * P / 4, [0.55, 0.35, 0.95, 0.4][s] * v, gain=0.55, pan=0.35)
-                if (bar[b] * 4 + s) % 8 in (0, 3, 4, 6, 7):
-                    mx.play("ticks", "darbuka", t + s * P / 4, [0.9, 0.6, 0.8, 0.7][s] * v, gain=0.5, pan=-0.4)
-            if bar[b] in (1, 3):
-                mx.play("drums", "snare", t, 0.9 * v, gain=0.62, pan=0.05)
-                mx.play("drums", "tenor_hi", t, 0.95 * v, gain=0.55, pan=-0.1)
-        elif not dipped[b]:
-            if bar[b] in (0, 2):  # heartbeat
-                mx.play("drums", "taiko_big", t, 0.62 + 0.25 * v, gain=0.6)
-                mx.play("low", "bassdrum", t, 0.55 + 0.25 * v, gain=0.4)
-                mx.play("drums", "taiko_big", t + 0.75 * P, 0.42 + 0.2 * v, gain=0.45, pan=0.1)
-            for s in range(4):  # hand drum
-                if (bar[b] * 4 + s) % 8 in (0, 3, 6):
-                    mx.play("ticks", "darbuka", t + s * P / 4, 0.75, gain=0.4, pan=-0.35)
-                if s == 2:
-                    mx.play("ticks", "tamb", t + s * P / 4, 0.6, gain=0.4, pan=0.35)
-                mx.play("drums", "frame", t + s * P / 4, (0.55 if s == 0 else [0, .28, .42, .34][s]) * (0.6 + 0.6 * v), gain=0.34, pan=[-0.3, 0.35, -0.15, 0.25][s])
-    for s in spans:  # drum fill in the beat before every fight; a half bar before the last one
-        L = 2 if s.get("final") else 1
-        for i in range(4 * L):
-            u = (i + 1) / (4 * L)
-            t = T(s["a"] - L + i / 4)
-            mx.play("drums", "tenor" if i % 2 == 0 else "tenor_hi", t, 0.45 + 0.5 * u, gain=0.7, pan=-0.4 + 0.8 * (i % 4) / 3)
-            mx.play("drums", "snare_soft" if u < 0.6 else "snare", t, 0.35 + 0.5 * u, gain=0.42)
+        bar = (q // 4) % 4
+        if final and q >= 3:
+            bar = 3  # turn round to the start of the video
+        # the last beat before the next duel of the same run holds its breath for half a beat
+        breath = left == 1 and j + 1 < len(s["duels"])
+        clash = on_clash(t)
+        kick(t, 1.0)
+        mx.play("beat", "taiko_big", t, 1.0 if q % 2 == 0 else 0.85, gain=1.0, human=0)
+        mx.play("beat", "tenor", t, 0.9, gain=0.7, human=0)
+        root = song["bass"][bar] + key
+        bass(t, P * (0.5 if breath else 1.0), root, 1.0)
+        if not breath and q % 4 == 3:
+            bass(t + 3 * S, S * 0.9, root + 12, 0.55)
+        if q % 2 == 1 and not clash:
+            clap(t, 1.0)
+        if not breath:
+            hat(t + 2 * S, 0.5, 0.040 if lvl >= 2 else 0.026)
+        hat(t, 0.8, 0.022, -0.15)
+        if lvl >= 1:  # the gallop: two soft strokes into the next beat
+            if not breath:
+                mx.play("gallop", "frame", t + 2 * S, 0.40, gain=0.45, pan=0.3)
+                mx.play("gallop", "tenor_soft", t + 3 * S, 0.65, gain=0.8, pan=-0.3)
+            if q % 2 == 0:
+                mx.play("stab", "warhorn_stab", t, 1.0, root + 12 if root < 36 else root, dur=0.26, gain=0.9, human=0)
+                mx.play("stab", "trombone_stac", t, 0.95, root + 24 if root < 36 else root + 12, dur=0.24, gain=0.5, pan=0.12, human=0)
+        if lvl >= 2 and q % 4 == 0:
+            c = song["chords"][bar]
+            for i, iv in enumerate(c):
+                n_ = min(4, left)
+                mx.play("choir", "choir", t, 0.7, TON + 12 + iv, dur=n_ * P * 0.96, gain=0.42, pan=(-0.3, 0.3, 0)[i], att=0.03, rel=0.15, human=0)
+        if q % 4 == 0:
+            tune(w, bar, b, min(4, left) - (0.5 if j + 1 < len(s["duels"]) and left <= 4 else 0), k, 1.0, final)
+        if final and q == 3:
+            tune(w, 3, b, max(1, s["end"] - b), k, 1.0, True)
+    for s in spans:  # drones under a country's own fights
+        for a, z, w in s["duels"]:
+            for sp in ([first, second] if w == "ALL" else [w]):
+                if drones.get(sp) == "throat":
+                    d = (z - a) * P + 0.3
+                    mx.play("drone", "throat_low", T(a), 1.0, TON, dur=d, gain=1.0, att=0.02, rel=0.2, human=0)
+                    mx.play("drone", "throat_high", T(a), 1.0, TON + 12, dur=min(d, 3.4), gain=0.45, att=0.05, rel=0.3, human=0)
+                elif drones.get(sp) == "horn":
+                    for m, g in ((TON, 0.8), (TON + 7, 0.6)):
+                        mx.play("drone", "warhorn_sus", T(a), 1.0, m, dur=min(2.6, (z - a) * P), gain=g, att=0.0, rel=0.35, human=0)
 
-    # ---- low hits on the punch word of each line, and on the very first beat
-    def low_hit(t, g, m):
-        mx.play("low", "bassdrum", t, 1.0, gain=0.95 * g, human=0)
-        mx.play("drums", "taiko_big", t, 1.0, gain=0.8 * g, human=0)
-        mx.play("stabs", "tuba_stac", t, 1.0, m, gain=0.55 * g, human=0)
-        mx.play("stabs", "trombone_stac", t, 1.0, m + 12, gain=0.45 * g, pan=0.25, human=0)
-        mx.play("strings", "cello_spic", t, 1.0, m + 12, gain=0.7 * g, pan=0.2, human=0)
-        mx.play("strings", "bass_spic", t, 1.0, m, gain=0.7 * g, human=0)
-
-    low_hit(0, 1.25, near(0, 29 + key) + key)
-    mx.play("gong", "gong", 0, 0.7, gain=0.35, human=0)
+    # ---------------------------------------------------------------- talking: the same song, held back
+    prev = 0
+    for s in spans:
+        a0, a1 = prev, s["a"]
+        L = a1 - a0
+        for b in range(a0, a1):
+            t, back, i = T(b), a1 - b, line_at(T(b + 0.5))
+            sp = lines[i]["speaker"]
+            if quiet(i, t):
+                continue
+            deg = [0, 0, 1, 1][((back - 1) // 4) % 4] if back > 4 else 3
+            root = song["bass"][deg] + key
+            opening = s["k"] == 0
+            if opening or (back - 1) % 2 == 1 or s.get("final") or i in dips:
+                kick(t, 0.60 if opening or s.get("final") else 0.5, soft=True)
+            if (back - 1) % 2 == 1 or b == a0 or (i in dips and quiet(i, t - P)):
+                bass(t, P * 1.9 if back >= 2 else P, root, 0.42)
+            if opening or s.get("final") or i in dips:
+                hat(t + 2 * S, 0.30, 0.022)
+        # the hook, whispered by the speaker's instrument, only where nobody talks
+        for b in range(a0, a1 - 1):
+            i = line_at(T(b + 0.5))
+            sp = lines[i]["speaker"] if lines[i]["speaker"] != "END" else second
+            long_, short, up, lev, slide, rolls = LEADS[leads.get(sp, "horn")]
+            back = a1 - b
+            bar = ((b - a0) // 4) % 2
+            for step, ln, sm in song[tunes.get(sp, "a")][bar]:
+                if step // 4 != (b - a0) % 4:
+                    continue
+                t = T(b) + (step % 4) * S
+                if quiet(i, t) or talking(t) or talking(t + 0.12):
+                    continue
+                mx.play("reply", long_ if ln >= 2 else short, t, 0.8, TON + up + sm, dur=ln * S * 0.94, gain=lev, human=0.004, rel=0.08, slide=slide if step in (0, 8) else 0)
+        prev = s["end"]
+    for b in range(prev, N):  # after the winning blow: the pulse and the turn of the tune lead straight back into the first frame
+        t = T(b)
+        kick(t, 0.6, soft=True)
+        hat(t + 2 * S, 0.3, 0.022)
+        bass(t, P * 0.95, song["bass"][3] + key, 0.45)
+        ins, short, up, lev, slide, _ = LEADS[leads.get(first, "horn")]
+        for step, ln, sm in song[tunes.get(first, "a")][3]:
+            if step // 4 == (b - N) % 4:
+                mx.play("reply", ins if ln >= 2 else short, t + (step % 4) * S, 0.85, TON + up + sm, dur=ln * S * 0.94, gain=lev, human=0.004, rel=0.08)
+    # each speaker's drone under the line; the deadpan line keeps only a breath of flute
     for i, l in enumerate(lines[:-1]):
+        nxt = min([s["a"] * P for s in spans if s["a"] * P > l["start"] + 0.2] + [l["end"]])
+        d = min(l["end"], nxt) - l["start"]
+        sp = l["speaker"]
+        if i in dips:
+            mx.play("reply", "shakuhachi" if leads.get(sp) in ("shamisen", "koto") else LEADS[leads.get(sp, "horn")][0], l["start"], 0.6, TON + 24 + 7, dur=min(2.2, d, hush[i] - l["start"]), gain=0.45, att=0.15, rel=0.4, human=0)
+            mx.play("drum", "taiko_big", hush[i], 1.0, gain=1.0, human=0)
+            d -= hush[i] - l["start"]
+            l = {**l, "start": hush[i]}
+            if d < 0.3:
+                continue
+        if drones.get(sp) == "throat":
+            mx.play("bed", "throat_low", l["start"], 1.0, TON, dur=d, gain=0.8, att=0.05, rel=0.25, human=0)
+        for ins, m, g in (("cello_sus", TON + 12, 0.5), ("bass_sus", TON, 0.45)):
+            u = l["start"]
+            while u < l["start"] + d - 0.2:
+                n_ = min(4 * P * 2, l["start"] + d - u)
+                mx.play("bed", ins, u, 0.5, near_kit(ins, m), dur=n_ + 0.05, gain=g, att=0.12, rel=0.25, human=0)
+                u += n_
+    # frame 0 of the video: one full hit, so the first instant already sounds like the fight (and catches the loop)
+    kick(0.0, 1.0)
+    bass(0.0, P * 0.9, song["bass"][0] + key, 0.8)
+    mx.play("drum", "taiko_big", 0.0, 1.0, gain=1.0, human=0)
+    mx.play("stab", "warhorn_stab", 0.0, 1.0, TON, dur=0.4, gain=1.0, human=0)
+    for l in lines[:-1]:  # a low drum on the punch word of each line
         w = [x for x in words if l["start"] - 0.05 <= x["start"] < l["end"]]
         if w:
-            b = round(w[-1]["start"] / P * 2) / 2
-            low_hit(T(b), 0.8, near(CH[chord[min(int(b), N - 1)]][0], 29 + key) + key)
+            t = T(round(w[-1]["start"] / P * 2) / 2)
+            mx.play("drum", "taiko_big", t, 0.9, gain=0.75, human=0)
+            kick(t, 0.7, soft=True)
 
-    # ---- the clashes: anvil, crash, drums, brass, all on the exact time the blades meet
-    for f in fights:
+    # ---------------------------------------------------------------- the swords: two real blades, loudest sample on the clash
+    bl = json.load(open(f"{KIT}/blades/blades.json"))
+    blades = bl[cfg.get("blades", "gladius")]
+    read = lambda x: sf.read(f"{KIT}/blades/{x['file']}")[0]
+    recent = []
+
+    def steel(bus, x, t, tune_, g, pan=0.0, hp_=250, lp_=None, cut=None, fade=0.05):
+        y = read(x)
+        r = 2 ** (tune_ / 12)
+        n = int(len(y) / r)
+        y = np.interp(np.arange(n) * r, np.arange(len(y)), y)
+        y = sosfiltfilt(butter(2, hp_, "high", fs=SR, output="sos"), y)
+        if lp_:
+            y = sosfiltfilt(butter(1, lp_, "low", fs=SR, output="sos"), y)
+        h = int(np.argmax(np.abs(y)))
+        if cut:
+            e = np.ones(n)
+            u = np.maximum(0, np.arange(n) - h) / SR
+            e *= np.exp(-np.maximum(0, u - 0.03) / (cut / 4.6))
+            y = y * e
+        y /= np.abs(y).max()
+        if bus == "blade" and not lp_:  # every take equally bright: a dull one would sound like a miss
+            z = sosfiltfilt(butter(3, [2500, 9000], "band", fs=SR, output="sos"), y)[max(0, h - 200):h + 1760]
+            y *= 10 ** (np.clip(-17.0 - 20 * np.log10(np.sqrt((z ** 2).mean()) + 1e-9), -5, 5) / 20)
+        mx.add(bus, st(y), t - h / SR, g, pan)
+
+    for f, w in zip(fights, who):
         for i, c in enumerate(f):
             last = i == len(f) - 1
-            b = min(int(c / P + 0.25), N - 1)
-            r0, th, fi = CH[chord[b]]
-            g = 1.15 if last else 1.0
-            mx.play("metal", "anvil", c, 1.0, gain=0.62 * g, pan=0.12 if i % 2 else -0.12, human=0, tune=[0, 0.0, -1.0][i % 3], which=[0, 1, 2][i % 3])
-            mx.play("metal", "anvil", c, 1.0, gain=0.34 * g, pan=-0.3 if i % 2 else 0.3, human=0, tune=-5, which=1)
-            mx.play("metal", "crash", c, 1.0, gain=(0.62 if last else 0.34), human=0, which=(2 if last else 0))
-            mx.play("drums", "taiko_big", c, 1.0, gain=1.0 * g, human=0)
-            mx.play("drums", "tenor", c, 1.0, gain=0.6, human=0)
-            mx.play("low", "bassdrum", c, 1.0, gain=0.85 * g, human=0)
-            for m, ins, gg, p in ((near(r0, 29 + key), "tuba_stac", 0.6, 0.1), (near(r0, 41 + key), "trombone_stac", 0.55, 0.3), (near(fi, 45 + key), "trombone_stac", 0.45, 0.2),
-                                  (near(r0, 50 + key), "horn_stac", 0.6, -0.3), (near(th, 53 + key), "horn_stac", 0.5, -0.4), (near(fi, 65 + key), "trumpet_stac", 0.42, -0.05)):
-                mx.play("stabs", ins, c, 1.0, m + key, gain=gg * g, pan=p, human=0)
-            # a clean sub under each hit
-            n = int(0.42 * SR)
-            x = np.arange(n) / SR
-            f0 = 440 * 2 ** ((near(r0, 26) + key - 69) / 12)
-            ph = 2 * np.pi * np.cumsum(f0 * (1 + 1.6 * np.exp(-x / 0.018))) / SR
-            sub = np.sin(ph) * np.exp(-x / 0.16) * np.minimum(1, x / 0.002) * np.minimum(1, (0.42 - x) / 0.05)
-            mx.add("low", np.repeat(sub[:, None], 2, 1).astype(np.float32), c, 0.34 * g)
-        mx.play("gong", "gong", f[-1], 0.95, gain=0.5 if f is not fights[-1] else 0.7, human=0)
-        mx.play("low", "timpani", f[-1], 1.0, near(CH[chord[min(int(f[-1] / P + 0.25), N - 1)]][0], 38 + key) + key, gain=0.7, human=0)
+            power = "heavy" if last or i == 0 or (i % 3 == 2) else ("light" if i % 4 == 3 else "medium")
+            pool = [x for x in blades[power] if x["file"] not in recent[-7:]] or blades[power]
+            x = pool[0] if last and w == "ALL" else pool[int(R.integers(len(pool)))]
+            other = [z for z in blades["heavy"] + blades["medium"] if z["file"] not in recent[-7:] + [x["file"]]]
+            z = other[int(R.integers(len(other)))]
+            recent += [x["file"], z["file"]]
+            lv_ = {"heavy": 0.0, "medium": -1.5, "light": -3.0}[power] + R.uniform(-0.7, 0.7) + (2.0 if last else 0)
+            g = 10 ** (lv_ / 20)
+            tn = {"heavy": -0.6, "medium": 0.0, "light": 0.6}[power] + R.uniform(-0.6, 0.6)
+            pan = 0.12 * (1 if i % 2 else -1)
+            steel("blade", x, c, tn, g, pan)
+            if power != "light":
+                steel("blade", z, c + R.uniform(0.008, 0.014), tn - (4.5 if last else R.uniform(2, 4)), g * (0.56 if power == "heavy" else 0.45), -pan * 2, lp_=7000)
+                nxt = min([v - c for v in clashes if v > c + 0.05] + [9])
+                to = ((TON % 12) - 9 + 6) % 12 - 6  # the ring sounds an A (40 cents flat): move it to the song's key note
+                steel("ring", bl["ring"][int(R.integers(len(bl["ring"])))], c + 0.004, to + 0.4, g * (0.26 if last else 0.22 if power == "heavy" else 0.16), pan * 3, 1800, 8500, cut=1.1 if last else min(0.42, nxt))
+            mx.play("knock", "rope", c, 1.0, gain=0.9 * g, human=0, tune=-3)
+            if last or i == 0:
+                mx.play("drum", "taiko_big", c, 1.0, gain=1.0, human=0)
+            if last:
+                mx.play("crash", "crash", c, 1.0, gain=0.6, human=0, which=0)
+                bass(c, 0.5, song["bass"][0] + key, 0.5)
 
     # ---------------------------------------------------------------- mixing
     n, pad = mx.n, mx.pad
+    M = n + 2 * pad
+    tt = np.arange(M) / SR - pad / SR
 
     def hp(y, f, o=2):
         return sosfilt(butter(o, f, "high", fs=SR, output="sos"), y, axis=0)
@@ -405,7 +478,7 @@ def main():
     def lp(y, f, o=2):
         return sosfilt(butter(o, f, "low", fs=SR, output="sos"), y, axis=0)
 
-    def bell(y, f, q, db):
+    def bell_eq(y, f, q, db):
         A, w = 10 ** (db / 40), 2 * np.pi * f / SR
         al = np.sin(w) / (2 * q)
         a0 = 1 + al / A
@@ -427,94 +500,146 @@ def main():
             o[i] = s
         g = np.interp(np.arange(len(e)), np.arange(len(gs)) * k, o)
         return y * (10 ** ((make - g) / 20))[:, None]
-
-    B = {k: v.astype(np.float64) for k, v in mx.bus.items()}
-    B["strings"] = bell(bell(hp(B["strings"], 70), 320, 1.0, -2.0), 3200, 0.8, 2.5)
-    B["pads"] = bell(hp(B["pads"], 45), 350, 0.9, -3.0)
-    B["brass"] = bell(bell(hp(B["brass"], 45), 420, 1.0, -2.0), 2600, 0.9, 2.0)
-    B["choir"] = bell(hp(B["choir"], 180), 2800, 0.8, 2.0)
-    B["drums"] = comp(bell(bell(hp(B["drums"], 38), 380, 1.0, -4.0), 3500, 0.7, 3.0), -16, 2.5, 0.012, 0.12, 1.5)
-    B["low"] = lp(hp(B["low"], 30), 3500)
-    B["metal"] = bell(hp(B["metal"], 350), 5200, 0.8, 1.0)
-    B["gong"] = hp(B["gong"], 60)
-    B["theme"] = bell(bell(hp(B["theme"], 90), 420, 0.9, -2.5), 3000, 0.8, 3.0)
-    B["stabs"] = bell(bell(hp(B["stabs"], 45), 380, 0.9, -2.5), 2800, 0.8, 3.0)
-    B["ticks"] = hp(B["ticks"], 500)
-    # everything steps back for a moment under each clash, so the blades punch through
-    t_ = np.arange(n + 2 * pad) / SR - pad / SR
-    dk = np.zeros(n + 2 * pad)
-    for c in clashes:
-        i, j = int((c - 0.01) * SR) + pad, int((c + 0.30) * SR) + pad
-        u = t_[i:j] - c
-        dk[i:j] = np.maximum(dk[i:j], np.where(u < 0, (u + 0.01) / 0.01, np.exp(-u / 0.10)))
-    for k, d in (("strings", 4.0), ("pads", 5.0), ("brass", 5.0), ("choir", 2.5), ("theme", 2.5), ("bass", 6.0), ("ticks", 3.0)):
-        B[k] = B[k] * (10 ** (-d * dk / 20))[:, None]
-    # balance: every group is set to its place in the mix, measured over the fights
-    fz = np.zeros(n + 2 * pad, bool)
+    B = {k_: v_.astype(np.float64) for k_, v_ in mx.bus.items()}
+    fz = np.zeros(M, bool)
     for s in spans:
         fz[int(T(s["a"]) * SR) + pad:int(min(total, T(s["end"])) * SR) + pad] = True
-    lev = lambda z: 20 * np.log10(np.sqrt((z[fz] ** 2).mean()) + 1e-9)
-    PLACE = {"drums": -19.5, "low": -23.5, "kick": -20.5, "bass": -21.0, "theme": -20.5, "strings": -20.0, "stabs": -23.5, "brass": -28.0,
-             "metal": -21.5, "choir": -24.5, "pads": -27.5, "ticks": -26.5, "gong": -34.0}
+    db = lambda v_: 10 ** (v_ / 20)
+    lev = lambda z, mk: 20 * np.log10(np.sqrt((z[mk] ** 2).mean()) + 1e-9)
+    # the bass breathes: it dips under every kick and swells back before the next one
+    pump = np.zeros(M)
+    for t, g in kicks:
+        i, j = int((t - 0.004) * SR) + pad, int((t + 0.30) * SR) + pad
+        u = tt[i:j] - t
+        pump[i:j] = np.maximum(pump[i:j], min(1, g) * np.where(u < 0, 1 + u / 0.004, np.clip(1 - (u - 0.03) / 0.20, 0, 1) ** 1.2))
+    # everything steps back for a moment under each clash
+    dk = np.zeros(M)
+    for c in clashes:
+        i, j = int((c - 0.008) * SR) + pad, int((c + 0.35) * SR) + pad
+        u = tt[i:j] - c
+        dk[i:j] = np.maximum(dk[i:j], np.where(u < 0, 1 + u / 0.008, np.exp(-np.maximum(0, u - 0.05) / 0.07)))
+    air = butter(2, [2300, 6500], "band", fs=SR, output="sos")
+    for k_ in B:
+        if k_ in ("blade", "ring", "knock", "crash"):
+            continue
+        if k_ not in ("kick", "bass", "drum", "beat"):
+            hi = sosfiltfilt(air, B[k_], axis=0)
+            B[k_] = B[k_] - hi * (1 - db(-6 * dk))[:, None]
+            B[k_] = B[k_] * db(-3.0 * dk - 1.5 * pump)[:, None]
+    B["bass"] = lp(B["bass"], 900) * db(-9.0 * pump)[:, None]
+    if "lead" in B:
+        B["lead"] = bell_eq(bell_eq(hp(B["lead"], 170), 300, 0.9, -3.0), 2300, 0.8, cfg.get("bite", 1.5))
+    if "lead2" in B:
+        B["lead2"] = hp(B["lead2"], 350)
+    B["bell"] = lp(hp(B["bell"], 420), 3200)  # a dull bell: nothing but the swords may sound like metal
+    B["clap"] = lp(hp(B["clap"], 220), 4000)
+    B["beat"] = bell_eq(bell_eq(hp(B["beat"], 75), 200, 0.8, -5.0), 1500, 0.7, 5.0)
+    B["stab"] = bell_eq(hp(B["stab"], 60), 260, 0.9, -4.0)
+    B["drum"] = bell_eq(B["drum"], 220, 0.9, -4.0)
+    for k_, f_, d_ in (("gallop", 110, -4.0), ("choir", 220, -3.0), ("drone", 90, -4.0), ("bed", 60, -5.0), ("reply", 200, -2.0)):
+        if k_ in B:
+            B[k_] = bell_eq(hp(B[k_], f_), 260, 0.9, d_)
+    B["knock"] = lp(hp(B["knock"], 190), 1200)
+    PLACE = {"kick": -16.0, "bass": -16.5, "click": -42.0, "beat": -20.5, "lead": -20.0, "lead2": -27.0, "bell": -26.5, "clap": -27.0, "hats": -36.0, "gallop": -30.0, "stab": -25.0,
+             "choir": -26.5, "drone": -26.5, "drum": -25.0, "crash": -31.0}
     PLACE.update(cfg.get("levels", {}))
-    LEV = {k: 10 ** ((PLACE[k] - lev(B[k])) / 20) for k in B}
-    SEND = {"strings": 0.10, "pads": 0.16, "brass": 0.14, "choir": 0.26, "theme": 0.17, "stabs": 0.15, "drums": 0.11, "low": 0.02, "kick": 0.0, "bass": 0.0, "metal": 0.13, "gong": 0.1, "ticks": 0.09}
-    # concert-hall reverb: decorrelated noise, highs die first, with early reflections
+    for k_ in list(B):
+        if k_ in PLACE:
+            act_ = fz & (np.abs(B[k_]).max(1) > 1e-4) if k_ in ("drone", "choir", "lead", "lead2", "stab", "clap") else fz
+            if act_.sum() > SR // 2:
+                B[k_] *= db(PLACE[k_] - lev(B[k_], act_))
+    tz = ~fz
+    tz[:pad], tz[pad + n:] = False, False
+    for k_, v_ in (("bed", -31.0), ("reply", -27.0)):
+        if k_ in B:
+            on_ = tz & (np.abs(B[k_]).max(1) > 1e-3)
+            B[k_] *= db(v_ - lev(B[k_], on_))
+    # a short room for the band, a hall only for the talking and the winning blow
     rg = np.random.default_rng(7)
-    ln = int(2.2 * SR)
-    x = np.arange(ln) / SR
-    ir = np.zeros((ln, 2))
-    for lo, hi, rt in ((80, 300, 1.7), (300, 1200, 1.6), (1200, 4000, 1.25), (4000, 10000, 0.8)):
-        for ch in (0, 1):
-            nz = sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), rg.normal(size=ln))
-            ir[:, ch] += nz / nz.std() * np.exp(-6.9 * x / rt) * (hi - lo) ** 0.12
-    ir *= np.minimum(1, x / 0.02)[:, None]
-    for d_, g_ in ((0.011, .5), (0.019, .42), (0.027, .36), (0.037, .3), (0.049, .22)):
-        ir[int(d_ * SR), 0] += g_ * 14
-        ir[int((d_ + 0.004) * SR), 1] += g_ * 14
-    ir /= np.sqrt((ir ** 2).sum(0)).mean()
-    ir = np.vstack([np.zeros((int(0.018 * SR), 2)), ir])
-    dry, send = 0, 0
-    for k in B:
-        B[k] = B[k] * LEV[k]
-        dry = dry + B[k]
-        send = send + B[k] * SEND[k]
-    send = hp(send, 140)
-    wet = np.stack([fftconvolve(send[:, c], ir[:, c])[:len(send)] for c in (0, 1)], 1)
-    stems = {**{k: B[k] for k in B}, "hall": wet}
 
-    def fold(y):
-        """Wrap what rings past the end back onto the start (and early attacks onto the end), so the loop has no seam."""
-        o = y[pad:pad + n].copy()
-        tail = y[pad + n:pad + n + pad]
+    def room(rt, pre):
+        ln = int(rt * 1.4 * SR)
+        x = np.arange(ln) / SR
+        ir = np.zeros((ln, 2))
+        for lo, hi_, q_ in ((200, 900, 1.0), (900, 3500, 0.85), (3500, 9000, 0.55)):
+            for ch in (0, 1):
+                nz = sosfilt(butter(2, [lo, hi_], "band", fs=SR, output="sos"), rg.normal(size=ln))
+                ir[:, ch] += nz / nz.std() * np.exp(-6.9 * x / (rt * q_))
+        ir *= np.minimum(1, x / 0.004)[:, None]
+        ir /= np.sqrt((ir ** 2).sum(0)).mean()
+        return np.vstack([np.zeros((int(pre * SR), 2)), ir])
+
+    conv = lambda z, ir: np.stack([fftconvolve(z[:, c], ir[:, c])[:len(z)] for c in (0, 1)], 1)
+    near_ = {"lead": 0.16, "lead2": 0.2, "bell": 0.14, "clap": 0.12, "stab": 0.12, "gallop": 0.1, "choir": 0.22, "drone": 0.1, "hats": 0.05}
+    far_ = {"reply": 0.30, "bed": 0.12, "crash": 0.10}
+    wet = conv(hp(sum(B[k_] * g for k_, g in near_.items() if k_ in B), 250), room(0.75, 0.012)) + conv(hp(sum(B[k_] * g for k_, g in far_.items() if k_ in B), 250), room(1.9, 0.02))
+
+    def fold(z):
+        """Wrap what rings past the end back onto the start, so the loop has no seam."""
+        o = z[pad:pad + n].copy()
+        tail = z[pad + n:pad + n + pad]
         m = min(len(tail), n)
         o[:m] += tail[:m] * 0.8
-        o[-pad:] += y[:pad]
+        o[-pad:] += z[:pad]
         return o
 
-    y = fold(dry + wet)
+    metal = {"blade", "ring", "knock"}
+    y = fold(sum(B[k_] for k_ in B if k_ not in metal) + wet)
+    # below 150 Hz everything sits in the middle, and the sides stay narrow, so a phone loses nothing
+    mid, side = y.mean(1), (y[:, 0] - y[:, 1]) / 2
+    side = sosfiltfilt(butter(2, 200, "high", fs=SR, output="sos"), side) * cfg.get("width", 0.8)
+    y = np.stack([mid + side, mid - side], 1)
 
-    # ---- mastering tone: steer the fights towards the balance of a finished trailer track (at most 5 dB, very smooth)
-    fm0 = np.zeros(n, bool)
+    # ---- silence before every fight: the whole band stops for 3/4 of a beat
+    gate = np.ones(n)
+    tn_ = np.arange(n) / SR
     for s in spans:
-        fm0[int(T(s["a"]) * SR):int(min(total, T(s["end"])) * SR)] = True
+        a = T(s["a"])
+        gate *= 1 - np.clip((tn_ - (a - 0.75 * P)) / 0.05, 0, 1) * (tn_ < a - 0.004)
+    gate = uniform_filter1d(gate, int(0.004 * SR))
+    y = y * gate[:, None]
+
+    # ---- gentle tone: steer the fights towards the balance of the beat the owner liked (at most 3 dB, very smooth)
+    fm = np.zeros(n, bool)
+    for s in spans:
+        fm[int(T(s["a"]) * SR):int(min(total, T(s["end"])) * SR)] = True
     cen = np.array([42, 85, 177, 354, 707, 1414, 2828, 5657, 11300])
-    want = np.array([-7.0, -6.5, -9.5, -10.5, -10.5, -10.5, -11.0, -12.5, -17.0])
-    z = y[fm0].mean(1)
-    F = np.abs(np.fft.rfft(z)) ** 2
-    fr = np.fft.rfftfreq(len(z), 1 / SR)
+    want = np.array([-7.0, -6.0, -11.0, -12.0, -10.5, -10.0, -11.5, -14.5, -18.5])
+    F = np.abs(np.fft.rfft(y[fm].mean(1))) ** 2
+    fr = np.fft.rfftfreq(int(fm.sum()), 1 / SR)
     have = np.array([10 * np.log10(F[(fr >= c / 1.414) & (fr < c * 1.414)].sum() / F.sum()) for c in cen])
-    corr = np.clip(want - have, -5, 6)
+    corr = np.clip(want - have, -4, 4)
     corr -= np.average(corr, weights=10 ** (want / 10))
+    print("balance before", dict(zip(cen.tolist(), have.round(1).tolist())))
+    print("tone correction dB", dict(zip(cen.tolist(), corr.round(1).tolist())))
     m_ = 1 << 14
     ff = np.fft.rfftfreq(m_, 1 / SR)
-    h = np.fft.irfft(10 ** (np.interp(np.log(np.maximum(ff, 10)), np.log(cen), corr) / 20))
-    h = np.roll(h, m_ // 2) * np.hanning(m_)
-    ext = np.vstack([y[-m_:], y, y[:m_]])  # filtered in a circle, so the loop stays seamless
-    y = np.stack([fftconvolve(ext[:, c], h, "same") for c in (0, 1)], 1)[m_:m_ + n]
-    print("tone correction dB", dict(zip(cen.tolist(), corr.round(1).tolist())))
+    h = np.roll(np.fft.irfft(10 ** (np.interp(np.log(np.maximum(ff, 10)), np.log(cen), corr) / 20)), m_ // 2) * np.hanning(m_)
+    ext = np.vstack([y[-m_:], y, y[:m_]])
+    y = np.stack([fftconvolve(ext[:, c], h, "same") for c in (0, 1)], 1)[m_:m_ + n] * gate[:, None]
 
-    # ---- make room for the voice: middle down while someone talks, lows a little
+    # ---- the swords go on top of the finished band: set by their peak, about 9 dB over the band where steel lives (2-6 kHz)
+    steel_ = fold(B["blade"] + B["ring"] + B["knock"] * db(-9 - 20 * np.log10(np.abs(B["knock"]).max() + 1e-9)) + conv(hp(B["blade"] * 0.10, 400), room(0.4, 0.006)))
+    bp2 = butter(3, [2000, 6000], "band", fs=SR, output="sos")
+    yb2 = sosfiltfilt(bp2, y.mean(1))
+    near = lambda z, c: 20 * np.log10(np.sqrt((z[int(c * SR):int((c + 0.06) * SR)] ** 2).mean()) + 1e-9)
+    goal = cfg.get("steel", 10.0)
+    band_ = float(np.median([near(yb2, c) for c in clashes]))
+    d_ = np.array([near(sosfiltfilt(bp2, steel_.mean(1)), c) - 0.5 * near(yb2, c) - 0.5 * band_ for c in clashes])
+    steel_ *= db(goal - float(np.median(d_)))
+    d_ -= np.median(d_)
+    fix = np.clip(np.where(d_ < -1.5, -1.5 - d_, np.where(d_ > 2.0, 2.0 - d_, 0)), -5, 6)
+    gc = np.zeros(n)
+    for c, f_ in zip(clashes, fix):
+        gc[max(0, int((c - 0.012) * SR)):int((c + (1.5 if c == clashes[-1] else 0.9)) * SR)] = f_
+    steel_ *= db(uniform_filter1d(gc, int(0.006 * SR)))[:, None]
+    ov = [near(sosfiltfilt(bp2, steel_.mean(1)), c) - near(yb2, c) for c in clashes]
+    print("swords over the band at 2-6 kHz: median", round(float(np.median(ov)), 1), "dB, weakest", round(float(min(ov)), 1), "strongest", round(float(max(ov)), 1))
+    pk_ = np.quantile([np.abs(steel_[int((c - 0.003) * SR):int((c + 0.02) * SR)]).max() for c in clashes], 0.5)
+    soft = 1.15 * pk_
+    steel_ = np.where(np.abs(steel_) > soft, np.sign(steel_) * (soft + (1 - np.exp(-(np.abs(steel_) - soft) / (0.35 * soft))) * 0.35 * soft), steel_)
+
+    # ---- the voices
     v, vsr = sf.read(f"public/vo-countryball/{slug}.mp3", always_2d=True)
     v = v.mean(1)
     if vsr != SR:
@@ -553,86 +678,100 @@ def main():
 
     # from here on everything runs on the track laid end to start, so the loop point has no seam
     W = 2 * SR
-    ring = lambda q: np.concatenate([q[-W:], q, q[:W]])
-    y, v, n0, n = ring(y), ring(v), n, n + 2 * W
+    ring_ = lambda q_: np.concatenate([q_[-W:], q_, q_[:W]])
+    y, v, metal_, n0, n = ring_(y), ring_(v), ring_(steel_), n, n + 2 * W
+    fm = np.concatenate([fm[-W:], fm, fm[:W]])
     ve = np.sqrt(np.maximum(0, uniform_filter1d(v ** 2, int(0.05 * SR))))
-    act = maximum_filter1d((ve > 0.02).astype(float), int(0.35 * SR))
-    act = uniform_filter1d(act, int(0.18 * SR))
-    lowb = sosfiltfilt(butter(2, 260, "low", fs=SR, output="sos"), y, axis=0)
-    highb = sosfiltfilt(butter(2, 5000, "high", fs=SR, output="sos"), y, axis=0)
-    midb = y - lowb - highb
-    db = lambda d: (10 ** (-d * act / 20))[:, None]
-    y = lowb * db(2.0) + midb * db(5.5) + highb * db(3.0)
+    act = uniform_filter1d(maximum_filter1d((ve > 0.02).astype(float), int(0.30 * SR)), int(0.14 * SR))
+    lowb = sosfiltfilt(butter(2, 200, "low", fs=SR, output="sos"), y, axis=0)
+    y = lowb * db(-1.0 * act)[:, None] + (y - lowb) * db(-3.5 * act)[:, None]
 
-    # ---- level: fights loud, talking clearly under the voice; then glue and a clean limiter
-    y = comp(y, -14, 1.8, 0.02, 0.15, 0)
-    fm = np.zeros(n, bool)
-    for s in spans:
-        fm[W + int(T(s["a"]) * SR):W + int(min(total, T(s["end"])) * SR)] = True
-    fm[:W], fm[-W:] = fm[n0:n0 + W], fm[W:2 * W]
-    lv = lambda z, mk: 20 * np.log10(np.sqrt((z[mk] ** 2).mean()) + 1e-9)
-    gf, gt = -13.2 - lv(y, fm), -19.6 - lv(y, ~fm)
-    g = uniform_filter1d(np.where(maximum_filter1d(fm.astype(float), int(0.02 * SR)) > 0, gf, gt), int(0.03 * SR), mode="wrap")
-    y *= (10 ** (g / 20))[:, None]
-    pk = maximum_filter1d(np.abs(y).max(1), int(0.006 * SR))
-    lim = np.minimum(1, 0.93 / np.maximum(pk, 1e-6))
-    lim = uniform_filter1d(-maximum_filter1d(-lim, int(0.006 * SR)), int(0.006 * SR))
-    y *= lim[:, None]
-    y = np.clip(y, -0.98, 0.98)
+    # ---- level against the voice: a fight is as loud as the talking (it feels bigger through bass and punch), talking beds sit low
+    vl = lufs(np.stack([v, v], 1)[W:W + n0])
+    seglv = lambda mk: lufs_mask(y, mk)
+    gf, gt = vl + cfg.get("fight", 0.5) - seglv(fm), vl - cfg.get("talk", 6.0) - seglv(~fm)
+    gl = np.where(fm, gf, gt)
+    for s in spans:  # every fight a touch louder than the one before
+        mk = np.zeros(n, bool)
+        mk[W + int(T(s["a"]) * SR):W + int(min(total, T(s["end"])) * SR)] = True
+        gl = np.where(mk, vl + cfg.get("fight", 0.5) + 0.35 * (s["k"] - (len(spans) - 1) / 2) - seglv(mk), gl)
+    g = uniform_filter1d(ring_(gl[W:W + n0]), int(0.012 * SR), mode="wrap")
+    y *= db(g)[:, None]
+    metal_ *= db(gf)
+    y = comp(y, -11, 1.8, 0.018, 0.12, 0)
 
-    # ---- final mix: voice + music, the voice always at least 10 dB over the music where speech lives (300-4000 Hz)
-    MUS = 0.6
+    # ---- the voice stays at least 10 dB over the music where speech lives (300-4000 Hz)
     bp = butter(4, [300, 4000], "band", fs=SR, output="sos")
-    vb, yb = sosfiltfilt(bp, v), sosfiltfilt(bp, y.mean(1)) * MUS
+    full = y + metal_
+    vb, yb = sosfiltfilt(bp, v), sosfiltfilt(bp, full.mean(1))
     extra = np.zeros(n)
     for i, j, w, _ in said:
         mk = np.zeros(n, bool)
         for x in w:
             mk[W + int(x["start"] * SR):W + int(x["end"] * SR)] = True
         r = 20 * np.log10(np.sqrt((vb[mk] ** 2).mean()) + 1e-9) - 20 * np.log10(np.sqrt((yb[mk] ** 2).mean()) + 1e-9)
-        d = float(np.clip(10 - r, 0, 8))
+        d = float(np.clip(12 - r, 0, 9))
         extra[W + i:W + j] = d
         print(f"line {' '.join(x['text'] for x in w)[:32]:34s} over the music by {r:.1f} dB, music down {d:.1f} more")
     extra[:W], extra[-W:] = extra[n0:n0 + W], extra[W:2 * W]
-    extra = uniform_filter1d(extra, int(0.16 * SR))
-    y = y * (10 ** (-extra / 20))[:, None]
-    mix = y * MUS + v[:, None]
-
-    def lufs(z):  # integrated loudness, ITU-R BS.1770 (gated)
-        k1 = np.array([[1.5308412300498355, -2.6509799951536985, 1.1690790799210682, 1.0, -1.6636551132560204, 0.7125954280732254]])
-        k2 = np.array([[1.0, -2.0, 1.0, 1.0, -1.9891696736297957, 0.9891990357870394]])
-        q = (sosfilt(k2, sosfilt(k1, z, axis=0), axis=0) ** 2).sum(1)
-        cs = np.concatenate([[0], np.cumsum(q)])
-        bl, hop = int(0.4 * SR), int(0.1 * SR)
-        st = np.arange(0, len(q) - bl, hop)
-        p = (cs[st + bl] - cs[st]) / bl
-        L = -0.691 + 10 * np.log10(p + 1e-12)
-        p1 = p[L > -70]
-        g1 = -0.691 + 10 * np.log10(p1.mean()) - 10
-        return -0.691 + 10 * np.log10(p[L > g1].mean())
-
-    def limit(z, top):
-        up = np.abs(resample_poly(z, 4, 1, axis=0)).max(1)[:4 * len(z)].reshape(-1, 4).max(1)
-        w_ = int(0.005 * SR) | 1
-        gn = np.minimum(1, top / np.maximum(maximum_filter1d(up, 2 * w_ + 1), 1e-6))
-        return z * uniform_filter1d(-maximum_filter1d(-gn, w_), w_)[:, None], gn
-
-    for _ in range(3):  # -14 LUFS is what YouTube plays at
-        mix = mix * 10 ** ((-14.0 - lufs(mix[W:W + n0])) / 20)
+    extra = uniform_filter1d(extra, int(0.12 * SR))
+    full = full * db(-extra)[:, None]
+    mix = full + v[:, None]
+    for _ in range(3):
+        mix = mix * 10 ** ((cfg.get("lufs", -13.5) - lufs(mix[W:W + n0])) / 20)
         mix, gn = limit(mix, 0.87)
     out = mix[W:W + n0]
     sf.write(f"public/mix-{slug}.wav", out, SR, subtype="PCM_24")
-    sf.write(f"public/music-{slug}.wav", y[W:W + n0], SR, subtype="PCM_16")
-    print("final mix", round(lufs(out), 1), "LUFS, peak", round(float(np.abs(out).max()), 2), "limiter over 1 dB", round(float((gn < 0.89).mean() * 100), 2), "% of the time")
-    y, fm, n = y[W:W + n0], fm[W:W + n0], n0
+    alone = full[W:W + n0]
+    alone = alone * 0.89 / max(0.89, np.abs(alone).max())
+    sf.write(f"public/music-{slug}.wav", alone, SR, subtype="PCM_16")
+    print("final mix", round(lufs(out), 1), "LUFS, peak", round(float(np.abs(out).max()), 2), "limiter over 1 dB", round(float((gn < 0.89).mean() * 100), 2), "% of the time, over 3 dB", round(float((gn < 0.708).mean() * 100), 2), "%")
     if "--stems" in sys.argv:
         d = sys.argv[sys.argv.index("--stems") + 1]
         os.makedirs(d, exist_ok=True)
-        for k, s_ in stems.items():
-            sf.write(f"{d}/{k}.wav", fold(s_) * 0.5, SR)
-    print(f"{slug}: {total:.2f} s, {N} beats, fights at", [(s["a"], round(s["z"], 1)) for s in spans])
-    print("chords", " ".join(f"{c}" for c in chord[::2]))
-    print("fight level", round(lv(y, fm), 1), "talk level", round(lv(y, ~fm), 1), "limiter works", round(float((lim < 0.9).mean() * 100), 1), "% of the time, max", round(float(20 * np.log10(lim.min())), 1), "dB")
+        for k_, s_ in {**B, "room": wet}.items():
+            sf.write(f"{d}/{k_}.wav", fold(s_), SR)
+        json.dump(sung, open(f"{d}/hook.json", "w"))
+    print(f"{slug}: {total:.2f} s, {N} beats, fights", [[(a, round(z, 1), w) for a, z, w in s["duels"]] for s in spans])
 
 
-main()
+def near_kit(ins, m):
+    """The nearest octave this instrument was recorded in."""
+    lo, hi = min(x["midi"] for x in kit[ins]) - 2, max(x["midi"] for x in kit[ins]) + 2
+    while m < lo:
+        m += 12
+    while m > hi:
+        m -= 12
+    return m
+
+
+def lufs(z):  # integrated loudness, ITU-R BS.1770 (gated)
+    k1 = np.array([[1.5308412300498355, -2.6509799951536985, 1.1690790799210682, 1.0, -1.6636551132560204, 0.7125954280732254]])
+    k2 = np.array([[1.0, -2.0, 1.0, 1.0, -1.9891696736297957, 0.9891990357870394]])
+    q = (sosfilt(k2, sosfilt(k1, z, axis=0), axis=0) ** 2).sum(1)
+    cs = np.concatenate([[0], np.cumsum(q)])
+    bl, hop = int(0.4 * SR), int(0.1 * SR)
+    st = np.arange(0, len(q) - bl, hop)
+    p = (cs[st + bl] - cs[st]) / bl
+    L = -0.691 + 10 * np.log10(p + 1e-12)
+    p1 = p[L > -70]
+    g1 = -0.691 + 10 * np.log10(p1.mean()) - 10
+    return -0.691 + 10 * np.log10(p[L > g1].mean())
+
+def limit(z, top):
+    up = np.abs(resample_poly(z, 4, 1, axis=0)).max(1)[:4 * len(z)].reshape(-1, 4).max(1)
+    w_ = int(0.005 * SR) | 1
+    gn = np.minimum(1, top / np.maximum(maximum_filter1d(up, 2 * w_ + 1), 1e-6))
+    return z * uniform_filter1d(-maximum_filter1d(-gn, w_), w_)[:, None], gn
+
+
+def lufs_mask(z, mk):
+    """Loudness of the parts of z marked in mk."""
+    k1 = np.array([[1.5308412300498355, -2.6509799951536985, 1.1690790799210682, 1.0, -1.6636551132560204, 0.7125954280732254]])
+    k2 = np.array([[1.0, -2.0, 1.0, 1.0, -1.9891696736297957, 0.9891990357870394]])
+    q = (sosfilt(k2, sosfilt(k1, z, axis=0), axis=0) ** 2).sum(1)
+    return -0.691 + 10 * np.log10(q[mk].mean() + 1e-12)
+
+
+if __name__ == "__main__":
+    main()

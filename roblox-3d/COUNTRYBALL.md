@@ -51,7 +51,8 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   Owner: "Those clanging effects look bad" → "Just a few sparks": only `ClashSparks` (6 small
   sparks), NO flash, NO glow circle, NO screen shake.
 - **NO sword sound effects** (owner, Dec 22: "The sound effects for the swords are not good" → "Remove the
-  sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music.
+  sword sound effects"): no clangs, no sword-draw sounds, nothing in `public/sfx/`. Only the voices and the music. (Dec 25: the owner now wants
+  a better sword hit; it is part of the score, see "Music and sword sounds". Nothing else.)
 - ElevenLabs is for voices only.
 
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
@@ -232,23 +233,35 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
   Do not snap to a beat grid: it drifts off the audible hits.
 
-## Music: an original score per video (owner, Dec 24 2026: "Change up the music and make it a lot better")
-Every video gets its own orchestral battle track, written to its timing by `scripts/score_cb_music.py`. It replaces the
-song cut out of the reference video (do not use `music-countryball.mp3` as the soundtrack any more; `build_cb_audio.py` still
-uses its beat grid for the timing).
-- Order: `build_cb_audio.py <config>` (voice gaps + timing) -> `score_cb_music.py <slug>` (needs numpy, scipy, soundfile; ~15 s).
-  It writes `public/music-<slug>.wav` (music alone) and `public/mix-<slug>.wav` (levelled voices + music, mastered to
-  -14 LUFS). The composition plays only the mix: `mix: "mix-<slug>.wav"` next to `music:` in makeDuelStory. The mix is not in git:
-  run the script again if it is missing.
-- Config `"score": {"theme": 0-2, "key": -3..3, "dip_lines": [n]}`: a theme/key pair different from the last two videos
-  (used: carthage 0/0, ottoman 1/+2, mongol 2/-2); dip_lines = the deadpan line, where the drums stop.
-- What it does: talking = low string pulse, heartbeat drums, one low hit on each line's punch word, music ducked so speech is
-  about 10 dB over it; fights = full orchestra, war drums, kick, bass and the theme; anvil + cymbal + drums + brass exactly on every
-  clash; last fight = trumpets and choir; the last bar (VI-VII) resolves into frame 0, so the loop is musical.
-- Still true: no siren, no riser, no swoosh, no distortion, no added sound effects; the anvil plays ONLY on clashes.
-- Read its printout: "limiter over 1 dB" near 0 %, final mix -14.0 LUFS, every line "music down" under ~6 dB.
-- Instruments: `music-kit/` (real recordings from VSCO 2 CE and VCSL, both CC0; choir from MuseScore General, MIT), so there is
-  nothing to credit and no copyright claim to expect. `make_music_kit.py` rebuilds it.
+## Music and sword sounds (owner, Dec 25 2026: "Change the sword effect sound for both videos and make the music better")
+Every video gets its own hard-beat battle track (phonk style, clean, no distortion), written to its timing by
+`scripts/score_cb_music.py`. Why: `reports/Countryball battle music and sword sounds.md`. It replaces the orchestral score and the anvil of
+Dec 24, and the song cut out of the reference video (never use `music-countryball.mp3` as the soundtrack; `build_cb_audio.py` still
+uses its beat grid for the timing). Never copy that song's tune or chords.
+- Order: `build_cb_audio.py <config>` (voice gaps + timing) -> `score_cb_music.py <slug>` (~40 s) -> `check_score.py <slug>`.
+  It writes `public/music-<slug>.wav` (no voice) and `public/mix-<slug>.wav` (levelled voices + music, -13.5 LUFS). The composition plays
+  only the mix: `mix: "mix-<slug>.wav"` next to `music:` in makeDuelStory. The mix is not in git: run the script again if it is missing.
+- Config, all in `"score"` (speakers = the codes in the timing file; the first two speakers are the two sides):
+  `hook` "steppe" (E minor, galloping; b = Japanese scale), "legion" (D minor, marching; b = southern) or "crown" (C minor, royal; b = Balkan/
+  Anatolian); `key` -3..3; `leads` {speaker: erhu | shamisen | koto | shakuhachi | lute | horn | trumpet | strings | choir}; `tunes` {speaker: "b"};
+  `by` {duel: who attacks}; `drone` {speaker: "throat" (Mongols, steppe peoples only) | "horn"}; `blades` "katana" (Asia) | "gladius" (everyone else);
+  `dip_lines` [the deadpan line]; `bite` 1.5-4 (more = brighter lead), `levels` {bus: dB}, `seed`.
+  A hook/key pair must differ from the last two videos (used: mongol steppe 0, carthage legion 0). For a new tune put `song` in the config, same
+  shape as SONGS in the script: 4 bars, 5-6 notes a bar, strong notes from the chord, easy to hum, not a tune that exists.
+- What it does: fights = kick and big drum on every beat, deep clean bass, clap on 2 and 4, gallop, and ONE hook that starts again at the first
+  clash of every fight, on the attacker's instrument; each fight adds a layer, WHO WINS has both sides + choir. Talking = the same song held back,
+  the speaker's instrument answers only between words; the deadpan line stands almost alone, then the band is back within half a beat.
+  The last 3/4 beat before every fight is SILENT on purpose (no riser, no drum fill): that is what makes the first hit land.
+- Sword hits: `music-kit/blades/` = real recorded blades (31 takes, CC0), loudest sample exactly on the clash, a second blade 8-14 ms later, a short
+  ring tuned to the song; no take twice within 5 hits. Never an anvil, never a synth clang, nothing metallic anywhere else.
+- Still true: no siren, no riser, no swoosh, no distortion, no other sound effects.
+- `check_score.py` must say: steel peak vs picture within 15 ms; at most 2 "bright bursts away from a clash"; under 120 Hz 40-55 %;
+  side/mid under -10 dB; the last 0.25 s before a new fight at -90 or lower. The script's printout: every line "over the music by" 11 dB or more, limiter near 0 %.
+- Sound only changed? Do not render again: mux the new mix on the finished video (`-map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000`), then
+  `check_clashes.py`.
+- Instruments: `music-kit/` (VSCO 2 CE, VCSL: CC0), `music-kit/world/` (erhu and war tuba from sfzinstruments, lute and throat singing from
+  enisn/music-harness: CC0; shamisen, koto, shakuhachi, choir from MuseScore General: MIT) and `music-kit/blades/` (CC0). Nothing to credit, no
+  claim to expect. `make_music_kit.py`, `make_phonk_kit.py`, `make_blade_kit.py` rebuild them.
 
 ## Scene changes: never a cut
 Use the WW2 `WHIPS` + `Reframe` approach: during a change both shots are drawn on the same moving map, each mapped from its own camera, and cross-fade; light blur and speed streaks. Every move starts and lands on beats of the music (the soundtrack is beat-continuous from frame 0, so beats are k x beat): one beat long, two beats for far-apart shots (pulls back over the map). It lands on the beat nearest the next speaker's first word, before a fight's first clash, after the previous fight's winning hit, and moves never overlap. Between two fights on the same side, one Germany ball stays fixed on screen.

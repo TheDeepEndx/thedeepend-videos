@@ -37,10 +37,29 @@
  },
  "end_fight": "END",
  "score": {
-  "theme": 2,
-  "key": -2,
+  "hook": "steppe",
+  "key": 0,
+  "leads": {
+   "MON": "erhu",
+   "JPN": "shamisen"
+  },
+  "tunes": {
+   "JPN": "b"
+  },
+  "by": {
+   "KOREA": "MON",
+   "CHINA": "MON",
+   "STORM": "JPN",
+   "FREE CHINA": "MON",
+   "FREE KOREA": "MON"
+  },
+  "drone": {
+   "MON": "throat"
+  },
+  "blades": "katana",
   "dip_lines": [
    3
-  ]
+  ],
+  "seed": 3
  }
 }

@@ -1,0 +1,1302 @@
+{
+"erhu_sus": [
+{
+"file": "world/erhu_sus_a5_rr1.flac",
+"onset": 0.03,
+"midi": 69.116,
+"rms": 0.2394
+},
+{
+"file": "world/erhu_sus_a5_rr2.flac",
+"onset": 0.03,
+"midi": 69.108,
+"rms": 0.1921
+},
+{
+"file": "world/erhu_sus_ab5_rr1.flac",
+"onset": 0.03,
+"midi": 68.019,
+"rms": 0.4069
+},
+{
+"file": "world/erhu_sus_ab5_rr2.flac",
+"onset": 0.03,
+"midi": 67.944,
+"rms": 0.3055
+},
+{
+"file": "world/erhu_sus_b5_rr1.flac",
+"onset": 0.03,
+"midi": 71.034,
+"rms": 0.2609
+},
+{
+"file": "world/erhu_sus_b5_rr2.flac",
+"onset": 0.03,
+"midi": 71.137,
+"rms": 0.2661
+},
+{
+"file": "world/erhu_sus_bb5_rr1.flac",
+"onset": 0.03,
+"midi": 70.041,
+"rms": 0.3636
+},
+{
+"file": "world/erhu_sus_bb5_rr2.flac",
+"onset": 0.03,
+"midi": 70.048,
+"rms": 0.322
+},
+{
+"file": "world/erhu_sus_c6_rr1.flac",
+"onset": 0.03,
+"midi": 72.131,
+"rms": 0.3197
+},
+{
+"file": "world/erhu_sus_c6_rr2.flac",
+"onset": 0.03,
+"midi": 72.074,
+"rms": 0.2817
+},
+{
+"file": "world/erhu_sus_d5_rr1.flac",
+"onset": 0.03,
+"midi": 61.845,
+"rms": 0.2339
+},
+{
+"file": "world/erhu_sus_d5_rr2.flac",
+"onset": 0.03,
+"midi": 61.956,
+"rms": 0.1814
+},
+{
+"file": "world/erhu_sus_d6_rr1.flac",
+"onset": 0.03,
+"midi": 74.135,
+"rms": 0.2527
+},
+{
+"file": "world/erhu_sus_d6_rr2.flac",
+"onset": 0.03,
+"midi": 74.139,
+"rms": 0.2557
+},
+{
+"file": "world/erhu_sus_db6_rr1.flac",
+"onset": 0.03,
+"midi": 72.945,
+"rms": 0.309
+},
+{
+"file": "world/erhu_sus_db6_rr2.flac",
+"onset": 0.03,
+"midi": 73.0,
+"rms": 0.2929
+},
+{
+"file": "world/erhu_sus_e5_rr1.flac",
+"onset": 0.0221,
+"midi": 64.075,
+"rms": 0.1867
+},
+{
+"file": "world/erhu_sus_e5_rr2.flac",
+"onset": 0.03,
+"midi": 64.038,
+"rms": 0.2469
+},
+{
+"file": "world/erhu_sus_e6_rr1.flac",
+"onset": 0.03,
+"midi": 75.978,
+"rms": 0.2556
+},
+{
+"file": "world/erhu_sus_e6_rr2.flac",
+"onset": 0.03,
+"midi": 76.023,
+"rms": 0.2604
+},
+{
+"file": "world/erhu_sus_eb5_rr1.flac",
+"onset": 0.03,
+"midi": 62.984,
+"rms": 0.2614
+},
+{
+"file": "world/erhu_sus_eb5_rr2.flac",
+"onset": 0.03,
+"midi": 62.94,
+"rms": 0.33
+},
+{
+"file": "world/erhu_sus_eb6_rr1.flac",
+"onset": 0.03,
+"midi": 74.986,
+"rms": 0.2808
+},
+{
+"file": "world/erhu_sus_eb6_rr2.flac",
+"onset": 0.03,
+"midi": 74.939,
+"rms": 0.3069
+},
+{
+"file": "world/erhu_sus_f5_rr1.flac",
+"onset": 0.03,
+"midi": 65.05,
+"rms": 0.267
+},
+{
+"file": "world/erhu_sus_f5_rr2.flac",
+"onset": 0.03,
+"midi": 65.057,
+"rms": 0.1941
+},
+{
+"file": "world/erhu_sus_f6_rr1.flac",
+"onset": 0.03,
+"midi": 77.125,
+"rms": 0.2846
+},
+{
+"file": "world/erhu_sus_f6_rr2.flac",
+"onset": 0.03,
+"midi": 77.183,
+"rms": 0.2848
+},
+{
+"file": "world/erhu_sus_g5_rr1.flac",
+"onset": 0.03,
+"midi": 67.055,
+"rms": 0.2868
+},
+{
+"file": "world/erhu_sus_g5_rr2.flac",
+"onset": 0.03,
+"midi": 66.968,
+"rms": 0.2973
+},
+{
+"file": "world/erhu_sus_g6_rr1.flac",
+"onset": 0.03,
+"midi": 79.06,
+"rms": 0.3135
+},
+{
+"file": "world/erhu_sus_g6_rr2.flac",
+"onset": 0.03,
+"midi": 78.927,
+"rms": 0.2576
+},
+{
+"file": "world/erhu_sus_gb5_rr1.flac",
+"onset": 0.03,
+"midi": 65.909,
+"rms": 0.3072
+},
+{
+"file": "world/erhu_sus_gb5_rr2.flac",
+"onset": 0.03,
+"midi": 65.899,
+"rms": 0.2602
+},
+{
+"file": "world/erhu_sus_gb6_rr1.flac",
+"onset": 0.03,
+"midi": 77.974,
+"rms": 0.2789
+},
+{
+"file": "world/erhu_sus_gb6_rr2.flac",
+"onset": 0.03,
+"midi": 78.053,
+"rms": 0.2355
+}
+],
+"erhu_stac": [
+{
+"file": "world/erhu_stac_a5_rr1.flac",
+"onset": 0.03,
+"midi": 69.07,
+"rms": 0.3003
+},
+{
+"file": "world/erhu_stac_a5_rr2.flac",
+"onset": 0.03,
+"midi": 69.103,
+"rms": 0.302
+},
+{
+"file": "world/erhu_stac_ab5_rr1.flac",
+"onset": 0.03,
+"midi": 68.13,
+"rms": 0.2712
+},
+{
+"file": "world/erhu_stac_ab5_rr2.flac",
+"onset": 0.03,
+"midi": 68.16,
+"rms": 0.3779
+},
+{
+"file": "world/erhu_stac_b5_rr1.flac",
+"onset": 0.03,
+"midi": 71.111,
+"rms": 0.3304
+},
+{
+"file": "world/erhu_stac_b5_rr2.flac",
+"onset": 0.03,
+"midi": 70.861,
+"rms": 0.3306
+},
+{
+"file": "world/erhu_stac_bb5_rr1.flac",
+"onset": 0.03,
+"midi": 69.909,
+"rms": 0.29
+},
+{
+"file": "world/erhu_stac_bb5_rr2.flac",
+"onset": 0.03,
+"midi": 69.644,
+"rms": 0.2911
+},
+{
+"file": "world/erhu_stac_c6_rr1.flac",
+"onset": 0.03,
+"midi": 72.059,
+"rms": 0.3415
+},
+{
+"file": "world/erhu_stac_c6_rr2.flac",
+"onset": 0.03,
+"midi": 72.117,
+"rms": 0.3556
+},
+{
+"file": "world/erhu_stac_d5_rr1.flac",
+"onset": 0.0225,
+"midi": 61.859,
+"rms": 0.2664
+},
+{
+"file": "world/erhu_stac_d5_rr2.flac",
+"onset": 0.012,
+"midi": 61.867,
+"rms": 0.2559
+},
+{
+"file": "world/erhu_stac_d6_rr1.flac",
+"onset": 0.03,
+"midi": 74.021,
+"rms": 0.2879
+},
+{
+"file": "world/erhu_stac_d6_rr2.flac",
+"onset": 0.03,
+"midi": 74.051,
+"rms": 0.3454
+},
+{
+"file": "world/erhu_stac_db6_rr1.flac",
+"onset": 0.03,
+"midi": 72.939,
+"rms": 0.3898
+},
+{
+"file": "world/erhu_stac_db6_rr2.flac",
+"onset": 0.03,
+"midi": 72.867,
+"rms": 0.3799
+},
+{
+"file": "world/erhu_stac_e5_rr1.flac",
+"onset": 0.0271,
+"midi": 64.025,
+"rms": 0.2694
+},
+{
+"file": "world/erhu_stac_e5_rr2.flac",
+"onset": 0.025,
+"midi": 63.961,
+"rms": 0.296
+},
+{
+"file": "world/erhu_stac_e6_rr1.flac",
+"onset": 0.03,
+"midi": 75.98,
+"rms": 0.3802
+},
+{
+"file": "world/erhu_stac_e6_rr2.flac",
+"onset": 0.03,
+"midi": 76.094,
+"rms": 0.3205
+},
+{
+"file": "world/erhu_stac_eb5_rr1.flac",
+"onset": 0.017,
+"midi": 63.096,
+"rms": 0.2535
+},
+{
+"file": "world/erhu_stac_eb5_rr2.flac",
+"onset": 0.0204,
+"midi": 63.044,
+"rms": 0.2688
+},
+{
+"file": "world/erhu_stac_eb6_rr1.flac",
+"onset": 0.03,
+"midi": 75.031,
+"rms": 0.2981
+},
+{
+"file": "world/erhu_stac_eb6_rr2.flac",
+"onset": 0.0294,
+"midi": 75.105,
+"rms": 0.2697
+},
+{
+"file": "world/erhu_stac_f5_rr1.flac",
+"onset": 0.03,
+"midi": 65.053,
+"rms": 0.3744
+},
+{
+"file": "world/erhu_stac_f5_rr2.flac",
+"onset": 0.03,
+"midi": 65.033,
+"rms": 0.3574
+},
+{
+"file": "world/erhu_stac_f6_rr1.flac",
+"onset": 0.0129,
+"midi": 77.143,
+"rms": 0.3231
+},
+{
+"file": "world/erhu_stac_f6_rr2.flac",
+"onset": 0.03,
+"midi": 76.971,
+"rms": 0.3844
+},
+{
+"file": "world/erhu_stac_g5_rr1.flac",
+"onset": 0.0257,
+"midi": 67.337,
+"rms": 0.2108
+},
+{
+"file": "world/erhu_stac_g5_rr2.flac",
+"onset": 0.0264,
+"midi": 67.37,
+"rms": 0.2168
+},
+{
+"file": "world/erhu_stac_g6_rr1.flac",
+"onset": 0.03,
+"midi": 79.153,
+"rms": 0.3606
+},
+{
+"file": "world/erhu_stac_g6_rr2.flac",
+"onset": 0.03,
+"midi": 79.263,
+"rms": 0.321
+},
+{
+"file": "world/erhu_stac_gb5_rr1.flac",
+"onset": 0.03,
+"midi": 66.054,
+"rms": 0.2898
+},
+{
+"file": "world/erhu_stac_gb5_rr2.flac",
+"onset": 0.03,
+"midi": 66.06,
+"rms": 0.2834
+},
+{
+"file": "world/erhu_stac_gb6_rr1.flac",
+"onset": 0.03,
+"midi": 78.193,
+"rms": 0.3315
+},
+{
+"file": "world/erhu_stac_gb6_rr2.flac",
+"onset": 0.0293,
+"midi": 78.255,
+"rms": 0.2455
+}
+],
+"warhorn_sus": [
+{
+"file": "world/warhorn_sus_a0_x.flac",
+"onset": 0.0042,
+"midi": 32.999,
+"rms": 0.2395
+},
+{
+"file": "world/warhorn_sus_a1_x.flac",
+"onset": 0.0122,
+"midi": 45.017,
+"rms": 0.289
+},
+{
+"file": "world/warhorn_sus_ab0_x.flac",
+"onset": 0.0203,
+"midi": 32.021,
+"rms": 0.2622
+},
+{
+"file": "world/warhorn_sus_ab1_x.flac",
+"onset": 0.0135,
+"midi": 44.003,
+"rms": 0.3325
+},
+{
+"file": "world/warhorn_sus_b0_x.flac",
+"onset": 0.0198,
+"midi": 34.995,
+"rms": 0.2569
+},
+{
+"file": "world/warhorn_sus_b1_x.flac",
+"onset": 0.012,
+"midi": 47.022,
+"rms": 0.3831
+},
+{
+"file": "world/warhorn_sus_bb0_x.flac",
+"onset": 0.0171,
+"midi": 33.997,
+"rms": 0.2702
+},
+{
+"file": "world/warhorn_sus_bb1_x.flac",
+"onset": 0.0101,
+"midi": 46.012,
+"rms": 0.2605
+},
+{
+"file": "world/warhorn_sus_c1_x.flac",
+"onset": 0.0178,
+"midi": 35.996,
+"rms": 0.2484
+},
+{
+"file": "world/warhorn_sus_c2_x.flac",
+"onset": 0.0008,
+"midi": 48.023,
+"rms": 0.3655
+},
+{
+"file": "world/warhorn_sus_d1_x.flac",
+"onset": 0.0162,
+"midi": 38.016,
+"rms": 0.2447
+},
+{
+"file": "world/warhorn_sus_d2_x.flac",
+"onset": 0.01,
+"midi": 50.008,
+"rms": 0.3362
+},
+{
+"file": "world/warhorn_sus_db1_x.flac",
+"onset": 0.017,
+"midi": 37.013,
+"rms": 0.2542
+},
+{
+"file": "world/warhorn_sus_db2_x.flac",
+"onset": 0.0035,
+"midi": 49.02,
+"rms": 0.346
+},
+{
+"file": "world/warhorn_sus_e1_x.flac",
+"onset": 0.0144,
+"midi": 40.005,
+"rms": 0.2773
+},
+{
+"file": "world/warhorn_sus_e2_x.flac",
+"onset": 0.0102,
+"midi": 52.017,
+"rms": 0.402
+},
+{
+"file": "world/warhorn_sus_eb1_x.flac",
+"onset": 0.0149,
+"midi": 39.011,
+"rms": 0.2644
+},
+{
+"file": "world/warhorn_sus_eb2_x.flac",
+"onset": 0.0097,
+"midi": 51.008,
+"rms": 0.363
+},
+{
+"file": "world/warhorn_sus_f0_x.flac",
+"onset": 0.0247,
+"midi": 28.993,
+"rms": 0.2125
+},
+{
+"file": "world/warhorn_sus_f1_x.flac",
+"onset": 0.004,
+"midi": 41.004,
+"rms": 0.2646
+},
+{
+"file": "world/warhorn_sus_f2_x.flac",
+"onset": 0.0089,
+"midi": 53.021,
+"rms": 0.4489
+},
+{
+"file": "world/warhorn_sus_g0_x.flac",
+"onset": 0.024,
+"midi": 31.015,
+"rms": 0.2932
+},
+{
+"file": "world/warhorn_sus_g1_x.flac",
+"onset": 0.0166,
+"midi": 43.009,
+"rms": 0.2662
+},
+{
+"file": "world/warhorn_sus_g2_x.flac",
+"onset": 0.0068,
+"midi": 55.022,
+"rms": 0.4824
+},
+{
+"file": "world/warhorn_sus_gb0_x.flac",
+"onset": 0.0236,
+"midi": 30.009,
+"rms": 0.2209
+},
+{
+"file": "world/warhorn_sus_gb1_x.flac",
+"onset": 0.003,
+"midi": 42.005,
+"rms": 0.3099
+},
+{
+"file": "world/warhorn_sus_gb2_x.flac",
+"onset": 0.001,
+"midi": 54.026,
+"rms": 0.3674
+}
+],
+"warhorn_stab": [
+{
+"file": "world/warhorn_stab_a0_rr1.flac",
+"onset": 0.003,
+"midi": 33.446,
+"rms": 0.2513
+},
+{
+"file": "world/warhorn_stab_a0_rr2.flac",
+"onset": 0.0033,
+"midi": 33.415,
+"rms": 0.244
+},
+{
+"file": "world/warhorn_stab_a1_rr1.flac",
+"onset": 0.0061,
+"midi": 45.165,
+"rms": 0.3403
+},
+{
+"file": "world/warhorn_stab_a1_rr2.flac",
+"onset": 0.0065,
+"midi": 45.169,
+"rms": 0.2983
+},
+{
+"file": "world/warhorn_stab_ab0_rr1.flac",
+"onset": 0.0214,
+"midi": 31.824,
+"rms": 0.2002
+},
+{
+"file": "world/warhorn_stab_ab0_rr2.flac",
+"onset": 0.0032,
+"midi": 32.032,
+"rms": 0.2184
+},
+{
+"file": "world/warhorn_stab_ab1_rr1.flac",
+"onset": 0.0138,
+"midi": 43.865,
+"rms": 0.3288
+},
+{
+"file": "world/warhorn_stab_ab1_rr2.flac",
+"onset": 0.0068,
+"midi": 43.966,
+"rms": 0.3186
+},
+{
+"file": "world/warhorn_stab_b0_rr1.flac",
+"onset": 0.003,
+"midi": 35.119,
+"rms": 0.2255
+},
+{
+"file": "world/warhorn_stab_b0_rr2.flac",
+"onset": 0.0027,
+"midi": 35.267,
+"rms": 0.2541
+},
+{
+"file": "world/warhorn_stab_b1_rr1.flac",
+"onset": 0.0061,
+"midi": 46.912,
+"rms": 0.3404
+},
+{
+"file": "world/warhorn_stab_b1_rr2.flac",
+"onset": 0.0109,
+"midi": 46.968,
+"rms": 0.3751
+},
+{
+"file": "world/warhorn_stab_bb0_rr1.flac",
+"onset": 0.0181,
+"midi": 34.106,
+"rms": 0.2337
+},
+{
+"file": "world/warhorn_stab_bb0_rr2.flac",
+"onset": 0.0185,
+"midi": 34.179,
+"rms": 0.2444
+},
+{
+"file": "world/warhorn_stab_bb1_rr1.flac",
+"onset": 0.0063,
+"midi": 45.932,
+"rms": 0.332
+},
+{
+"file": "world/warhorn_stab_bb1_rr2.flac",
+"onset": 0.0042,
+"midi": 46.055,
+"rms": 0.3637
+},
+{
+"file": "world/warhorn_stab_c1_rr1.flac",
+"onset": 0.0169,
+"midi": 36.424,
+"rms": 0.1801
+},
+{
+"file": "world/warhorn_stab_c1_rr2.flac",
+"onset": 0.003,
+"midi": 36.285,
+"rms": 0.2026
+},
+{
+"file": "world/warhorn_stab_c2_rr1.flac",
+"onset": 0.0061,
+"midi": 47.724,
+"rms": 0.3715
+},
+{
+"file": "world/warhorn_stab_c2_rr2.flac",
+"onset": 0.0095,
+"midi": 47.724,
+"rms": 0.3885
+},
+{
+"file": "world/warhorn_stab_d1_rr1.flac",
+"onset": 0.006,
+"midi": 38.316,
+"rms": 0.2582
+},
+{
+"file": "world/warhorn_stab_d1_rr2.flac",
+"onset": 0.0148,
+"midi": 38.166,
+"rms": 0.2536
+},
+{
+"file": "world/warhorn_stab_d2_rr1.flac",
+"onset": 0.0067,
+"midi": 49.867,
+"rms": 0.3591
+},
+{
+"file": "world/warhorn_stab_d2_rr2.flac",
+"onset": 0.0061,
+"midi": 49.866,
+"rms": 0.3666
+},
+{
+"file": "world/warhorn_stab_db1_rr1.flac",
+"onset": 0.0167,
+"midi": 37.18,
+"rms": 0.2552
+},
+{
+"file": "world/warhorn_stab_db1_rr2.flac",
+"onset": 0.0172,
+"midi": 37.308,
+"rms": 0.2332
+},
+{
+"file": "world/warhorn_stab_db2_rr1.flac",
+"onset": 0.0061,
+"midi": 48.861,
+"rms": 0.3713
+},
+{
+"file": "world/warhorn_stab_db2_rr2.flac",
+"onset": 0.004,
+"midi": 48.861,
+"rms": 0.354
+},
+{
+"file": "world/warhorn_stab_e1_rr1.flac",
+"onset": 0.0143,
+"midi": 40.018,
+"rms": 0.258
+},
+{
+"file": "world/warhorn_stab_e1_rr2.flac",
+"onset": 0.0139,
+"midi": 40.05,
+"rms": 0.2703
+},
+{
+"file": "world/warhorn_stab_e2_rr1.flac",
+"onset": 0.0052,
+"midi": 52.056,
+"rms": 0.3789
+},
+{
+"file": "world/warhorn_stab_e2_rr2.flac",
+"onset": 0.0088,
+"midi": 52.05,
+"rms": 0.3427
+},
+{
+"file": "world/warhorn_stab_eb1_rr1.flac",
+"onset": 0.0141,
+"midi": 39.348,
+"rms": 0.2337
+},
+{
+"file": "world/warhorn_stab_eb1_rr2.flac",
+"onset": 0.0122,
+"midi": 39.411,
+"rms": 0.2221
+},
+{
+"file": "world/warhorn_stab_eb2_rr1.flac",
+"onset": 0.0035,
+"midi": 51.198,
+"rms": 0.3593
+},
+{
+"file": "world/warhorn_stab_eb2_rr2.flac",
+"onset": 0.003,
+"midi": 51.244,
+"rms": 0.38
+},
+{
+"file": "world/warhorn_stab_f0_rr1.flac",
+"onset": 0.0027,
+"midi": 28.944,
+"rms": 0.2077
+},
+{
+"file": "world/warhorn_stab_f0_rr2.flac",
+"onset": 0.0165,
+"midi": 29.19,
+"rms": 0.1839
+},
+{
+"file": "world/warhorn_stab_f1_rr1.flac",
+"onset": 0.0128,
+"midi": 40.833,
+"rms": 0.2939
+},
+{
+"file": "world/warhorn_stab_f1_rr2.flac",
+"onset": 0.0126,
+"midi": 41.146,
+"rms": 0.281
+},
+{
+"file": "world/warhorn_stab_f2_rr1.flac",
+"onset": 0.0033,
+"midi": 53.078,
+"rms": 0.3669
+},
+{
+"file": "world/warhorn_stab_f2_rr2.flac",
+"onset": 0.0056,
+"midi": 53.133,
+"rms": 0.3659
+},
+{
+"file": "world/warhorn_stab_g0_rr1.flac",
+"onset": 0.03,
+"midi": 30.96,
+"rms": 0.2076
+},
+{
+"file": "world/warhorn_stab_g0_rr2.flac",
+"onset": 0.0214,
+"midi": 30.931,
+"rms": 0.2133
+},
+{
+"file": "world/warhorn_stab_g1_rr1.flac",
+"onset": 0.0116,
+"midi": 42.923,
+"rms": 0.3091
+},
+{
+"file": "world/warhorn_stab_g1_rr2.flac",
+"onset": 0.0033,
+"midi": 43.01,
+"rms": 0.3129
+},
+{
+"file": "world/warhorn_stab_g2_rr1.flac",
+"onset": 0.0049,
+"midi": 55.024,
+"rms": 0.3553
+},
+{
+"file": "world/warhorn_stab_g2_rr2.flac",
+"onset": 0.0046,
+"midi": 54.982,
+"rms": 0.3592
+},
+{
+"file": "world/warhorn_stab_gb0_rr1.flac",
+"onset": 0.0231,
+"midi": 30.144,
+"rms": 0.2008
+},
+{
+"file": "world/warhorn_stab_gb0_rr2.flac",
+"onset": 0.0222,
+"midi": 30.032,
+"rms": 0.1983
+},
+{
+"file": "world/warhorn_stab_gb1_rr1.flac",
+"onset": 0.0115,
+"midi": 42.138,
+"rms": 0.2881
+},
+{
+"file": "world/warhorn_stab_gb1_rr2.flac",
+"onset": 0.0108,
+"midi": 42.174,
+"rms": 0.2882
+},
+{
+"file": "world/warhorn_stab_gb2_rr1.flac",
+"onset": 0.0059,
+"midi": 54.137,
+"rms": 0.3196
+},
+{
+"file": "world/warhorn_stab_gb2_rr2.flac",
+"onset": 0.0057,
+"midi": 54.134,
+"rms": 0.3236
+}
+],
+"lute": [
+{
+"file": "world/lute_4B.flac",
+"onset": 0.0263,
+"midi": 71.013,
+"rms": 0.3916
+},
+{
+"file": "world/lute_3E.flac",
+"onset": 0.0071,
+"midi": 52.033,
+"rms": 0.448
+},
+{
+"file": "world/lute_3C.flac",
+"onset": 0.0017,
+"midi": 47.984,
+"rms": 0.2832
+},
+{
+"file": "world/lute_3A.flac",
+"onset": 0.0047,
+"midi": 57.004,
+"rms": 0.3176
+},
+{
+"file": "world/lute_2A.flac",
+"onset": 0.0041,
+"midi": 44.996,
+"rms": 0.2972
+},
+{
+"file": "world/lute_4C.flac",
+"onset": 0.0016,
+"midi": 60.006,
+"rms": 0.3241
+},
+{
+"file": "world/lute_3Gb.flac",
+"onset": 0.0051,
+"midi": 54.007,
+"rms": 0.2809
+},
+{
+"file": "world/lute_3Eb.flac",
+"onset": 0.0042,
+"midi": 51.001,
+"rms": 0.2231
+},
+{
+"file": "world/lute_4Gb.flac",
+"onset": 0.0014,
+"midi": 66.023,
+"rms": 0.2673
+},
+{
+"file": "world/lute_4Eb.flac",
+"onset": 0.0014,
+"midi": 63.019,
+"rms": 0.2218
+},
+{
+"file": "world/lute_5C.flac",
+"onset": 0.0027,
+"midi": 72.009,
+"rms": 0.2108
+},
+{
+"file": "world/lute_5Eb.flac",
+"onset": 0.0036,
+"midi": 75.009,
+"rms": 0.1965
+}
+],
+"strumstick": [
+{
+"file": "world/strumstick_D2_Str1.flac",
+"onset": 0.0039,
+"midi": null,
+"rms": 0.2931
+},
+{
+"file": "world/strumstick_E2_Str1.flac",
+"onset": 0.0033,
+"midi": null,
+"rms": 0.1984
+},
+{
+"file": "world/strumstick_A2_Str2.flac",
+"onset": 0.0042,
+"midi": null,
+"rms": 0.2485
+},
+{
+"file": "world/strumstick_B2_Str2.flac",
+"onset": 0.0035,
+"midi": null,
+"rms": 0.1895
+},
+{
+"file": "world/strumstick_D3_Str2.flac",
+"onset": 0.0034,
+"midi": null,
+"rms": 0.2568
+},
+{
+"file": "world/strumstick_A3_Str3.flac",
+"onset": 0.0026,
+"midi": null,
+"rms": 0.2607
+},
+{
+"file": "world/strumstick_D4_Str3.flac",
+"onset": 0.0066,
+"midi": null,
+"rms": 0.2233
+},
+{
+"file": "world/strumstick_E3_Str3.flac",
+"onset": 0.0026,
+"midi": null,
+"rms": 0.1884
+},
+{
+"file": "world/strumstick_G3_Str3.flac",
+"onset": 0.0036,
+"midi": null,
+"rms": 0.2781
+}
+],
+"shamisen": [
+{
+"file": "world/shamisen_57.flac",
+"onset": 0.0039,
+"midi": 56.991,
+"rms": 0.1726
+},
+{
+"file": "world/shamisen_59.flac",
+"onset": 0.0041,
+"midi": 58.991,
+"rms": 0.1665
+},
+{
+"file": "world/shamisen_61.flac",
+"onset": 0.005,
+"midi": 60.993,
+"rms": 0.1465
+},
+{
+"file": "world/shamisen_63.flac",
+"onset": 0.0046,
+"midi": 62.993,
+"rms": 0.1421
+},
+{
+"file": "world/shamisen_65.flac",
+"onset": 0.0041,
+"midi": 64.993,
+"rms": 0.1431
+},
+{
+"file": "world/shamisen_67.flac",
+"onset": 0.015,
+"midi": 66.989,
+"rms": 0.1533
+},
+{
+"file": "world/shamisen_69.flac",
+"onset": 0.0135,
+"midi": 68.989,
+"rms": 0.148
+},
+{
+"file": "world/shamisen_71.flac",
+"onset": 0.0121,
+"midi": 70.989,
+"rms": 0.1475
+},
+{
+"file": "world/shamisen_73.flac",
+"onset": 0.0161,
+"midi": 72.99,
+"rms": 0.1609
+},
+{
+"file": "world/shamisen_75.flac",
+"onset": 0.0144,
+"midi": 74.991,
+"rms": 0.1547
+},
+{
+"file": "world/shamisen_77.flac",
+"onset": 0.0129,
+"midi": 76.992,
+"rms": 0.1505
+},
+{
+"file": "world/shamisen_79.flac",
+"onset": 0.0121,
+"midi": 78.996,
+"rms": 0.1474
+},
+{
+"file": "world/shamisen_81.flac",
+"onset": 0.0108,
+"midi": 80.997,
+"rms": 0.1428
+},
+{
+"file": "world/shamisen_83.flac",
+"onset": 0.0097,
+"midi": 82.996,
+"rms": 0.1383
+},
+{
+"file": "world/shamisen_85.flac",
+"onset": 0.009,
+"midi": 85.006,
+"rms": 0.1303
+},
+{
+"file": "world/shamisen_87.flac",
+"onset": 0.0081,
+"midi": 87.005,
+"rms": 0.1273
+}
+],
+"koto": [
+{
+"file": "world/koto_50.flac",
+"onset": 0.0049,
+"midi": 50.055,
+"rms": 0.218
+},
+{
+"file": "world/koto_53.flac",
+"onset": 0.0043,
+"midi": 53.051,
+"rms": 0.2045
+},
+{
+"file": "world/koto_56.flac",
+"onset": 0.0038,
+"midi": 56.027,
+"rms": 0.1916
+},
+{
+"file": "world/koto_59.flac",
+"onset": 0.0033,
+"midi": 58.996,
+"rms": 0.1789
+},
+{
+"file": "world/koto_62.flac",
+"onset": 0.0035,
+"midi": 61.997,
+"rms": 0.1684
+},
+{
+"file": "world/koto_65.flac",
+"onset": 0.0031,
+"midi": 64.995,
+"rms": 0.1587
+},
+{
+"file": "world/koto_68.flac",
+"onset": 0.0032,
+"midi": 67.978,
+"rms": 0.1787
+},
+{
+"file": "world/koto_71.flac",
+"onset": 0.0028,
+"midi": 70.964,
+"rms": 0.1688
+},
+{
+"file": "world/koto_74.flac",
+"onset": 0.0025,
+"midi": 73.959,
+"rms": 0.1585
+},
+{
+"file": "world/koto_77.flac",
+"onset": 0.0024,
+"midi": 76.959,
+"rms": 0.1508
+},
+{
+"file": "world/koto_80.flac",
+"onset": 0.0024,
+"midi": 79.96,
+"rms": 0.1442
+},
+{
+"file": "world/koto_83.flac",
+"onset": 0.0024,
+"midi": 82.956,
+"rms": 0.1369
+}
+],
+"shakuhachi": [
+{
+"file": "world/shakuhachi_59.flac",
+"onset": 0.03,
+"midi": 59.005,
+"rms": 0.5415
+},
+{
+"file": "world/shakuhachi_62.flac",
+"onset": 0.03,
+"midi": 62.003,
+"rms": 0.492
+},
+{
+"file": "world/shakuhachi_65.flac",
+"onset": 0.03,
+"midi": 65.008,
+"rms": 0.4697
+},
+{
+"file": "world/shakuhachi_68.flac",
+"onset": 0.03,
+"midi": 68.012,
+"rms": 0.4645
+},
+{
+"file": "world/shakuhachi_71.flac",
+"onset": 0.03,
+"midi": 71.0,
+"rms": 0.4528
+},
+{
+"file": "world/shakuhachi_74.flac",
+"onset": 0.03,
+"midi": 74.01,
+"rms": 0.4346
+},
+{
+"file": "world/shakuhachi_77.flac",
+"onset": 0.03,
+"midi": 77.013,
+"rms": 0.412
+},
+{
+"file": "world/shakuhachi_80.flac",
+"onset": 0.03,
+"midi": 80.018,
+"rms": 0.3958
+},
+{
+"file": "world/shakuhachi_83.flac",
+"onset": 0.0284,
+"midi": 83.011,
+"rms": 0.3729
+}
+],
+"throat_low": [
+{
+"file": "world/throat_low.flac",
+"onset": 0.0,
+"midi": 37.15,
+"rms": 0.2292
+}
+],
+"throat_high": [
+{
+"file": "world/throat_high.flac",
+"onset": 0.0,
+"midi": 53.95,
+"rms": 0.2004
+}
+]
+}
