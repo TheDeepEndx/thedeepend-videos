@@ -146,6 +146,26 @@ LEADS = {
 }
 
 
+db = lambda v_: 10 ** (v_ / 20)
+
+
+def comp(y, thr, ratio, atk, rel, make=0.0):
+    e = np.abs(y).max(1)
+    e = maximum_filter1d(e, int(0.004 * SR))
+    g = np.maximum(0, 20 * np.log10(e + 1e-6) - thr) * (1 - 1 / ratio)
+    k = 64
+    gs = g[::k]
+    o = np.zeros_like(gs)
+    ca, cr = np.exp(-k / (atk * SR)), np.exp(-k / (rel * SR))
+    s = 0.0
+    for i, v in enumerate(gs):
+        c = ca if v > s else cr
+        s = c * s + (1 - c) * v
+        o[i] = s
+    g = np.interp(np.arange(len(e)), np.arange(len(gs)) * k, o)
+    return y * (10 ** ((make - g) / 20))[:, None]
+
+
 def main():
     slug = sys.argv[1]
     cfg = json.load(open(f"countryball-configs/{slug}.json")).get("score", {})
@@ -184,6 +204,8 @@ def main():
     spans[-1]["final"] = True
     for k, s in enumerate(spans):
         s["k"], s["end"] = k, (int(np.floor(s["z"])) + 1 if s.get("final") else int(np.ceil(s["z"] + 0.6)))
+    if cfg.get("bed") == "ww2":
+        return owner_song(slug, cfg, tm, fights, spans, total)
     fight = np.zeros(N, bool)
     seg = [None] * N  # (span, duel, beat inside the duel's own count, beats until the next duel)
     for s in spans:
@@ -485,26 +507,10 @@ def main():
         sos = np.array([[(1 + al * A) / a0, -2 * np.cos(w) / a0, (1 - al * A) / a0, 1, -2 * np.cos(w) / a0, (1 - al / A) / a0]])
         return sosfilt(sos, y, axis=0)
 
-    def comp(y, thr, ratio, atk, rel, make=0.0):
-        e = np.abs(y).max(1)
-        e = maximum_filter1d(e, int(0.004 * SR))
-        g = np.maximum(0, 20 * np.log10(e + 1e-6) - thr) * (1 - 1 / ratio)
-        k = 64
-        gs = g[::k]
-        o = np.zeros_like(gs)
-        ca, cr = np.exp(-k / (atk * SR)), np.exp(-k / (rel * SR))
-        s = 0.0
-        for i, v in enumerate(gs):
-            c = ca if v > s else cr
-            s = c * s + (1 - c) * v
-            o[i] = s
-        g = np.interp(np.arange(len(e)), np.arange(len(gs)) * k, o)
-        return y * (10 ** ((make - g) / 20))[:, None]
     B = {k_: v_.astype(np.float64) for k_, v_ in mx.bus.items()}
     fz = np.zeros(M, bool)
     for s in spans:
         fz[int(T(s["a"]) * SR) + pad:int(min(total, T(s["end"])) * SR) + pad] = True
-    db = lambda v_: 10 ** (v_ / 20)
     lev = lambda z, mk: 20 * np.log10(np.sqrt((z[mk] ** 2).mean()) + 1e-9)
     # the bass breathes: it dips under every kick and swells back before the next one
     pump = np.zeros(M)
@@ -640,6 +646,33 @@ def main():
     soft = 1.15 * pk_
     steel_ = np.where(np.abs(steel_) > soft, np.sign(steel_) * (soft + (1 - np.exp(-(np.abs(steel_) - soft) / (0.35 * soft))) * 0.35 * soft), steel_)
 
+    master(slug, cfg, lines, words, total, n, y, steel_, fm, spans)
+    if "--stems" in sys.argv:
+        d = sys.argv[sys.argv.index("--stems") + 1]
+        os.makedirs(d, exist_ok=True)
+        for k_, s_ in {**B, "room": wet}.items():
+            sf.write(f"{d}/{k_}.wav", fold(s_), SR)
+        json.dump(sung, open(f"{d}/hook.json", "w"))
+    print(f"{slug}: {total:.2f} s, {N} beats, fights", [[(a, round(z, 1), w) for a, z, w in s["duels"]] for s in spans])
+
+
+def owner_song(slug, cfg, tm, fights, spans, total):
+    """The owner's song (the one in the WW2 video), as build_cb_audio.py cut it to this video: its own clangs are the swords.
+    Nothing is played on top. Fights at full weight, the talking parts lower, no tone changes."""
+    y, sr = sf.read(f"public/song-{slug}.wav", always_2d=True)
+    n = int(round(total * SR))
+    y = np.pad(y, ((0, max(0, n - len(y))), (0, 0)))[:n]
+    fm = np.zeros(n, bool)
+    for f in fights:
+        fm[int((f[0] - 0.012) * SR):int(min(total, f[-1] + 0.45) * SR)] = True
+    cfg = {"fight": -1.0, "talk": 6.0, "lufs": -14.0, "release": 0.35, **cfg}
+    print(f"{slug}: {total:.2f} s, the owner's song; song in the fights {lufs_mask(y, fm):.1f} LUFS, under the talking {lufs_mask(y, ~fm):.1f}")
+    master(slug, cfg, tm["lines"], tm["words"], total, n, y, np.zeros_like(y), fm, spans if "bed" not in cfg else [])
+
+
+def master(slug, cfg, lines, words, total, n, y, steel_, fm, spans):
+    """Voices evened out, music set against them, loudness; writes public/mix-<slug>.wav and public/music-<slug>.wav."""
+    T = lambda b: b * P
     # ---- the voices
     v, vsr = sf.read(f"public/vo-countryball/{slug}.mp3", always_2d=True)
     v = v.mean(1)
@@ -668,7 +701,7 @@ def main():
         wn = np.ones(j - i)
         wn[:fe], wn[-fe:] = np.linspace(0, 1, fe), np.linspace(1, 0, fe)
         v[i:j] = v[i:j] * (1 - wn) + seg * wn
-        gdb = float(np.clip(-20.5 - 0.5 * (speech(seg) + 4 + lvv(seg)) + 4.0, -9, 12))
+        gdb = float(np.clip(-20.5 - 0.5 * (speech(seg) + 4 + lvv(seg)) + 4.0, -9, 12)) + cfg.get("boost", {}).get(l["speaker"], 0.0)
         vg[i:j] = gdb
         said.append((i, j, w, gdb))
         print(f"line {' '.join(x['text'] for x in w)[:32]:34s} voice {gdb:+.1f} dB, clearer by {lift:.1f} dB")
@@ -697,6 +730,11 @@ def main():
         mk[W + int(T(s["a"]) * SR):W + int(min(total, T(s["end"])) * SR)] = True
         gl = np.where(mk, vl + cfg.get("fight", 0.5) + 0.35 * (s["k"] - (len(spans) - 1) / 2) - seglv(mk), gl)
     g = uniform_filter1d(ring_(gl[W:W + n0]), int(0.012 * SR), mode="wrap")
+    if cfg.get("release"):  # down to the talking level over a third of a second instead of a step
+        r_ = np.linspace(0, 1, int(cfg["release"] * SR))
+        for i in np.where(fm[:-1] & ~fm[1:])[0]:
+            m = min(len(r_), len(g) - i - 1)
+            g[i + 1:i + 1 + m] = np.maximum(g[i + 1:i + 1 + m], (gf + (gt - gf) * r_)[:m])
     y *= db(g)[:, None]
     metal_ *= db(gf)
     y = comp(y, -11, 1.8, 0.018, 0.12, 0)
@@ -727,13 +765,6 @@ def main():
     alone = alone * 0.89 / max(0.89, np.abs(alone).max())
     sf.write(f"public/music-{slug}.wav", alone, SR, subtype="PCM_16")
     print("final mix", round(lufs(out), 1), "LUFS, peak", round(float(np.abs(out).max()), 2), "limiter over 1 dB", round(float((gn < 0.89).mean() * 100), 2), "% of the time, over 3 dB", round(float((gn < 0.708).mean() * 100), 2), "%")
-    if "--stems" in sys.argv:
-        d = sys.argv[sys.argv.index("--stems") + 1]
-        os.makedirs(d, exist_ok=True)
-        for k_, s_ in {**B, "room": wet}.items():
-            sf.write(f"{d}/{k_}.wav", fold(s_), SR)
-        json.dump(sung, open(f"{d}/hook.json", "w"))
-    print(f"{slug}: {total:.2f} s, {N} beats, fights", [[(a, round(z, 1), w) for a, z, w in s["duels"]] for s in spans])
 
 
 def near_kit(ins, m):

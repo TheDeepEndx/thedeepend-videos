@@ -42,36 +42,42 @@
  },
  "end_fight": "END",
  "score": {
-  "hook": "legion",
-  "key": 0,
-  "leads": {
-   "ROM": "horn",
-   "CAR": "lute",
-   "SPA": "lute",
-   "FRA": "horn"
+  "bed": "ww2",
+  "boost": {
+   "CAR": 1.0
   },
-  "tunes": {
-   "CAR": "b"
-  },
-  "by": {
-   "SPAIN": "CAR",
-   "FRANCE": "CAR",
-   "ROME": "CAR",
-   "HISPANIA": "ROM"
-  },
-  "drone": {
-   "ROM": "horn"
-  },
-  "blades": "gladius",
-  "dip_lines": [
-   10
-  ],
-  "seed": 5,
-  "bite": 4.0,
-  "levels": {
-   "lead": -18.0,
-   "lead2": -25.0,
-   "bell": -25.0
+  "old": {
+   "hook": "legion",
+   "key": 0,
+   "leads": {
+    "ROM": "horn",
+    "CAR": "lute",
+    "SPA": "lute",
+    "FRA": "horn"
+   },
+   "tunes": {
+    "CAR": "b"
+   },
+   "by": {
+    "SPAIN": "CAR",
+    "FRANCE": "CAR",
+    "ROME": "CAR",
+    "HISPANIA": "ROM"
+   },
+   "drone": {
+    "ROM": "horn"
+   },
+   "blades": "gladius",
+   "dip_lines": [
+    10
+   ],
+   "seed": 5,
+   "bite": 4.0,
+   "levels": {
+    "lead": -18.0,
+    "lead2": -25.0,
+    "bell": -25.0
+   }
   }
  }
 }

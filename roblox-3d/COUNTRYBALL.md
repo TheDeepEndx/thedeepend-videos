@@ -226,7 +226,7 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Rome / Italy | Gianmarco (Roman Italian accent) | 5Tx1MD6uSVkbnlQz0OkN | a little deeper |
 | Korea | Jay - Energetic Casual Narrator (Korean accent; picked by Claude, Dec 25) | ZWmIju6rHsWa2gdtehxR | a little deeper |
 | Spain | Sebastian - English, Spanish Accent (picked by Claude, Dec 25) | KcKr4ICZEt7dUvSeC7gx | a little deeper |
-| Carthage / Tunisia | Rayan (light Arabic accent, calm) | 7UsSKSrq1KQIERpStCBd | a little deeper |
+| Carthage / Tunisia | Gamal (Egyptian, deep and commanding; owner, Dec 25: "more masculine and not so quiet", Rayan is out) | JTMaHm6sHVI3NZgPaWDz | tags like `[deep, low, confident]`, `[deep chest voice, commanding]`; never "loud" or "shouting" (it goes high); no pitch-down needed; boost 1 dB |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
 `ffmpeg -i in.mp3 -af "asetrate=44100*0.944,aresample=44100,atempo=1.0593" out.wav` (same length, slightly lower voice).
@@ -266,10 +266,21 @@ when they take over a country"; second reference = a "GERMANY VS ..." montage)
   src/countryball/music-countryball-hits.json), drawn on the frame that contains the hit, never a frame late.
   Do not snap to a beat grid: it drifts off the audible hits.
 
+## MUSIC NOW: the song of the WW2 video (owner, Dec 25 2026, evening: "Change the music to the one we used for the ww2 video but keep the video the same")
+This wins over the section after it (the original scores), which stays only in case the owner wants them back.
+- In `countryball-configs/<slug>.json`: `"score": {"bed": "ww2"}` (optional `"boost": {"CAR": 1.0}` = that speaker 1 dB louder). Then the same
+  order as always: `build_cb_audio.py <config>` (cuts the song `music-countryball.mp3` to the video: clang-free loop under the talking, fight
+  sections whose clangs are the clashes) -> `score_cb_music.py <slug>` (mixes it with the levelled voices, -14 LUFS, nothing played on top: the
+  song's own clangs are the sword hits, no recorded blades) -> `check_score.py <slug>` (its limits for low end, silence before fights and
+  loudness are for the original scores; what counts here: no bright burst while someone talks, no clipping) -> after rendering `check_clashes.py`.
+- Every line must print "over the music by" 10 dB or more. No speaker may be quieter than the others where speech is heard (300-4000 Hz).
+- New voice or music under a finished video WITHOUT touching the picture: `scripts/revoice.py` (one speaker), then the two scripts above, then the
+  ffmpeg line in revoice.py's header. The timing json must stay the same (`cmp` it with the old one).
+
 ## Music and sword sounds (owner, Dec 25 2026: "Change the sword effect sound for both videos and make the music better")
 Every video gets its own hard-beat battle track (phonk style, clean, no distortion), written to its timing by
 `scripts/score_cb_music.py`. Why: `reports/Countryball battle music and sword sounds.md`. It replaces the orchestral score and the anvil of
-Dec 24, and the song cut out of the reference video (never use `music-countryball.mp3` as the soundtrack; `build_cb_audio.py` still
+Dec 24, and the song cut out of the reference video (back in use since the evening of Dec 25, see the section above; `build_cb_audio.py` also
 uses its beat grid for the timing). Never copy that song's tune or chords.
 - Where the daily task's text still says theme/key pair, -14.0 LUFS, or that Mongol.tsx is the old look, THIS file wins: use the config keys
   below, expect -13.5 LUFS, and Mongol.tsx and Carthage.tsx are both good examples to copy.

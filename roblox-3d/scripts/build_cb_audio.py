@@ -17,6 +17,8 @@ Config (json):
    "end_fight": "END"}                                             # the WHO WINS fight (last line)
 Sections: A 13.868-16.218 (7 clashes), B 17.62-19.027 (4), C 21.371-22.778 (5), D 23.242-25.123 (5),
           END 15.275-17.151 (6). Short ones for a story with a lot of talking: T 17.62-18.548 (3), K 18.084-18.548 (2).
+"score": {"bed": "ww2"} = the owner's song from the WW2 video (Dec 25 2026: "Change the music to the one we used for the ww2 video"):
+  writes public/song-<name>.wav; then run score_cb_music.py, which mixes it with the voices. Every clash is a clang of the song.
 Writes public/music-<name>.wav, public/vo-countryball/<name>.mp3, src/countryball/<name>-timing.json and
 src/countryball/<name>-music.json.
 Usage: python3 scripts/build_cb_audio.py <config.json>
@@ -55,8 +57,10 @@ def clangs_in(a, b):
     return [c for c in CLANGS if a - 1e-6 <= c <= b + 1e-6]
 
 
-def main(cfg_path):
+def main(cfg_path, first_src=None):
     cfg = json.load(open(cfg_path))
+    if first_src is not None:
+        cfg["_src"] = first_src
     name = cfg["name"]
     orig = json.load(open(cfg["timing"]))
     words, lines = orig["words"], orig["lines"]
@@ -76,9 +80,10 @@ def main(cfg_path):
     p_end = max(w["end"] for w in words) + 0.25
     bounds = [0.0] + cuts + [p_end]
 
+    bed = cfg.get("score", {}).get("bed")  # "ww2": the video plays the owner's song itself (score_cb_music.py only mixes it)
     music = []
     out = 0.0
-    src = START_SRC
+    src = cfg.get("_src", START_SRC)
 
     def wrap(x):
         return LOOP[0] + ((x - LOOP[0]) % BAR)
@@ -132,18 +137,21 @@ def main(cfg_path):
     end_clashes = [LEAD + c for c in cl]
     groove_until(out + 0.9, LOOP[0])
     total = out
+    if bed and "_src" not in cfg:  # start the loop so that the first fight comes in on the right beat of the bar
+        k0 = next(k for k, m in enumerate(music) if m[3] == "fight")
+        return main(cfg_path, wrap(music[k0][1] - music[k0][0]))
 
     # ---- music ----
-    bed, sr = sf.read(BED, always_2d=True)
+    song, sr = sf.read(BED, always_2d=True)
     clean, sr2 = sf.read(STEM_CLEAN, always_2d=True)
     assert sr == SR and sr2 == SR
-    loop_src = bed.copy()
+    loop_src = song.copy()
     i, j = int((LOOP_CLANG - 0.02) * SR), int((LOOP_CLANG + 0.20) * SR)
     w = np.ones(j - i)
     fx = int(0.008 * SR)
     w[:fx] = np.linspace(0, 1, fx)
     w[-fx:] = np.linspace(1, 0, fx)
-    loop_src[i:j] = bed[i:j] * (1 - w[:, None]) + clean[i:j] * 10 ** (1.9 / 20) * w[:, None]
+    loop_src[i:j] = song[i:j] * (1 - w[:, None]) + clean[i:j] * 10 ** (1.9 / 20) * w[:, None]
     n = int(round(total * SR)) + 1
     mix = np.zeros((n, 2))
     for k, (o, s0_, s1_, kind) in enumerate(music):
@@ -151,7 +159,7 @@ def main(cfg_path):
         nxt = music[k + 1][3] if k + 1 < len(music) else None
         xin = XF_IN if (kind == "fight" and prv == "loop") else (XF_OUT if (kind == "loop" and prv == "fight") else 0.006)
         xout = XF_IN if (kind == "loop" and nxt == "fight") else (XF_OUT if (kind == "fight" and nxt == "loop") else 0.006)
-        buf = bed if kind == "fight" else loop_src
+        buf = song if kind == "fight" else loop_src
         seg = buf[int(round(s0_ * SR)):int(round((s1_ + xout) * SR))].copy()
         ki, ko = int(xin * SR), int(xout * SR)
         if k > 0 and ki:
@@ -162,12 +170,12 @@ def main(cfg_path):
         m = min(len(seg), n - oi)
         if m > 0:
             mix[oi:oi + m] += seg[:m]
-    fo = int(0.25 * SR)
+    fo = int((0.012 if bed else 0.25) * SR)  # the song runs straight into its own start when the Short loops
     mix[-fo:] *= np.linspace(1, 0, fo)[:, None]
     peak = np.abs(mix).max()
     if peak > 0.98:
         mix *= 0.98 / peak
-    sf.write(f"public/music-{name}.wav", mix, SR)
+    sf.write(f"public/{'song' if bed else 'music'}-{name}.wav", mix, SR)
 
     # ---- voice ----
     v, vsr = sf.read(cfg["voice"], always_2d=True)

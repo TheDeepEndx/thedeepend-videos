@@ -50,31 +50,34 @@
  },
  "end_fight": "END",
  "score": {
-  "hook": "steppe",
-  "key": 0,
-  "leads": {
-   "MON": "erhu",
-   "JPN": "shamisen",
-   "CHN": "koto",
-   "KOR": "shakuhachi"
-  },
-  "tunes": {
-   "JPN": "b"
-  },
-  "by": {
-   "CHINA": "MON",
-   "KOREA": "MON",
-   "STORM": "JPN",
-   "FREE CHINA": "CHN",
-   "FREE KOREA": "KOR"
-  },
-  "drone": {
-   "MON": "throat"
-  },
-  "blades": "katana",
-  "dip_lines": [
-   8
-  ],
-  "seed": 3
+  "bed": "ww2",
+  "old": {
+   "hook": "steppe",
+   "key": 0,
+   "leads": {
+    "MON": "erhu",
+    "JPN": "shamisen",
+    "CHN": "koto",
+    "KOR": "shakuhachi"
+   },
+   "tunes": {
+    "JPN": "b"
+   },
+   "by": {
+    "CHINA": "MON",
+    "KOREA": "MON",
+    "STORM": "JPN",
+    "FREE CHINA": "CHN",
+    "FREE KOREA": "KOR"
+   },
+   "drone": {
+    "MON": "throat"
+   },
+   "blades": "katana",
+   "dip_lines": [
+    8
+   ],
+   "seed": 3
+  }
  }
 }
