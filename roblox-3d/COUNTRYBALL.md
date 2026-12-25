@@ -238,6 +238,8 @@ Every video gets its own hard-beat battle track (phonk style, clean, no distorti
 `scripts/score_cb_music.py`. Why: `reports/Countryball battle music and sword sounds.md`. It replaces the orchestral score and the anvil of
 Dec 24, and the song cut out of the reference video (never use `music-countryball.mp3` as the soundtrack; `build_cb_audio.py` still
 uses its beat grid for the timing). Never copy that song's tune or chords.
+- Where the daily task's text still says theme/key pair, -14.0 LUFS, or that Mongol.tsx is the old look, THIS file wins: use the config keys
+  below, expect -13.5 LUFS, and Mongol.tsx and Carthage.tsx are both good examples to copy.
 - Order: `build_cb_audio.py <config>` (voice gaps + timing) -> `score_cb_music.py <slug>` (~40 s) -> `check_score.py <slug>`.
   It writes `public/music-<slug>.wav` (no voice) and `public/mix-<slug>.wav` (levelled voices + music, -13.5 LUFS). The composition plays
   only the mix: `mix: "mix-<slug>.wav"` next to `music:` in makeDuelStory. The mix is not in git: run the script again if it is missing.
