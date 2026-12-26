@@ -33,7 +33,7 @@ class Stage:
 E=Stage((31.0,28.2),0,1.0,.075)
 g0,p0=np.array([21.9,42.09]),np.array([22.6,44.17]); G=Stage((g0+p0)/2,math.atan2(*(p0-g0)[::-1]),.72,.13)
 S=Stage((23.95,39.2),pi/2,.18,0.0)
-_c=X0+px*np.arange(MD['w'])[None]; _r=Y0-px*np.arange(MD['h'])[:,None]; HM[(_c>23.72)&(_c<25.6)&(_r>38.7)&(_r<40.72)&(HM>-.1)]=-.14   # clear water for the fleet
+_c=X0+px*np.arange(MD['w'])[None]; _r=Y0-px*np.arange(MD['h'])[:,None]; HM[(_c>23.72)&(_c<25.6)&(_r>38.7)&(_r<40.72)&(HM>-.1)]=-.14; HM[(_c>25.5)&(_c<26.45)&(_r>38.3)&(_r<41.0)&(HM>-.1)]=-.14   # clear water for the fleet
 def patch(name,x0,x1,y0,y1,step,mat,hole=None):
     c=np.arange(int((x0-X0)/px),int((x1-X0)/px)+1,step); r=np.arange(int((Y0-y1)/px),int((Y0-y0)/px)+1,step); c=c[(c>=0)&(c<MD['w'])]; r=r[(r>=0)&(r<MD['h'])]
     cc,rr=np.meshgrid(c,r); V=np.stack([X0+px*cc,Y0-px*rr,HM[rr,cc]],-1).reshape(-1,3).astype(np.float32); w,h=len(c),len(r); i=np.arange((h-1)*w).reshape(h-1,w)[:,:-1].ravel(); F=np.stack([i,i+w,i+w+1,i+1],1)
@@ -124,7 +124,7 @@ def finish_camera(shakes):
     q=R3.from_matrix(np.stack([x2,y2,z],-1)).as_quat()[:,[3,0,1,2]]; c=bpy.data.cameras.new('cam'); o=link(bpy.data.objects.new('cam',c)); bpy.context.scene.camera=o; bake_obj(o,loc=eye,quat=q); c.sensor_fit='HORIZONTAL'; c.sensor_width=36; c.clip_start=.01; c.clip_end=400; bake(c,'lens',18/np.tan(np.radians(fov)/2))
     c.dof.use_dof=True; fd=np.linalg.norm(foc-eye,axis=1); bake(c.dof,'focus_distance',fd) if False else bake(c,'dof.focus_distance',fd)
     # keep the same softness however big or small the scene is: aperture follows the distance
-    lens=18/np.tan(np.radians(fov)/2); blur=track([(0,1.0),(9.6,1.0),(11.2,.35),(13.4,.35),(14.2,1.0),(19.4,.8),(21.3,1),(26.4,.9),(26.8,.5),(27.6,1),(30.2,.9),(31.2,.35),(31.9,.9),(33.4,.6),(34.2,.9),(36.8,.8),(37.4,.6),(39.3,1)]); bake(c,'dof.aperture_fstop',np.clip(lens/1000*lens/1000/(2*.0105*blur*18/1000*fd)*fd/ (fd) *1.0/ (lens/1000) ,.01,64) if False else np.clip((lens/1000)/(2*.028*blur*fd/7),.02,64)); return eye,tgt
+    lens=18/np.tan(np.radians(fov)/2); blur=track([(0,1.0),(9.6,1.0),(11.2,.35),(13.4,.35),(14.2,1.0),(19.4,.8),(21.3,1),(26.4,.9),(26.8,.5),(27.6,1),(30.2,.9),(30.8,.16),(31.45,.16),(31.95,.9),(33.4,.6),(34.2,.9),(36.8,.8),(37.4,.6),(39.3,1)]); bake(c,'dof.aperture_fstop',np.clip(lens/1000*lens/1000/(2*.0105*blur*18/1000*fd)*fd/ (fd) *1.0/ (lens/1000) ,.01,64) if False else np.clip((lens/1000)/(2*.028*blur*fd/7),.02,64)); return eye,tgt
 # ------------------------------------------------ actors
 FR=track([(0,0),(11.5,0),(13.6,G.rot),(26.35,G.rot),(27.5,S.rot),(36.7,S.rot),(39.0,0)])      # which way "right" points on the screen
 class Actor:

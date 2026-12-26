@@ -76,7 +76,7 @@ def ship(g,x,yaw,sgn,ph,pw):
     for o in(g['hull'],g['trim'],g['sail'],*g['oars']): vis(o,20.0,39.0) if not o.children else None
 ship(GS,-5.0,S.rot+pi/2,1,0.3,track([(0,.6),(33.9,.6),(34.2,1),(34.8,1),(35.2,.1)])); ship(PS,5.45,S.rot-pi/2,-1,1.7,track([(0,.8),(33.9,.8),(34.2,1),(34.8,1),(35.2,.1),(36.6,0)]))
 for a,ph,t0,t1 in((GR,.3,27.5,38),(PE,1.7,30.0,36.6)): a.dx[:,2]+=np.where((T>=t0)&(T<=t1),bobv(ph,.03),0)
-fp=A.small_ship('fleet_p',C['sea'],'#9c1c38','#c8922a'); fg=A.small_ship('fleet_g',C['sea'],'#f5efe0','#1668c8'); fp.location=fg.location=(0,0,-60)
+fp=A.small_ship('fleet_p',C['sea'],'#9c1c38','#c8922a'); fb=bpy.data.objects.new('fleet_b',fp.data); fg=A.small_ship('fleet_g',C['sea'],'#f5efe0','#1668c8'); fp.location=fg.location=(0,0,-60)
 def boat(base,keys,yaws,sc,ph,tilt=None,sink=None):
     k=track([(t,S(x,y,0),'l' if j else 's') for j,(t,x,y) in enumerate(keys)])
     # never through the lens, never between the camera and the one who talks or fights
@@ -87,17 +87,25 @@ def boat(base,keys,yaws,sc,ph,tilt=None,sink=None):
     if sink: k[:,2]-=track([(0,0),(sink,0),(sink+2,1.5*S.s)]); rl+=track([(0,0),(sink,0),(sink+1.5,1.1*(1 if ph>3 else -1))])
     bake_obj(o,loc=k,rot=np.stack([.05*np.sin(2*pi*T*.38+ph*2),rl,yw],1)); o.scale=(sc*S.s,)*3; vis(o,24.0,39.0); return o
 JAM=33.33; n=0
-for gx in range(9):
-    for gy in range(12):
-        ex,ey=3.7+gx*.78+rnd.uniform(-.2,.2)+(gy%2)*.35,-1.5-gy*.66+rnd.uniform(-.2,.2); 
+for gx in range(12):
+    for gy in range(13):
+        ex,ey=3.5+gx*.52+rnd.uniform(-.14,.14)+(gy%2)*.26,-1.35-gy*.60+rnd.uniform(-.15,.15); 
         if ex>9.3: continue
-        sx,sy=ex*1.55-3.6+rnd.uniform(-.5,.5),ey-10.5-gy*.55+rnd.uniform(-.6,.6); mx=(ex-3.7)*1.42-2.2+rnd.uniform(-.3,.3); my_=ey*1.15-3.4-gy*.30-(2.2 if -.6<(ex-3.7)*1.42-2.2<2.4 else 0); h=lambda a,b: math.atan2(b[0]-a[0],-(b[1]-a[1])); y1=h((sx,sy),(mx,my_)); y2=h((mx,my_),(ex,ey)); tj=JAM-.25+.06*gy+rnd.uniform(-.05,.05); ph=rnd.uniform(0,6)
+        mx=-3.6+gx*.86+(gy%2)*.43+rnd.uniform(-.08,.08); my_=-3.6-gy*1.45+rnd.uniform(-.12,.12); sx,sy=mx*1.1+.8,my_-9.5; h=lambda a,b: math.atan2(b[0]-a[0],-(b[1]-a[1])); y1=h((sx,sy),(mx,my_)); y2=h((mx,my_),(ex,ey)); y2=y1+(y2-y1+pi)%(2*pi)-pi; tj=JAM-.25+.06*gy+rnd.uniform(-.05,.05); ph=rnd.uniform(0,6)
         tl=ring(tj,.34*(1 if rnd.rand()<.5 else -1),2.2,8)+track([(0,0),(tj,0),(tj+.5,rnd.uniform(-.22,.22))])
         for sh_ in(0,.7,-.7,1.4,-1.4,2.1,-2.1,2.9,-2.9):
-          ok=boat(fp,[(27.0,sx+sh_*1.4,sy),(31.35,mx+sh_,my_),(tj,ex,ey),(tj+.35,ex+rnd.uniform(-.12,.12),ey+rnd.uniform(-.1,.1))],[(0,y1),(31.0,y1),(31.8,y2),(tj,y2),(tj+.3,y2+rnd.uniform(-1.0,1.0))],1.0,ph,tl,36.7+rnd.uniform(0,.5) if rnd.rand()<.5 else None) is not None
+          ok=boat(fp,[(27.0,sx+sh_*1.4,sy),(31.35,mx+sh_,my_),(tj,ex,ey),(tj+.35,ex+rnd.uniform(-.12,.12),ey+rnd.uniform(-.1,.1))],[(0,y1),(31.45,y1),(32.2,y2),(tj,y2),(tj+.3,y2+rnd.uniform(-1.0,1.0))],.52,ph,tl,36.7+rnd.uniform(0,.5) if rnd.rand()<.5 else None) is not None
           if ok: n+=1; break
 for x,y in((-4.2,2.3),(-6.0,2.9),(-7.6,1.9),(-5.0,-3.4),(-7.4,-2.6),(-9.0,.4)): boat(fg,[(27.0,x-1.2,y),(33.5,x-.4,y),(34.6,x+.9,y),(38,x+1.6,y)],[(0,pi/2)],1.05,rnd.uniform(0,6))
 print('boats',n)
+# the rest of the thousand: out on the open sea behind them, from the start
+nb=0
+for gx in range(20):
+    for gy in range(12):
+        x=-17+gx*1.55+(gy%2)*.77+rnd.uniform(-.38,.38)+gy*.12; y=9.8+gy*2.55+rnd.uniform(-.7,.7); qq=[S(x+dx,y+dy,0) for dx in(-1.2,0,1.2) for dy in(-3.2,0,1.2)]
+        if max(gz(q[0],q[1]) for q in qq)>-.0005 or x>11: continue
+        boat(fg if 0 else fb,[(27.0,x,y),(38,x+rnd.uniform(-.1,.1),y-2.2)],[(0,rnd.uniform(-.16,.16))],rnd.uniform(.74,.92),rnd.uniform(0,6)); nb+=1
+print('boats behind',nb)
 # ================================================================ arrows
 am=A.arrow_mesh('arrow',C['fx']); am.location=(0,0,-60); av=np.array([v.co[:] for v in am.data.vertices]); af=[tuple(p.vertices) for p in am.data.polygons]; ami=[p.material_index for p in am.data.polygons]
 vv=[];ff=[];mm=[]; k=0
@@ -177,7 +185,7 @@ for i in range(34):
     a=2*pi*i/34; v=(math.cos(a)*np.array([*G.r,0])+np.array([0,0,1])*math.sin(a)-.4*np.array([*G.d,0]))*rnd.uniform(3.5,7)*G.s; life=rnd.uniform(.25,.5); sparks.add(HT,life,lambda t,v=v:p+v*t[:,None]*np.exp(-t*2)[:,None],lambda t,life=life:np.stack([.8*(1-t/life),.8*(1-t/life),.3*(1-t/life)+.001],1)*G.s,lambda t,v=v:zq(np.repeat(v[None],len(t),0)))
 for P_ in(sparks,stars,puffs,drops): P_.bake()
 # ================================================================ render settings
-sc.frame_start=0; sc.frame_end=N-1; sc.render.fps=FPS; rr=sc.render; rr.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=10; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_quality='FAST'; c.denoising_prefilter='FAST'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=4; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; c.sample_clamp_direct=0
+sc.frame_start=0; sc.frame_end=N-1; sc.render.fps=FPS; rr=sc.render; rr.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=10; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_quality='FAST'; c.denoising_prefilter='ACCURATE'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=4; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; c.sample_clamp_direct=0
 c.use_fast_gi=True; c.fast_gi_method='REPLACE'; c.ao_bounces_render=1; sc.world.light_settings.distance=6; rr.use_motion_blur=True; rr.motion_blur_shutter=.42; rr.use_persistent_data=True; rr.resolution_x=1080; rr.resolution_y=1920; rr.image_settings.file_format='JPEG'; rr.image_settings.quality=96; sc.view_settings.view_transform='Khronos PBR Neutral'; sc.view_settings.look='None'
 for m in bpy.data.materials: m.cycles.emission_sampling='NONE'      # glow is only seen, it does not light: 3x faster
 print('objects',len(bpy.data.objects),'frames',N); bpy.ops.wm.save_as_mainfile(filepath='/home/user/film/film.blend',compress=False); print('saved')

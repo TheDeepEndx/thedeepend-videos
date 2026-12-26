@@ -83,7 +83,8 @@ def edge(lo,R,r,mat,name,col,dr=.02,step=3):
     v,f=tube(pts,r,8,cap=False); return mesh_obj(name,v,f,(mat,),col=col)
 def greek_helmet(col):
     lo=interp([(0,-14),(5,-13),(8.5,14),(12,33),(24,38),(34,33),(40,8),(44,-30),(52,-40),(66,-34),(82,-20),(120,-28),(180,-34)])
-    R=lambda a,p: 1.075+.035*math.exp(-(a/9)**2)*(p<40)+.05*math.exp(-((abs(a)-50)/16)**2)*(p<0)+.07*(max(0,(-p-10)/30))*(abs(a)>100)
+    sm=lambda x:(lambda k:k*k*(3-2*k))(max(0.,min(1.,x)))
+    R=lambda a,p: 1.075+.035*math.exp(-(a/9)**2)*sm((62-p)/34)+.05*math.exp(-((abs(a)-50)/16)**2)*sm((12-p)/24)+.07*(max(0,(-p-10)/30))*(abs(a)>100)
     root=empty('helmet',col); h=shell(lo,R,192,34,name='helmet_shell',mats_=(M['bronze'],),col=col,thick=.045); e=edge(lo,R,.026,M['gold'],'helmet_edge',col,dr=.03,step=2)
     # crest: a comb of red bristles from the brow to the neck
     V=[];n=78
@@ -136,7 +137,12 @@ def blade(name,cols,prof,center,mat,guard,col,depth=.028):
     for i in range(k-1):
         for j in range(4): F.append((i*4+j,i*4+(j+1)%4,(i+1)*4+(j+1)%4,(i+1)*4+j))
     F+= [(3,2,1,0),((k-1)*4,(k-1)*4+1,(k-1)*4+2,(k-1)*4+3)]
-    v,f,mi=join([(V,F,0)]+guard); o=mesh_obj(name,v,f,mat,smooth=False,matidx=mi,col=col); return o
+    v,f,mi=join([(V,F,0)]+guard); o=mesh_obj(name,v,f,mat,smooth=True,matidx=mi,col=col); me=o.data; nv=len(V)
+    # clean bevels: smooth along the blade, a hard line only on the ridge and the two cutting edges
+    for e in me.edges:
+        p,q=e.vertices
+        if p<nv and q<nv and abs(p-q)==4: e.use_edge_sharp=True
+    return o
 def khopesh(col):
     g=[(*tube([(0,0,-.17),(0,0,.12)],[.045,.04],10),1),(*sphere(.065,12,8,(0,0,-.19)),2),(*tube([(0,0,.12),(0,0,.17)],[.065,.055],12),2)]
     def c(s):
