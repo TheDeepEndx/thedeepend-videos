@@ -24,3 +24,13 @@ Set up: `python3 -m venv venv && venv/bin/pip install bpy pillow scipy numpy` (b
   build the spray into `story2.py` from the start, and look at 5-6 full-size frames of every effect BEFORE the long render.
 - After the render: compare every frame with its neighbours for single-frame jumps (only the clash flashes may stand out), then encode with
   `ffmpeg -framerate 30 -i final/%05d.jpg -crf 11` to `remotion-videos/public/cats-film.mp4` and render composition `Cats` twice (see COUNTRYBALL.md).
+
+## film3d/west (Dec 26 2026, "America vs Mexico over the West")
+
+Second film, same tools. Work folder `/home/user/film_west` (uses the same Python environment). `build.sh` = `mk_scene.py` (writes
+`scene.py`) + `scene.py` + `story.py` + `story2.py` in about 12 s. `stills.sh name frames [scale] [samples]` draws test frames in four
+parallel parts and lays them out on one sheet. `prev.sh` draws the small preview of every frame, every eighth frame first.
+- `west.py`: hats (Texan, cavalry, bicorne), sabre, waving pole flags, horses with riders, a bear, frigates, castle, ladders, money
+  chest, coins, treaty table, cactus, mesas, pines, wagon, mission, volcano.
+- `story2.py` prints `NEAR LENS ...` when a ball, horse or soldier flies through the camera: move its path when it is in view.
+- Spray, sand and dust come from particle pools (`Pool`), written once and reused.

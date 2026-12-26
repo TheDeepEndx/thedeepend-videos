@@ -1,0 +1,648 @@
+{
+ "words": [
+  {
+   "text": "Twenty",
+   "start": 0.0,
+   "end": 0.295,
+   "speaker": "USA"
+  },
+  {
+   "text": "five",
+   "start": 0.295,
+   "end": 0.562,
+   "speaker": "USA"
+  },
+  {
+   "text": "million",
+   "start": 0.562,
+   "end": 0.946,
+   "speaker": "USA"
+  },
+  {
+   "text": "for",
+   "start": 0.946,
+   "end": 1.107,
+   "speaker": "USA"
+  },
+  {
+   "text": "your",
+   "start": 1.107,
+   "end": 1.196,
+   "speaker": "USA"
+  },
+  {
+   "text": "West,",
+   "start": 1.196,
+   "end": 1.679,
+   "speaker": "USA"
+  },
+  {
+   "text": "or",
+   "start": 1.804,
+   "end": 1.955,
+   "speaker": "USA"
+  },
+  {
+   "text": "war!",
+   "start": 1.955,
+   "end": 2.509,
+   "speaker": "USA"
+  },
+  {
+   "text": "Keep",
+   "start": 2.729,
+   "end": 3.033,
+   "speaker": "MEX"
+  },
+  {
+   "text": "it.",
+   "start": 3.033,
+   "end": 3.47,
+   "speaker": "MEX"
+  },
+  {
+   "text": "Buy",
+   "start": 3.47,
+   "end": 3.809,
+   "speaker": "MEX"
+  },
+  {
+   "text": "bandages.",
+   "start": 3.809,
+   "end": 4.497,
+   "speaker": "MEX"
+  },
+  {
+   "text": "I",
+   "start": 4.897,
+   "end": 5.102,
+   "speaker": "TEX"
+  },
+  {
+   "text": "joined",
+   "start": 5.102,
+   "end": 5.433,
+   "speaker": "TEX"
+  },
+  {
+   "text": "America!",
+   "start": 5.433,
+   "end": 6.209,
+   "speaker": "TEX"
+  },
+  {
+   "text": "My",
+   "start": 6.429,
+   "end": 6.653,
+   "speaker": "TEX"
+  },
+  {
+   "text": "border",
+   "start": 6.653,
+   "end": 7.108,
+   "speaker": "TEX"
+  },
+  {
+   "text": "is",
+   "start": 7.108,
+   "end": 7.349,
+   "speaker": "TEX"
+  },
+  {
+   "text": "this",
+   "start": 7.349,
+   "end": 7.644,
+   "speaker": "TEX"
+  },
+  {
+   "text": "river!",
+   "start": 7.644,
+   "end": 8.358,
+   "speaker": "TEX"
+  },
+  {
+   "text": "That",
+   "start": 8.808,
+   "end": 9.138,
+   "speaker": "MEX"
+  },
+  {
+   "text": "is",
+   "start": 9.138,
+   "end": 9.272,
+   "speaker": "MEX"
+  },
+  {
+   "text": "the",
+   "start": 9.272,
+   "end": 9.361,
+   "speaker": "MEX"
+  },
+  {
+   "text": "wrong",
+   "start": 9.361,
+   "end": 9.834,
+   "speaker": "MEX"
+  },
+  {
+   "text": "river!",
+   "start": 9.834,
+   "end": 10.245,
+   "speaker": "MEX"
+  },
+  {
+   "text": "I",
+   "start": 14.642,
+   "end": 14.802,
+   "speaker": "MEX"
+  },
+  {
+   "text": "still",
+   "start": 14.802,
+   "end": 15.16,
+   "speaker": "MEX"
+  },
+  {
+   "text": "have",
+   "start": 15.16,
+   "end": 15.356,
+   "speaker": "MEX"
+  },
+  {
+   "text": "California!",
+   "start": 15.356,
+   "end": 16.008,
+   "speaker": "MEX"
+  },
+  {
+   "text": "Ask",
+   "start": 16.348,
+   "end": 16.607,
+   "speaker": "USA"
+  },
+  {
+   "text": "the",
+   "start": 16.607,
+   "end": 16.696,
+   "speaker": "USA"
+  },
+  {
+   "text": "bear.",
+   "start": 16.696,
+   "end": 17.125,
+   "speaker": "USA"
+  },
+  {
+   "text": "Fifty",
+   "start": 20.458,
+   "end": 20.824,
+   "speaker": "USA"
+  },
+  {
+   "text": "men",
+   "start": 20.824,
+   "end": 21.047,
+   "speaker": "USA"
+  },
+  {
+   "text": "can",
+   "start": 21.047,
+   "end": 21.199,
+   "speaker": "USA"
+  },
+  {
+   "text": "guard",
+   "start": 21.199,
+   "end": 21.449,
+   "speaker": "USA"
+  },
+  {
+   "text": "it.",
+   "start": 21.449,
+   "end": 21.645,
+   "speaker": "USA"
+  },
+  {
+   "text": "Only",
+   "start": 21.985,
+   "end": 22.155,
+   "speaker": "MEX"
+  },
+  {
+   "text": "fifty?",
+   "start": 22.155,
+   "end": 22.61,
+   "speaker": "MEX"
+  },
+  {
+   "text": "Thank",
+   "start": 22.816,
+   "end": 23.173,
+   "speaker": "MEX"
+  },
+  {
+   "text": "you!",
+   "start": 23.173,
+   "end": 23.387,
+   "speaker": "MEX"
+  },
+  {
+   "text": "I",
+   "start": 28.172,
+   "end": 28.279,
+   "speaker": "USA"
+  },
+  {
+   "text": "will",
+   "start": 28.279,
+   "end": 28.619,
+   "speaker": "USA"
+  },
+  {
+   "text": "take",
+   "start": 28.619,
+   "end": 28.824,
+   "speaker": "USA"
+  },
+  {
+   "text": "your",
+   "start": 28.824,
+   "end": 28.922,
+   "speaker": "USA"
+  },
+  {
+   "text": "capital!",
+   "start": 28.922,
+   "end": 29.351,
+   "speaker": "USA"
+  },
+  {
+   "text": "My",
+   "start": 30.391,
+   "end": 30.623,
+   "speaker": "MEX"
+  },
+  {
+   "text": "castle",
+   "start": 30.623,
+   "end": 31.052,
+   "speaker": "MEX"
+  },
+  {
+   "text": "is",
+   "start": 31.052,
+   "end": 31.159,
+   "speaker": "MEX"
+  },
+  {
+   "text": "on",
+   "start": 31.159,
+   "end": 31.31,
+   "speaker": "MEX"
+  },
+  {
+   "text": "a",
+   "start": 31.31,
+   "end": 31.355,
+   "speaker": "MEX"
+  },
+  {
+   "text": "hill!",
+   "start": 31.355,
+   "end": 31.793,
+   "speaker": "MEX"
+  },
+  {
+   "text": "I",
+   "start": 32.133,
+   "end": 32.258,
+   "speaker": "USA"
+  },
+  {
+   "text": "brought",
+   "start": 32.258,
+   "end": 32.49,
+   "speaker": "USA"
+  },
+  {
+   "text": "ladders.",
+   "start": 32.49,
+   "end": 32.999,
+   "speaker": "USA"
+  },
+  {
+   "text": "Fifteen",
+   "start": 37.781,
+   "end": 38.236,
+   "speaker": "USA"
+  },
+  {
+   "text": "million",
+   "start": 38.236,
+   "end": 38.576,
+   "speaker": "USA"
+  },
+  {
+   "text": "for",
+   "start": 38.576,
+   "end": 38.683,
+   "speaker": "USA"
+  },
+  {
+   "text": "the",
+   "start": 38.683,
+   "end": 38.754,
+   "speaker": "USA"
+  },
+  {
+   "text": "West.",
+   "start": 38.754,
+   "end": 39.192,
+   "speaker": "USA"
+  },
+  {
+   "text": "You",
+   "start": 39.432,
+   "end": 39.602,
+   "speaker": "MEX"
+  },
+  {
+   "text": "said",
+   "start": 39.602,
+   "end": 39.834,
+   "speaker": "MEX"
+  },
+  {
+   "text": "twenty",
+   "start": 39.834,
+   "end": 40.12,
+   "speaker": "MEX"
+  },
+  {
+   "text": "five!",
+   "start": 40.12,
+   "end": 40.691,
+   "speaker": "MEX"
+  },
+  {
+   "text": "That",
+   "start": 40.931,
+   "end": 41.118,
+   "speaker": "USA"
+  },
+  {
+   "text": "was",
+   "start": 41.118,
+   "end": 41.261,
+   "speaker": "USA"
+  },
+  {
+   "text": "before",
+   "start": 41.261,
+   "end": 41.672,
+   "speaker": "USA"
+  },
+  {
+   "text": "the",
+   "start": 41.672,
+   "end": 41.752,
+   "speaker": "USA"
+  },
+  {
+   "text": "war.",
+   "start": 41.752,
+   "end": 42.145,
+   "speaker": "USA"
+  },
+  {
+   "text": "What",
+   "start": 42.685,
+   "end": 42.845,
+   "speaker": "MEX"
+  },
+  {
+   "text": "did",
+   "start": 42.845,
+   "end": 42.97,
+   "speaker": "MEX"
+  },
+  {
+   "text": "the",
+   "start": 42.97,
+   "end": 43.042,
+   "speaker": "MEX"
+  },
+  {
+   "text": "bear",
+   "start": 43.042,
+   "end": 43.301,
+   "speaker": "MEX"
+  },
+  {
+   "text": "find?",
+   "start": 43.301,
+   "end": 43.747,
+   "speaker": "MEX"
+  },
+  {
+   "text": "Nothing!",
+   "start": 43.987,
+   "end": 44.3,
+   "speaker": "USA"
+  },
+  {
+   "text": "Sign",
+   "start": 44.63,
+   "end": 44.916,
+   "speaker": "USA"
+  },
+  {
+   "text": "here.",
+   "start": 44.916,
+   "end": 45.166,
+   "speaker": "USA"
+  },
+  {
+   "text": "Gold?",
+   "start": 45.726,
+   "end": 46.226,
+   "speaker": "MEX"
+  },
+  {
+   "text": "The",
+   "start": 46.52,
+   "end": 46.628,
+   "speaker": "MEX"
+  },
+  {
+   "text": "deal",
+   "start": 46.628,
+   "end": 47.003,
+   "speaker": "MEX"
+  },
+  {
+   "text": "is",
+   "start": 47.003,
+   "end": 47.163,
+   "speaker": "MEX"
+  },
+  {
+   "text": "off!",
+   "start": 47.163,
+   "end": 47.779,
+   "speaker": "MEX"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 2.609,
+   "speaker": "USA"
+  },
+  {
+   "start": 2.609,
+   "end": 4.777,
+   "speaker": "MEX"
+  },
+  {
+   "start": 4.777,
+   "end": 6.309,
+   "speaker": "TEX"
+  },
+  {
+   "start": 6.309,
+   "end": 8.688,
+   "speaker": "TEX"
+  },
+  {
+   "start": 8.688,
+   "end": 10.786,
+   "speaker": "MEX"
+  },
+  {
+   "start": 13.332,
+   "end": 16.228,
+   "speaker": "MEX"
+  },
+  {
+   "start": 16.228,
+   "end": 17.821,
+   "speaker": "USA"
+  },
+  {
+   "start": 19.888,
+   "end": 21.865,
+   "speaker": "USA"
+  },
+  {
+   "start": 21.865,
+   "end": 23.912,
+   "speaker": "MEX"
+  },
+  {
+   "start": 26.932,
+   "end": 30.271,
+   "speaker": "USA"
+  },
+  {
+   "start": 30.271,
+   "end": 32.013,
+   "speaker": "MEX"
+  },
+  {
+   "start": 32.013,
+   "end": 33.765,
+   "speaker": "USA"
+  },
+  {
+   "start": 36.311,
+   "end": 39.312,
+   "speaker": "USA"
+  },
+  {
+   "start": 39.312,
+   "end": 40.811,
+   "speaker": "MEX"
+  },
+  {
+   "start": 40.811,
+   "end": 42.565,
+   "speaker": "USA"
+  },
+  {
+   "start": 42.565,
+   "end": 43.867,
+   "speaker": "MEX"
+  },
+  {
+   "start": 43.867,
+   "end": 45.606,
+   "speaker": "USA"
+  },
+  {
+   "start": 45.606,
+   "end": 48.303,
+   "speaker": "MEX"
+  },
+  {
+   "start": 48.303,
+   "end": 52.055,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "RIVER",
+   "start": 10.786,
+   "end": 13.332,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397,
+    1.876
+   ]
+  },
+  {
+   "name": "BEAR",
+   "start": 17.821,
+   "end": 19.888,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  },
+  {
+   "name": "ANGELES",
+   "start": 23.912,
+   "end": 26.932,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    2.35
+   ]
+  },
+  {
+   "name": "CASTLE",
+   "start": 33.765,
+   "end": 36.311,
+   "clashes": [
+    0.469,
+    0.938,
+    1.407,
+    1.642,
+    1.876
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "name": "west",
+ "voice": "countryball-originals/west-orig.mp3",
+ "timing": "countryball-originals/west-timing-orig.json",
+ "groups": [
+  {
+   "after_line": 4,
+   "fights": [
+    "RIVER"
+   ],
+   "pause": 0,
+   "settle": 1.1
+  },
+  {
+   "after_line": 6,
+   "fights": [
+    "BEAR"
+   ],
+   "pause": 0.2,
+   "settle": 0.35
+  },
+  {
+   "after_line": 8,
+   "fights": [
+    "ANGELES"
+   ],
+   "pause": 0,
+   "settle": 1.1
+  },
+  {
+   "after_line": 11,
+   "fights": [
+    "CASTLE"
+   ],
+   "pause": 0.2,
+   "settle": 1.2
+  }
+ ],
+ "fights": {
+  "RIVER": "B",
+  "BEAR": "T",
+  "ANGELES": "D",
+  "CASTLE": "C"
+ },
+ "end_fight": "END",
+ "score": {
+  "bed": "ww2"
+ }
+}

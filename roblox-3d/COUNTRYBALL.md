@@ -121,6 +121,9 @@ captions, WHO WINS? and sound come from `src/countryball/Cats.tsx`.
 - All owner rules still hold: a spoken reason before every fight, no VS titles, no narrator, the whole country changes color,
   props move and never appear from nowhere, the WW2 song's clangs are the sword hits, the last frame flows into the first.
 - Check a full small preview (every frame, not every tenth) before the long render, and check the first 3 s against the HOOK RULES.
+- Second film: "America vs Mexico over the West" (`film3d/west/`, captions `src/countryball/West.tsx`): horses, a bear, a fleet, a
+  castle with ladders, a money chest and a treaty that can all be reused. `build.sh` builds the scene in ~12 s, `stills.sh` renders test
+  frames in four parallel parts.
 
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
 make it exactly like the video I sent you") — overrides older notes below where they differ
@@ -262,6 +265,9 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Korea | Jay - Energetic Casual Narrator (Korean accent; picked by Claude, Dec 25) | ZWmIju6rHsWa2gdtehxR | a little deeper |
 | Spain | Sebastian - English, Spanish Accent (picked by Claude, Dec 25) | KcKr4ICZEt7dUvSeC7gx | a little deeper |
 | Egypt | Mahmoud (picked by Claude, Dec 26) | JO5oj5R7hpYIZUhs6DX2 | `[angry]`, `[shocked]`, `[smug]`; a little deeper |
+| America / USA | Jacob L. (picked by Claude, Dec 26) | g7S4FQ2DWsoSDG2djJf4 | a little deeper |
+| Mexico | Adriel - Deep Storyteller (picked by Claude, Dec 26) | TNuNcwk4LzbPpi1XEANc | `[deep chest voice, commanding, Mexican accent]`, `[deep, firm]`; other Mexican voices came out too weak |
+| Texas | John Morgan (picked by Claude, Dec 26) | ruirxsoakN0GWmGNIo04 | a little deeper |
 | Carthage / Tunisia | Gamal (Egyptian, deep and commanding; owner, Dec 25: "more masculine and not so quiet", Rayan is out) | JTMaHm6sHVI3NZgPaWDz | tags like `[deep, low, confident]`, `[deep chest voice, commanding]`; never "loud" or "shouting" (it goes high); no pitch-down needed; boost 1 dB |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
