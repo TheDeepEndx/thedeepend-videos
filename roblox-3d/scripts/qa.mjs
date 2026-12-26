@@ -21,4 +21,5 @@ for (const frame of frames) {
   await renderStill({ ...opts, composition: comp, frame, output: path.join(outDir, `f${String(i++).padStart(3, "0")}.jpg`), imageFormat: "jpeg", scale, inputProps: {} });
 }
 await browser.close({ silent: true });
+fs.rmSync(serveUrl, { recursive: true, force: true }); // the bundle is a full copy of public/: hundreds of them filled the disk
 console.log(`${frames.length} stills, duration ${(comp.durationInFrames / comp.fps).toFixed(1)}s`);

@@ -4,6 +4,26 @@ Channel: **ConqueredKingdoms** (YouTube, Buffer channel `6b29bf8901be4a856ca6f5a
 These videos NEVER go on TheDeepEnd channels, and Roblox videos never go on this channel.
 Profile picture: `branding/conquered-kingdom-pfp.png` (source `branding/pfp.svg`).
 
+## PROPS THAT REALLY MOVE (owner, Dec 25 2026) — THIS SECTION WINS too
+Owner: "The add stuff like wind, horses, etc... are not cool make them more realistic instead of just spawning there for example make the
+horses move or something like that. It's just really plain fix it". Examples: src/countryball/props/mongolProps.ts and carthageProps.ts.
+1. **Nothing may appear, fade in, grow or vanish while the camera can see it.** Everything comes in from outside the picture and leaves it
+   (or is there from the first frame to the last): animals run in, ships sail in, soldiers hop in from the edge, storms roll in. If a prop
+   must be taken away or replaced, do it at a second when the camera is somewhere else, and check that second in the stills.
+2. **One way through the whole video.** Every animal and ship is ONE mover, `way([{t, ll}, ...], GALLOP | AMBLE | SAIL, size)` in seconds of
+   the video. Legs, oars, dust and wake come from the ground it really covers, so nothing slides. The same place twice = it waits there
+   (breathing, ears, tail, grazing, rearing, trumpeting). Ships: `steady: true`. The way at the last frame must match the first frame.
+3. **Use the painted props, not flat SVG shapes** (canvas layer: `paint: { under, over }` in the story config; under = behind the balls):
+   `drawHorse` (gallop, rear, brake, swim, shake, riders), `drawElephant` (walk, trumpet, tower with crew), `drawJunk` / `drawGalley` (oars,
+   bow wave, heel, sink), `wreckage`, `miniBall` soldiers, and in props/fx.ts `dust`, `splash`, `ripples`, `bigWave`, `cyclone`, `rain`,
+   `gusts`, `bolt`, `flash`, `stormSky`, `snow`, `pine`. A new animal or machine gets a file of the same quality (bones, shading,
+   outline, idle motion): look at horse.ts first. Textures: `python3 scripts/make_prop_textures.py` -> public/props/*.webp.
+4. **Let props act in the story**: the horse tests the water, refuses, leaps on a ship, is thrown off and swims home; one elephant guards Spain;
+   he rides over the Alps on another; Rome jumps on a real galley. A prop that only stands there is not finished.
+5. Weather builds up (sky, wind, waves, then the storm) and touches things: trees bend, ships heel, balls get wet.
+6. Keep props out of the caption area (y 230-510) and off the middle of a sword fight; big enough to see the legs move (size about 1.0-1.3).
+7. Check the MOTION, not only stills: render the 0.25 copy first (about 3 minutes) and look at strips of every 2nd-3rd frame.
+
 ## STORY BEFORE EVERY FIGHT (owner, Dec 25 2026) — THIS SECTION WINS over anything older in this file or in the task prompt
 Owner: "Stop just cutting to the fights without context and don't put the vs stuff just put context leading into the fight and
 expanding." Examples to copy: src/countryball/Mongol.tsx and src/countryball/Carthage.tsx (version 3 of both).

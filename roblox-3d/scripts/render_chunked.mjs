@@ -19,6 +19,7 @@ const chromiumOptions = { gl: "swangle" };
 const browserExecutable = "/opt/pw-browsers/chromium";
 
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
+process.on("exit", () => fs.rmSync(serveUrl, { recursive: true, force: true })); // a full copy of public/: do not leave it behind
 const open = () => openBrowser("chrome", { browserExecutable, chromiumOptions });
 const browser = await open();
 const base = { serveUrl, puppeteerInstance: browser, chromiumOptions, browserExecutable, inputProps: {} };

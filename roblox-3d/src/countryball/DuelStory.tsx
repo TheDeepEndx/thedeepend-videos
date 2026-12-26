@@ -16,11 +16,16 @@ import { BallBody, BallShadow, BigCaptions, EndQuestion, FLOOD_SECONDS, MapLayer
 import type { Flag, Flood, Hat, SpeakerTag, View } from "./Countryball";
 import { BattleLight, BattleTrails, R_FIGHT, battleActors, battleCam } from "./Battle";
 import type { Actor, BattleSpec } from "./Battle";
+import { PaintLayer, useTex } from "./props/PaintLayer";
+import { lens } from "./props/track";
+import type { Lens } from "./props/track";
+import type { Ctx, Tex } from "./props/base";
 
 export type { Actor } from "./Battle";
 export const STORY_FPS = 30;
 export type Proj = ReturnType<typeof makeProjection>;
 export type ShotFn = (p: { t: number; d: number; proj: Proj; view: View }) => React.ReactNode;
+export type PaintFn = (c: Ctx, tex: Tex, t: number, ln: Lens) => void;
 /** A camera move inside a talking shot: at `t` (seconds into the shot) fly to `view` in `dur` seconds. */
 export type CamKey = { t: number; view: View; dur?: number };
 export type Shot = {
@@ -218,6 +223,9 @@ export type StoryConfig = {
   /** things that stand on the map through several scenes (a wall, an island, a harbour): t = seconds of the video. Drawn once
    *  with the current camera, so they never fade between scenes */
   scenery?: (p: { t: number; proj: Proj; view: View }) => React.ReactNode;
+  /** moving props (horses, elephants, ships, weather) painted on a canvas: t = seconds of the video. They live on the map through the
+   *  whole story, so they never fade, pop up or restart between scenes. under = behind the balls, over = in front of them */
+  paint?: { under?: PaintFn; over?: PaintFn };
   /** the other countries, always on the map */
   crowd?: Watcher[];
   /** flag + name over the captions, by speaker code */
@@ -416,6 +424,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
   };
 
   const Story: React.FC = () => {
+    const tex = useTex();
     const frame = useCurrentFrame();
     const { fps } = useVideoConfig();
     const t = frame / fps;
@@ -475,6 +484,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
             {() => (
               <>
                 {cfg.scenery?.({ t, proj: makeProjection(toView(cam)), view: toView(cam) })}
+                {cfg.paint?.under ? <PaintLayer tex={tex} draw={(c, x) => cfg.paint?.under?.(c, x, t, lens(toView(cam)))} /> : null}
                 {layers.map((L, k) => (
                   <Through key={`b${k}`} native={L.s.native(t - L.s.start)} cam={cam} opacity={L.o}>
                     {L.s.behind?.(t - L.s.start)}
@@ -505,6 +515,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
                     </Through>
                   ) : null,
                 )}
+                {cfg.paint?.over ? <PaintLayer tex={tex} draw={(c, x) => cfg.paint?.over?.(c, x, t, lens(toView(cam)))} /> : null}
               </>
             )}
           </MapLayer>
