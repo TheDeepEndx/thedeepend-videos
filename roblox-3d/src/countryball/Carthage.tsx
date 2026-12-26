@@ -5,6 +5,7 @@ import { makeDuelStory, stand } from "./DuelStory";
 import type { Actor, Attacker, DuelLook, Proj, Shot, StoryTiming } from "./DuelStory";
 import timingJson from "./carthage-timing.json";
 import music from "./carthage-music.json";
+import { ABOARD, ASHORE, BOARD, LANDS, carthageOver, carthageUnder, deck, saddle } from "./props/carthageProps";
 
 /* Carthage vs Rome (218-216 BC). Version 3 (owner, Dec 25 2026: "Stop just cutting to the fights without context and don't
  * put the vs stuff just put context leading into the fight and expanding"). One chain of reasons, the elephants all the way:
@@ -76,58 +77,10 @@ const carthage = (a: Partial<Actor> & { x: number; y: number; r: number }): Acto
 const spain = (a: Partial<Actor> & { x: number; y: number; r: number }): Actor => ({ key: "spain", flag: "spain", eyes: "angry", face: 1, ...a });
 const gaul = (a: Partial<Actor> & { x: number; y: number; r: number }): Actor => ({ key: "france", flag: "france", eyes: "angry", face: -1, ...a });
 
-/** A war elephant with a purple saddle cloth and a gold headpiece; walks when `walk` grows; dir 1 = faces left. */
-const Elephant: React.FC<{ x: number; y: number; s: number; walk: number; dir?: 1 | -1; id: string }> = ({ x, y, s, walk, dir = 1, id }) => {
-  const sway = Math.sin(walk) * 9;
-  const bob = Math.abs(Math.sin(walk)) * -7;
-  const O = "#17181d";
-  const leg = (lx: number, ph: number, c: string) => {
-    const a = Math.sin(walk + ph) * 11;
-    return (
-      <g transform={`rotate(${a} ${lx} 40)`}>
-        <path d={`M ${lx - 21} 24 L ${lx - 19} 112 Q ${lx} 122 ${lx + 19} 112 L ${lx + 21} 24 Z`} fill={c} stroke={O} strokeWidth={7} strokeLinejoin="round" />
-        {[-10, 0, 10].map((k) => (
-          <ellipse key={k} cx={lx + k} cy={110} rx={5} ry={6} fill="#e9e2d2" stroke={O} strokeWidth={2} />
-        ))}
-      </g>
-    );
-  };
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s * dir} ${s})`}>
-      <defs>
-        <linearGradient id={`el${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b3b9c4" />
-          <stop offset="0.55" stopColor="#8b929f" />
-          <stop offset="1" stopColor="#5c626e" />
-        </linearGradient>
-      </defs>
-      <ellipse cx={0} cy={124} rx={150} ry={20} fill="rgba(4,4,14,0.45)" />
-      <g transform={`translate(0 ${bob})`}>
-        {leg(-52, Math.PI, "#6b717d")}
-        {leg(72, 0, "#6b717d")}
-        <path d="M 126 -20 Q 158 10 144 56" fill="none" stroke={O} strokeWidth={9} strokeLinecap="round" />
-        <ellipse cx={8} cy={0} rx={134} ry={92} fill={`url(#el${id})`} stroke={O} strokeWidth={8} />
-        {leg(-84, 0, "#8b929f")}
-        {leg(98, Math.PI, "#8b929f")}
-        <path d="M -58 -84 Q 10 -112 82 -80 L 92 22 Q 18 48 -66 20 Z" fill="#6a2fa8" stroke={O} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M -65 8 Q 18 36 91 10" fill="none" stroke="#f2c24a" strokeWidth={10} />
-        {[-46, -18, 12, 42, 70].map((k) => (
-          <circle key={k} cx={k} cy={34 - Math.abs(k - 12) * 0.12} r={6} fill="#f2c24a" stroke={O} strokeWidth={3} />
-        ))}
-        <g transform={`rotate(${sway * 0.35} -110 -40)`}>
-          <path d={`M -168 -18 Q -214 34 ${-196 + sway} 98 Q ${-182 + sway} 112 ${-168 + sway} 96 Q -184 44 -138 8 Z`} fill={`url(#el${id})`} stroke={O} strokeWidth={7} strokeLinejoin="round" />
-          {[24, 44, 64, 82].map((k) => (
-            <path key={k} d={`M ${-196 + (k > 60 ? sway * 0.7 : 0) + k * 0.03} ${k} q 10 5 18 1`} fill="none" stroke="#4d525d" strokeWidth={3} />
-          ))}
-          <circle cx={-122} cy={-42} r={66} fill={`url(#el${id})`} stroke={O} strokeWidth={8} />
-          <path d="M -176 -78 Q -122 -118 -72 -84 L -80 -64 Q -122 -92 -168 -60 Z" fill="#f2c24a" stroke={O} strokeWidth={5} strokeLinejoin="round" />
-          <path d="M -154 10 Q -206 30 -216 -14 Q -190 6 -150 -10 Z" fill="#fdf6e4" stroke={O} strokeWidth={5} strokeLinejoin="round" />
-          <path d={`M -100 -92 Q ${-44 + sway * 0.6} -104 ${-48 + sway * 0.6} -34 Q -60 18 -104 6 Q -84 -40 -100 -92 Z`} fill="#7a808c" stroke={O} strokeWidth={7} strokeLinejoin="round" />
-          <path d="M -160 -58 L -132 -46 L -134 -36 Q -148 -32 -157 -42 Z" fill="#fff" stroke={O} strokeWidth={4} strokeLinejoin="round" />
-        </g>
-      </g>
-    </g>
-  );
+/** he sits on his elephant */
+const riding = (T: number, view: View) => {
+  const b = saddle(T, view);
+  return { x: b.x, y: b.y - 122 * view.zoom, r: 142 * view.zoom, lean: b.sway };
 };
 
 /** The Alps: two rows of faceted, snow-capped peaks standing on the real mountains. */
@@ -177,80 +130,61 @@ const WALK: WP[] = [
 ];
 const TO_GAUL: WP[] = [{ t: G(6) + 0.5, ll: ES.car.ll, R: 290 }, { t: G(6) + 1.0, ll: [0.2, 43.2], R: 240 }, { t: G(6) + 1.6, ll: FR.car.ll, R: FR.car.R }];
 const TO_ALPS: WP[] = [{ t: G(8) + 0.35, ll: FR.car.ll, R: 260 }, { t: G(8) + 1.3, ll: [2.7, 46.0], R: 150 }];
-/** Rome slips away to Spain; Carthage races back over land and gets there first */
-const SAIL: WP[] = [{ t: G(10, "So") + 0.1, ll: [13.4, 42.6], R: 205 }, { t: G(10, "So") + 0.42, ll: [13.0, 39.9], R: 186 }, { t: G(10, "guards") + 0.3, ll: [7.4, 38.7], R: 180 }, { t: G(11) + 0.1, ll: [3.6, 38.9], R: 186 }, { t: G(11) + 0.75, ll: ES.car.ll, R: ES.car.R }];
+/** Carthage races back over land and gets there first */
 const RACE: WP[] = [{ t: G(11) + 0.12, ll: IT.car.ll, R: 200 }, { t: G(11) + 0.5, ll: [3.0, 45.0], R: 185 }, { t: G(11) + 0.85, ll: [-3.4, 43.6], R: 188 }, { t: G(11) + 1.3, ll: ES.spa.ll, R: ES.spa.R }];
 
-/** Elephants walking after him: the same way, a little later. The three start exactly where <Beasts> left them. */
-const HERD3 = [[0.2, 3.8, -1.6, 1.12], [0.42, 8.4, -1.1, 1.0], [0.32, 6.4, -4.0, 1.2]];
-const HERD2 = [[0.2, 4.6, -1.5, 0.92], [0.42, 8.6, -0.2, 0.8]];
-const Herd: React.FC<{ proj: Proj; view: View; t: number; way: WP[]; id: string }> = ({ proj, view, t, way, id }) => (
-  <>
-    {(id === "w" ? HERD3 : HERD2).map(([lag, dx, dy, k], i) => {
-      const w = walk(t - lag, way);
-      const side = id === "w" ? 1 : -1;
-      const [x, y] = proj([w.ll[0] + dx * side, w.ll[1] + dy]) as [number, number];
-      return <Elephant key={i} id={`${id}${i}`} x={x} y={y} s={k * view.zoom} walk={t * (w.run > 0 ? 11 : 3) + i * 2} dir={w.dir === 1 ? -1 : 1} />;
-    })}
-  </>
-);
+const TOTAL = timing.lines[timing.lines.length - 1].end;
+/** Rome on its way to Spain (T = second of the video): it gets up, walks to the shore, jumps on its galley, sails, jumps off */
+const voyage = (T: number, proj: Proj, view: View) => {
+  const a = ease((T - G(10) - 0.3) / (BOARD - G(10) - 0.3));
+  const shore = on(proj, view, [lerp(17.2, 13.6, a), lerp(42.5, 42.7, a)], 205);
+  const land = on(proj, view, ES.car.ll, ES.car.R);
+  const R = 186;
+  const jump = (from: typeof shore, to: typeof shore, u: number, h: number) => ({ x: lerp(from.x, to.x, u), y: lerp(from.y, to.y, u) - Math.sin(Math.PI * u) * h * view.zoom, r: lerp(from.r, to.r, u) });
+  const aboard = { ...deck(T, view, R), r: R * view.zoom };
+  if (T < BOARD) return { ...shore, on: "land" as const, u: 0 };
+  if (T < ABOARD) return { ...jump(shore, aboard, clamp01((T - BOARD) / (ABOARD - BOARD)), 170), on: "air" as const, u: 0 };
+  if (T < LANDS) return { ...aboard, on: "ship" as const, u: 0 };
+  if (T < ASHORE) return { ...jump(aboard, land, clamp01((T - LANDS) / (ASHORE - LANDS)), 200), on: "air" as const, u: 1 };
+  return { ...land, on: "land" as const, u: 1 };
+};
 
-/** A Roman war galley: red sail with a gold eagle, oars, a ram. Sails right (dir -1 = left). */
-const Galley: React.FC<{ x: number; y: number; s: number; t: number; dir?: 1 | -1 }> = ({ x, y, s, t, dir = 1 }) => {
-  const O = "#0d0b12";
+/** Rome's men. Three jump off the ships in Spain; for the last battle they come hopping in from all sides, one on every quarter
+ *  beat, and they hop away again before the video starts over. Nobody pops up. */
+const LANDED: { from: LL; to: LL; r: number; at: number }[] = [
+  { from: [2.6, 41.4], to: [2.4, 44.0], r: 78, at: LANDS + 0.36 },
+  { from: [3.4, 37.2], to: [1.8, 35.4], r: 86, at: LANDS + 0.52 },
+  { from: [0.6, 37.0], to: [-2.2, 34.6], r: 90, at: LANDS + 0.68 },
+];
+const MEN: { ll: LL; r: number }[] = [
+  { ll: [5.0, 42.3], r: 84 }, { ll: [4.9, 36.9], r: 90 }, { ll: [6.9, 34.7], r: 94 }, { ll: [18.4, 41.8], r: 80 }, { ll: [8.4, 43.6], r: 82 }, { ll: [15.4, 42.9], r: 82 }, { ll: [18.9, 36.6], r: 88 }, { ll: [11.9, 43.2], r: 80 }, { ll: [5.4, 33.0], r: 92 }, { ll: [14.2, 36.2], r: 88 },
+];
+const SPAIN_LOST = timing.duels[3].end;
+const Army: React.FC<{ t: number; proj: Proj; view: View }> = ({ t, proj, view }) => {
+  if (t < LANDED[0].at) return null;
+  const first = Math.ceil((G(12) + 0.62) / (BEAT / 2)) * (BEAT / 2);
+  const man = (i: number, a: LL, b: LL, r0: number, r1: number, u: number, look: number, idle: number) => {
+    const e = ease(u);
+    const [x, y] = proj([lerp(a[0], b[0], e), lerp(a[1], b[1], e)]) as [number, number];
+    const far = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const hop = u > 0 && u < 1 ? Math.abs(Math.sin(Math.PI * u * (far > 6 ? 3 : 1))) * (far > 6 ? 84 : 130) : Math.abs(Math.sin(idle * 6.7 + i)) * 12;
+    const r = lerp(r0, r1, e) * view.zoom;
+    return x < -2 * r || x > 1080 + 2 * r || y < -3 * r || y > 1920 + 2 * r ? null : <Ball key={i} id={`man${i}`} x={x} y={y - hop * view.zoom} r={r} flag="rome" hat="galea" eyes="angry" look={look} />;
+  };
+  if (t < SPAIN_LOST) return <>{LANDED.map((m, i) => (t < m.at ? null : man(i, m.from, m.to, m.r * 0.7, m.r, clamp01((t - m.at) / 0.46), -0.6, t)))}</>;
   return (
-    <g transform={`translate(${x} ${y + Math.sin(t * 2.6) * 5 * s}) scale(${s * dir} ${s}) rotate(${Math.sin(t * 2.1) * 3})`} strokeLinejoin="round">
-      <path d="M -130 40 q 22 -12 44 0 t 44 0 t 44 0 t 44 0 t 44 0 t 44 0" fill="none" stroke="rgba(232,248,255,0.75)" strokeWidth={8} strokeLinecap="round" />
-      {[-70, -42, -14, 14, 42, 70].map((k, i) => (
-        <line key={k} x1={k} y1={10} x2={k - 26 + 16 * Math.sin(t * 7 + i * 0.35)} y2={48} stroke="#caa36a" strokeWidth={7} strokeLinecap="round" />
-      ))}
-      <rect x={-6} y={-158} width={12} height={150} fill="#4a2c14" stroke={O} strokeWidth={4} />
-      <path d="M -66 -142 L 66 -142 Q 84 -96 62 -48 Q 0 -30 -62 -48 Q -44 -96 -66 -142 Z" fill="#c4262b" stroke={O} strokeWidth={7} />
-      <path d="M 0 -122 L 12 -100 L 40 -112 L 26 -86 L 10 -82 L 14 -62 L 0 -72 L -10 -62 L -8 -82 L -22 -86 L -36 -112 L -10 -100 Z" fill="#f2c24a" stroke={O} strokeWidth={3} />
-      <path d="M -122 -34 Q -112 -4 -88 -6 L 92 -6 L 136 6 L 98 24 Q 88 34 66 34 L -74 34 Q -108 26 -114 0 Q -128 -20 -122 -34 Z" fill="#8a4a1e" stroke={O} strokeWidth={7} />
-      <path d="M -96 10 L 96 10" stroke="#f2c24a" strokeWidth={7} />
-      <circle cx={80} cy={8} r={8} fill="#fff" stroke={O} strokeWidth={4} />
-    </g>
+    <>
+      {MEN.map(({ ll, r }, i) => {
+        const land = first + (i * BEAT) / 4;
+        const out: LL = [ll[0] + (ll[0] < 12 ? -13 : 13), ll[1] + (ll[1] > 42 ? 5 : -1)];
+        const from = i < 3 ? LANDED[i].to : out;
+        const t0 = i < 3 ? SPAIN_LOST : land - 0.7;
+        const go = TOTAL - 1.12 + (i % 5) * 0.05;
+        return t > go ? man(i, ll, out, r, r, clamp01((t - go) / 0.6), ll[0] < 12 ? -0.6 : 0.6, t) : t < t0 ? null : man(i, from, ll, i < 3 ? LANDED[i].r : r, r, clamp01((t - t0) / (land - t0)), ll[0] < 14 ? 0.6 : -0.6, t);
+      })}
+    </>
   );
 };
-const FLEET: { ll: LL; k: number; d: 1 | -1 }[] = [{ ll: [6.5, 38.6], k: 0.95, d: 1 }, { ll: [7.0, 41.7], k: 0.78, d: 1 }, { ll: [18.0, 38.4], k: 0.9, d: -1 }, { ll: [15.9, 40.3], k: 0.7, d: -1 }];
-const Patrol: React.FC<{ proj: Proj; view: View; t: number }> = ({ proj, view, t }) => (
-  <>
-    {FLEET.map(({ ll, k, d }, i) => {
-      const [x, y] = proj([ll[0] + Math.sin(t * 0.8 + i) * 0.5, ll[1]]) as [number, number];
-      return <Galley key={i} x={x} y={y} s={k * view.zoom} t={t + i} dir={d} />;
-    })}
-  </>
-);
-/** Rome's men who land in Spain with it. */
-const Cohort: React.FC<{ proj: Proj; view: View; t: number }> = ({ proj, view, t }) => (
-  <>
-    {([[2.6, 43.4, 78], [3.3, 37.2, 86], [0.4, 35.9, 90]] as const).map(([lon, lat, r], i) => {
-      const [x, y] = proj([lon, lat]) as [number, number];
-      return <Ball key={i} id={`co${i}`} x={x} y={y - Math.abs(Math.sin(t * 6.7 + i)) * 12 * view.zoom} r={r * view.zoom} flag="rome" hat="galea" eyes="angry" look={-0.6} />;
-    })}
-  </>
-);
-/** The two elephants that cross the Alps; they stay on the slope while the fight goes on below. */
-const crossing = (g: number, i: number) => {
-  const t = Math.min(G(9, "did") + 0.4, g) - G(9);
-  return [[4.3, 46.35], [7.2, 46.2]][i].map((v, c) => v + (c ? -0.12 : 0.62) * t) as LL;
-};
-const Crossing: React.FC<{ proj: Proj; view: View; g: number }> = ({ proj, view, g }) => (
-  <>
-    {[0.86, 1.18].map((k, i) => {
-      const [x, y] = proj(crossing(g, i)) as [number, number];
-      const go = g < G(9, "did") + 0.4;
-      return <Elephant key={i} id={`b${i}`} x={x} y={y - (go ? Math.abs(Math.sin((g - G(9)) * 4 + i)) * 8 * view.zoom : 0)} s={k * view.zoom} walk={(g - G(9)) * (go ? 9 : 2) + i * 2} dir={-1} />;
-    })}
-  </>
-);
-
-const MEN: { ll: LL; r: number }[] = [
-  { ll: [5.0, 42.3], r: 84 }, { ll: [11.9, 43.0], r: 80 }, { ll: [8.4, 43.4], r: 82 }, { ll: [15.4, 42.9], r: 82 }, { ll: [4.9, 36.4], r: 90 }, { ll: [18.4, 41.8], r: 80 }, { ll: [8.2, 35.2], r: 94 }, { ll: [18.3, 36.6], r: 88 }, { ll: [11.9, 34.7], r: 96 }, { ll: [15.6, 35.2], r: 92 },
-];
-const legion = (proj: Proj, view: View, t: number, at: (i: number) => number): Actor[] =>
-  MEN.map(({ ll, r }, i) => rome({ key: `rome#${i}`, ...on(proj, view, ll, Math.max(0.01, r * pop(t, at(i)))), eyes: "angry", look: (ll[0] < 14 ? 1 : -1) * 0.6, lean: Math.sin(t * 7 + i) * 4, blade: { phi: 14, hf: 0.86, hy: 0.2, len: 1.35 } })).filter((a) => a.r > 2);
 
 const T9 = said(9, "did");
 const SHOTS: Shot[] = [
@@ -282,7 +216,6 @@ const SHOTS: Shot[] = [
       const [bx, by] = proj([10.2, 36.0]) as [number, number];
       return (
         <>
-          <Beasts proj={proj} view={view} t={t} />
           <TransformBurst x={bx} y={by} r={218 * s} t={t - said(1, "closer") - 0.22} />
         </>
       );
@@ -305,12 +238,6 @@ const SHOTS: Shot[] = [
       { t: 0, view: { lon: 12.6, lat: 38.9, zoom: 1.02 } },
       { t: said(2, "cross") - 0.1, view: { lon: 11.8, lat: 38.7, zoom: 1.12 }, dur: 0.7 },
     ],
-    behind: ({ t, proj, view }) => (
-      <>
-        <Beasts proj={proj} view={view} t={t + 1.9} />
-        <Patrol proj={proj} view={view} t={t} />
-      </>
-    ),
     actors: ({ t, proj, view }) => [
       carthage({ ...on(proj, view, [10.2, 36.0], 206), eyes: t > said(2, "sea") ? "flat" : "angry", look: 0.3, blade: { phi: 34, hf: 0.86, hy: 0.2 } }),
       rome({ ...on(proj, view, [12.6, 42.4], 178), speaker: "ROM", eyes: "smug", look: -0.4, face: -1, blade: { phi: 116 + 16 * Math.sin(t * 4), hf: 0.86, hy: 0.2 } }),
@@ -322,12 +249,6 @@ const SHOTS: Shot[] = [
       { t: 0, view: { lon: 11.0, lat: 38.3, zoom: 1.12 } },
       { t: said(3, "I") - 0.06, view: { lon: 3.6, lat: 38.0, zoom: 0.74 }, dur: 0.85 },
     ],
-    behind: ({ t, proj, view }) => (
-      <>
-        <Patrol proj={proj} view={view} t={t + 2.1} />
-        <Herd proj={proj} view={view} t={t + G(3)} way={WALK} id="w" />
-      </>
-    ),
     actors: ({ t, proj, view }) => {
       const w = walk(t + G(3), WALK);
       const turn = ease((t - 0.55) / 0.25);
@@ -345,7 +266,6 @@ const SHOTS: Shot[] = [
       { t: said(4, "Rome") - 0.05, view: { lon: 4.3, lat: 40.6, zoom: 0.57 }, dur: 0.5 },
       { t: said(4, "me") - 0.12, view: { ...V_SPAIN, zoom: 1.0 }, dur: 0.5 },
     ],
-    behind: ({ t, proj, view }) => <Herd proj={proj} view={view} t={t + G(4)} way={WALK} id="w" />,
     actors: ({ t, proj, view }) => {
       const w = walk(t + G(4), WALK);
       const hope = t > said(4, "Rome");
@@ -360,7 +280,6 @@ const SHOTS: Shot[] = [
   // 5 CAR: Rome is late.
   {
     cam: [{ t: 0, view: { ...V_SPAIN, zoom: 1.0 } }],
-    behind: ({ t, proj, view }) => <Herd proj={proj} view={view} t={t + G(5)} way={WALK} id="w" />,
     actors: ({ t, proj, view }) => {
       const oh = t > said(5, "late") + 0.2;
       return [
@@ -375,7 +294,6 @@ const SHOTS: Shot[] = [
       { t: 0, view: { lon: 2.0, lat: 40.2, zoom: 0.46 } },
       { t: 0.5, view: { ...V_GAUL, zoom: 1.0 }, dur: 0.8 },
     ],
-    behind: ({ t, proj, view }) => <Herd proj={proj} view={view} t={t + G(6)} way={TO_GAUL} id="g" />,
     actors: ({ t, proj, view }) => {
       const w = walk(t + G(6), TO_GAUL);
       const seen = t > said(6, "Are") - 0.1;
@@ -388,7 +306,6 @@ const SHOTS: Shot[] = [
   // 7 CAR: We are only passing through.  (France does not believe a word)
   {
     cam: [{ t: 0, view: { ...V_GAUL, zoom: 1.0 } }],
-    behind: ({ t, proj, view }) => <Herd proj={proj} view={view} t={t + G(7)} way={TO_GAUL} id="g" />,
     actors: ({ t, proj, view }) => {
       const no = t > said(7, "passing") + 0.1;
       const arm = pop(t, said(7, "through") - 0.05, 0.3);
@@ -403,29 +320,30 @@ const SHOTS: Shot[] = [
     cam: [
       { t: 0, view: { lon: 3.6, lat: 43.4, zoom: 0.52 } },
       { t: 0.4, view: { lon: 9.8, lat: 45.0, zoom: 1.22 }, dur: 0.6 },
-      { t: said(8, "the") - 0.12, view: { lon: 8.4, lat: 45.6, zoom: 1.08 }, dur: 0.42 },
+      { t: said(8, "the") - 0.12, view: { lon: 8.2, lat: 46.7, zoom: 1.08 }, dur: 0.42 },
     ],
-    behind: ({ t, proj, view }) => {
-      const w = walk(t + G(8), TO_ALPS);
-      const [x, y] = proj([w.ll[0] - 3.6, w.ll[1] - 1.2]) as [number, number];
-      return <Elephant id="g0" x={x} y={y} s={0.8 * view.zoom} walk={t * 8} dir={-1} />;
-    },
+    // (while Rome is still talking he is already getting on his elephant)
     actors: ({ t, proj, view }) => [
-      carthage({ ...onWay(proj, view, t, walk(t + G(8), TO_ALPS)), eyes: "flat", look: 0.8, blade: { phi: 30, hf: 0.86, hy: 0.2 } }),
+      (() => {
+        const T = t + G(8);
+        const a = onWay(proj, view, t, walk(T, TO_ALPS));
+        const b = riding(T, view);
+        const u = clamp01((T - 24.42) / 0.4);
+        return carthage({ x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u) - Math.sin(Math.PI * u) * 120 * view.zoom, r: lerp(a.r, b.r, u), lean: lerp(a.lean, b.lean, u), noShadow: u > 0, eyes: u > 0 ? "smug" : "flat", look: 0.8, blade: { phi: 30, hf: 0.86, hy: 0.2 } });
+      })(),
       rome({ ...on(proj, view, [11.2, 43.4], 196), speaker: "ROM", eyes: "smug", look: -0.6, face: -1, blade: { phi: 58 + Math.sin(t * 4) * 3, hf: 0.86, hy: 0.1 } }),
     ],
   },
   // 9 CAR: My elephants just did.  (he rides over the peaks, sees Rome's face, and jumps down right in front of it)
   {
     cam: [
-      { t: 0, view: { lon: 7.7, lat: 46.4, zoom: 1.36 } },
-      { t: said(9, "just") + 0.02, view: { lon: 11.0, lat: 46.3, zoom: 1.24 }, dur: 0.36 },
+      { t: 0, view: { lon: 7.9, lat: 48.1, zoom: 1.32 } },
+      { t: said(9, "just") + 0.02, view: { lon: 11.0, lat: 47.7, zoom: 1.12 }, dur: 0.36 },
       { t: T9 + 0.36, view: { ...V_ROME, zoom: 1.0 }, dur: 0.5 },
     ],
-    behind: ({ t, proj, view }) => <Crossing proj={proj} view={view} g={t + G(9)} />,
     actors: ({ t, proj, view }) => {
       const s = view.zoom;
-      const [x, y] = proj(crossing(t + G(9), 1)) as [number, number];
+      const b = riding(t + G(9), view);
       const seen = t > said(9, "just") - 0.1;
       const u = clamp01((t - T9 - 0.3) / 0.42);
       const e = t - T9 - 0.72;
@@ -434,7 +352,7 @@ const SHOTS: Shot[] = [
       const back = ease((t - said(9, "just") + 0.1) / 0.3);
       return [
         rome({ ...on(proj, view, [lerp(12.9, IT.rom.ll[0], back), lerp(43.4, IT.rom.ll[1], back)], lerp(178, IT.rom.R, back)), eyes: t > T9 + 0.75 ? "angry" : seen ? "shock" : "smug", look: -0.7, face: -1, lean: seen ? 7 * (1 - ease((t - T9 - 0.6) / 0.3)) : 0, blade: { phi: seen ? 34 : 56, hf: 0.86, hy: 0.15 } }),
-        carthage({ x: lerp(x - 10 * s, to.x, u), y: lerp(y - 205 * s - Math.abs(Math.sin(t * 4 + 1)) * 8 * s, to.y, u * u) - 150 * s * Math.sin(Math.PI * u), r: lerp(142 * s, to.r, u), speaker: "CAR", eyes: u > 0.5 ? "angry" : "smug", look: 0.6, sx: 1 + sq, sy: 1 - sq, noShadow: u < 0.95, blade: { phi: 26 + Math.sin(t * 5) * 5 + 14 * u, hf: 0.86, hy: 0.15 } }),
+        carthage({ x: lerp(b.x, to.x, u), y: lerp(b.y, to.y, u * u) - 150 * s * Math.sin(Math.PI * u), r: lerp(b.r, to.r, u), lean: b.lean * (1 - u), speaker: "CAR", eyes: u > 0.5 ? "angry" : "smug", look: 0.6, sx: 1 + sq, sy: 1 - sq, noShadow: u < 0.95, blade: { phi: 26 + Math.sin(t * 5) * 5 + 14 * u, hf: 0.86, hy: 0.15 } }),
       ];
     },
   },
@@ -445,17 +363,12 @@ const SHOTS: Shot[] = [
       { t: 0.12, view: { lon: 14.6, lat: 42.9, zoom: 1.22 }, dur: 0.8 },
       { t: said(10, "So") + 0.05, view: { lon: 6.6, lat: 41.9, zoom: 0.76 }, dur: 0.9 },
     ],
-    behind: ({ t, proj, view }) => <Voyage proj={proj} view={view} g={t + G(10)} />,
     actors: ({ t, proj, view }) => {
       const up = pop(t, 0.16, 0.34);
-      const w = walk(t + G(10), SAIL);
-      const go = t + G(10) > SAIL[0].t;
-      const a = ease((t - 0.3) / (said(10, "So") - 0.3));
-      const at = go ? w.ll : ([lerp(17.2, 13.4, a), lerp(42.5, 42.6, a)] as LL);
-      const p = on(proj, view, at, go ? w.R : 205);
+      const p = voyage(t + G(10), proj, view);
       return [
         carthage({ ...on(proj, view, IT.car.ll, IT.car.R), eyes: t > said(10, "guards") ? "shock" : t > said(10, "So") ? "flat" : "smug", look: t > said(10, "guards") ? -0.7 : 0.7, blade: { phi: 30, hf: 0.86, hy: 0.15 } }),
-        rome({ ...p, y: p.y - (go ? 46 * view.zoom * w.run : 0), speaker: "ROM", eyes: up < 0.5 ? "flat" : "smug", look: -0.6, face: -1, lean: 78 * (1 - up), noShadow: go, blade: up > 0.9 ? { phi: 40, hf: 0.86, hy: 0.15 } : undefined }),
+        rome({ x: p.x, y: p.y, r: p.r, speaker: "ROM", eyes: up < 0.5 ? "flat" : "smug", look: -0.6, face: -1, lean: 78 * (1 - up) + (p.on === "ship" ? Math.sin((t + G(10)) * 1.9) * 3 : 0), noShadow: p.on !== "land", blade: up > 0.9 ? { phi: 40, hf: 0.86, hy: 0.15 } : undefined }),
       ];
     },
   },
@@ -465,21 +378,12 @@ const SHOTS: Shot[] = [
       { t: 0, view: { lon: 4.4, lat: 42.0, zoom: 0.74 } },
       { t: 0.5, view: { ...V_SPAIN, zoom: 1.0 }, dur: 0.85 },
     ],
-    behind: ({ t, proj, view }) => (
-      <>
-        <Voyage proj={proj} view={view} g={t + G(11)} />
-        <g opacity={ease((t - 0.7) / 0.3)}>
-          <Cohort proj={proj} view={view} t={t} />
-        </g>
-      </>
-    ),
     actors: ({ t, proj, view }) => {
-      const w = walk(t + G(11), SAIL);
       const c = walk(t + G(11), RACE);
-      const p = on(proj, view, w.ll, w.R);
+      const p = voyage(t + G(11), proj, view);
       const there = t + G(11) > RACE[3].t - 0.1;
       return [
-        rome({ ...p, y: p.y - 46 * view.zoom * w.run, eyes: there ? "angry" : "smug", look: -0.6, face: -1, noShadow: w.run > 0.3, blade: { phi: 40, hf: 0.86, hy: 0.15 } }),
+        rome({ x: p.x, y: p.y, r: p.r, lean: p.on === "ship" ? Math.sin((t + G(11)) * 1.9) * 3 : 0, eyes: there ? "angry" : "smug", look: -0.6, face: -1, noShadow: p.on !== "land", blade: { phi: 40, hf: 0.86, hy: 0.15 } }),
         carthage({ ...onWay(proj, view, t, c), speaker: "CAR", eyes: t < 0.4 ? "shock" : "angry", look: there ? 0.7 : -0.7, face: there ? 1 : -1, blade: { phi: 44, hf: 0.86, hy: 0.15 } }),
       ];
     },
@@ -490,16 +394,7 @@ const SHOTS: Shot[] = [
       { t: 0, view: { lon: 4.4, lat: 40.6, zoom: 0.52 } },
       { t: 0.32, view: { ...V_END, zoom: 0.9 }, dur: 0.6 },
     ],
-    behind: ({ t, proj, view }) => (
-      <>
-        {([[19.4, 38.6, 0.95], [18.6, 34.4, 0.9]] as const).map(([lon, lat, k], i) => {
-          const [x, y] = proj([lon + 2 * (1 - ease((t - 0.6) / 1.2)), lat]) as [number, number];
-          return <Elephant key={i} id={`h${i}`} x={x} y={y} s={k * view.zoom} walk={t * 7 + i} />;
-        })}
-      </>
-    ),
     actors: ({ t, proj, view }) => {
-      const first = Math.ceil((G(12) + 0.62) / (BEAT / 2)) * (BEAT / 2) - G(12);
       const u = clamp01((t + 0.02) / 0.44);
       const e = t - 0.42;
       const b = e > 0 ? Math.exp(-e / 0.16) : 0;
@@ -508,7 +403,6 @@ const SHOTS: Shot[] = [
       const r = on(proj, view, [lerp(ES.car.ll[0], EN.rom.ll[0], go), lerp(ES.car.ll[1], EN.rom.ll[1], go)], lerp(300, EN.rom.R, go));
       const arm = pop(t, said(12, "bring") + 0.2, 0.3);
       return [
-        ...legion(proj, view, t, (i) => first + (i * BEAT) / 4),
         rome({ ...r, eyes: "smug", look: 0.6, blade: { phi: 36, hf: 0.86, hy: 0.15 } }),
         carthage({ ...c, y: c.y - 1300 * (1 - u * u) - (e > 0 ? Math.abs(Math.sin(e * 13)) * 60 * b : 0), face: -1, speaker: "CAR", eyes: arm > 0.5 ? "angry" : "shock", look: arm > 0.5 ? -0.7 : 0.8 * Math.sin(t * 7), lean: 400 * (1 - u) + Math.sin(t * 26) * 1.4, sx: 1 + 0.18 * b * Math.cos(e * 30), sy: 1 - 0.18 * b * Math.cos(e * 30), noShadow: e < 0, blade: arm > 0.02 ? { phi: 160 - 120 * arm, hf: 0.86, hy: 0.15, len: 1.62 * Math.min(1, arm) } : undefined }),
       ];
@@ -518,35 +412,14 @@ const SHOTS: Shot[] = [
   {},
 ];
 
-/** Three elephants that come in from the right behind Carthage (seconds since line 1 began). */
-function Beasts({ proj, view, t }: { proj: Proj; view: View; t: number }) {
-  return (
-    <>
-      {([[14.0, 34.4, 1.12], [18.6, 34.9, 1.0], [16.6, 32.0, 1.2]] as const).map(([lon, lat, k], i) => {
-        const go = ease((t - 0.6 - i * 0.12) / 1.7);
-        const [x, y] = proj([lon + 7.5 * (1 - go), lat]) as [number, number];
-        return <Elephant key={i} id={`a${i}`} x={x} y={y} s={k * view.zoom} walk={t * 8 + i} />;
-      })}
-    </>
-  );
-}
-/** The galley that carries Rome to Spain. */
-function Voyage({ proj, view, g }: { proj: Proj; view: View; g: number }) {
-  const k = ease((g - SAIL[0].t - 0.1) / 0.3) * (1 - ease((g - SAIL[SAIL.length - 1].t + 0.05) / 0.25));
-  if (k <= 0.02) return null;
-  const w = walk(g, SAIL);
-  const [x, y] = proj(w.ll) as [number, number];
-  return <Galley x={x} y={y + 190 * view.zoom} s={1.75 * view.zoom * k} t={g} dir={-1} />;
-}
-
 const CAR: Attacker = { name: "CARTHAGE", flag: "carthage", hat: "punic", color: CAR_C };
 const ROM: Attacker = { name: "ROME", flag: "rome", hat: "galea", color: ROME_C };
 /** Every takeover is a sword duel. Times come from carthage-timing.json (scripts/build_cb_audio.py). */
 const DUELS: Record<string, DuelLook> = {
-  SPAIN: { id: "es", view: V_SPAIN, side: 1, flag: "spain", ids: ["724"], attacker: CAR, behind: ({ t, proj, view }) => <Herd proj={proj} view={view} t={t + 20} way={WALK} id="w" /> },
-  FRANCE: { id: "fr", view: V_GAUL, side: -1, flag: "france", ids: ["250"], attacker: CAR, behind: ({ t, proj, view }) => <Herd proj={proj} view={view} t={t + 20} way={TO_GAUL} id="g" /> },
+  SPAIN: { id: "es", view: V_SPAIN, side: 1, flag: "spain", ids: ["724"], attacker: CAR },
+  FRANCE: { id: "fr", view: V_GAUL, side: -1, flag: "france", ids: ["250"], attacker: CAR },
   ROME: { id: "it", view: V_ROME, side: -1, flag: "rome", hat: "galea", ids: [], attacker: CAR, fall: "down", survives: true },
-  HISPANIA: { id: "hi", view: V_SPAIN, side: 1, flag: "carthage", hat: "punic", ids: ["724"], attacker: ROM, survives: true, behind: ({ t, proj, view }) => <Cohort proj={proj} view={view} t={t} /> },
+  HISPANIA: { id: "hi", view: V_SPAIN, side: 1, flag: "carthage", hat: "punic", ids: ["724"], attacker: ROM, survives: true },
 };
 
 const endStart = lineStart(timing.lines.length - 1);
@@ -561,17 +434,14 @@ export const CarthageVideo = makeDuelStory({
     side: -1,
     attacker: { flag: "rome", hat: "galea" },
     defender: { flag: "carthage", hat: "punic" },
-    behind: ({ t }) => (
-      <>
-        <Elephant id="e0" x={1010} y={1440} s={1.05} walk={t * 5} />
-        <Elephant id="e1" x={760} y={1530} s={0.9} walk={t * 5 + 2} />
-        {([[60, 1370, 84], [215, 1440, 92], [385, 1485, 88], [90, 1540, 90]] as const).map(([x, y, r], i) => (
-          <Ball key={i} id={`lg${i}`} x={x} y={y - Math.abs(Math.sin(t * 6.7 + i)) * 14} r={r} flag="rome" hat="galea" eyes="angry" look={0.6} />
-        ))}
-      </>
-    ),
   },
-  scenery: ({ proj, view }) => <Alps proj={proj} view={view} />,
+  scenery: ({ t, proj, view }) => (
+    <>
+      <Alps proj={proj} view={view} />
+      <Army t={t} proj={proj} view={view} />
+    </>
+  ),
+  paint: { under: carthageUnder, over: carthageOver },
   floods: [{ at: endStart + timing.endClashes[0], ids: ["250"], color: COL.france, dir: 1 }],
   crowd: [
     { flag: "spain", at: [-3.8, 39.9] },
