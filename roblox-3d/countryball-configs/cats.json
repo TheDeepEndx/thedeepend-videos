@@ -1,0 +1,49 @@
+{
+ "name": "cats",
+ "voice": "countryball-originals/cats-orig.mp3",
+ "timing": "countryball-originals/cats-timing-orig.json",
+ "groups": [
+  {
+   "after_line": 2,
+   "fights": [
+    "EGYPT"
+   ],
+   "pause": 0.0,
+   "settle": 0.6
+  },
+  {
+   "after_line": 7,
+   "fights": [
+    "GREECE"
+   ],
+   "pause": 0.1,
+   "settle": 0.65
+  },
+  {
+   "after_line": 10,
+   "fights": [
+    "SALAMIS"
+   ],
+   "pause": 0.5,
+   "settle": 0.45
+  },
+  {
+   "after_line": 12,
+   "fights": [
+    "CATS"
+   ],
+   "pause": 0.25,
+   "settle": 0.4
+  }
+ ],
+ "fights": {
+  "EGYPT": "B",
+  "GREECE": "A",
+  "SALAMIS": "D",
+  "CATS": "T"
+ },
+ "end_fight": "END",
+ "score": {
+  "bed": "ww2"
+ }
+}

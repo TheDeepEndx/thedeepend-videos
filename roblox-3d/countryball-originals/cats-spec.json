@@ -1,0 +1,579 @@
+{
+ "speakers": {
+  "EGY": {
+   "mp3": "cats-EGY.wav",
+   "words": [
+    {
+     "text": "One",
+     "start": 0.0,
+     "end": 0.343
+    },
+    {
+     "text": "more",
+     "start": 0.343,
+     "end": 0.509
+    },
+    {
+     "text": "step,",
+     "start": 0.509,
+     "end": 0.833
+    },
+    {
+     "text": "Persia,",
+     "start": 0.833,
+     "end": 1.352
+    },
+    {
+     "text": "and",
+     "start": 1.352,
+     "end": 1.593
+    },
+    {
+     "text": "you",
+     "start": 1.593,
+     "end": 1.713
+    },
+    {
+     "text": "die!",
+     "start": 1.713,
+     "end": 2.407
+    },
+    {
+     "text": "...",
+     "start": 2.407,
+     "end": 2.639
+    },
+    {
+     "text": "No!",
+     "start": 2.639,
+     "end": 3.269
+    },
+    {
+     "text": "I",
+     "start": 3.269,
+     "end": 3.37
+    },
+    {
+     "text": "can",
+     "start": 3.37,
+     "end": 3.556
+    },
+    {
+     "text": "not",
+     "start": 3.556,
+     "end": 3.824
+    },
+    {
+     "text": "hit",
+     "start": 3.824,
+     "end": 3.935
+    },
+    {
+     "text": "a",
+     "start": 3.935,
+     "end": 4.009
+    },
+    {
+     "text": "cat!",
+     "start": 4.009,
+     "end": 4.5
+    },
+    {
+     "text": "...",
+     "start": 4.5,
+     "end": 4.972
+    },
+    {
+     "text": "I",
+     "start": 4.972,
+     "end": 5.111
+    },
+    {
+     "text": "trained",
+     "start": 5.111,
+     "end": 5.546
+    },
+    {
+     "text": "your",
+     "start": 5.546,
+     "end": 5.657
+    },
+    {
+     "text": "cats.",
+     "start": 5.657,
+     "end": 6.222
+    },
+    {
+     "text": "...",
+     "start": 6.222,
+     "end": 6.908
+    },
+    {
+     "text": "Persia!",
+     "start": 6.908,
+     "end": 7.825
+    },
+    {
+     "text": "I",
+     "start": 7.825,
+     "end": 8.01
+    },
+    {
+     "text": "trained",
+     "start": 8.01,
+     "end": 8.529
+    },
+    {
+     "text": "your",
+     "start": 8.529,
+     "end": 8.723
+    },
+    {
+     "text": "cats!",
+     "start": 8.723,
+     "end": 9.325
+    }
+   ]
+  },
+  "PER": {
+   "mp3": "cats-PER.wav",
+   "words": [
+    {
+     "text": "I",
+     "start": 0.074,
+     "end": 0.176
+    },
+    {
+     "text": "brought",
+     "start": 0.176,
+     "end": 0.463
+    },
+    {
+     "text": "cats.",
+     "start": 0.463,
+     "end": 1.046
+    },
+    {
+     "text": "...",
+     "start": 1.046,
+     "end": 1.667
+    },
+    {
+     "text": "Egypt",
+     "start": 1.667,
+     "end": 2.074
+    },
+    {
+     "text": "is",
+     "start": 2.074,
+     "end": 2.287
+    },
+    {
+     "text": "mine.",
+     "start": 2.287,
+     "end": 2.824
+    },
+    {
+     "text": "Now,",
+     "start": 2.981,
+     "end": 3.417
+    },
+    {
+     "text": "Greece!",
+     "start": 3.509,
+     "end": 4.102
+    },
+    {
+     "text": "...",
+     "start": 4.102,
+     "end": 4.389
+    },
+    {
+     "text": "Give",
+     "start": 4.389,
+     "end": 4.537
+    },
+    {
+     "text": "me",
+     "start": 4.537,
+     "end": 4.676
+    },
+    {
+     "text": "your",
+     "start": 4.676,
+     "end": 4.87
+    },
+    {
+     "text": "earth",
+     "start": 4.87,
+     "end": 5.148
+    },
+    {
+     "text": "and",
+     "start": 5.148,
+     "end": 5.333
+    },
+    {
+     "text": "water.",
+     "start": 5.333,
+     "end": 5.796
+    },
+    {
+     "text": "...",
+     "start": 5.796,
+     "end": 5.981
+    },
+    {
+     "text": "My",
+     "start": 5.981,
+     "end": 6.231
+    },
+    {
+     "text": "arrows",
+     "start": 6.231,
+     "end": 6.648
+    },
+    {
+     "text": "will",
+     "start": 6.648,
+     "end": 6.778
+    },
+    {
+     "text": "blot",
+     "start": 6.778,
+     "end": 7.148
+    },
+    {
+     "text": "out",
+     "start": 7.148,
+     "end": 7.315
+    },
+    {
+     "text": "the",
+     "start": 7.315,
+     "end": 7.398
+    },
+    {
+     "text": "sun!",
+     "start": 7.398,
+     "end": 7.898
+    },
+    {
+     "text": "...",
+     "start": 7.898,
+     "end": 8.176
+    },
+    {
+     "text": "I",
+     "start": 8.176,
+     "end": 8.315
+    },
+    {
+     "text": "have",
+     "start": 8.315,
+     "end": 8.556
+    },
+    {
+     "text": "one",
+     "start": 8.556,
+     "end": 8.907
+    },
+    {
+     "text": "thousand",
+     "start": 8.907,
+     "end": 9.426
+    },
+    {
+     "text": "ships!",
+     "start": 9.426,
+     "end": 9.981
+    },
+    {
+     "text": "...",
+     "start": 9.981,
+     "end": 10.389
+    },
+    {
+     "text": "At",
+     "start": 10.389,
+     "end": 10.463
+    },
+    {
+     "text": "least",
+     "start": 10.463,
+     "end": 10.741
+    },
+    {
+     "text": "I",
+     "start": 10.741,
+     "end": 10.769
+    },
+    {
+     "text": "still",
+     "start": 10.769,
+     "end": 11.102
+    },
+    {
+     "text": "have",
+     "start": 11.102,
+     "end": 11.296
+    },
+    {
+     "text": "Egypt.",
+     "start": 11.296,
+     "end": 11.796
+    },
+    {
+     "text": "...",
+     "start": 11.796,
+     "end": 12.176
+    },
+    {
+     "text": "Watch",
+     "start": 12.176,
+     "end": 12.519
+    },
+    {
+     "text": "me",
+     "start": 12.519,
+     "end": 12.667
+    },
+    {
+     "text": "take",
+     "start": 12.667,
+     "end": 12.898
+    },
+    {
+     "text": "one",
+     "start": 12.898,
+     "end": 13.13
+    },
+    {
+     "text": "more",
+     "start": 13.13,
+     "end": 13.324
+    },
+    {
+     "text": "step.",
+     "start": 13.324,
+     "end": 13.926
+    }
+   ]
+  },
+  "GRE": {
+   "mp3": "cats-GRE.wav",
+   "words": [
+    {
+     "text": "Of",
+     "start": 0.0,
+     "end": 0.148
+    },
+    {
+     "text": "course.",
+     "start": 0.148,
+     "end": 0.759
+    },
+    {
+     "text": "Look",
+     "start": 0.917,
+     "end": 1.102
+    },
+    {
+     "text": "in",
+     "start": 1.102,
+     "end": 1.185
+    },
+    {
+     "text": "the",
+     "start": 1.185,
+     "end": 1.25
+    },
+    {
+     "text": "well.",
+     "start": 1.25,
+     "end": 1.685
+    },
+    {
+     "text": "...",
+     "start": 1.685,
+     "end": 1.991
+    },
+    {
+     "text": "Then",
+     "start": 1.991,
+     "end": 2.259
+    },
+    {
+     "text": "we",
+     "start": 2.259,
+     "end": 2.37
+    },
+    {
+     "text": "will",
+     "start": 2.37,
+     "end": 2.5
+    },
+    {
+     "text": "fight",
+     "start": 2.5,
+     "end": 2.787
+    },
+    {
+     "text": "in",
+     "start": 2.787,
+     "end": 2.87
+    },
+    {
+     "text": "the",
+     "start": 2.87,
+     "end": 2.926
+    },
+    {
+     "text": "shade.",
+     "start": 2.926,
+     "end": 3.37
+    },
+    {
+     "text": "...",
+     "start": 3.37,
+     "end": 3.694
+    },
+    {
+     "text": "Keep",
+     "start": 3.694,
+     "end": 3.926
+    },
+    {
+     "text": "the",
+     "start": 3.926,
+     "end": 4.0
+    },
+    {
+     "text": "land.",
+     "start": 4.0,
+     "end": 4.398
+    },
+    {
+     "text": "I",
+     "start": 4.556,
+     "end": 4.704
+    },
+    {
+     "text": "have",
+     "start": 4.704,
+     "end": 4.843
+    },
+    {
+     "text": "ships.",
+     "start": 4.843,
+     "end": 5.417
+    },
+    {
+     "text": "...",
+     "start": 5.417,
+     "end": 5.722
+    },
+    {
+     "text": "In",
+     "start": 5.722,
+     "end": 5.907
+    },
+    {
+     "text": "this",
+     "start": 5.907,
+     "end": 6.167
+    },
+    {
+     "text": "tiny",
+     "start": 6.167,
+     "end": 6.546
+    },
+    {
+     "text": "sea?",
+     "start": 6.546,
+     "end": 7.0
+    }
+   ]
+  }
+ },
+ "lines": [
+  [
+   "EGY",
+   0,
+   6
+  ],
+  [
+   "PER",
+   0,
+   2,
+   0.8
+  ],
+  [
+   "EGY",
+   8,
+   14
+  ],
+  [
+   "PER",
+   4,
+   8,
+   1.1
+  ],
+  [
+   "PER",
+   10,
+   15
+  ],
+  [
+   "GRE",
+   0,
+   5,
+   1.3
+  ],
+  [
+   "PER",
+   17,
+   23,
+   1.05
+  ],
+  [
+   "GRE",
+   7,
+   13
+  ],
+  [
+   "GRE",
+   15,
+   20,
+   0.3
+  ],
+  [
+   "PER",
+   25,
+   29,
+   0.35
+  ],
+  [
+   "GRE",
+   22,
+   25
+  ],
+  [
+   "PER",
+   31,
+   36,
+   0.5
+  ],
+  [
+   "EGY",
+   22,
+   25
+  ],
+  [
+   "PER",
+   38,
+   43
+  ]
+ ],
+ "end": 1.5
+}

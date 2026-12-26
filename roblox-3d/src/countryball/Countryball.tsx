@@ -1072,7 +1072,7 @@ const capStyle = (top: number, size: number): React.CSSProperties => ({
 const YELLOW = "#ffe14a";
 const TILT = "rotate(-2deg)";
 
-export type SpeakerTag = { name: string; flag: Flag };
+export type SpeakerTag = { name: string; flag?: Flag; art?: React.ReactNode };
 /** The small flag + name over the captions, as in the reference: who is talking. */
 const Tag: React.FC<{ tag: SpeakerTag; top: number }> = ({ tag, top }) => (
   <div style={{ position: "absolute", top, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 16 }}>
@@ -1083,9 +1083,13 @@ const Tag: React.FC<{ tag: SpeakerTag; top: number }> = ({ tag, top }) => (
         </clipPath>
       </defs>
       <g clipPath="url(#tagflag)">
-        <g transform="translate(0 -8)">
-          <FlagFill flag={tag.flag} r={31} />
-        </g>
+        {tag.flag ? (
+          <g transform="translate(0 -8)">
+            <FlagFill flag={tag.flag} r={31} />
+          </g>
+        ) : (
+          tag.art
+        )}
       </g>
       <rect x={-29} y={-19} width={58} height={38} rx={6} fill="none" stroke="#0b0b10" strokeWidth={4} />
     </svg>

@@ -1,0 +1,612 @@
+{
+ "words": [
+  {
+   "text": "One",
+   "start": 0.0,
+   "end": 0.343,
+   "speaker": "EGY"
+  },
+  {
+   "text": "more",
+   "start": 0.343,
+   "end": 0.509,
+   "speaker": "EGY"
+  },
+  {
+   "text": "step,",
+   "start": 0.509,
+   "end": 0.833,
+   "speaker": "EGY"
+  },
+  {
+   "text": "Persia,",
+   "start": 0.833,
+   "end": 1.352,
+   "speaker": "EGY"
+  },
+  {
+   "text": "and",
+   "start": 1.352,
+   "end": 1.593,
+   "speaker": "EGY"
+  },
+  {
+   "text": "you",
+   "start": 1.593,
+   "end": 1.713,
+   "speaker": "EGY"
+  },
+  {
+   "text": "die!",
+   "start": 1.713,
+   "end": 2.407,
+   "speaker": "EGY"
+  },
+  {
+   "text": "I",
+   "start": 2.687,
+   "end": 2.789,
+   "speaker": "PER"
+  },
+  {
+   "text": "brought",
+   "start": 2.789,
+   "end": 3.076,
+   "speaker": "PER"
+  },
+  {
+   "text": "cats.",
+   "start": 3.076,
+   "end": 3.659,
+   "speaker": "PER"
+  },
+  {
+   "text": "No!",
+   "start": 4.499,
+   "end": 5.129,
+   "speaker": "EGY"
+  },
+  {
+   "text": "I",
+   "start": 5.129,
+   "end": 5.23,
+   "speaker": "EGY"
+  },
+  {
+   "text": "can",
+   "start": 5.23,
+   "end": 5.416,
+   "speaker": "EGY"
+  },
+  {
+   "text": "not",
+   "start": 5.416,
+   "end": 5.684,
+   "speaker": "EGY"
+  },
+  {
+   "text": "hit",
+   "start": 5.684,
+   "end": 5.795,
+   "speaker": "EGY"
+  },
+  {
+   "text": "a",
+   "start": 5.795,
+   "end": 5.869,
+   "speaker": "EGY"
+  },
+  {
+   "text": "cat!",
+   "start": 5.869,
+   "end": 6.36,
+   "speaker": "EGY"
+  },
+  {
+   "text": "Egypt",
+   "start": 10.321,
+   "end": 10.728,
+   "speaker": "PER"
+  },
+  {
+   "text": "is",
+   "start": 10.728,
+   "end": 10.941,
+   "speaker": "PER"
+  },
+  {
+   "text": "mine.",
+   "start": 10.941,
+   "end": 11.478,
+   "speaker": "PER"
+  },
+  {
+   "text": "Now,",
+   "start": 11.635,
+   "end": 12.071,
+   "speaker": "PER"
+  },
+  {
+   "text": "Greece!",
+   "start": 12.163,
+   "end": 12.756,
+   "speaker": "PER"
+  },
+  {
+   "text": "Give",
+   "start": 13.896,
+   "end": 14.044,
+   "speaker": "PER"
+  },
+  {
+   "text": "me",
+   "start": 14.044,
+   "end": 14.183,
+   "speaker": "PER"
+  },
+  {
+   "text": "your",
+   "start": 14.183,
+   "end": 14.377,
+   "speaker": "PER"
+  },
+  {
+   "text": "earth",
+   "start": 14.377,
+   "end": 14.655,
+   "speaker": "PER"
+  },
+  {
+   "text": "and",
+   "start": 14.655,
+   "end": 14.84,
+   "speaker": "PER"
+  },
+  {
+   "text": "water.",
+   "start": 14.84,
+   "end": 15.303,
+   "speaker": "PER"
+  },
+  {
+   "text": "Of",
+   "start": 15.523,
+   "end": 15.671,
+   "speaker": "GRE"
+  },
+  {
+   "text": "course.",
+   "start": 15.671,
+   "end": 16.282,
+   "speaker": "GRE"
+  },
+  {
+   "text": "Look",
+   "start": 16.44,
+   "end": 16.625,
+   "speaker": "GRE"
+  },
+  {
+   "text": "in",
+   "start": 16.625,
+   "end": 16.708,
+   "speaker": "GRE"
+  },
+  {
+   "text": "the",
+   "start": 16.708,
+   "end": 16.773,
+   "speaker": "GRE"
+  },
+  {
+   "text": "well.",
+   "start": 16.773,
+   "end": 17.208,
+   "speaker": "GRE"
+  },
+  {
+   "text": "My",
+   "start": 18.548,
+   "end": 18.798,
+   "speaker": "PER"
+  },
+  {
+   "text": "arrows",
+   "start": 18.798,
+   "end": 19.215,
+   "speaker": "PER"
+  },
+  {
+   "text": "will",
+   "start": 19.215,
+   "end": 19.345,
+   "speaker": "PER"
+  },
+  {
+   "text": "blot",
+   "start": 19.345,
+   "end": 19.715,
+   "speaker": "PER"
+  },
+  {
+   "text": "out",
+   "start": 19.715,
+   "end": 19.882,
+   "speaker": "PER"
+  },
+  {
+   "text": "the",
+   "start": 19.882,
+   "end": 19.965,
+   "speaker": "PER"
+  },
+  {
+   "text": "sun!",
+   "start": 19.965,
+   "end": 20.465,
+   "speaker": "PER"
+  },
+  {
+   "text": "Then",
+   "start": 21.555,
+   "end": 21.823,
+   "speaker": "GRE"
+  },
+  {
+   "text": "we",
+   "start": 21.823,
+   "end": 21.934,
+   "speaker": "GRE"
+  },
+  {
+   "text": "will",
+   "start": 21.934,
+   "end": 22.064,
+   "speaker": "GRE"
+  },
+  {
+   "text": "fight",
+   "start": 22.064,
+   "end": 22.351,
+   "speaker": "GRE"
+  },
+  {
+   "text": "in",
+   "start": 22.351,
+   "end": 22.434,
+   "speaker": "GRE"
+  },
+  {
+   "text": "the",
+   "start": 22.434,
+   "end": 22.49,
+   "speaker": "GRE"
+  },
+  {
+   "text": "shade.",
+   "start": 22.49,
+   "end": 22.934,
+   "speaker": "GRE"
+  },
+  {
+   "text": "Keep",
+   "start": 27.637,
+   "end": 27.869,
+   "speaker": "GRE"
+  },
+  {
+   "text": "the",
+   "start": 27.869,
+   "end": 27.943,
+   "speaker": "GRE"
+  },
+  {
+   "text": "land.",
+   "start": 27.943,
+   "end": 28.341,
+   "speaker": "GRE"
+  },
+  {
+   "text": "I",
+   "start": 28.499,
+   "end": 28.647,
+   "speaker": "GRE"
+  },
+  {
+   "text": "have",
+   "start": 28.647,
+   "end": 28.786,
+   "speaker": "GRE"
+  },
+  {
+   "text": "ships.",
+   "start": 28.786,
+   "end": 29.36,
+   "speaker": "GRE"
+  },
+  {
+   "text": "I",
+   "start": 29.7,
+   "end": 29.839,
+   "speaker": "PER"
+  },
+  {
+   "text": "have",
+   "start": 29.839,
+   "end": 30.08,
+   "speaker": "PER"
+  },
+  {
+   "text": "one",
+   "start": 30.08,
+   "end": 30.431,
+   "speaker": "PER"
+  },
+  {
+   "text": "thousand",
+   "start": 30.431,
+   "end": 30.95,
+   "speaker": "PER"
+  },
+  {
+   "text": "ships!",
+   "start": 30.95,
+   "end": 31.505,
+   "speaker": "PER"
+  },
+  {
+   "text": "In",
+   "start": 31.895,
+   "end": 32.08,
+   "speaker": "GRE"
+  },
+  {
+   "text": "this",
+   "start": 32.08,
+   "end": 32.34,
+   "speaker": "GRE"
+  },
+  {
+   "text": "tiny",
+   "start": 32.34,
+   "end": 32.719,
+   "speaker": "GRE"
+  },
+  {
+   "text": "sea?",
+   "start": 32.719,
+   "end": 33.173,
+   "speaker": "GRE"
+  },
+  {
+   "text": "At",
+   "start": 37.924,
+   "end": 37.998,
+   "speaker": "PER"
+  },
+  {
+   "text": "least",
+   "start": 37.998,
+   "end": 38.276,
+   "speaker": "PER"
+  },
+  {
+   "text": "I",
+   "start": 38.276,
+   "end": 38.304,
+   "speaker": "PER"
+  },
+  {
+   "text": "still",
+   "start": 38.304,
+   "end": 38.637,
+   "speaker": "PER"
+  },
+  {
+   "text": "have",
+   "start": 38.637,
+   "end": 38.831,
+   "speaker": "PER"
+  },
+  {
+   "text": "Egypt.",
+   "start": 38.831,
+   "end": 39.331,
+   "speaker": "PER"
+  },
+  {
+   "text": "I",
+   "start": 39.871,
+   "end": 40.056,
+   "speaker": "EGY"
+  },
+  {
+   "text": "trained",
+   "start": 40.056,
+   "end": 40.575,
+   "speaker": "EGY"
+  },
+  {
+   "text": "your",
+   "start": 40.575,
+   "end": 40.769,
+   "speaker": "EGY"
+  },
+  {
+   "text": "cats!",
+   "start": 40.769,
+   "end": 41.371,
+   "speaker": "EGY"
+  },
+  {
+   "text": "Watch",
+   "start": 44.899,
+   "end": 45.242,
+   "speaker": "PER"
+  },
+  {
+   "text": "me",
+   "start": 45.242,
+   "end": 45.39,
+   "speaker": "PER"
+  },
+  {
+   "text": "take",
+   "start": 45.39,
+   "end": 45.621,
+   "speaker": "PER"
+  },
+  {
+   "text": "one",
+   "start": 45.621,
+   "end": 45.853,
+   "speaker": "PER"
+  },
+  {
+   "text": "more",
+   "start": 45.853,
+   "end": 46.047,
+   "speaker": "PER"
+  },
+  {
+   "text": "step.",
+   "start": 46.047,
+   "end": 46.649,
+   "speaker": "PER"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 2.567,
+   "speaker": "EGY"
+  },
+  {
+   "start": 2.567,
+   "end": 4.379,
+   "speaker": "PER"
+  },
+  {
+   "start": 4.379,
+   "end": 7.035,
+   "speaker": "EGY"
+  },
+  {
+   "start": 9.581,
+   "end": 13.776,
+   "speaker": "PER"
+  },
+  {
+   "start": 13.776,
+   "end": 15.403,
+   "speaker": "PER"
+  },
+  {
+   "start": 15.403,
+   "end": 18.428,
+   "speaker": "GRE"
+  },
+  {
+   "start": 18.428,
+   "end": 21.435,
+   "speaker": "PER"
+  },
+  {
+   "start": 21.435,
+   "end": 23.448,
+   "speaker": "GRE"
+  },
+  {
+   "start": 26.777,
+   "end": 29.58,
+   "speaker": "GRE"
+  },
+  {
+   "start": 29.58,
+   "end": 31.775,
+   "speaker": "PER"
+  },
+  {
+   "start": 31.775,
+   "end": 34.229,
+   "speaker": "GRE"
+  },
+  {
+   "start": 37.249,
+   "end": 39.751,
+   "speaker": "PER"
+  },
+  {
+   "start": 39.751,
+   "end": 42.207,
+   "speaker": "EGY"
+  },
+  {
+   "start": 44.274,
+   "end": 47.365,
+   "speaker": "PER"
+  },
+  {
+   "start": 47.365,
+   "end": 51.117,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "EGYPT",
+   "start": 7.035,
+   "end": 9.581,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397,
+    1.876
+   ]
+  },
+  {
+   "name": "GREECE",
+   "start": 23.448,
+   "end": 26.777,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    1.876,
+    2.345,
+    2.819
+   ]
+  },
+  {
+   "name": "SALAMIS",
+   "start": 34.229,
+   "end": 37.249,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    2.35
+   ]
+  },
+  {
+   "name": "CATS",
+   "start": 42.207,
+   "end": 44.274,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}
