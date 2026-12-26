@@ -107,6 +107,19 @@ white 1-2 word captions, then two empires face off and the screen asks "WHO WINS
   a better sword hit; it is part of the score, see "Music and sword sounds". Nothing else.)
 - ElevenLabs is for voices only.
 
+## 3D FILM LOOK (Dec 26 2026, owner: "Make another video but make it as best as possible. Use new styles, different techniques and just make it really good")
+
+First used for "Persia brought cats" (Persia, Egypt, Greece). A real 3D film drawn in Blender instead of the flat map look:
+one miniature world with sun, sunset and sea light, one flying camera that never cuts, slow motion on the winning hits, faces
+with real expressions, and running gags that carry the story (the cats). Everything is in `film3d/` (start with `film3d/README.md`);
+captions, WHO WINS? and sound come from `src/countryball/Cats.tsx`.
+
+- It takes about 9-10 hours to draw a 51 s video at full size, so **a daily run cannot make one the same morning**. Only make a
+  3D film when the owner asks for one, or when its post is at least a day away. All other videos keep the CURRENT LOOK below.
+- All owner rules still hold: a spoken reason before every fight, no VS titles, no narrator, the whole country changes color,
+  props move and never appear from nowhere, the WW2 song's clangs are the sword hits, the last frame flows into the first.
+- Check a full small preview (every frame, not every tenth) before the long render, and check the first 3 s against the HOOK RULES.
+
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
 make it exactly like the video I sent you") — overrides older notes below where they differ
 **Copy `src/countryball/Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
@@ -165,7 +178,7 @@ Ready openers (check exact numbers before scripting):
 - Carthage vs Rome: Rome "Eighty thousand men, Carthage. Kneel." / Carthage "Then stand closer together." (elephant) / loop "How many men did you bring?"
 - Spanish Armada: Spain "Over a hundred ships, England." / England "I only need eight. Burning." (fire ships) / loop "How many ships now, Spain?"
 - Prussia vs France 1870: France "Berlin in one month, Prussia." / Prussia "Bring your emperor. I will keep him." / loop "Still one month, France?"
-- Persia vs Sparta: Persia "Our arrows will blot out the sun." / Sparta "Then we fight in the shade." (300 shields) / loop "Shoot your arrows, Persia."
+- (USED Dec 28 2026 in "Persia brought cats") Persia vs Sparta: Persia "Our arrows will blot out the sun." / Sparta "Then we fight in the shade." (300 shields) / loop "Shoot your arrows, Persia."
 - Sweden vs Russia: Russia "Sweden, your king is eighteen." / Sweden "Eighteen. And he brought a snowstorm." / loop "Say my king's age again."
 - Netherlands 1672: France "Four armies, Netherlands. Run." / Netherlands "Run? I will flood my own land." (water) / loop "Ask me again, France."
 - Byzantium 1453: Byzantium "My walls stood a thousand years." / Ottomans "My cannon is new." (cannon) / loop "How many years now?"
@@ -246,6 +259,7 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Rome / Italy | Gianmarco (Roman Italian accent) | 5Tx1MD6uSVkbnlQz0OkN | a little deeper |
 | Korea | Jay - Energetic Casual Narrator (Korean accent; picked by Claude, Dec 25) | ZWmIju6rHsWa2gdtehxR | a little deeper |
 | Spain | Sebastian - English, Spanish Accent (picked by Claude, Dec 25) | KcKr4ICZEt7dUvSeC7gx | a little deeper |
+| Egypt | Mahmoud (picked by Claude, Dec 26) | JO5oj5R7hpYIZUhs6DX2 | `[angry]`, `[shocked]`, `[smug]`; a little deeper |
 | Carthage / Tunisia | Gamal (Egyptian, deep and commanding; owner, Dec 25: "more masculine and not so quiet", Rayan is out) | JTMaHm6sHVI3NZgPaWDz | tags like `[deep, low, confident]`, `[deep chest voice, commanding]`; never "loud" or "shouting" (it goes high); no pitch-down needed; boost 1 dB |
 | (all countries) | | | owner, Dec 22: "make all the voices a little deeper": pitch EVERY take down ~1 semitone (asetrate=44100*0.944,aresample=44100,atempo=1.0593) |
 Pitch-down for Sweden and Norway (after download, before build_dialogue.py):
