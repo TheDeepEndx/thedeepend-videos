@@ -19,3 +19,8 @@ Set up: `python3 -m venv venv && venv/bin/pip install bpy pillow scipy numpy` (b
 - Preview: `render.py pv 0.2 3 0-1533` in two halves with `"sc.render.threads_mode='FIXED';sc.render.threads=2"` takes about 12 minutes.
 - Final: `render.py final 1 8 0-1533` takes 18-33 s a frame on 4 cores, so about 9-10 hours. Always check a full preview first.
 - Keep `emission_sampling='NONE'` on every material: glowing ground counted as lamps made each frame three times slower.
+- Splashes: `story2.py`'s old `drop*` balls look like soap bubbles at full size (the small preview hides it). `patch_water.py` (fine spray:
+  many tiny stretched drops in thin fingers) and `patch_open.py` (sand instead of water at the sword slam) replace them. For the next film
+  build the spray into `story2.py` from the start, and look at 5-6 full-size frames of every effect BEFORE the long render.
+- After the render: compare every frame with its neighbours for single-frame jumps (only the clash flashes may stand out), then encode with
+  `ffmpeg -framerate 30 -i final/%05d.jpg -crf 11` to `remotion-videos/public/cats-film.mp4` and render composition `Cats` twice (see COUNTRYBALL.md).

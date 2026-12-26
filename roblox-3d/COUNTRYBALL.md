@@ -114,7 +114,9 @@ one miniature world with sun, sunset and sea light, one flying camera that never
 with real expressions, and running gags that carry the story (the cats). Everything is in `film3d/` (start with `film3d/README.md`);
 captions, WHO WINS? and sound come from `src/countryball/Cats.tsx`.
 
-- It takes about 9-10 hours to draw a 51 s video at full size, so **a daily run cannot make one the same morning**. Only make a
+- Sound peaks: if the finished mp4 peaks above -1 dBFS (`ebur128=peak=true`), run the mix through
+  `aresample=192000,alimiter=limit=0.80:attack=3:release=60:level=false:latency=true,aresample=48000` and swap only the audio.
+- It takes about 10-12 hours to draw a 51 s video at full size, so **a daily run cannot make one the same morning**. Only make a
   3D film when the owner asks for one, or when its post is at least a day away. All other videos keep the CURRENT LOOK below.
 - All owner rules still hold: a spoken reason before every fight, no VS titles, no narrator, the whole country changes color,
   props move and never appear from nowhere, the WW2 song's clangs are the sword hits, the last frame flows into the first.
