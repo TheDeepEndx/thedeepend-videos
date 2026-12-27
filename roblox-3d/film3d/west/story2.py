@@ -14,7 +14,7 @@ class Pool:
         if s.miss: print('pool full',s.o[0].name,s.miss)
 def zq(v):   # turn +Z into the flight direction
     v=v/np.linalg.norm(v,axis=1)[:,None]; x=np.cross(v,[.3,.2,1.0]); x/=np.linalg.norm(x,axis=1)[:,None]; y=np.cross(v,x); return R3.from_matrix(np.stack([x,y,v],-1)).as_quat()[:,[3,0,1,2]]
-spm=mesh_obj('spm',*box(.020,.020,1,(0,0,0)),(M['spark'],),col=C['fx']); spm.location=(0,0,-60); sparks=Pool('spark',spm.data,140)
+spm=mesh_obj('spm',*box(.0085,.0085,1.25,(0,0,0)),(M['spark'],),col=C['fx']); spm.location=(0,0,-60); sparks=Pool('spark',spm.data,140)
 st_=[]
 for i in range(22):
     a=2*pi*i/22+rnd.uniform(-.09,.09); L_=rnd.uniform(.38,1.12)*(1.0 if i%4 else 1.25); w_=rnd.uniform(.014,.028); d_=np.array([math.cos(a),0,math.sin(a)]); n_=np.array([-math.sin(a),0,math.cos(a)]); st_.append(([tuple(n_*w_),tuple(d_*L_),tuple(-n_*w_),(0,-.02,0)],[(0,1,3),(1,2,3)]))
@@ -31,24 +31,27 @@ for c,p,sc_,big in CLASHP:
         sparks.add(c,life,lambda t,v=v,g_=g_:p+v*t[:,None]*np.exp(-t*1.5)[:,None]+.5*g_*(t**2)[:,None],lambda t,life=life:np.stack([sc_*(1-t/life*.7),sc_*(1-t/life*.7),sc_*.34*(1-t/life)+.001],1),lambda t,v=v,g_=g_:zq(v+g_*t[:,None]+1e-6))
 bake_obj(flo,loc=fP); bake(fl,'energy',fE); fl.color=(1,.86,.6); flo.visible_glossy=False
 for o in stars.o: o.visible_glossy=False
-pf_=fused('puffm',[sphere(.5,12,8,(0,0,0)),sphere(.34,10,8,(.34,.1,.08)),sphere(.32,10,8,(-.30,-.14,.10)),sphere(.30,10,8,(.02,.32,.14))],.06,2,(M['dust'],),C['fx']); pf_.location=(0,0,-60); puffs=Pool('puff',pf_.data,340)
+dm,dt,do=material('softdust')                              # soft see-through dust: solid in the middle, gone at the edge
+lw=dt.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; fc=dt.ramp(lw.outputs['Facing'],[(.04,(1,1,1,1)),(.72,(0,0,0,1))]); nz=dt.ramp(dt.noise(dt.new('ShaderNodeTexCoord').outputs['Object'],3.2,3,.6),[(.30,(.35,.35,.35,1)),(.66,(1,1,1,1))]); ge=dt.new('ShaderNodeNewGeometry').outputs['Backfacing']
+al=dt.math('MULTIPLY',dt.math('MULTIPLY',dt.math('MULTIPLY',fc,nz),.62),dt.math('SUBTRACT',1.0,ge)); db=principled(dt,Base_Color=(.80,.62,.40,1),Roughness=1.0,Emission_Color=(.80,.62,.40,1),Emission_Strength=.10); tb=dt.new('ShaderNodeBsdfTransparent'); mx=dt.new('ShaderNodeMixShader'); dt.link(al,mx.inputs[0]); dt.link(tb.outputs[0],mx.inputs[1]); dt.link(db.outputs[0],mx.inputs[2]); dt.link(mx.outputs[0],do.inputs[0]); M['dust']=dm
+pf_=fused('puffm',[sphere(.5,12,8,(0,0,0)),sphere(.34,10,8,(.34,.1,.08)),sphere(.32,10,8,(-.30,-.14,.10)),sphere(.30,10,8,(.02,.32,.14))],.06,2,(M['dust'],),C['fx']); pf_.location=(0,0,-60); puffs=Pool('puff',pf_.data,360)
 def dust(t,p,sc_,h=1,n=11):
     n=int(n*1.7)
     for i in range(n):
-        a=2*pi*i/n+rnd.uniform(-.2,.2); sp=rnd.uniform(1.7,3.0)*sc_*min(1.3,.6+h*.4); d=np.array([math.cos(a),math.sin(a),rnd.uniform(.05,.42)]); z0=rnd.choice([.07,.09,.12,.16,.20])*sc_*min(1.25,.6+h*.4); L_=rnd.uniform(.34,.60); q=np.asarray(p)+d*np.array([.75,.75,0])*sc_+[0,0,.06*sc_]; rq=R3.random(random_state=rnd).as_quat()
-        puffs.add(t,L_,lambda t,q=q,d=d,sp=sp:q+d*sp*((1-np.exp(-t*5))/5)[:,None],lambda t,z0=z0,L_=L_:np.repeat((z0*np.clip(t/.05+.35,0,1)*(1-(t/L_)**2)*1.7)[:,None],3,1),lambda t,rq=rq:np.repeat(rq[None],len(t),0))
+        a=2*pi*i/n+rnd.uniform(-.2,.2); sp=rnd.uniform(1.7,3.0)*sc_*min(1.3,.6+h*.4); d=np.array([math.cos(a),math.sin(a),rnd.uniform(.05,.42)]); z0=rnd.choice([.20,.26,.33,.42,.50])*sc_*min(1.25,.6+h*.4); L_=rnd.uniform(.45,.85); q=np.asarray(p)+d*np.array([.75,.75,0])*sc_+[0,0,.06*sc_]; rq=R3.random(random_state=rnd).as_quat()
+        puffs.add(t,L_,lambda t,q=q,d=d,sp=sp:q+d*sp*((1-np.exp(-t*5))/5)[:,None],lambda t,z0=z0,L_=L_:np.repeat((z0*(.35+.65*(t/L_)**.45)*np.clip((L_-t)/(.55*L_),0,1)**.6*1.7)[:,None],3,1),lambda t,rq=rq:np.repeat(rq[None],len(t),0))
 def trail(t,p,sc_,back,n=2):                               # small puffs thrown up behind hooves and feet
     for i in range(n):
-        d=np.array([back[0]*rnd.uniform(.2,.9)+rnd.uniform(-.5,.5),back[1]*rnd.uniform(.2,.9)+rnd.uniform(-.5,.5),rnd.uniform(.35,1.0)])*sc_; L_=rnd.uniform(.35,.65); z0=rnd.uniform(.12,.24)*sc_; rq=R3.random(random_state=rnd).as_quat()
-        puffs.add(t,L_,lambda t,q=np.asarray(p,float),d=d:q+d*((1-np.exp(-t*3))/3)[:,None],lambda t,z0=z0,L_=L_:np.repeat((z0*np.clip(t/.10+.25,0,1)*(1-(t/L_)**2)*1.7)[:,None],3,1),lambda t,rq=rq:np.repeat(rq[None],len(t),0))
+        d=np.array([back[0]*rnd.uniform(.2,.9)+rnd.uniform(-.5,.5),back[1]*rnd.uniform(.2,.9)+rnd.uniform(-.5,.5),rnd.uniform(.35,1.0)])*sc_; L_=rnd.uniform(.35,.65); z0=rnd.uniform(.24,.46)*sc_; rq=R3.random(random_state=rnd).as_quat()
+        puffs.add(t,L_,lambda t,q=np.asarray(p,float),d=d:q+d*((1-np.exp(-t*3))/3)[:,None],lambda t,z0=z0,L_=L_:np.repeat((z0*(.3+.7*(t/L_)**.45)*np.clip((L_-t)/(.55*L_),0,1)**.6*1.7)[:,None],3,1),lambda t,rq=rq:np.repeat(rq[None],len(t),0))
 def blob(name,col,rough,em,k=2): v,f=sphere(.5,10,7) if k>1 else sphere(.5,5,3); o=mesh_obj(name,v,f,(simple(name,col,rough,emit=em,coat=.5 if k>1 else 0),),smooth=k>1,col=C['fx']); o.location=(0,0,-60); return o.data
-SPR=[Pool('sprayA',blob('spA','#eef8ff',.15,.16),300),Pool('sprayB',blob('spB','#a8dcf4',.12,.06),200)]; GRN=[Pool('grainA',blob('grA','#cfa468',.95,0,1),200),Pool('grainB',blob('grB','#9c6b3c',.95,0,1),160)]
-def spray(t,p,z_,up_=5.0,wide=1.9,jets=12,mist=50):        # a crown of thin water fingers that break into drops
+SPR=[Pool('sprayA',blob('spA','#eef8ff',.15,.16),520),Pool('sprayB',blob('spB','#a8dcf4',.12,.06),360)]; GRN=[Pool('grainA',blob('grA','#cfa468',.95,0,1),200),Pool('grainB',blob('grB','#9c6b3c',.95,0,1),160)]
+def spray(t,p,z_,up_=5.0,wide=1.9,jets=12,mist=70):        # a crown of thin water fingers that break into drops
     p=np.asarray(p,float); g=13.0*z_; a0=rnd.uniform(0,6.28); L=[]
     for j in range(jets):
         a=a0+2*pi*j/jets+rnd.uniform(-.16,.16); vz=up_*rnd.uniform(.62,1.08); vr=wide*rnd.uniform(.55,1.0)
-        for k in range(11): q=.30+.70*k/10; L.append((a+rnd.normal(0,.06),vr*q**.8,vz*q,rnd.uniform(.022,.046)*(1.35-.6*q),2.6))
-    for k in range(mist): L.append((rnd.uniform(0,6.28),wide*rnd.uniform(0,1.25),up_*rnd.uniform(.2,1.15),rnd.uniform(.012,.026),1.6))
+        for k in range(17): q=.26+.74*k/16; L.append((a+rnd.normal(0,.05),vr*q**.8,vz*q,rnd.uniform(.010,.022)*(1.35-.6*q),3.6))
+    for k in range(mist): L.append((rnd.uniform(0,6.28),wide*rnd.uniform(0,1.25),up_*rnd.uniform(.2,1.15),rnd.uniform(.006,.013),2.0))
     for i,(a,vr,vz,d,st) in enumerate(L):
         v0=np.array([math.cos(a)*vr,math.sin(a)*vr,vz])*z_; life=min(2*v0[2]/g+.02,.93); D=d*z_*2; G_=np.array([0,0,-g]); no=np.linalg.norm(v0)+1e-6
         SPR[0 if i%5<3 else 1].add(t+rnd.uniform(0,.03),life,lambda t,v0=v0:p+v0*t[:,None]+.5*G_*(t**2)[:,None],lambda t,D=D,life=life,v0=v0,no=no,st=st:np.stack([D*(1-.35*t/life)]*2+[D*(1-.35*t/life)*(1+st*np.linalg.norm(v0+G_*t[:,None],axis=1)/no)],1),lambda t,v0=v0:zq(v0+G_*t[:,None]+1e-6))
@@ -252,7 +255,7 @@ dust(KICK+.62,c1,.8,.7,8); grains(KICK,c0+[0,0,.05],.9,40,3.6); dust(KICK2,b,.8,
 def river_x(y):                                            # where the Rio Grande runs through the stage
     xs=np.linspace(-1.6,1.6,161); z=ground(AA.o[0]+xs,np.full(161,AA.o[1]+y)); return float(xs[int(np.argmin(z))])
 print('river at', [(y,round(river_x(y),2)) for y in(-2,-1.3,-.9,0,1,2)])
-spray(7.64,[*(AA.o+[river_x(-1.15),-1.15]),0.02],.55,4.6,1.9,14)
+q=where(TX,7.66); [spray(7.66,[AA.o[0]+river_x(q[1]-AA.o[1]+dy),q[1]+dy,.02],.85,4.6,1.6,11,60) for dy in(-.35,)]; print('stomp river x',river_x(q[1]-AA.o[1]-.35),'texas',q[0]-AA.o[0],q[1]-AA.o[1])
 for c in cR: spray(c+.02,[*(AA.o+[river_x(-.55),-.55]),0.02],.50,4.8 if c!=cR[-1] else 6.4,1.8,12 if c!=cR[-1] else 18)
 for c in cN[::2]: spray(c+.02,[*(AA.o+[river_x(-.55),-.55]),0.02],.42,4.4,1.7,10)
 spray(27.97,SS(shipx(27.95),-1.3,.05),SS.s*1.1,5.4,2.3,14); spray(27.99,SS(shipx(27.95),1.9,.05),SS.s*1.1,5.0,2.3,10)
@@ -274,7 +277,7 @@ for nm,a in(('US',US),('MX',MX),('TX',TX)): near(nm,a.W+np.stack([0*T,0*T,a.SC],
 for i,(h,a,b) in enumerate(HS): near(f'horse{i}',h.P+[0,0,.8*h.sc],.9*h.sc,None if a is None else (T>=a)&(T<b))
 for i,q in enumerate(troops+fifty+land): near(f'sol{i}',q.W,q.sc)
 # ================================================================ render settings
-sc.frame_start=0; sc.frame_end=N-1; sc.render.fps=FPS; rr=sc.render; rr.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=10; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_quality='FAST'; c.denoising_prefilter='ACCURATE'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=4; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; c.sample_clamp_direct=0
+sc.frame_start=0; sc.frame_end=N-1; sc.render.fps=FPS; rr=sc.render; rr.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=10; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_quality='FAST'; c.denoising_prefilter='ACCURATE'; c.max_bounces=3; c.diffuse_bounces=2; c.glossy_bounces=2; c.transmission_bounces=2; c.transparent_max_bounces=10; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; c.sample_clamp_direct=0
 c.use_fast_gi=True; c.fast_gi_method='REPLACE'; c.ao_bounces_render=1; sc.world.light_settings.distance=6; rr.use_motion_blur=True; rr.motion_blur_shutter=.42; rr.use_persistent_data=True; rr.resolution_x=1080; rr.resolution_y=1920; rr.image_settings.file_format='JPEG'; rr.image_settings.quality=96; sc.view_settings.view_transform='Khronos PBR Neutral'; sc.view_settings.look='None'
 for m in bpy.data.materials: m.cycles.emission_sampling='NONE'
 print('objects',len(bpy.data.objects),'frames',N); bpy.ops.wm.save_as_mainfile(filepath='/home/user/film_west/film.blend',compress=False); print('saved')
