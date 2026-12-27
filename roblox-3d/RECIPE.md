@@ -104,6 +104,8 @@ The owner chose their own avatar, **Durt Dingus**, as the star of every new vide
   Flash. Motion helpers in `src/engine/motion.ts` (travel, turn, smooth…).
 
 ## Rules that keep it looking good
+- Show the place (owner, Dec 27 2026: "Occasionally zoom out and show where this scene is happening instead of just talking about it"): once or twice
+  per video, when the story moves somewhere new, one wide or high shot of the whole house, street or town around the characters, then back in close.
 - Hard cuts only. **Every line gets a clearly different camera** (angle, distance or subject):
   two similar framings back to back look like a glitch (jump cut).
 - Keep characters' heads inside the frame (head centre is about y=4.6).

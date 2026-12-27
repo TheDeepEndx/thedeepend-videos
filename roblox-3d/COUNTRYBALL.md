@@ -56,6 +56,19 @@ expanding." Examples to copy: src/countryball/Mongol.tsx and src/countryball/Car
 Scripts: `score_cb_music.py` now holds its breath only half a beat before a fight. Per-video files: spec -> build_dialogue.py ->
 build_cb_audio.py -> score_cb_music.py -> check_score.py -> render_chunked.mjs -> finish.py -> check_clashes.py.
 
+## SHOW WHERE IT HAPPENS (owner, Dec 27 2026: "zoom out to show where this is being taken place. Occasionally zoom out and show where this scene is happening instead of just talking about it") — every video, 3D and map look
+
+- **4-6 zoom-outs per video**: the camera rises until the whole country and its neighbours are on screen, stays there 0.3-1 s, then
+  dives back to the faces. Rise and dive take about 1 s each and land on a beat. Never a cut, no country names written on the map.
+- **When**: (1) before the first fight, so we see which country they stand in; (2) every time the story moves to another country: keep
+  BOTH places on screen and show the attacker actually crossing the map; (3) when a country falls, from high enough to see ALL of it
+  change color; (4) when a line names a place ("Now, Greece!", "Keep the land", "I still have Egypt"): show that place on the word.
+- **Not when**: the first 2.5 s (that is the face-to-face hook), a punchline that needs the face, or the middle of a sword fight.
+- While the camera is high: the border and coast of the country the line is about glow, haze is thin, no cloud covers a ball or that country,
+  and the balls stay in frame.
+- 3D films: put the high views into `story.py` from the start (`view()` in `film3d/patch_zoom.py` gives point, distance, pitch, heading;
+  distance 13-15 shows one country, 20-24 shows two). Map look: camera zoom about 0.35-0.5 on the same moments.
+
 ## Owner's rules (Dec 21-22, 2026) — copy the reference exactly
 The reference is a VexorianBall-style Short ("Britain Told Italy to Go Back to Rome", 26 s): balls on a
 map of Europe, each country's land in a soft color, the camera close on ONE big ball per line,
