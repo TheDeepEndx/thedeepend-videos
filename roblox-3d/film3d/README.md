@@ -28,9 +28,9 @@ Set up: `python3 -m venv venv && venv/bin/pip install bpy pillow scipy numpy` (b
 ## Zoom-outs over the map (`patch_zoom.py`, Dec 27 2026)
 
 Adds high views to a finished film without redrawing all of it: `ZOOMS` lists when the camera rises, arrives, leaves and lands, and the map
-views in between. At both ends the picture equals the old frame, so only the frames inside are drawn (471 of 1,534 here, about 25 s each with 4 parts).
+views in between. At both ends the picture equals the old frame, so only the frames inside are drawn (471 of 1,534 here, about 25 s each on 4 cores).
 It also thins the haze, melts clouds that cover the story, lights up the country's outline (`make_edges.py` -> `data/edges.tga`), and
-`patch_zoom_extra.py` makes the balls lean back and look up at us. Order: `make_edges.py`, `zstills.sh name frames`, `zfinal.sh 0..3`, then copy
+`patch_zoom_extra.py` makes the balls lean back and look up at us. Order: `make_edges.py`, `zstills.sh name frames`, `zfinal.sh 0..2` (three copies; four run out of memory), then copy
 `zfinal/*.jpg` over `final/` and encode as before. In a new film write these views into `story.py` straight away.
 Do not switch off cloud shadows to clean up a view: the ships stand in one, and the light jumps where new and old frames meet.
 
