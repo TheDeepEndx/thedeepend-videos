@@ -55,6 +55,12 @@ that Durt finds the crack in and beats, with a twist.
 **Voice:** record without pauses, then `scripts/pause_voice.py` adds 0.2-0.85 s after picture jokes (never more), then `scripts/apply_voice.py`.
 **Checking:** `src/lab2.tsx` + `node scripts/look.mjs src/lab2.tsx <Id> <outdir> <frames> 0.4` draws chosen frames fast with the small `lab-public/` folder (fonts, music, vo). Look at every shot at about 60% of its length plus the first and last frame before rendering.
 
+**Finishing (learned on the first video):**
+- Render twice (`render_chunked.mjs` full size, and `SCALE=0.25` into another work folder), then `scripts/finish.py raw.mp4 out.mp4 <Id> --second small.mp4`. Its "suspicious ... jump" list also shows OUR mistakes: look at those frames and the ones next to them. A thrown newspaper covered the whole screen for one frame and looked like a glitch. Things thrown into a shot come in from the side, low, at least 4-5 visible frames, never between the camera and a face.
+- After the first full render, `python3 scripts/loudness.py <workDir>/audio.wav`, then run the same render command again: it only joins the pieces with the louder sound (-15 LUFS; without it the videos are about 6 dB too quiet).
+- To fix one shot after rendering, delete the `.done` files of its 100-frame pieces in BOTH work folders and run both commands again.
+- Look at a dense sheet of every piece (every 12th frame). A plain white box near a hand reads as a broken hand: no blank props. Every joke sign must be fully readable for its whole shot, also at the end of a camera push-in.
+
 **Next ideas (no matching rule found on YouTube on Dec 28; check again):** the first person awake owns the bathroom until midnight (loop: the clock hits midnight, the baby wakes up); your dog decides how much allowance you get (loop: Dad asks who put him in charge). Two complete spare scripts, "The Good Container" and "Because I Said So", are in the report and in `research_notes/Real Roblox look and story hooks/scripts_details_loops.md`.
 **Already taken on YouTube:** desk sinks for wrong answers, ice cream truck stops for crying kids, gravity costs money, teachers paid when kids fail, grades on your forehead, every word costs a dollar.
 
