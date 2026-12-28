@@ -4,6 +4,7 @@ import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, sta
 import { CameraRig, camState } from "../three/Camera";
 import { SceneFX } from "../three/SceneFX";
 import { getStory } from "../stories";
+import { useFonts } from "../three/fonts";
 import { shotSpans, words } from "./timing";
 import type { Shot, Story } from "./types";
 
@@ -91,6 +92,7 @@ export const StoryVideo: React.FC<{ storyId: string; captions?: boolean }> = ({ 
   const story = getStory(storyId);
   const spans = shotSpans(story);
   const { fps } = useVideoConfig();
+  if (!useFonts()) return null;
   return (
     <AbsoluteFill style={{ background: "black" }}>
       {story.lines.map((l, i) => (

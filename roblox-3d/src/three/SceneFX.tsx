@@ -10,7 +10,6 @@ import {
   SMAAEffect,
   ToneMappingEffect,
   ToneMappingMode,
-  VignetteEffect,
 } from "postprocessing";
 import { N8AOPostPass } from "n8ao";
 import type { Vec3 } from "./Camera";
@@ -25,7 +24,7 @@ const setupShadows = (scene: THREE.Scene, pos: Vec3, look: Vec3) => {
     if (m.isMesh) {
       const mat = m.material as THREE.Material;
       const solid = !mat.transparent && mat.type !== "MeshBasicMaterial";
-      m.castShadow = solid;
+      m.castShadow = solid && !m.userData.noCast;
       m.receiveShadow = solid;
     }
     const l = o as THREE.DirectionalLight;
@@ -53,16 +52,16 @@ const setupShadows = (scene: THREE.Scene, pos: Vec3, look: Vec3) => {
   s.shadow.mapSize.set(2048, 2048);
   s.shadow.bias = -0.0004;
   s.shadow.normalBias = 0.03;
-  s.shadow.radius = 4;
+  s.shadow.radius = 1.6;
 };
 
 /**
- * Cinematic finish for every shot: soft sun shadows that follow the camera,
- * ambient occlusion, depth of field focused on what the camera looks at,
- * gentle bloom on lights, filmic tone mapping and a vignette.
+ * Game-like finish for every shot (Dec 27 2026: "look more like actual Roblox"): crisp sun shadows that follow the
+ * camera, light contact shading, glow only on lamps, true colours. No vignette, no film colours, and the background
+ * stays sharp unless a shot asks for blur with dof.
  * The composer is built synchronously so the very first frame of a shot is already finished.
  */
-export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: number; ao?: number }> = ({ pos, look, dof = 1, ao = 1 }) => {
+export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: number; ao?: number }> = ({ pos, look, dof = 0, ao = 1 }) => {
   const { gl, scene, camera, size } = useThree();
 
   const fx = useMemo(() => {
@@ -74,17 +73,16 @@ export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: num
     const aoPass = new N8AOPostPass(scene, camera, size.width, size.height);
     aoPass.configuration.aoRadius = 1.6;
     aoPass.configuration.distanceFalloff = 1;
-    aoPass.configuration.intensity = 2.2 * ao;
+    aoPass.configuration.intensity = 1.7 * ao;
     aoPass.configuration.halfRes = true;
     aoPass.setQualityMode("Medium");
     composer.addPass(aoPass);
     const dofEffect = new DepthOfFieldEffect(camera, { focusDistance: 0.02, focalLength: 0.05, bokehScale: 1 });
     dofEffect.target = new THREE.Vector3();
     composer.addPass(new EffectPass(camera, dofEffect));
-    const bloom = new BloomEffect({ luminanceThreshold: 0.85, luminanceSmoothing: 0.2, intensity: 0.55, mipmapBlur: true });
-    const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
-    const vignette = new VignetteEffect({ offset: 0.3, darkness: 0.45 });
-    composer.addPass(new EffectPass(camera, bloom, tone, vignette));
+    const bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: 0.15, intensity: 0.4, mipmapBlur: true });
+    const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
+    composer.addPass(new EffectPass(camera, bloom, tone));
     composer.addPass(new EffectPass(camera, new SMAAEffect()));
     composer.setSize(size.width, size.height);
     return { composer, dofEffect };

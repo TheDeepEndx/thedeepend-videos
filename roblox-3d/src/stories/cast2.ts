@@ -1,0 +1,21 @@
+import type { AvatarLook } from "../three/Avatar";
+/** The cast in the real-Roblox look (Dec 27 2026). Durt matches the owner's photo; no club badges on his clothes. */
+export const DURT2: AvatarLook = { skin: "#eab88a", top: "jersey", shirt: "#1b2a86", accent: "#96193a", backName: "DINGUS", backNumber: "67", backColor: "#ecc65c", bottom: "track", pants: "#efeff1", pantStripe: "#111114", shoes: "#f4f4f4", hair: "swept", hairColor: "#3a2315" };
+export const MOM2: AvatarLook = { skin: "#eab88a", top: "sweater", shirt: "#7d4fc0", accent: "#e9dcff", bottom: "jeans", pants: "#2f4470", shoes: "#f0f0f0", hair: "long", hairColor: "#6b3b1c", lashes: true, brows: "#4a2610" };
+export const DAD2: AvatarLook = { skin: "#e3ae80", top: "polo", shirt: "#2f7d46", accent: "#e9efe6", bottom: "khaki", pants: "#b59a70", shoes: "#4a3020", hair: "combover", hairColor: "#3a2315", mustache: "#3a2315", brows: "#3a2315" };
+export const UNCLE: AvatarLook = { skin: "#e3ae80", top: "tee", shirt: "#e7e1d2", accent: "#ffffff", print: "BEST NEPHEW", printColor: "#b0402c", bottom: "shorts", pants: "#4a6a8a", shoes: "#6b4a2e", hair: "messy", hairColor: "#5a3a22", mustache: "#5a3a22", brows: "#5a3a22" };
+export const GRANDMA2: AvatarLook = { skin: "#efc6a0", top: "sweater", shirt: "#d4708f", accent: "#ffe3ec", bottom: "skirt", pants: "#6a4b78", shoes: "#c79ad0", hair: "bun", hairColor: "#e9e6e2", glasses: "#7a5a2e", brows: "#bdb8b2", wrinkles: true };
+export const BACON2: AvatarLook = { skin: "#eab88a", top: "striped", shirt: "#3b6fd0", accent: "#15181f", bottom: "jeans", pants: "#3c5a40", shoes: "#1b1b1f", hair: "bacon", hairColor: "#7a4522" };
+export const RICH2: AvatarLook = { skin: "#eab88a", top: "suit", shirt: "#15151b", accent: "#d8b04a", tie: "#d8b04a", bottom: "slacks", pants: "#15151b", shoes: "#0d0d10", hair: "swept", hairColor: "#e0bf62", shades: true };
+export const KID8: AvatarLook = { skin: "#d9a273", top: "hoodie", shirt: "#23262e", accent: "#38e07b", bottom: "jeans", pants: "#1b2230", shoes: "#f0f0f0", hair: "fluffy", hairColor: "#17171c", brows: "#17171c" };
+export const LUNCH: AvatarLook = { skin: "#efc6a0", top: "apron", shirt: "#f2f2f2", accent: "#e0574a", bottom: "slacks", pants: "#4a4f5a", shoes: "#2b2b2f", hair: "curly", hairColor: "#b5542a", lashes: true };
+export const DAD_WORK: AvatarLook = { ...DAD2, top: "suit", shirt: "#4a5568", tie: "#c0392b", bottom: "slacks", pants: "#4a5568", shoes: "#2a1c14" };
+export const NEIGHBOR: AvatarLook = { skin: "#c98f62", top: "suit", shirt: "#2c3e66", tie: "#f0b429", bottom: "slacks", pants: "#2c3e66", shoes: "#17130f", hair: "spiky", hairColor: "#1d1511", brows: "#1d1511" };
+export const DRIVER: AvatarLook = { skin: "#eab88a", top: "polo", shirt: "#3f7fbf", accent: "#ffffff", bottom: "slacks", pants: "#2b3140", shoes: "#17130f", hair: "buzz", hairColor: "#8a5a34", mustache: "#8a5a34", brows: "#8a5a34" };
+export const MAYOR2: AvatarLook = { skin: "#efc09a", top: "suit", shirt: "#1f2a44", tie: "#d8372c", bottom: "slacks", pants: "#1f2a44", shoes: "#0d0d10", hair: "combover", hairColor: "#dcdad4", mustache: "#dcdad4", brows: "#c9c6bf", wrinkles: true };
+export const MAYOR_MOM: AvatarLook = { skin: "#f1cbaa", top: "sweater", shirt: "#7fae8f", accent: "#ffffff", bottom: "skirt", pants: "#5b6f7a", shoes: "#8a6a78", hair: "bun", hairColor: "#ffffff", glasses: "#b0402c", brows: "#cfccc6", wrinkles: true };
+export const COP: AvatarLook = { skin: "#a86f48", top: "polo", shirt: "#23366e", accent: "#23366e", bottom: "slacks", pants: "#1b2748", shoes: "#0d0d10", hair: "buzz", hairColor: "#17120f", brows: "#17120f" };
+export const BURGLAR: AvatarLook = { skin: "#eab88a", top: "striped", shirt: "#f2f2f2", accent: "#17181c", bottom: "slacks", pants: "#26282f", shoes: "#0d0d10", hair: "none" };
+export const GIRL: AvatarLook = { skin: "#a86f48", top: "tee", shirt: "#ffcf3f", print: "GO!", printColor: "#d8372c", bottom: "skirt", pants: "#2f8f8a", shoes: "#ffffff", hair: "pony", hairColor: "#1d1511", lashes: true };
+export const MAIL: AvatarLook = { skin: "#eab88a", top: "vest", shirt: "#bcd6ee", accent: "#2f62c9", bottom: "shorts", pants: "#2c4372", shoes: "#17130f", hair: "curly", hairColor: "#c98d3e" };
+export const CROWD: AvatarLook[] = [NEIGHBOR, GIRL, BACON2, KID8, MAIL, LUNCH, MOM2, UNCLE, GRANDMA2, RICH2, DRIVER, COP];

@@ -34,6 +34,30 @@ that Durt finds the crack in and beats, with a twist.
 - Premise bank: the 16 premises in the report's last table (#2, #5, #13 first for long videos;
   #1, #4 for shorts). Vary rule, villain and twist type every video.
 
+## CURRENT LOOK: REAL ROBLOX (owner, Dec 27, 2026: "make them look more like actual roblox instead of the roundish and use better hooks and really good scripts and lots of details and make it loop")
+**This section beats anything older below that disagrees with it.** Model video: `src/stories/permission.tsx` (sets in `permissionSets.tsx`, cast in `cast2.ts`). Copy its structure for every new video. Research: `reports/Real Roblox look and story hooks.md`.
+
+**Characters: always `Avatar` from `src/three/Avatar.tsx`, never the old `Character`.** Measured from the real thing (1 unit = 1 stud): flat-shaded boxes with ONE hard 0.065 edge cut, can-shaped head 1.2 x 1.2, elbows and knees that bend, clothes PAINTED on (`avatarPaint.ts`: tee, jersey, hoodie, sweater, striped, suit, flannel, polo, dress, apron, vest / jeans, track, khaki, slacks, shorts, skirt), smooth black drawn faces (smile, grin, wink, neutral, frown, shock, evil, sad, angry, smug, worried, cry, happy, tired; "blank" has NO face), chunky strand hair (`avatarHair.ts`: swept, messy, long, bacon, spiky, fluffy, bob, bun, pony, combover, buzz, curly). Never round an edge, never add fabric noise.
+- Durt = `DURT2`: skin, swept dark brown hair, navy/maroon striped jersey, gold DINGUS 67 on the back, white track pants with black stripes. No club crest, ever. Show the back at least once.
+- Poses: `rightArmUp/leftArmUp` 0..1 (0.36 = straight forward, 1 = overhead), `elbowR/L` radians, `armInR/L` positive = towards the middle, `sit`, `lean`, `headTurn`, `walk` + `walkAmount` + `run`. Hats go in `hat`, badges in `chest`, held things in `holdR/holdL`. A paper shown to the camera: `<Held a={total arm bend}>` (arm up x 2.8 + elbow + armsForward x 1.35); plain `Slip` in a hand shows its blank back.
+- Hats need `hair: "buzz"` or a style that stays under the brim.
+**World: `src/three/kit.tsx` + `Daylight.tsx`.** Clear early-afternoon sun, blue sky, sharp background. No vignette, no blur, no film colours, no fog. Tiled siding, shingles, brick, planks, picket fences, mailboxes, siding houses (`House2`), low-poly trees, `Town` = the full street. Doors 7.4 high, rooms 13 high. Indoor ceilings and walls get `noCast`, otherwise the room goes black.
+**Text on signs, papers and boards is drawn with `Board`, `Slip`, `picture()`** using the fonts in `public/fonts` (Montserrat, Patrick Hand for handwriting and chalk, Dancing Script for signatures, Luckiest Guy for fun signs). All open licence.
+
+**Script rules (from the research; the numbers are targets):**
+1. Line 1: the impossible rule as a plain fact, "In this town, ...", 6-14 words. Line 2 makes it personal ("And my mom says no to everything."), all by about second 5. Frame 1 = Durt big, face readable, already doing something, with the rule readable on screen.
+2. 95-125 words, 28-35 s, 15-19 shots of 1.2-2.7 s. Ladder of three to five concrete, escalating pictures of the rule hurting people, then Durt's idea, then it works TOO well (one wide town shot with a money counter), then the twist, then a flat button line, then the loop line.
+3. Loop line = somebody reads, says, writes or explains the rule again. The last shot uses the SAME scene and ends on the SAME camera and pose as frame 1 (see `BoardScene`, `NEAR`/`WIDE`).
+4. Every shot: one main action that MOVES, one readable prop of 1-3 words, one hidden joke for rewatchers. The rooster hides in almost every shot of every video.
+5. Family rules (moms, dads, grandmas) fit this channel best. Search YouTube for the rule before recording; skip it if a Roblox Short already has it.
+6. Title: first person, under 12 words, one CAPS word.
+**Framing:** captions sit at 53% of the height, so faces belong between 25% and 45% from the top. Aim the camera about 1.2-1.5 studs BELOW the face. Check that nothing (a nameplate, a lunchbox, a customer) stands between the camera and the joke.
+**Voice:** record without pauses, then `scripts/pause_voice.py` adds 0.2-0.85 s after picture jokes (never more), then `scripts/apply_voice.py`.
+**Checking:** `src/lab2.tsx` + `node scripts/look.mjs src/lab2.tsx <Id> <outdir> <frames> 0.4` draws chosen frames fast with the small `lab-public/` folder (fonts, music, vo). Look at every shot at about 60% of its length plus the first and last frame before rendering.
+
+**Next ideas (no matching rule found on YouTube on Dec 28; check again):** the first person awake owns the bathroom until midnight (loop: the clock hits midnight, the baby wakes up); your dog decides how much allowance you get (loop: Dad asks who put him in charge). Two complete spare scripts, "The Good Container" and "Because I Said So", are in the report and in `research_notes/Real Roblox look and story hooks/scripts_details_loops.md`.
+**Already taken on YouTube:** desk sinks for wrong answers, ice cream truck stops for crying kids, gravity costs money, teachers paid when kids fail, grades on your forehead, every word costs a dollar.
+
 ## Setup (fresh machine)
 ```
 cd roblox-3d && npm ci
