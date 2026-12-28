@@ -19,3 +19,4 @@ export const BURGLAR: AvatarLook = { skin: "#eab88a", top: "striped", shirt: "#f
 export const GIRL: AvatarLook = { skin: "#a86f48", top: "tee", shirt: "#ffcf3f", print: "GO!", printColor: "#d8372c", bottom: "skirt", pants: "#2f8f8a", shoes: "#ffffff", hair: "pony", hairColor: "#1d1511", lashes: true };
 export const MAIL: AvatarLook = { skin: "#eab88a", top: "vest", shirt: "#bcd6ee", accent: "#2f62c9", bottom: "shorts", pants: "#2c4372", shoes: "#17130f", hair: "curly", hairColor: "#c98d3e" };
 export const CROWD: AvatarLook[] = [NEIGHBOR, GIRL, BACON2, KID8, MAIL, LUNCH, MOM2, UNCLE, GRANDMA2, RICH2, DRIVER, COP];
+export const BROTHER: AvatarLook = { skin: "#eab88a", top: "tee", shirt: "#e0342b", print: "1st", printColor: "#ffffff", bottom: "shorts", pants: "#23417f", shoes: "#ffffff", hair: "messy", hairColor: "#4a2a16", brows: "#3a2315" };

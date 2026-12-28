@@ -167,7 +167,7 @@ export const getAtlas = (part: PartKind, w: number, h: number, d: number, o: Out
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const a = { tex, rect }; atlasCache.set(key, a); return a;
 };
 
-export type FaceName = "smile" | "grin" | "wink" | "neutral" | "frown" | "shock" | "evil" | "sad" | "blank" | "angry" | "smug" | "worried" | "cry" | "happy" | "tired";
+export type FaceName = "smile" | "grin" | "wink" | "neutral" | "frown" | "shock" | "evil" | "sad" | "blank" | "angry" | "smug" | "worried" | "cry" | "happy" | "tired" | "asleep";
 export type FaceOpts = { face: FaceName; skin: string; blink: boolean; talk: number; glow: number; lashes: boolean; brows: string | null; mustache: string | null; glasses: string | null; blush: boolean; shine: boolean; wrinkles: boolean };
 const faceCache = new Map<string, THREE.Texture>();
 /** Flat drawn face, projected onto the front of the head. Units: head = 1.2 studs wide and tall; x right, y up. */
@@ -183,7 +183,8 @@ export const getFaceTexture = (o: FaceOpts): THREE.Texture => {
     if (o.blush || f === "happy") for (const s of [-1, 1]) oval(s * 0.27, -0.02, 0.07, 0.038, "rgba(255,90,90,0.28)");
     for (const s of [-1, 1]) {
       const x = s * ex; const shut = o.blink || (f === "wink" && s === 1);
-      if (f === "happy" && !o.blink) stroke([[x - 0.065, ey - 0.03], [x, ey + 0.09], [x + 0.065, ey - 0.03]], 0.034);
+      if (f === "asleep") stroke([[x - 0.066, ey + 0.02], [x, ey - 0.075], [x + 0.066, ey + 0.02]], 0.034);
+      else if (f === "happy" && !o.blink) stroke([[x - 0.065, ey - 0.03], [x, ey + 0.09], [x + 0.065, ey - 0.03]], 0.034);
       else if (f === "wink" && s === 1) { stroke([[x + 0.07, ey + 0.055], [x - 0.05, ey], [x + 0.07, ey - 0.055]].map((q) => q as [number, number]).slice(0, 2) as [number, number][], 0.034); stroke([[x - 0.05, ey], [x + 0.07, ey - 0.055]], 0.034); }
       else if (shut) stroke([[x - 0.06, ey], [x + 0.06, ey]], 0.03);
       else {
@@ -209,6 +210,7 @@ export const getFaceTexture = (o: FaceOpts): THREE.Texture => {
     else switch (f) {
       case "smile": stroke([[-0.185, my + 0.01], [0, my - 0.21], [0.185, my + 0.01]], 0.046); break;
       case "happy": case "grin": case "wink": open(0.2, my + 0.02, 0.2, true, true); break;
+      case "asleep": oval(0.02, my - 0.07, 0.05, 0.06, "#4a0d14"); break;
       case "neutral": case "tired": stroke([[-0.12, my - 0.05], [0.12, my - 0.05]], 0.042); break;
       case "sad": case "frown": case "angry": stroke([[-0.14, my - 0.12], [0, my + 0.045], [0.14, my - 0.12]], 0.044); break;
       case "worried": stroke([[-0.13, my - 0.07], [-0.065, my - 0.02], [0, my - 0.07]], 0.036); stroke([[0, my - 0.07], [0.065, my - 0.12], [0.13, my - 0.07]], 0.036); break;

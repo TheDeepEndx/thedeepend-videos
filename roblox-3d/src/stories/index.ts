@@ -1,3 +1,4 @@
+import { tellMomStory } from "./tellmom";
 import { permissionStory } from "./permission";
 import { bumpStory } from "./bump";
 import { shadowStory } from "./shadow";
@@ -27,7 +28,7 @@ import { richestStory } from "./richest";
 import { sunStory } from "./sun";
 import { studioTestStory } from "./studiotest";
 
-export const STORIES: Story[] = [permissionStory, midnightStory, richestStory, powersStory, gardenStory, jakeStory, studioTestStory, bellsStory, momWordsStory, sunStory, fridgeStory, swapStory, snitchStory, eggStory, rewindStory, lemonadeStory, touchStory, bumpStory, subscriptionStory, wordsStory, shadowStory, dadWordsStory, roomStory, dineStory, yourAgeStory, madeOfMoneyStory, turnAroundStory];
+export const STORIES: Story[] = [tellMomStory, permissionStory, midnightStory, richestStory, powersStory, gardenStory, jakeStory, studioTestStory, bellsStory, momWordsStory, sunStory, fridgeStory, swapStory, snitchStory, eggStory, rewindStory, lemonadeStory, touchStory, bumpStory, subscriptionStory, wordsStory, shadowStory, dadWordsStory, roomStory, dineStory, yourAgeStory, madeOfMoneyStory, turnAroundStory];
 
 export const getStory = (id: string): Story => {
   const s = STORIES.find((x) => x.id === id);
