@@ -292,14 +292,14 @@ Other countries: `creative_list_voices` with `languages: ["<ISO 639-1 code>"]`, 
 narrator if a livelier one exists), and add it to this table. Use the same voice for a country every time.
 
 ## Posting
-Buffer YouTube Short on `6b29bf8901be4a856ca6f5af` only, at 3:00 PM America/Detroit, one per day
-(the channel is new: one upload per rolling 24 h; if the previous upload's sentAt is under 24 h 30 min
-before 3:00 PM, post at that sentAt + 24 h 30 min). Title: a story setup cut off with "…" plus one emoji,
+The OWNER uploads by hand in the YouTube app (Dec 29, 2026: "Upload myself"; Buffer's Free plan stopped auto-posting).
+Never post through Buffer. Add each video to videos/UPLOAD_QUEUE.md and send the file with its title and description. One a day.
+Title: a story setup cut off with "…" plus one emoji,
 under ~10 words, e.g. "Rome Called Carthage A Trading Post… 🐘" (NOT the matchup as a question; "Who wins?"
 goes in the description, never the title; avoid the copied strings "THEY WOKE UP X" / "THEY CALLED X WEAK").
 Text: one line of setup, then "Who wins in their prime? 👇", then "Original fictional animation. Terrain data: Mapzen, USGS, NOAA.", blank
 line, "#shorts #countryballs #history #map #<countries>".
-metadata.youtube {"type":"short","title":...,"categoryId":"27","privacy":"public","madeForKids":false}.
+Settings: Public, "No, it's not made for kids".
 
 
 ## Takeovers = sword duels (owner, Dec 22: "use this video too, for the sword effects and how I want it to look
