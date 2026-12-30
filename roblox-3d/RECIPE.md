@@ -46,6 +46,9 @@ The three biggest videos ("Mom's words come true" 24K, "Food at home" 15K, "Made
 7. One plan, one switch (the rule now hits the person who started it), then the loop. No hidden culprit, no unspoken twist. Background jokes and the rooster are extras: the story must work without them.
 8. Still funny, still deadpan, still real dollars, never mean or scary. The kid is always fine.
 9. CHECK before recording: write what happens in 3 short sentences; if that takes more, make the story simpler. Then read each line and ask "would a 6-year-old say WHY?". Fix every line where the answer is yes.
+10. VOICE PACE: the huss voice reads fast (126 words in 26 s). Slow it with `atempo=0.92` (divide the word times by 0.92), then add 0.3-0.8 s pauses with `scripts/pause_voice.py` after every picture that needs a moment. Aim for 34-38 s.
+11. BIG TIME SIGNS: `DaySign` in `waitSets.tsx` ("TODAY IS MONDAY", one colour per day, drops in at the start of the line) so nobody has to guess that time has passed.
+12. FRAMING (tall screen, fov 50): the picture is only 0.52 x the distance wide, and one person with arms is 4 studs. One person = camera 10-11 studs away; two people = 12-13, 3 studs apart; look point about y 3.9 so the caption (53% down) sits on the chest, not the chin. A pointing or holding hand near the camera looks huge: use the arm farther from the camera. Things that must stand out need a different colour from what is behind them (a blue bird vanished against a blue sign).
 
 ## CURRENT LOOK: REAL ROBLOX (owner, Dec 27, 2026: "make them look more like actual roblox instead of the roundish and use better hooks and really good scripts and lots of details and make it loop")
 **This section beats anything older below that disagrees with it.** Model video: `src/stories/permission.tsx` (sets in `permissionSets.tsx`, cast in `cast2.ts`). Copy its structure for every new video. Research: `reports/Real Roblox look and story hooks.md`.
