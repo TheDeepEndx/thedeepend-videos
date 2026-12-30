@@ -1,6 +1,6 @@
 # Upload queue (owner uploads by hand in the YouTube app since Dec 29, 2026)
 
-One video per channel per day. Choose "No, it's not made for kids" and Public. Oldest first.
+One video per channel per day. Public. Oldest first. The "made for kids" setting is the OWNER's decision (YouTube requires "Yes" for videos aimed at kids; on Dec 29 the owner called the Roblox stories confusing "for little kids"). Do not tell them which one to pick.
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
@@ -12,7 +12,7 @@ Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #rome #carthage #hannibal
 
-## RENDERING (file not saved yet) | TheDeepEnd | videos/roblox/wait-here.mp4 | upload Wed Dec 30, around 6 PM
+## WAITING | TheDeepEnd | videos/roblox/wait-here.mp4 | upload Wed Dec 30, around 6 PM
 Title: Mom Said Wait Here. I'm STUCK. #inthistown #roblox #funny
 
 In this town, when somebody says wait here, your feet get stuck to the floor. My mom said it on Monday. She came back on Friday.
