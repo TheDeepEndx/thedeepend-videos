@@ -1,9 +1,10 @@
 # Upload queue (owner uploads by hand in the YouTube app since Dec 29, 2026)
 
 One video per channel per day. Choose "No, it's not made for kids" and Public. Oldest first.
+The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
-## WAITING | ConqueredKingdoms | videos/countryball/carthage-rome.mp4 | upload Tue Dec 29
+## WAITING | ConqueredKingdoms | videos/countryball/carthage-rome.mp4 | upload Wed Dec 30
 Title: Rome Told Carthage To Kneel… Then The Elephants Came 🐘
 
 Rome brought eighty thousand men and told Carthage to kneel. Carthage brought elephants over the Alps… Who wins in their prime? 👇
@@ -11,7 +12,7 @@ Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #rome #carthage #hannibal
 
-## WAITING | ConqueredKingdoms | videos/countryball/persia-egypt-greece.mp4 | upload Wed Dec 30
+## LIVE Dec 29 | ConqueredKingdoms | videos/countryball/persia-egypt-greece.mp4
 Title: Persia Brought Cats To A Sword Fight… 🐈
 
 Egypt told Persia one more step and you die. So Persia sent in the cats… Who wins in their prime? 👇
@@ -19,7 +20,7 @@ Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #persia #egypt #greece
 
-## WAITING | TheDeepEnd | videos/roblox/tell-mom-first.mp4 | upload Tue Dec 29
+## LIVE Dec 29 | TheDeepEnd | videos/roblox/tell-mom-first.mp4
 Title: My Brother Broke The Window. I'm GROUNDED Until March.
 
 In this town, whoever tells Mom first is innocent. My brother is very fast. I'm grounded until March… and then somebody broke the TV.
