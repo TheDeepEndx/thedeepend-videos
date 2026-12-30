@@ -49,6 +49,8 @@ export type BattleSpec = {
   win: boolean;
   /** the loser is thrown on its back instead of off the map */
   fall?: "launch" | "down";
+  /** who stands on the deck of a ship: that one ducks only a little (else the ball and the blade stick out under the hull) */
+  deck?: { attacker?: boolean; defender?: boolean };
 };
 
 type Kind = "up" | "down";
@@ -116,6 +118,9 @@ const recoilPose = (kind: Kind, striker: boolean, phi: number): Pose =>
       : { gx: 282, y: 84, lean: -16, phi: phi - 48, hf: 0.8, hy: -0.05 };
 const READY: Pose = { gx: 252, y: 0, lean: 2, phi: 40, hf: 0.84, hy: 0.16 };
 
+const DUCK = 0.3;
+const onDeck = <T extends Omit<Pose, "phi">>(p: T): T => (p.y > 0 ? { ...p, y: p.y * DUCK } : p);
+
 /** The blade angle (0 = up, 90 = towards the enemy, 180 = down) that takes the hand through the hit point. */
 function solvePhi(sd: 1 | -1, pose: Omit<Pose, "phi">, P: [number, number]) {
   const hx = CX + sd * pose.gx - sd * pose.hf * R_FIGHT;
@@ -131,6 +136,12 @@ function tracks(spec: BattleSpec) {
   if (hit) return hit;
   const build = (isA: boolean): Key[] => {
     const sd = (isA ? spec.side : -spec.side) as 1 | -1;
+    const deck = isA ? spec.deck?.attacker : spec.deck?.defender;
+    const sit = <T extends Omit<Pose, "phi">>(p: T): T => (deck ? onDeck(p) : p);
+    const wind = (kind: Kind, striker: boolean, big: boolean): Pose => {
+      const p = sit(windPose(kind, striker, big));
+      return deck && striker && kind === "up" ? { ...p, phi: 122, hf: 0.78, hy: 0.24 } : p;
+    };
     const keys: Key[] = [{ ...READY, gx: 300, t: -1, ease: "io" }];
     spec.hits.forEach((c, n) => {
       const p = plan(spec, n);
@@ -141,16 +152,16 @@ function tracks(spec: BattleSpec) {
       const gapB = c - prev;
       const gapA = next - c;
       const w = Math.min(0.15, 0.5 * gapB);
-      const cp = contactPose(p.kind, striker, p.big && spec.win);
+      const cp = sit(contactPose(p.kind, striker, p.big && spec.win));
       const phi = solvePhi(sd, cp, P);
       // hits that come quickly after each other flow straight into one another: no time to wind up
-      if (gapB > 0.34) keys.push({ ...windPose(p.kind, striker, p.big && spec.win), t: c - w, ease: "io" });
+      if (gapB > 0.34) keys.push({ ...wind(p.kind, striker, p.big && spec.win), t: c - w, ease: "io" });
       keys.push({ ...cp, phi, t: c, ease: gapB > 0.34 ? "in" : "io" });
       const last = n === spec.hits.length - 1;
       const hold = Math.min(0.055, 0.14 * gapA);
       if (!last) {
         keys.push({ ...cp, phi: phi + (striker ? 2 : -2), t: c + hold, ease: "hold" });
-        const rp = recoilPose(p.kind, striker, phi);
+        const rp = sit(recoilPose(p.kind, striker, phi));
         if (gapA > 0.34) keys.push({ ...rp, t: c + Math.min(0.17, 0.36 * gapA), ease: "out" });
         if (gapA > 0.6) keys.push({ ...READY, y: rp.y * 0.35, lean: 0, phi: lerp(rp.phi, READY.phi, 0.6), t: c + gapA * 0.58, ease: "io" });
       } else if (!spec.win) {
@@ -231,7 +242,7 @@ export function battleActors(spec: BattleSpec, t: number): Actor[] {
     const o = 1 - Math.pow(1 - u, 2.4);
     const hop = Math.sin(Math.PI * Math.min(1, u * 1.05)) * 170;
     const bounce = u >= 1 ? Math.abs(Math.sin((e - 0.42) * 14)) * 26 * Math.exp(-(e - 0.42) * 7) : 0;
-    return [{ ...D, x: D.x + sd * 150 * o, y: D.y + 60 * o - hop - bounce, lean: sd * 78 * o, sx: 1, sy: 1, eyes: "shock", blade: undefined }, A];
+    return [{ ...D, x: D.x + sd * 150 * o, y: D.y + (spec.deck?.defender ? 10 : 60) * o - hop - bounce, lean: sd * 78 * o, sx: 1, sy: 1, eyes: "shock", blade: undefined }, A];
   }
   const u = e / 0.55;
   if (u >= 1) return [A];
@@ -426,11 +437,9 @@ const Grind: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => {
   );
 };
 
-/** The flashes, and the wink of light where the loser disappears (drawn over everything). */
+/** The flashes (drawn over everything). No light where the loser flies off: the camera pulls back and leaves it hanging in the sky. */
 export const BattleLight: React.FC<{ spec: BattleSpec; t: number }> = ({ spec, t }) => {
   const final = spec.hits[spec.hits.length - 1];
-  const w = t - final - 0.52;
-  const sd = -spec.side;
   return (
     <g>
       {spec.hits.map((c, n) => {
@@ -438,11 +447,6 @@ export const BattleLight: React.FC<{ spec: BattleSpec; t: number }> = ({ spec, t
         return <Impact key={n} x={x} y={y} t={t - c} big={spec.win && n === spec.hits.length - 1} seed={n * 7 + spec.id.length + spec.id.charCodeAt(0)} />;
       })}
       {!spec.win && t > final + 0.25 ? <Grind x={hitPoint(spec, spec.hits.length - 1)[0]} y={hitPoint(spec, spec.hits.length - 1)[1]} t={t - final - 0.25} /> : null}
-      {spec.win && spec.fall !== "down" && w >= 0 && w < 0.3 ? (
-        <g transform={`translate(${CX + sd * 990} ${CY - 250}) rotate(${w * 200}) scale(${Math.sin((Math.PI * w) / 0.3) * 1.2})`} style={{ mixBlendMode: "screen" }}>
-          <path d="M 0 -150 Q 8 -8 150 0 Q 8 8 0 150 Q -8 8 -150 0 Q -8 -8 0 -150 Z" fill="#fff8cf" />
-        </g>
-      ) : null}
     </g>
   );
 };

@@ -6,7 +6,8 @@ Profile picture: `branding/conquered-kingdom-pfp.png` (source `branding/pfp.svg`
 
 ## PROPS THAT REALLY MOVE (owner, Dec 25 2026) — THIS SECTION WINS too
 Owner: "The add stuff like wind, horses, etc... are not cool make them more realistic instead of just spawning there for example make the
-horses move or something like that. It's just really plain fix it". Examples: src/countryball/props/mongolProps.ts and carthageProps.ts.
+horses move or something like that. It's just really plain fix it". Examples: src/countryball/props/mongolProps.ts, carthageProps.ts and armadaProps.ts
+(a whole fleet, burning ships, a night that falls and lifts).
 1. **Nothing may appear, fade in, grow or vanish while the camera can see it.** Everything comes in from outside the picture and leaves it
    (or is there from the first frame to the last): animals run in, ships sail in, soldiers hop in from the edge, storms roll in. If a prop
    must be taken away or replaced, do it at a second when the camera is somewhere else, and check that second in the stills.
@@ -23,6 +24,20 @@ horses move or something like that. It's just really plain fix it". Examples: sr
 5. Weather builds up (sky, wind, waves, then the storm) and touches things: trees bend, ships heel, balls get wet.
 6. Keep props out of the caption area (y 230-510) and off the middle of a sword fight; big enough to see the legs move (size about 1.0-1.3).
 7. Check the MOTION, not only stills: render the 0.25 copy first (about 3 minutes) and look at strips of every 2nd-3rd frame.
+8. **Sailing ships and fire (Dec 30 2026):** `drawGalleon` in props/galleon.ts (spain / england / portugal; crew, lamp, `wear` = shot to pieces, `burn`,
+   `heel`, `sink`; part "back" / "front" so a ball stands IN it: ship scale k = R / 100, ship x = ball x - 5k*dir, waterline = ball y + R + 30k) and
+   `flames`, `embers`, `smoke`, `fireLight` in props/fire.ts. Night = `dark()` in armadaProps.ts (blue shade with holes of light at fires and speakers).
+9. **A fighter who stands on a ship:** set `deck: { attacker: true }` (and/or `defender`) on the duel or endDuel. Without it he crouches so low that
+   the ball and the sword stick out under the hull.
+10. **`way()` overshoots when something fast arrives and then only drifts.** Give the arrival place TWICE (`p(t, ...h), p(t + 0.2, ...h)`), it stops there
+   and then goes on. The same before a sudden start after a slow drift.
+11. **Many ships:** at least one ship-width apart (344 x scale world pixels) in staggered rows, never a pile; the fleet stays on its owner's side, off the
+   captions and off the space between two fighters. An empty flagship belongs in the `under` layer or it vanishes when its ball leaves it.
+12. The relief map ends at 66.9 N: a wide shot that shows more has a hard line in the sky. Zoom 0.56 at 52.5 N is the widest that is safe there.
+13. **A prop must never cross the line where it changes layer (`split()`) while it overlaps a ball's ship:** it pops from behind to in front in one frame
+    (Armada, 43.5 s). Let it come round off screen. Look at the frames that `finish.py` flags as a "jump" with your own eyes: it never replaces them.
+14. After the full render, look at every camera flight frame by frame for leftovers of the last fight (a white star hung in the sky; removed from Battle.tsx).
+    `render_chunked.mjs` keeps finished pieces: to redo part of a video remove only the `.done` files of those pieces, with their exact full paths.
 
 ## STORY BEFORE EVERY FIGHT (owner, Dec 25 2026) — THIS SECTION WINS over anything older in this file or in the task prompt
 Owner: "Stop just cutting to the fights without context and don't put the vs stuff just put context leading into the fight and
@@ -140,7 +155,7 @@ captions, WHO WINS? and sound come from `src/countryball/Cats.tsx`.
 
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
 make it exactly like the video I sent you") — overrides older notes below where they differ
-**Copy `src/countryball/Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
+**Copy `src/countryball/Armada.tsx`** (newest: sea fights, fire, night), **`Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
 the old look). Mongol.tsx was remade on Dec 25 2026, so ignore any older text (also in the daily task) that calls it the old look. The engine does the hard part:
 - **Map** (`MapLayer`): real terrain relief (public/relief/{europe,asia,world}, built by `scripts/build_relief.py`), navy sea, teal
   coast glow, rich colors (`rich()` deepens every hex you give it; use mid-tone hexes), vignette. The region is picked by the camera.
@@ -194,7 +209,7 @@ near-still map, the hero ball a tiny dot, the first caption a bare country name,
    never promise a moment that comes after the 50% mark.
 Ready openers (check exact numbers before scripting):
 - Carthage vs Rome: Rome "Eighty thousand men, Carthage. Kneel." / Carthage "Then stand closer together." (elephant) / loop "How many men did you bring?"
-- Spanish Armada: Spain "Over a hundred ships, England." / England "I only need eight. Burning." (fire ships) / loop "How many ships now, Spain?"
+- (USED Dec 30 2026, Armada.tsx) Spanish Armada: Spain "Over a hundred ships, England." / England "I only need eight. Burning." (fire ships) / loop "How many ships now, Spain?"
 - Prussia vs France 1870: France "Berlin in one month, Prussia." / Prussia "Bring your emperor. I will keep him." / loop "Still one month, France?"
 - (USED Dec 28 2026 in "Persia brought cats") Persia vs Sparta: Persia "Our arrows will blot out the sun." / Sparta "Then we fight in the shade." (300 shields) / loop "Shoot your arrows, Persia."
 - Sweden vs Russia: Russia "Sweden, your king is eighteen." / Sweden "Eighteen. And he brought a snowstorm." / loop "Say my king's age again."
@@ -277,6 +292,8 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Rome / Italy | Gianmarco (Roman Italian accent) | 5Tx1MD6uSVkbnlQz0OkN | a little deeper |
 | Korea | Jay - Energetic Casual Narrator (Korean accent; picked by Claude, Dec 25) | ZWmIju6rHsWa2gdtehxR | a little deeper |
 | Spain | Sebastian - English, Spanish Accent (picked by Claude, Dec 25) | KcKr4ICZEt7dUvSeC7gx | a little deeper |
+| Portugal | Luis - European Portuguese (picked by Claude, Dec 30) | ejarTsrf33xoVlH9hMuy | `[defiant, Portuguese accent]`; a little deeper |
+| Netherlands | Eric - Dutch, Deep, Epic (picked by Claude, Dec 30) | vY9oBYvK4JJ9fCOB5lmn | `[amused, Dutch accent]`, `[angry, Dutch accent]`; a little deeper |
 | Egypt | Mahmoud (picked by Claude, Dec 26) | JO5oj5R7hpYIZUhs6DX2 | `[angry]`, `[shocked]`, `[smug]`; a little deeper |
 | America / USA | Jacob L. (picked by Claude, Dec 26) | g7S4FQ2DWsoSDG2djJf4 | a little deeper |
 | Mexico | Adriel - Deep Storyteller (picked by Claude, Dec 26) | TNuNcwk4LzbPpi1XEANc | `[deep chest voice, commanding, Mexican accent]`, `[deep, firm]`; other Mexican voices came out too weak |
@@ -299,7 +316,7 @@ under ~10 words, e.g. "Rome Called Carthage A Trading Post… 🐘" (NOT the mat
 goes in the description, never the title; avoid the copied strings "THEY WOKE UP X" / "THEY CALLED X WEAK").
 Text: one line of setup, then "Who wins in their prime? 👇", then "Original fictional animation. Terrain data: Mapzen, USGS, NOAA.", blank
 line, "#shorts #countryballs #history #map #<countries>".
-Settings: Public, "No, it's not made for kids".
+Settings: Public. The "made for kids" setting is the OWNER's own decision (YouTube requires "Yes" for videos aimed at kids); remind them to pick it, never tell them which.
 
 
 ## Takeovers = sword duels (owner, Dec 22: "use this video too, for the sword effects and how I want it to look
@@ -383,7 +400,7 @@ A. **MADE; version 3 of Dec 25 2026 is the example for STORY BEFORE EVERY FIGHT*
    the wind." (storm) / WHO WINS. Voices: China Wayne dbSS2g4pdZBBa47xDqsF, Mongolia Sokoo ZY2eShwTXxMs91i4OIqr,
    Persia Peyman r1cYfgOxuf5xxbibU2hI, Japan Hiro GEu8gO3mtnzo1WzOahBv.)
 B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1. **MADE; version 3 of Dec 25 2026 (Carthage.tsx) is the second example for STORY BEFORE EVERY FIGHT.**
-C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2.
+C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2. **MADE Dec 30 2026 (Armada.tsx).**
 D. "Austria Said Germany Wasn't Even One Country…" (Prussia vs France 1870) — premise 3.
 E. "Persia Brought A Million. Greece Brought 300…" (Persia vs Greece) — premise 5.
 F. "Three Countries Ganged Up On Sweden's Teenage King…" (Sweden vs Russia) — premise 10; soon.
@@ -423,7 +440,7 @@ NOTES.md records what was made. Every idea has 3-4 duels plus the WHO WINS fight
 8. **Byzantium vs Ottomans** — Italy: "Greece, you used to matter." Greece: "I used to be
    Byzantium." Duels: GREECE VS BULGARIA, VS SERBIA, VS ITALY (Ravenna). Turkey: "Constantinople is Istanbul now."
    WHO WINS: Byzantium vs Ottoman Empire.
-9. **Spanish Empire vs England (the Armada)** — Portugal: "Spain, your empire is long gone." Spain: "The sun never set on me."
+9. (MADE Dec 30 2026) **Spanish Empire vs England (the Armada)** — Portugal: "Spain, your empire is long gone." Spain: "The sun never set on me."
    Duels: SPAIN VS PORTUGAL, VS NETHERLANDS, VS NAPLES (Italy), VS FLANDERS (Belgium). Keep it to Europe. England:
    "Bring your boats. I have weather." WHO WINS: Spanish Empire vs England.
 10. **Macedonia vs Rome** — Iran: "Greece, you are only islands." Greece: "I used to be Alexander." Duels: GREECE

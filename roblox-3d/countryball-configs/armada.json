@@ -1,0 +1,15 @@
+{
+ "name": "armada",
+ "voice": "countryball-originals/armada-orig.mp3",
+ "timing": "countryball-originals/armada-timing-orig.json",
+ "groups": [
+  {"after_line": 3, "fights": ["PORTUGAL"], "settle": 0.45},
+  {"after_line": 5, "fights": ["BELGIUM"], "settle": 0.25},
+  {"after_line": 7, "fights": ["NETHERLANDS"], "settle": 0.9},
+  {"after_line": 11, "fights": ["CHANNEL"], "pause": 0.2, "settle": 0.3},
+  {"after_line": 12, "fights": ["DUTCH"], "settle": 0.3}
+ ],
+ "fights": {"PORTUGAL": "T", "BELGIUM": "K", "NETHERLANDS": "T", "CHANNEL": "A", "DUTCH": "K"},
+ "end_fight": "END",
+ "score": {"bed": "ww2"}
+}

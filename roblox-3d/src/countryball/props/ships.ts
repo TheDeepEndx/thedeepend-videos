@@ -21,10 +21,12 @@ export type ShipPose = {
   crew?: Mini[];
   /** draws something standing on the deck (the horse), in ship units */
   cargo?: (c: Ctx) => void;
+  /** no wake, foam or shadow (when only the masts of a ship are drawn, behind a ball that stands in it) */
+  dry?: boolean;
 };
 const surface = (t: number, seed: number, rough: number) => (x: number) => Math.sin(x * 0.035 - t * 3.1 + seed) * (3 + 9 * rough) + Math.sin(x * 0.08 + t * 2.3 + seed * 2) * (1.4 + 3 * rough);
 
-const afloat = (c: Ctx, tex: Tex, x: number, y: number, s: number, dir: number, o: ShipPose, half: number, paint: (c: Ctx) => void) => {
+export const afloat = (c: Ctx, tex: Tex, x: number, y: number, s: number, dir: number, o: ShipPose, half: number, paint: (c: Ctx) => void) => {
   const { t, speed, rough = 0, heel = 0, sink = 0, seed = 0 } = o;
   const w = surface(t, seed, rough);
   const heave = w(0) * 0.8 + Math.sin(t * 1.9 + seed) * (3 + 14 * rough);
@@ -34,12 +36,12 @@ const afloat = (c: Ctx, tex: Tex, x: number, y: number, s: number, dir: number, 
   c.scale(s * dir, s);
   // wake: foam that stays behind and spreads
   const foam = tex.tint("puff0", "#e6f5ff");
-  if (speed > 0.03 && sink < 0.6)
+  if (speed > 0.03 && sink < 0.6 && !o.dry)
     for (let i = 0; i < 10; i++) {
       const u = (i + ((t * 3.2 + rnd(i, seed)) % 1)) / 10;
       puff(c, foam, -half * 0.9 - u * 150 * speed, 5 + Math.sin(i * 2.4) * 9 * u, 12 + 24 * u, 0.5 * speed * (1 - u), i, 2.1);
     }
-  glow(c, 0, 12, half * 1.15, 24, "rgba(4,10,28,1)", 0.42 * (1 - sink));
+  if (!o.dry) glow(c, 0, 12, half * 1.15, 24, "rgba(4,10,28,1)", 0.42 * (1 - sink));
   c.save();
   // everything below the surface is under water
   const cut = new Path2D();
@@ -54,7 +56,7 @@ const afloat = (c: Ctx, tex: Tex, x: number, y: number, s: number, dir: number, 
   c.restore();
   // foam along the hull
   const wet = clamp01(1 - sink * 1.2);
-  if (wet > 0) {
+  if (wet > 0 && !o.dry) {
     const L = half * lerp(1.02, 0.8, clamp01(Math.abs(q)));
     const pts: P[] = Array.from({ length: 15 }, (_, i) => {
       const u = i / 14;
@@ -71,7 +73,7 @@ const afloat = (c: Ctx, tex: Tex, x: number, y: number, s: number, dir: number, 
       puff(c, im, half * 0.93 + v * 26 - v * v * 40, w(half) + 2 - Math.sin(v * 2.8) * 34 * b, (9 + 17 * v) * (0.5 + b), 0.85 * b * (1 - v), i + v);
     }
   }
-  if (sink > 0.05 && sink < 1) {
+  if (sink > 0.05 && sink < 1 && !o.dry) {
     // boiling water where it goes down
     const im = tex.tint("puff1", "#eef9ff");
     for (let i = 0; i < 10; i++) {
@@ -83,7 +85,7 @@ const afloat = (c: Ctx, tex: Tex, x: number, y: number, s: number, dir: number, 
 };
 
 /** banner in the wind */
-const banner = (c: Ctx, x: number, y: number, L: number, h: number, color: string, t: number, seed: number, wind: number) => {
+export const banner = (c: Ctx, x: number, y: number, L: number, h: number, color: string, t: number, seed: number, wind: number) => {
   const up: P[] = [];
   const dn: P[] = [];
   for (let i = 0; i <= 8; i++) {

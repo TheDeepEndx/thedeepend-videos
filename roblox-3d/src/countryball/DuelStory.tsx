@@ -57,6 +57,8 @@ export type DuelLook = {
   fall?: "launch" | "down";
   /** the loser comes back later in the story */
   survives?: boolean;
+  /** who fights from the deck of a ship */
+  deck?: BattleSpec["deck"];
   /** props under / over the fighters, in pixels of the fight's own view */
   behind?: ShotFn;
   front?: ShotFn;
@@ -219,7 +221,7 @@ export type StoryConfig = {
   shots: Shot[];
   duels: Record<string, DuelLook>;
   /** the WHO WINS fight; without it the last shot draws its own */
-  endDuel?: { view: View; side: 1 | -1; attacker: { flag: Flag; hat: Hat }; defender: { flag: Flag; hat: Hat }; behind?: ShotFn; front?: ShotFn };
+  endDuel?: { view: View; side: 1 | -1; attacker: { flag: Flag; hat: Hat }; defender: { flag: Flag; hat: Hat }; deck?: BattleSpec["deck"]; behind?: ShotFn; front?: ShotFn };
   /** things that stand on the map through several scenes (a wall, an island, a harbour): t = seconds of the video. Drawn once
    *  with the current camera, so they never fade between scenes */
   scenery?: (p: { t: number; proj: Proj; view: View }) => React.ReactNode;
@@ -260,6 +262,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
       dur: d.end - d.start,
       win: true,
       fall: look.fall,
+      deck: look.deck,
     };
     return { ...look, name: d.name, start: d.start, end: d.end, spec };
   });
@@ -296,7 +299,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
     const d = l.end - l.start;
     if (i === END && cfg.endDuel) {
       const e = cfg.endDuel;
-      const spec: BattleSpec = { id: "end", side: e.side, attacker: e.attacker, defender: e.defender, hits: timing.endClashes.map((c) => onFrame(l.start + c) - l.start), dur: d, win: false };
+      const spec: BattleSpec = { id: "end", side: e.side, attacker: e.attacker, defender: e.defender, hits: timing.endClashes.map((c) => onFrame(l.start + c) - l.start), dur: d, win: false, deck: e.deck };
       const native = toCam(e.view);
       const proj = makeProjection(e.view);
       SEGS.push({

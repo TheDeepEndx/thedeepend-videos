@@ -1,3 +1,5 @@
+import { ARMADA_FPS, ARMADA_SECONDS, ArmadaVideo } from "./countryball/Armada";
+import { PropLab } from "./countryball/PropLab";
 import React from "react";
 import { Composition, Folder } from "remotion";
 import { StoryVideo } from "./engine/StoryVideo";
@@ -29,12 +31,14 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ storyId: "Midnight" }}
       />
       <Folder name="Countryball">
+        <Composition id="PropLab" component={PropLab} width={W} height={H} fps={30} durationInFrames={90} />
         <Composition id="Vikings" component={VikingsVideo} width={W} height={H} fps={VIKINGS_FPS} durationInFrames={Math.ceil(VIKINGS_SECONDS * VIKINGS_FPS)} />
         <Composition id="WW1" component={WW1Video} width={W} height={H} fps={WW1_FPS} durationInFrames={Math.ceil(WW1_SECONDS * WW1_FPS)} />
         <Composition id="Ottoman" component={OttomanVideo} width={W} height={H} fps={OTTOMAN_FPS} durationInFrames={Math.ceil(OTTOMAN_SECONDS * OTTOMAN_FPS)} />
         <Composition id="Napoleon" component={NapoleonVideo} width={W} height={H} fps={NAPOLEON_FPS} durationInFrames={Math.ceil(NAPOLEON_SECONDS * NAPOLEON_FPS)} />
         <Composition id="Mongol" component={MongolVideo} width={W} height={H} fps={MONGOL_FPS} durationInFrames={Math.ceil(MONGOL_SECONDS * MONGOL_FPS)} />
         <Composition id="Carthage" component={CarthageVideo} width={W} height={H} fps={CARTHAGE_FPS} durationInFrames={Math.ceil(CARTHAGE_SECONDS * CARTHAGE_FPS)} />
+        <Composition id="Armada" component={ArmadaVideo} width={W} height={H} fps={ARMADA_FPS} durationInFrames={Math.ceil(ARMADA_SECONDS * ARMADA_FPS)} />
         <Composition id="Cats" component={CatsVideo} width={W} height={H} fps={CATS_FPS} durationInFrames={CATS_FRAMES} />
         <Composition id="West" component={WestVideo} width={W} height={H} fps={WEST_FPS} durationInFrames={WEST_FRAMES} />
         <Composition id="WW2" component={WW2Video} width={W} height={H} fps={WW2_FPS} durationInFrames={Math.ceil(WW2_SECONDS * WW2_FPS)} />

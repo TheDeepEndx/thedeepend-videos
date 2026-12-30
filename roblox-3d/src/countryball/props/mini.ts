@@ -2,7 +2,7 @@ import { INK, TAU, rnd } from "./base";
 import type { Ctx } from "./base";
 
 /** Small soldiers (riders, crews, rowers): a ball in its flag with a hat, eyes and a weapon. */
-export type Mini = { flag: "mongolia" | "japan" | "rome" | "carthage"; weapon?: "bow" | "lance" | "spear" | "sword" | "none"; look?: number; lean?: number; t?: number; eyes?: "angry" | "shock" };
+export type Mini = { flag: "mongolia" | "japan" | "rome" | "carthage" | "spain" | "england"; weapon?: "bow" | "lance" | "spear" | "sword" | "none"; look?: number; lean?: number; t?: number; eyes?: "angry" | "shock" };
 export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
   c.save();
   c.translate(x, y);
@@ -57,6 +57,17 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
     c.beginPath();
     c.arc(0, r * 0.12, r * 0.55, 0, TAU);
     c.fill();
+  } else if (m.flag === "spain") {
+    c.fillStyle = "#c60b1e";
+    c.fillRect(-r, -r, r * 2, r * 2);
+    c.fillStyle = "#ffc400";
+    c.fillRect(-r, -r * 0.45, r * 2, r * 0.95);
+  } else if (m.flag === "england") {
+    c.fillStyle = "#fbfbfb";
+    c.fillRect(-r, -r, r * 2, r * 2);
+    c.fillStyle = "#ce1124";
+    c.fillRect(-r * 0.2, -r, r * 0.4, r * 2);
+    c.fillRect(-r, r * 0.1, r * 2, r * 0.4);
   } else if (m.flag === "rome") {
     c.fillStyle = "#b3161c";
     c.fillRect(-r, -r, r * 2, r * 2);
@@ -151,6 +162,35 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
       p.quadraticCurveTo(r * 0.7, -r * 1.1, r * 0.12, -r * 0.8);
       p.closePath();
     }, "#f0c04a");
+  } else if (m.flag === "spain") {
+    // morion
+    path((p) => {
+      p.moveTo(-r * 0.55, -r * 0.9);
+      p.quadraticCurveTo(0, -r * 2.1, r * 0.55, -r * 0.9);
+      p.closePath();
+    }, "#9aa5b5");
+    path((p) => {
+      p.moveTo(-r * 0.86, -r * 0.44);
+      p.quadraticCurveTo(-r * 0.8, -r * 1.2, 0, -r * 1.22);
+      p.quadraticCurveTo(r * 0.8, -r * 1.2, r * 0.86, -r * 0.44);
+      p.closePath();
+    }, "#c3ccd8");
+    path((p) => {
+      p.moveTo(-r * 1.3, -r * 0.84);
+      p.quadraticCurveTo(0, -r * 0.14, r * 1.3, -r * 0.84);
+      p.quadraticCurveTo(r * 0.8, -r * 0.2, 0, -r * 0.16);
+      p.quadraticCurveTo(-r * 0.8, -r * 0.2, -r * 1.3, -r * 0.84);
+      p.closePath();
+    }, "#e4e9f0");
+  } else if (m.flag === "england") {
+    // sailor's red cap
+    path((p) => {
+      p.moveTo(-r * 0.85, -r * 0.5);
+      p.quadraticCurveTo(-r * 0.9, -r * 1.3, 0, -r * 1.35);
+      p.quadraticCurveTo(r * 0.95, -r * 1.3, r * 0.85, -r * 0.5);
+      p.quadraticCurveTo(0, -r * 0.82, -r * 0.85, -r * 0.5);
+      p.closePath();
+    }, "#31507e");
   } else {
     const gold = m.flag === "rome";
     path((p) => {

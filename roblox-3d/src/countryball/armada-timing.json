@@ -1,0 +1,623 @@
+{
+ "words": [
+  {
+   "text": "Count",
+   "start": 0.0,
+   "end": 0.34,
+   "speaker": "SPA"
+  },
+  {
+   "text": "my",
+   "start": 0.34,
+   "end": 0.53,
+   "speaker": "SPA"
+  },
+  {
+   "text": "ships,",
+   "start": 0.53,
+   "end": 1.05,
+   "speaker": "SPA"
+  },
+  {
+   "text": "England!",
+   "start": 1.05,
+   "end": 1.85,
+   "speaker": "SPA"
+  },
+  {
+   "text": "One",
+   "start": 1.85,
+   "end": 2.05,
+   "speaker": "SPA"
+  },
+  {
+   "text": "hundred",
+   "start": 2.05,
+   "end": 2.4,
+   "speaker": "SPA"
+  },
+  {
+   "text": "and",
+   "start": 2.4,
+   "end": 2.54,
+   "speaker": "SPA"
+  },
+  {
+   "text": "thirty!",
+   "start": 2.54,
+   "end": 3.15,
+   "speaker": "SPA"
+  },
+  {
+   "text": "I",
+   "start": 3.31,
+   "end": 3.46,
+   "speaker": "ENG"
+  },
+  {
+   "text": "only",
+   "start": 3.46,
+   "end": 3.7,
+   "speaker": "ENG"
+  },
+  {
+   "text": "need",
+   "start": 3.7,
+   "end": 4.08,
+   "speaker": "ENG"
+  },
+  {
+   "text": "eight.",
+   "start": 4.08,
+   "end": 4.65,
+   "speaker": "ENG"
+  },
+  {
+   "text": "Eight?",
+   "start": 4.81,
+   "end": 5.51,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Portugal!",
+   "start": 5.51,
+   "end": 6.13,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Give",
+   "start": 6.29,
+   "end": 6.5,
+   "speaker": "SPA"
+  },
+  {
+   "text": "me",
+   "start": 6.5,
+   "end": 6.64,
+   "speaker": "SPA"
+  },
+  {
+   "text": "your",
+   "start": 6.64,
+   "end": 6.78,
+   "speaker": "SPA"
+  },
+  {
+   "text": "ships!",
+   "start": 6.78,
+   "end": 7.32,
+   "speaker": "SPA"
+  },
+  {
+   "text": "No!",
+   "start": 7.42,
+   "end": 7.96,
+   "speaker": "POR"
+  },
+  {
+   "text": "They",
+   "start": 8.27,
+   "end": 8.43,
+   "speaker": "POR"
+  },
+  {
+   "text": "are",
+   "start": 8.43,
+   "end": 8.6,
+   "speaker": "POR"
+  },
+  {
+   "text": "busy",
+   "start": 8.6,
+   "end": 8.95,
+   "speaker": "POR"
+  },
+  {
+   "text": "in",
+   "start": 8.95,
+   "end": 9.06,
+   "speaker": "POR"
+  },
+  {
+   "text": "India!",
+   "start": 9.06,
+   "end": 9.58,
+   "speaker": "POR"
+  },
+  {
+   "text": "Belgium!",
+   "start": 12.53,
+   "end": 13.1,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Load",
+   "start": 13.33,
+   "end": 13.64,
+   "speaker": "SPA"
+  },
+  {
+   "text": "my",
+   "start": 13.64,
+   "end": 13.84,
+   "speaker": "SPA"
+  },
+  {
+   "text": "soldiers.",
+   "start": 13.84,
+   "end": 14.51,
+   "speaker": "SPA"
+  },
+  {
+   "text": "No!",
+   "start": 14.61,
+   "end": 15.41,
+   "speaker": "BEL"
+  },
+  {
+   "text": "They",
+   "start": 15.41,
+   "end": 15.51,
+   "speaker": "BEL"
+  },
+  {
+   "text": "will",
+   "start": 15.51,
+   "end": 15.7,
+   "speaker": "BEL"
+  },
+  {
+   "text": "ruin",
+   "start": 15.7,
+   "end": 15.99,
+   "speaker": "BEL"
+  },
+  {
+   "text": "my",
+   "start": 15.99,
+   "end": 16.13,
+   "speaker": "BEL"
+  },
+  {
+   "text": "beach!",
+   "start": 16.13,
+   "end": 16.75,
+   "speaker": "BEL"
+  },
+  {
+   "text": "Your",
+   "start": 19.335,
+   "end": 19.715,
+   "speaker": "NED"
+  },
+  {
+   "text": "ships",
+   "start": 19.715,
+   "end": 20.145,
+   "speaker": "NED"
+  },
+  {
+   "text": "are",
+   "start": 20.145,
+   "end": 20.265,
+   "speaker": "NED"
+  },
+  {
+   "text": "too",
+   "start": 20.265,
+   "end": 20.585,
+   "speaker": "NED"
+  },
+  {
+   "text": "big",
+   "start": 20.585,
+   "end": 20.815,
+   "speaker": "NED"
+  },
+  {
+   "text": "for",
+   "start": 20.815,
+   "end": 20.975,
+   "speaker": "NED"
+  },
+  {
+   "text": "my",
+   "start": 20.975,
+   "end": 21.125,
+   "speaker": "NED"
+  },
+  {
+   "text": "water.",
+   "start": 21.125,
+   "end": 21.695,
+   "speaker": "NED"
+  },
+  {
+   "text": "Then",
+   "start": 21.855,
+   "end": 22.205,
+   "speaker": "SPA"
+  },
+  {
+   "text": "I",
+   "start": 22.205,
+   "end": 22.255,
+   "speaker": "SPA"
+  },
+  {
+   "text": "will",
+   "start": 22.255,
+   "end": 22.405,
+   "speaker": "SPA"
+  },
+  {
+   "text": "take",
+   "start": 22.405,
+   "end": 22.705,
+   "speaker": "SPA"
+  },
+  {
+   "text": "your",
+   "start": 22.705,
+   "end": 22.815,
+   "speaker": "SPA"
+  },
+  {
+   "text": "water.",
+   "start": 22.815,
+   "end": 23.465,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Wait.",
+   "start": 26.964,
+   "end": 27.194,
+   "speaker": "SPA"
+  },
+  {
+   "text": "What",
+   "start": 27.514,
+   "end": 27.714,
+   "speaker": "SPA"
+  },
+  {
+   "text": "are",
+   "start": 27.714,
+   "end": 27.744,
+   "speaker": "SPA"
+  },
+  {
+   "text": "those",
+   "start": 27.744,
+   "end": 27.984,
+   "speaker": "SPA"
+  },
+  {
+   "text": "lights?",
+   "start": 27.984,
+   "end": 28.464,
+   "speaker": "SPA"
+  },
+  {
+   "text": "My",
+   "start": 28.624,
+   "end": 28.924,
+   "speaker": "ENG"
+  },
+  {
+   "text": "eight",
+   "start": 28.924,
+   "end": 29.264,
+   "speaker": "ENG"
+  },
+  {
+   "text": "ships.",
+   "start": 29.264,
+   "end": 29.884,
+   "speaker": "ENG"
+  },
+  {
+   "text": "On",
+   "start": 30.154,
+   "end": 30.404,
+   "speaker": "ENG"
+  },
+  {
+   "text": "fire.",
+   "start": 30.404,
+   "end": 31.034,
+   "speaker": "ENG"
+  },
+  {
+   "text": "That",
+   "start": 31.194,
+   "end": 31.354,
+   "speaker": "SPA"
+  },
+  {
+   "text": "is",
+   "start": 31.354,
+   "end": 31.504,
+   "speaker": "SPA"
+  },
+  {
+   "text": "not",
+   "start": 31.504,
+   "end": 31.694,
+   "speaker": "SPA"
+  },
+  {
+   "text": "fair!",
+   "start": 31.694,
+   "end": 32.114,
+   "speaker": "SPA"
+  },
+  {
+   "text": "Was",
+   "start": 32.444,
+   "end": 32.834,
+   "speaker": "ENG"
+  },
+  {
+   "text": "one",
+   "start": 32.834,
+   "end": 33.014,
+   "speaker": "ENG"
+  },
+  {
+   "text": "hundred",
+   "start": 33.014,
+   "end": 33.274,
+   "speaker": "ENG"
+  },
+  {
+   "text": "and",
+   "start": 33.274,
+   "end": 33.394,
+   "speaker": "ENG"
+  },
+  {
+   "text": "thirty",
+   "start": 33.394,
+   "end": 33.764,
+   "speaker": "ENG"
+  },
+  {
+   "text": "fair?",
+   "start": 33.764,
+   "end": 34.074,
+   "speaker": "ENG"
+  },
+  {
+   "text": "I",
+   "start": 38.412,
+   "end": 38.532,
+   "speaker": "NED"
+  },
+  {
+   "text": "want",
+   "start": 38.532,
+   "end": 38.782,
+   "speaker": "NED"
+  },
+  {
+   "text": "my",
+   "start": 38.782,
+   "end": 38.912,
+   "speaker": "NED"
+  },
+  {
+   "text": "water",
+   "start": 38.912,
+   "end": 39.352,
+   "speaker": "NED"
+  },
+  {
+   "text": "back!",
+   "start": 39.352,
+   "end": 39.952,
+   "speaker": "NED"
+  },
+  {
+   "text": "Spain,",
+   "start": 42.394,
+   "end": 42.984,
+   "speaker": "ENG"
+  },
+  {
+   "text": "may",
+   "start": 43.314,
+   "end": 43.504,
+   "speaker": "ENG"
+  },
+  {
+   "text": "I",
+   "start": 43.504,
+   "end": 43.644,
+   "speaker": "ENG"
+  },
+  {
+   "text": "count",
+   "start": 43.644,
+   "end": 43.934,
+   "speaker": "ENG"
+  },
+  {
+   "text": "your",
+   "start": 43.934,
+   "end": 44.064,
+   "speaker": "ENG"
+  },
+  {
+   "text": "ships",
+   "start": 44.064,
+   "end": 44.354,
+   "speaker": "ENG"
+  },
+  {
+   "text": "again?",
+   "start": 44.354,
+   "end": 44.914,
+   "speaker": "ENG"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 3.19,
+   "speaker": "SPA"
+  },
+  {
+   "start": 3.19,
+   "end": 4.69,
+   "speaker": "ENG"
+  },
+  {
+   "start": 4.69,
+   "end": 7.3,
+   "speaker": "SPA"
+  },
+  {
+   "start": 7.3,
+   "end": 9.848,
+   "speaker": "POR"
+  },
+  {
+   "start": 11.915,
+   "end": 14.49,
+   "speaker": "SPA"
+  },
+  {
+   "start": 14.49,
+   "end": 17.347,
+   "speaker": "BEL"
+  },
+  {
+   "start": 18.95,
+   "end": 21.735,
+   "speaker": "NED"
+  },
+  {
+   "start": 21.735,
+   "end": 23.917,
+   "speaker": "SPA"
+  },
+  {
+   "start": 25.984,
+   "end": 28.504,
+   "speaker": "SPA"
+  },
+  {
+   "start": 28.504,
+   "end": 31.074,
+   "speaker": "ENG"
+  },
+  {
+   "start": 31.074,
+   "end": 32.324,
+   "speaker": "SPA"
+  },
+  {
+   "start": 32.324,
+   "end": 34.703,
+   "speaker": "ENG"
+  },
+  {
+   "start": 38.032,
+   "end": 40.326,
+   "speaker": "NED"
+  },
+  {
+   "start": 41.929,
+   "end": 45.489,
+   "speaker": "ENG"
+  },
+  {
+   "start": 45.489,
+   "end": 49.241,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "PORTUGAL",
+   "start": 9.848,
+   "end": 11.915,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  },
+  {
+   "name": "BELGIUM",
+   "start": 17.347,
+   "end": 18.95,
+   "clashes": [
+    0.469,
+    0.933
+   ]
+  },
+  {
+   "name": "NETHERLANDS",
+   "start": 23.917,
+   "end": 25.984,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  },
+  {
+   "name": "CHANNEL",
+   "start": 34.703,
+   "end": 38.032,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    1.876,
+    2.345,
+    2.819
+   ]
+  },
+  {
+   "name": "DUTCH",
+   "start": 40.326,
+   "end": 41.929,
+   "clashes": [
+    0.469,
+    0.933
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}

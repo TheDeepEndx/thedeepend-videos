@@ -1,0 +1,561 @@
+{
+ "speakers": {
+  "SPA": {
+   "mp3": "armada-SPA.wav",
+   "words": [
+    {
+     "text": "Count",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "text": "my",
+     "start": 0.34,
+     "end": 0.53
+    },
+    {
+     "text": "ships,",
+     "start": 0.53,
+     "end": 1.05
+    },
+    {
+     "text": "England!",
+     "start": 1.05,
+     "end": 1.85
+    },
+    {
+     "text": "One",
+     "start": 1.85,
+     "end": 2.05
+    },
+    {
+     "text": "hundred",
+     "start": 2.05,
+     "end": 2.4
+    },
+    {
+     "text": "and",
+     "start": 2.4,
+     "end": 2.54
+    },
+    {
+     "text": "thirty!",
+     "start": 2.54,
+     "end": 3.15
+    },
+    {
+     "text": "...",
+     "start": 3.15,
+     "end": 3.8
+    },
+    {
+     "text": "Eight?",
+     "start": 3.8,
+     "end": 4.5
+    },
+    {
+     "text": "Portugal!",
+     "start": 4.5,
+     "end": 5.12
+    },
+    {
+     "text": "Give",
+     "start": 5.28,
+     "end": 5.49
+    },
+    {
+     "text": "me",
+     "start": 5.49,
+     "end": 5.63
+    },
+    {
+     "text": "your",
+     "start": 5.63,
+     "end": 5.77
+    },
+    {
+     "text": "ships!",
+     "start": 5.77,
+     "end": 6.31
+    },
+    {
+     "text": "...",
+     "start": 6.31,
+     "end": 6.68
+    },
+    {
+     "text": "Belgium!",
+     "start": 6.68,
+     "end": 7.25
+    },
+    {
+     "text": "Load",
+     "start": 7.48,
+     "end": 7.79
+    },
+    {
+     "text": "my",
+     "start": 7.79,
+     "end": 7.99
+    },
+    {
+     "text": "soldiers.",
+     "start": 7.99,
+     "end": 8.66
+    },
+    {
+     "text": "...",
+     "start": 8.66,
+     "end": 9.03
+    },
+    {
+     "text": "Then",
+     "start": 9.03,
+     "end": 9.38
+    },
+    {
+     "text": "I",
+     "start": 9.38,
+     "end": 9.43
+    },
+    {
+     "text": "will",
+     "start": 9.43,
+     "end": 9.58
+    },
+    {
+     "text": "take",
+     "start": 9.58,
+     "end": 9.88
+    },
+    {
+     "text": "your",
+     "start": 9.88,
+     "end": 9.99
+    },
+    {
+     "text": "water.",
+     "start": 9.99,
+     "end": 10.64
+    },
+    {
+     "text": "...",
+     "start": 10.64,
+     "end": 11.07
+    },
+    {
+     "text": "Wait.",
+     "start": 11.07,
+     "end": 11.3
+    },
+    {
+     "text": "What",
+     "start": 11.62,
+     "end": 11.82
+    },
+    {
+     "text": "are",
+     "start": 11.82,
+     "end": 11.85
+    },
+    {
+     "text": "those",
+     "start": 11.85,
+     "end": 12.09
+    },
+    {
+     "text": "lights?",
+     "start": 12.09,
+     "end": 12.57
+    },
+    {
+     "text": "...",
+     "start": 12.57,
+     "end": 12.97
+    },
+    {
+     "text": "That",
+     "start": 12.97,
+     "end": 13.13
+    },
+    {
+     "text": "is",
+     "start": 13.13,
+     "end": 13.28
+    },
+    {
+     "text": "not",
+     "start": 13.28,
+     "end": 13.47
+    },
+    {
+     "text": "fair!",
+     "start": 13.47,
+     "end": 13.89
+    }
+   ]
+  },
+  "ENG": {
+   "mp3": "armada-ENG.wav",
+   "words": [
+    {
+     "text": "I",
+     "start": 0.13,
+     "end": 0.28
+    },
+    {
+     "text": "only",
+     "start": 0.28,
+     "end": 0.52
+    },
+    {
+     "text": "need",
+     "start": 0.52,
+     "end": 0.9
+    },
+    {
+     "text": "eight.",
+     "start": 0.9,
+     "end": 1.47
+    },
+    {
+     "text": "...",
+     "start": 1.47,
+     "end": 1.83
+    },
+    {
+     "text": "My",
+     "start": 1.83,
+     "end": 2.13
+    },
+    {
+     "text": "eight",
+     "start": 2.13,
+     "end": 2.47
+    },
+    {
+     "text": "ships.",
+     "start": 2.47,
+     "end": 3.09
+    },
+    {
+     "text": "On",
+     "start": 3.36,
+     "end": 3.61
+    },
+    {
+     "text": "fire.",
+     "start": 3.61,
+     "end": 4.24
+    },
+    {
+     "text": "...",
+     "start": 4.24,
+     "end": 4.75
+    },
+    {
+     "text": "Was",
+     "start": 4.75,
+     "end": 5.14
+    },
+    {
+     "text": "one",
+     "start": 5.14,
+     "end": 5.32
+    },
+    {
+     "text": "hundred",
+     "start": 5.32,
+     "end": 5.58
+    },
+    {
+     "text": "and",
+     "start": 5.58,
+     "end": 5.7
+    },
+    {
+     "text": "thirty",
+     "start": 5.7,
+     "end": 6.07
+    },
+    {
+     "text": "fair?",
+     "start": 6.07,
+     "end": 6.38
+    },
+    {
+     "text": "...",
+     "start": 6.38,
+     "end": 6.82
+    },
+    {
+     "text": "Spain,",
+     "start": 6.82,
+     "end": 7.41
+    },
+    {
+     "text": "may",
+     "start": 7.74,
+     "end": 7.93
+    },
+    {
+     "text": "I",
+     "start": 7.93,
+     "end": 8.07
+    },
+    {
+     "text": "count",
+     "start": 8.07,
+     "end": 8.36
+    },
+    {
+     "text": "your",
+     "start": 8.36,
+     "end": 8.49
+    },
+    {
+     "text": "ships",
+     "start": 8.49,
+     "end": 8.78
+    },
+    {
+     "text": "again?",
+     "start": 8.78,
+     "end": 9.34
+    }
+   ]
+  },
+  "POR": {
+   "mp3": "armada-POR.wav",
+   "words": [
+    {
+     "text": "No!",
+     "start": 0.0,
+     "end": 0.54
+    },
+    {
+     "text": "They",
+     "start": 0.85,
+     "end": 1.01
+    },
+    {
+     "text": "are",
+     "start": 1.01,
+     "end": 1.18
+    },
+    {
+     "text": "busy",
+     "start": 1.18,
+     "end": 1.53
+    },
+    {
+     "text": "in",
+     "start": 1.53,
+     "end": 1.64
+    },
+    {
+     "text": "India!",
+     "start": 1.64,
+     "end": 2.16
+    }
+   ]
+  },
+  "BEL": {
+   "mp3": "armada-BEL.wav",
+   "words": [
+    {
+     "text": "No!",
+     "start": 0.0,
+     "end": 0.8
+    },
+    {
+     "text": "They",
+     "start": 0.8,
+     "end": 0.9
+    },
+    {
+     "text": "will",
+     "start": 0.9,
+     "end": 1.09
+    },
+    {
+     "text": "ruin",
+     "start": 1.09,
+     "end": 1.38
+    },
+    {
+     "text": "my",
+     "start": 1.38,
+     "end": 1.52
+    },
+    {
+     "text": "beach!",
+     "start": 1.52,
+     "end": 2.14
+    }
+   ]
+  },
+  "NED": {
+   "mp3": "armada-NED.wav",
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "text": "ships",
+     "start": 0.38,
+     "end": 0.81
+    },
+    {
+     "text": "are",
+     "start": 0.81,
+     "end": 0.93
+    },
+    {
+     "text": "too",
+     "start": 0.93,
+     "end": 1.25
+    },
+    {
+     "text": "big",
+     "start": 1.25,
+     "end": 1.48
+    },
+    {
+     "text": "for",
+     "start": 1.48,
+     "end": 1.64
+    },
+    {
+     "text": "my",
+     "start": 1.64,
+     "end": 1.79
+    },
+    {
+     "text": "water.",
+     "start": 1.79,
+     "end": 2.36
+    },
+    {
+     "text": "...",
+     "start": 2.36,
+     "end": 2.69
+    },
+    {
+     "text": "I",
+     "start": 2.69,
+     "end": 2.81
+    },
+    {
+     "text": "want",
+     "start": 2.81,
+     "end": 3.06
+    },
+    {
+     "text": "my",
+     "start": 3.06,
+     "end": 3.19
+    },
+    {
+     "text": "water",
+     "start": 3.19,
+     "end": 3.63
+    },
+    {
+     "text": "back!",
+     "start": 3.63,
+     "end": 4.23
+    }
+   ]
+  }
+ },
+ "lines": [
+  [
+   "SPA",
+   0,
+   7,
+   0.12
+  ],
+  [
+   "ENG",
+   0,
+   3,
+   0.12
+  ],
+  [
+   "SPA",
+   9,
+   14,
+   0.12
+  ],
+  [
+   "POR",
+   0,
+   5,
+   0.12
+  ],
+  [
+   "SPA",
+   16,
+   19,
+   0.12
+  ],
+  [
+   "BEL",
+   0,
+   5,
+   0.12
+  ],
+  [
+   "NED",
+   0,
+   7,
+   0.12
+  ],
+  [
+   "SPA",
+   21,
+   26,
+   0.12
+  ],
+  [
+   "SPA",
+   28,
+   32,
+   0.12
+  ],
+  [
+   "ENG",
+   5,
+   9,
+   0.12
+  ],
+  [
+   "SPA",
+   34,
+   37,
+   0.12
+  ],
+  [
+   "ENG",
+   11,
+   16,
+   0.12
+  ],
+  [
+   "NED",
+   9,
+   13,
+   0.12
+  ],
+  [
+   "ENG",
+   18,
+   24,
+   0.12
+  ]
+ ],
+ "end": 3.0
+}

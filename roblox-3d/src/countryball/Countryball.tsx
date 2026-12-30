@@ -209,9 +209,9 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 /* ---------- balls ---------- */
 
-export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan" | "rome" | "carthage" | "korea" | "vietnam" | "india" | "thailand" | "philippines";
+export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan" | "rome" | "carthage" | "korea" | "vietnam" | "india" | "thailand" | "philippines" | "england" | "portugal" | "ireland";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic" | "kabuto";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic" | "kabuto" | "morion" | "tudor";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -243,6 +243,35 @@ const FlagFill: React.FC<{ flag: Flag; r: number }> = ({ flag, r }) => {
       ))}
     </>
   );
+  if (flag === "ireland") return vstripes(["#169b62", "#fff", "#ff883e"]);
+  if (flag === "england")
+    // the red cross of Saint George, the flag of England's ships in 1588
+    return (
+      <>
+        <rect x={x0} y={y0} width={s} height={s} fill="#fbfbfb" />
+        <rect x={-s * 0.105} y={y0} width={s * 0.21} height={s} fill="#ce1124" />
+        <rect x={x0} y={-s * 0.02} width={s} height={s * 0.21} fill="#ce1124" />
+      </>
+    );
+  if (flag === "portugal") {
+    // the arms sit low on the ball so the eyes do not cover them
+    const cx = x0 + s * 0.4;
+    const cy = s * 0.2;
+    const R = s * 0.17;
+    return (
+      <>
+        <rect x={x0} y={y0} width={s * 0.4} height={s} fill="#046a38" />
+        <rect x={cx} y={y0} width={s * 0.6 + 1} height={s} fill="#da291c" />
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke="#ffe900" strokeWidth={s * 0.032} />
+        <path d={`M ${cx - R} ${cy} H ${cx + R} M ${cx - R * 0.7} ${cy - R * 0.7} Q ${cx} ${cy} ${cx + R * 0.7} ${cy + R * 0.7}`} stroke="#ffe900" strokeWidth={s * 0.02} fill="none" />
+        <path d={`M ${cx - R * 0.55} ${cy - R * 0.62} H ${cx + R * 0.55} V ${cy + R * 0.12} Q ${cx + R * 0.55} ${cy + R * 0.7} ${cx} ${cy + R * 0.78} Q ${cx - R * 0.55} ${cy + R * 0.7} ${cx - R * 0.55} ${cy + R * 0.12} Z`} fill="#da291c" stroke="#fff" strokeWidth={s * 0.01} />
+        <path d={`M ${cx - R * 0.33} ${cy - R * 0.4} H ${cx + R * 0.33} V ${cy + R * 0.1} Q ${cx + R * 0.33} ${cy + R * 0.44} ${cx} ${cy + R * 0.5} Q ${cx - R * 0.33} ${cy + R * 0.44} ${cx - R * 0.33} ${cy + R * 0.1} Z`} fill="#fff" />
+        {[[0, 0], [0, -0.24], [0, 0.24], [-0.18, 0], [0.18, 0]].map(([a, b], i) => (
+          <circle key={i} cx={cx + a * R} cy={cy + b * R} r={R * 0.075} fill="#002d72" />
+        ))}
+      </>
+    );
+  }
   if (flag === "germanEmpire") return hstripes(["#111", "#fff", "#dd0000"]);
   if (flag === "naziGermany") {
     // Historical flag of Germany 1935-45 (owner's request for the WW2 video): red field, white disc, black
@@ -601,6 +630,82 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
           return <path key={i} d={`M ${r * k} ${-r * (0.74 - 0.2 * k * k)} l ${r * 0.035} ${r * 0.13}`} stroke="rgba(48,24,8,0.6)" strokeWidth={r * 0.03} strokeLinecap="round" />;
         })}
         <circle cx={0} cy={-r * 1.52} r={r * 0.085} fill="url(#hm-gold)" stroke={O} strokeWidth={r * 0.035} />
+      </g>
+    );
+  }
+  if (hat === "morion") {
+    // Spanish morion: steel dome with a tall crescent comb, a brim that sweeps up to two points, gold etching, a red plume
+    const O = "#0a0a0d";
+    return (
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="hm-steel" x1="0" x2="1" y1="0" y2="0.35">
+            <stop offset="0" stopColor="#7d8796" />
+            <stop offset="0.36" stopColor="#f3f7fb" />
+            <stop offset="0.64" stopColor="#a7b1c0" />
+            <stop offset="1" stopColor="#566070" />
+          </linearGradient>
+          <linearGradient id="hm-gold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#b07a1c" />
+            <stop offset="0.4" stopColor="#ffe08a" />
+            <stop offset="1" stopColor="#a86f16" />
+          </linearGradient>
+          <linearGradient id="hm-plume" x1="0" x2="0.6" y1="0" y2="1">
+            <stop offset="0" stopColor="#ff5a45" />
+            <stop offset="1" stopColor="#a5121a" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${-r * 0.62} ${-r * 0.72} Q ${-r * 0.98} ${-r * 1.02} ${-r * 0.96} ${-r * 1.4} Q ${-r * 0.92} ${-r * 1.78} ${-r * 1.3} ${-r * 1.82} L ${-r * 1.22} ${-r * 1.66} L ${-r * 1.42} ${-r * 1.58} L ${-r * 1.28} ${-r * 1.42} L ${-r * 1.44} ${-r * 1.28} L ${-r * 1.27} ${-r * 1.16} L ${-r * 1.36} ${-r * 0.98} L ${-r * 1.12} ${-r * 0.92} Q ${-r * 0.9} ${-r * 0.72} ${-r * 0.62} ${-r * 0.62} Z`} fill="url(#hm-plume)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 1.2} ${-r * 1.6} Q ${-r * 1.02} ${-r * 1.2} ${-r * 0.74} ${-r * 0.78}`} fill="none" stroke="rgba(90,0,10,0.6)" strokeWidth={r * 0.03} strokeLinecap="round" />
+        <path d={`M ${-r * 0.66} ${-r * 0.92} Q ${-r * 0.42} ${-r * 1.62} ${r * 0.06} ${-r * 1.64} Q ${r * 0.5} ${-r * 1.6} ${r * 0.7} ${-r * 0.92} Q ${r * 0.06} ${-r * 1.3} ${-r * 0.66} ${-r * 0.92} Z`} fill="url(#hm-steel)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 0.42} ${-r * 1.16} Q ${-r * 0.24} ${-r * 1.48} ${r * 0.06} ${-r * 1.5} Q ${r * 0.34} ${-r * 1.48} ${r * 0.48} ${-r * 1.18}`} fill="none" stroke="url(#hm-gold)" strokeWidth={r * 0.045} strokeLinecap="round" />
+        <path d={`M ${-r * 0.92} ${-r * 0.42} C ${-r * 0.92} ${-r * 0.96} ${-r * 0.5} ${-r * 1.24} 0 ${-r * 1.24} C ${r * 0.5} ${-r * 1.24} ${r * 0.92} ${-r * 0.96} ${r * 0.92} ${-r * 0.42} Q 0 ${-r * 0.62} ${-r * 0.92} ${-r * 0.42} Z`} fill="url(#hm-steel)" stroke={O} strokeWidth={r * 0.055} />
+        <path d={`M ${-r * 0.8} ${-r * 0.7} Q 0 ${-r * 0.94} ${r * 0.8} ${-r * 0.7}`} fill="none" stroke="url(#hm-gold)" strokeWidth={r * 0.07} />
+        {[-0.56, -0.28, 0, 0.28, 0.56].map((k) => (
+          <circle key={k} cx={r * k} cy={-r * (0.82 - k * k * 0.3)} r={r * 0.04} fill="#c4262b" stroke={O} strokeWidth={r * 0.016} />
+        ))}
+        <path d={`M ${-r * 1.34} ${-r * 0.78} Q ${-r * 0.86} ${-r * 0.36} 0 ${-r * 0.36} Q ${r * 0.86} ${-r * 0.36} ${r * 1.34} ${-r * 0.78} Q ${r * 1.02} ${-r * 0.24} 0 ${-r * 0.17} Q ${-r * 1.02} ${-r * 0.24} ${-r * 1.34} ${-r * 0.78} Z`} fill="url(#hm-steel)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 1.18} ${-r * 0.6} Q ${-r * 0.8} ${-r * 0.29} 0 ${-r * 0.265} Q ${r * 0.8} ${-r * 0.29} ${r * 1.18} ${-r * 0.6}`} fill="none" stroke="url(#hm-gold)" strokeWidth={r * 0.035} strokeLinecap="round" />
+        <path d={`M ${-r * 0.6} ${-r * 0.88} Q ${-r * 0.42} ${-r * 1.08} ${-r * 0.16} ${-r * 1.13}`} fill="none" stroke="rgba(255,255,255,0.9)" strokeWidth={r * 0.055} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (hat === "tudor") {
+    // England's sea captain of 1588: black velvet cap worn to one side, gold cord with pearls, a big white ostrich plume
+    const O = "#0a0a0d";
+    return (
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="ht-velvet" x1="0" x2="1" y1="0" y2="0.6">
+            <stop offset="0" stopColor="#5a3f86" />
+            <stop offset="0.35" stopColor="#33234f" />
+            <stop offset="1" stopColor="#150d24" />
+          </linearGradient>
+          <linearGradient id="ht-plume" x1="0" x2="0.5" y1="0" y2="1">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="1" stopColor="#c9d3e6" />
+          </linearGradient>
+          <linearGradient id="ht-gold" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#b07a1c" />
+            <stop offset="0.4" stopColor="#ffe08a" />
+            <stop offset="1" stopColor="#a86f16" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${-r * 0.9} ${-r * 0.5} Q ${-r * 1.14} ${-r * 0.92} ${-r * 0.78} ${-r * 1.14} Q ${-r * 0.3} ${-r * 1.46} ${r * 0.3} ${-r * 1.3} Q ${r * 1.02} ${-r * 1.12} ${r * 0.94} ${-r * 0.5} Q 0 ${-r * 0.76} ${-r * 0.9} ${-r * 0.5} Z`} fill="url(#ht-velvet)" stroke={O} strokeWidth={r * 0.055} />
+        {[-0.5, -0.12, 0.3, 0.62].map((k, i) => (
+          <path key={k} d={`M ${r * k} ${-r * (0.66 - Math.abs(k) * 0.1)} Q ${r * (k * 1.12 - 0.02)} ${-r * 0.92} ${r * (k * 0.86)} ${-r * (1.18 - Math.abs(k) * 0.12)}`} fill="none" stroke={i % 2 ? "rgba(160,130,210,0.45)" : "rgba(0,0,0,0.5)"} strokeWidth={r * 0.035} strokeLinecap="round" />
+        ))}
+        <path d={`M ${-r * 1.12} ${-r * 0.36} Q 0 ${-r * 0.68} ${r * 1.12} ${-r * 0.36} L ${r * 1.0} ${-r * 0.2} Q 0 ${-r * 0.46} ${-r * 1.0} ${-r * 0.2} Z`} fill="url(#ht-velvet)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 0.93} ${-r * 0.55} Q 0 ${-r * 0.83} ${r * 0.93} ${-r * 0.55}`} fill="none" stroke={O} strokeWidth={r * 0.13} />
+        <path d={`M ${-r * 0.93} ${-r * 0.55} Q 0 ${-r * 0.83} ${r * 0.93} ${-r * 0.55}`} fill="none" stroke="url(#ht-gold)" strokeWidth={r * 0.075} />
+        {[-0.7, -0.46, -0.22, 0.02, 0.26].map((k) => (
+          <circle key={k} cx={r * k} cy={-r * (0.69 - k * k * 0.15)} r={r * 0.045} fill="#fdfaf0" stroke={O} strokeWidth={r * 0.016} />
+        ))}
+        <path d={`M ${r * 0.5} ${-r * 0.62} Q ${r * 0.62} ${-r * 1.24} ${r * 0.24} ${-r * 1.52} Q ${-r * 0.2} ${-r * 1.84} ${-r * 0.74} ${-r * 1.6} Q ${-r * 0.98} ${-r * 1.46} ${-r * 0.9} ${-r * 1.22} L ${-r * 0.72} ${-r * 1.34} L ${-r * 0.66} ${-r * 1.12} L ${-r * 0.48} ${-r * 1.3} L ${-r * 0.36} ${-r * 1.06} L ${-r * 0.2} ${-r * 1.26} L ${-r * 0.04} ${-r * 1.0} L ${r * 0.08} ${-r * 1.14} L ${r * 0.2} ${-r * 0.86} L ${r * 0.28} ${-r * 0.96} Q ${r * 0.34} ${-r * 0.76} ${r * 0.36} ${-r * 0.6} Z`} fill="url(#ht-plume)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${r * 0.44} ${-r * 0.68} Q ${r * 0.46} ${-r * 1.18} ${r * 0.08} ${-r * 1.38} Q ${-r * 0.36} ${-r * 1.6} ${-r * 0.76} ${-r * 1.42}`} fill="none" stroke="rgba(110,130,170,0.75)" strokeWidth={r * 0.03} strokeLinecap="round" />
+        <circle cx={r * 0.44} cy={-r * 0.62} r={r * 0.12} fill="url(#ht-gold)" stroke={O} strokeWidth={r * 0.035} />
+        <circle cx={r * 0.44} cy={-r * 0.62} r={r * 0.062} fill="#d1162a" stroke={O} strokeWidth={r * 0.02} />
+        <circle cx={r * 0.42} cy={-r * 0.64} r={r * 0.02} fill="#ffd5d5" />
       </g>
     );
   }

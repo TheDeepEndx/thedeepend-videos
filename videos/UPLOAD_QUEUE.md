@@ -4,6 +4,14 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
+## WAITING | ConqueredKingdoms | videos/countryball/spanish-armada.mp4 | upload Thu Dec 31, around 3-4 PM
+Title: Spain Sent 130 Ships. England Sent Eight… 🔥 #countryballs #history
+
+Spain told England to count his ships. England said he only needs eight… Who wins in their prime? 👇
+Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
+
+#shorts #countryballs #history #map #spain #england
+
 ## LIVE Dec 30 | ConqueredKingdoms | videos/countryball/carthage-rome.mp4
 Title: Rome Told Carthage To Kneel… Then The Elephants Came 🐘
 
