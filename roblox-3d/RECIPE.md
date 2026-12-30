@@ -5,7 +5,7 @@ blocky 3D characters (three.js), one-word white captions with a black outline in
 of the screen, ElevenLabs narration in the owner's cloned **"huss voice"** (from Dec 14, 2026; it replaced the
 "Roblox" voice), and the owner's music underneath.
 
-**Owner's story rules (Dec 14, 2026):** every script's line 1 starts with "In this town,", and
+**Owner's story rules (Dec 14, 2026):** (the "In this town," opener is optional since Dec 30, 2026, see ACTION FIRST)
 every video LOOPS: the last line leads straight back into line 1 (ideally the last shot also
 looks like the first). Stories are DYSTOPIAN: a town run by a strange, strict or unfair rule,
 system or authority (a score, a ration, a curfew, a ranking, a ban, a machine that decides)
@@ -34,6 +34,20 @@ that Durt finds the crack in and beats, with a twist.
 - Premise bank: the 16 premises in the report's last table (#2, #5, #13 first for long videos;
   #1, #4 for shorts). Vary rule, villain and twist type every video.
 
+## ACTION FIRST (owner, Dec 30, 2026: "Make better Roblox videos they just seem bland I want exciting action videos" and "you don't have to say in this town all the time")
+**This section and EASY TO FOLLOW beat everything else here.** Model video: `src/stories/chase.tsx` ("The police are chasing my house."), sets in `src/stories/chaseSets.tsx`, tools in `src/three/action.tsx`.
+1. **Start in the middle of the action.** Line 1 is a short, crazy fact that is happening right now ("The police are chasing my house."), 4-8 words. Frame 1 already shows it at full speed, with something odd to wonder about (a giraffe in the roof) that the story explains later.
+2. **"In this town" is NOT needed any more.** Use it at most about one video in four. Other openers: something is chasing me / my dad built, broke or lost something huge / something is falling, flying, growing or escaping.
+3. **One goal the whole way: get away, catch it, stop it, or make the jump.** Lines join with because / but / so / then. Every line = a new place or a new danger, 4-9 words, 95-125 words in all. A chase may use more than 3 places, but only one new thing per line, and it keeps the same vehicle and people.
+4. **Every shot needs real movement:** something races, crashes, jumps, flies or lands, and the camera moves with it. At least 6 big set pieces per video: a smash through something, a jump, a fall, a flight, a landing that shakes the ground. Never two people standing and talking for more than one shot in a row.
+5. **Calm people, crazy events.** The joke is somebody acting normal in the chaos (the pizza man still delivers). One joke per line, seen in the picture.
+6. **Loop by making it bigger:** the last line starts the same trouble again, larger ("And he put on bigger ones."), and the last frame IS the first frame.
+7. Nobody is ever hurt, no crashes into people, animals are happy, police are funny and friendly. No weapons, no fire near people.
+8. **Pace:** huss voice at `atempo=0.93`, then 0.3-0.8 s after lines and 1-1.9 s of pure picture after the big stunts. 33-37 s.
+**Toolkit (`action.tsx`):** `shotCam(pos, look, fov, shake)` = camera for one frame, so write `camera: ({ time }) => ...` that follows the runner; `rumble` (steady shake), `jolt` (one hit), `trail` (dust, right from frame 0), `burst` (things breaking), `Bits` (many small pieces in one draw), `airBits` (makes speed visible), `sparkles`, `Wheel`, `Rope`. **Sets (`chaseSets.tsx`):** `RollHouse`, `ChaseStreet` (endless street along x), `PoliceCar`, `Heli`, `Scooter`, `Knock` (bins, cones, posts that fly when hit), `CarWash`, `Giraffe`/`GiraffeTop`, `Elephant`, `Penguin`, `Chute` (bed-sheet parachute), `Station`, `SkyTown` (town from the air). Put the sun in FRONT of whatever drives at the camera (`Sun`), or its face is dark.
+**Framing a vehicle:** keep the caption band (50-56% from the top) clear of faces, signs and labels; nothing tall may stand where the camera drives through.
+**Taken, do not reuse:** floor is lava, ice cream truck chase, be home before the street lights, slamming a door moves the house, dad's sneeze, police chasing a house (ours). **Free ideas:** my baby brother drove off in dad's car (he is the best driver in town); our bathtub got loose on the hill; the school bus with no driver that still makes every stop; my kite is bigger than me; the shopping cart that will not stop; mom's vacuum is eating the street.
+
 ## EASY TO FOLLOW (owner, Dec 29, 2026: "the Roblox story's there kind of confusing for little kids. Make the story's easy to understand and not so confusing")
 **This section beats every other script rule here, in CURRENT LOOK and in daily/roblox.md.** Model script: `src/stories/waithere.tsx`.
 The three biggest videos ("Mom's words come true" 24K, "Food at home" 15K, "Made of money" 13K) are one easy step repeated: somebody says it, and you SEE it happen. The confusing ones skipped steps ("They arrested the tree", "We ran anyway", "Turns out, Grandma has a name").
@@ -61,7 +75,7 @@ The three biggest videos ("Mom's words come true" 24K, "Food at home" 15K, "Made
 **Text on signs, papers and boards is drawn with `Board`, `Slip`, `picture()`** using the fonts in `public/fonts` (Montserrat, Patrick Hand for handwriting and chalk, Dancing Script for signatures, Luckiest Guy for fun signs). All open licence.
 
 **Script rules (from the research; the numbers are targets):**
-1. Line 1: the impossible rule as a plain fact, "In this town, ...", 6-14 words. Line 2 makes it personal ("And my mom says no to everything."), all by about second 5. Frame 1 = Durt big, face readable, already doing something, with the rule readable on screen.
+1. (Older rule stories; for new videos ACTION FIRST wins.) Line 1: the impossible rule as a plain fact, 6-14 words. Line 2 makes it personal ("And my mom says no to everything."), all by about second 5. Frame 1 = Durt big, face readable, already doing something, with the rule readable on screen.
 2. 95-125 words, 28-35 s, 15-19 shots of 1.2-2.7 s. Ladder of three to five concrete, escalating pictures of the rule hurting people, then Durt's idea, then it works TOO well (one wide town shot with a money counter), then the twist, then a flat button line, then the loop line.
 3. Loop line = somebody reads, says, writes or explains the rule again. The last shot uses the SAME scene and ends on the SAME camera and pose as frame 1 (see `BoardScene`, `NEAR`/`WIDE`).
 4. Every shot: one main action that MOVES, one readable prop of 1-3 words, one hidden joke for rewatchers. The rooster hides in almost every shot of every video.
