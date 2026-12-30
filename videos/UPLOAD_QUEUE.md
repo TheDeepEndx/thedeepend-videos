@@ -4,7 +4,7 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
-## WAITING | ConqueredKingdoms | videos/countryball/carthage-rome.mp4 | upload Wed Dec 30
+## LIVE Dec 30 | ConqueredKingdoms | videos/countryball/carthage-rome.mp4
 Title: Rome Told Carthage To Kneel… Then The Elephants Came 🐘
 
 Rome brought eighty thousand men and told Carthage to kneel. Carthage brought elephants over the Alps… Who wins in their prime? 👇
