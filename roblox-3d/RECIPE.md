@@ -4,7 +4,7 @@ This project renders vertical 1080x1920, 60 fps "In this town…" style Roblox s
 blocky 3D characters (three.js), one-word white captions with a black outline in the middle
 of the screen, ElevenLabs narration in the owner's cloned **"huss voice"** at natural speed (see VOICE AND PACE), and the owner's music underneath.
 
-**Owner's story rules (Dec 14, 2026):** (the "In this town," opener is optional since Dec 30, 2026, see ACTION FIRST)
+**Owner's story rules (Dec 14, 2026):** (the "In this town" style is back since Dec 31, 2026, see ACTION FIRST point 2)
 every video LOOPS: the last line leads straight back into line 1 (ideally the last shot also
 looks like the first). Stories are DYSTOPIAN: a town run by a strange, strict or unfair rule,
 system or authority (a score, a ration, a curfew, a ranking, a ban, a machine that decides)
@@ -41,8 +41,8 @@ that Durt finds the crack in and beats, with a twist.
 
 ## ACTION FIRST (owner, Dec 30, 2026: "Make better Roblox videos they just seem bland I want exciting action videos" and "you don't have to say in this town all the time")
 **This section and EASY TO FOLLOW beat everything else here.** Model video: `src/stories/chase.tsx` ("The police are chasing my house."), sets in `src/stories/chaseSets.tsx`, tools in `src/three/action.tsx`.
-1. **Start in the middle of the action.** Line 1 is a short, crazy fact that is happening right now ("The police are chasing my house."), 4-8 words. Frame 1 already shows it at full speed, with something odd to wonder about (a giraffe in the roof) that the story explains later.
-2. **"In this town" is NOT needed any more.** Use it at most about one video in four. Other openers: something is chasing me / my dad built, broke or lost something huge / something is falling, flying, growing or escaping.
+1. **Start in the middle of the action.** Line 1 is the town's crazy rule, short enough to say in one breath ("In this town, <rule>."), and the picture shows it happening right now. Frame 1 already shows it at full speed, with something odd to wonder about (a giraffe in the roof) that the story explains later.
+2. **KEEP THE "IN THIS TOWN" STYLE (owner, Dec 31, 2026: "And keep the "in this town" style"; this replaces "you don't have to say in this town all the time" from Dec 30).** Every story is about a town with ONE strange rule, and line 1 says it: "In this town, <the crazy rule>." Then the rule causes the action: the chase, the flood, the runaway thing and the jumps all happen BECAUSE of the rule. Frame 1 already shows the rule happening at full speed. The last line leads back into "In this town". Our most watched videos are all this kind (Mom's words come true 24K, food at home 15K, made of money 13K, brother and the window 9K, wait here 8.7K).
 3. **One goal the whole way: get away, catch it, stop it, or make the jump.** Lines join with because / but / so / then. Every line = a new place or a new danger, 4-9 words, 115-140 words in all. A chase may use more than 3 places, but only one new thing per line, and it keeps the same vehicle and people.
 4. **Every shot needs real movement:** something races, crashes, jumps, flies or lands, and the camera moves with it. At least 6 big set pieces per video: a smash through something, a jump, a fall, a flight, a landing that shakes the ground. Never two people standing and talking for more than one shot in a row.
 5. **Calm people, crazy events.** The joke is somebody acting normal in the chaos (the pizza man still delivers). One joke per line, seen in the picture.
