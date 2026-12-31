@@ -4,13 +4,22 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
-## WAITING | ConqueredKingdoms | videos/countryball/spanish-armada.mp4 | upload Wed Dec 30, around 7:30 PM (owner asked for it today; was planned for Thu Dec 31)
+## LIVE Dec 30 | ConqueredKingdoms | videos/countryball/spanish-armada.mp4
 Title: Spain Sent 130 Ships. England Sent Eight… 🔥 #countryballs #history
 
 Spain told England to count his ships. England said he only needs eight… Who wins in their prime? 👇
 Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #spain #england
+
+## WAITING | TheDeepEnd | videos/roblox/police-chase-house.mp4 | upload Thu Dec 31, around 6 PM
+Title: The Police Are CHASING My House. #roblox #funny #robloxstory
+
+My dad put wheels on our house. But he forgot the brakes. So my mom had to drive…
+
+Would you ride in this house? 👇
+
+#shorts #roblox #robloxstory #funny #policechase
 
 ## LIVE Dec 30 | ConqueredKingdoms | videos/countryball/carthage-rome.mp4
 Title: Rome Told Carthage To Kneel… Then The Elephants Came 🐘
@@ -20,7 +29,7 @@ Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #rome #carthage #hannibal
 
-## WAITING | TheDeepEnd | videos/roblox/wait-here.mp4 | upload Wed Dec 30, around 6 PM
+## LIVE Dec 30 | TheDeepEnd | videos/roblox/wait-here.mp4
 Title: Mom Said Wait Here. I'm STUCK. #inthistown #roblox #funny
 
 In this town, when somebody says wait here, your feet get stuck to the floor. My mom said it on Monday. She came back on Friday.
