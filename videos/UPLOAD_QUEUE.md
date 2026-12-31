@@ -4,7 +4,7 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
-## RENDERING (not sent yet) | TheDeepEnd | videos/roblox/rocket-car.mp4 | upload Fri Jan 1, around 6 PM
+## WAITING | TheDeepEnd | videos/roblox/rocket-car.mp4 | upload Fri Jan 1, around 6 PM
 Title: My Dad Put A ROCKET On Our Car. #roblox #funny #robloxstory
 
 We were late for school. So my dad put a rocket on our car. But the rocket only has one button…
