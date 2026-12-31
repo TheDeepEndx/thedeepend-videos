@@ -13,7 +13,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { BallBody, BallShadow, BigCaptions, EndQuestion, FLOOD_SECONDS, MapLayer, Soundtrack, Sword, TalkProvider, Watermark, makeProjection, useTalk } from "./Countryball";
-import type { Flag, Flood, Hat, SpeakerTag, View } from "./Countryball";
+import type { Flag, Flood, Hat, Piece, SpeakerTag, View } from "./Countryball";
 import { BattleLight, BattleTrails, R_FIGHT, battleActors, battleCam } from "./Battle";
 import type { Actor, BattleSpec } from "./Battle";
 import { PaintLayer, useTex } from "./props/PaintLayer";
@@ -227,7 +227,11 @@ export type StoryConfig = {
   scenery?: (p: { t: number; proj: Proj; view: View }) => React.ReactNode;
   /** moving props (horses, elephants, ships, weather) painted on a canvas: t = seconds of the video. They live on the map through the
    *  whole story, so they never fade, pop up or restart between scenes. under = behind the balls, over = in front of them */
-  paint?: { under?: PaintFn; over?: PaintFn };
+  paint?: { under?: PaintFn; over?: PaintFn; /** in front of the watching countries, behind the balls of the scene; only between these seconds */ mid?: { from: number; to: number; draw: PaintFn } };
+  /** Germany as a jigsaw puzzle (list of pieces and how much the seams are gone), t = seconds of the video */
+  pieces?: (t: number) => { list: Piece[]; whole: number };
+  /** two flags of the same ball (Prussia becomes the German Empire): it stays one ball when the camera flies between scenes */
+  same?: Partial<Record<Flag, Flag>>;
   /** the other countries, always on the map */
   crowd?: Watcher[];
   /** flag + name over the captions, by speaker code */
@@ -396,13 +400,14 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
   const back = (flag: Flag, d: Duel, t: number) => DUELS.some((e) => e.attacker.flag === flag && e.start > d.start && t >= e.start + e.spec.hits[0] - 0.1);
   const gone = (flag: Flag, t: number) => DUELS.some((d) => d.flag === flag && !d.survives && t > d.start + lastHit(d.spec) + 0.05 && !back(flag, d, t));
   const HITS = [...DUELS.flatMap((d) => d.spec.hits.map((h) => d.start + h)), ...timing.endClashes.map((c) => endStart + c)];
+  const who = (f: Flag) => cfg.same?.[f] ?? f;
   const cast = (seg: Seg, t: number): Placed[] => {
     const lt = t - seg.start;
     const own = seg.actors(lt).map((a) => place(a, seg.native(lt)));
     const c = seg.cam(lt);
-    const keys = new Set(own.map((a) => a.flag));
+    const keys = new Set(own.map((a) => who(a.flag)));
     const crowd = (cfg.crowd ?? [])
-      .filter((w) => !keys.has(w.flag) && !gone(w.flag, t))
+      .filter((w) => !keys.has(who(w.flag)) && !gone(w.flag, t))
       .map((w, i): Placed => {
         const p = toCam({ lon: w.at[0], lat: w.at[1], zoom: 1 });
         const near = HITS.reduce((m, h) => (t >= h && t < h + 0.5 ? Math.max(m, Math.exp(-(t - h) / 0.16)) : m), 0);
@@ -459,11 +464,12 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
       const B = cast(w.B, t);
       const out: Placed[] = [];
       for (const a of A) {
-        const b = B.find((q) => q.flag === a.flag && !q.key.includes("#") && !a.key.includes("#"));
-        if (b) out.push({ ...mixPlaced(a, b, e, Math.round(w.len / BEAT)), key: a.flag });
+        const b = B.find((q) => !q.solid && who(q.flag) === who(a.flag) && !q.key.includes("#") && !a.key.includes("#"));
+        if (b) out.push({ ...mixPlaced(a, b, e, Math.round(w.len / BEAT)), key: a.key.startsWith("w-") && b.key.startsWith("w-") ? a.key : who(a.flag) });
         else out.push({ ...a, grow: 1 - ease3(clamp01(u / 0.6)) });
       }
-      for (const b of B) if (!A.some((q) => q.flag === b.flag && !q.key.includes("#") && !b.key.includes("#"))) out.push({ ...b, key: `${b.key}-in`, grow: ease3(clamp01((u - 0.4) / 0.6)) });
+      for (const b of B) if (b.solid) out.push(b);
+      else if (!A.some((q) => who(q.flag) === who(b.flag) && !q.key.includes("#") && !b.key.includes("#"))) out.push({ ...b, key: `${b.key}-in`, grow: ease3(clamp01((u - 0.4) / 0.6)) });
       people = out;
       layers = [
         // the new props are fully there before the old ones go: something that stands in both scenes never flickers
@@ -483,7 +489,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
           </filter>
         </svg>
         <TalkProvider t={t} words={timing.words as never}>
-          <MapLayer view={toView(cam)} overrides={glow(t, { ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) })} floods={floods} mapFilter={mapFilter}>
+          <MapLayer view={toView(cam)} overrides={glow(t, { ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) })} floods={floods} pieces={cfg.pieces?.(t)} mapFilter={mapFilter}>
             {() => (
               <>
                 {cfg.scenery?.({ t, proj: makeProjection(toView(cam)), view: toView(cam) })}
@@ -493,7 +499,11 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
                     {L.s.behind?.(t - L.s.start)}
                   </Through>
                 ))}
-                {order.map((a) => (
+                {order.filter((a) => a.key.startsWith("w-")).map((a) => (
+                  <Body key={a.key} a={a} cam={cam} />
+                ))}
+                {cfg.paint?.mid && t >= cfg.paint.mid.from && t <= cfg.paint.mid.to ? <PaintLayer tex={tex} draw={(c, x) => cfg.paint?.mid?.draw(c, x, t, lens(toView(cam)))} /> : null}
+                {order.filter((a) => !a.key.startsWith("w-")).map((a) => (
                   <Body key={a.key} a={a} cam={cam} />
                 ))}
                 {layers.map((L, k) =>

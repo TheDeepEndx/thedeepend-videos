@@ -38,6 +38,15 @@ horses move or something like that. It's just really plain fix it". Examples: sr
     (Armada, 43.5 s). Let it come round off screen. Look at the frames that `finish.py` flags as a "jump" with your own eyes: it never replaces them.
 14. After the full render, look at every camera flight frame by frame for leftovers of the last fight (a white star hung in the sky; removed from Battle.tsx).
     `render_chunked.mjs` keeps finished pieces: to redo part of a video remove only the `.done` files of those pieces, with their exact full paths.
+15. **Trains and balloon (Dec 31 2026):** props/railway.ts. `track(points)`, one `Train` = keys of time and place, `cars` (loco, tender, flat, wagon with
+   `crew` of miniBalls), `drawTrain`, and `seat(train, car, x, height, T)` = where a ball sits while it moves (Prussia rides on the boiler). `all: true` keeps the
+   rails behind it for a train that waits or goes back. `drawBalloon(..., "back" | "front")` so a ball stands IN the basket. Test sheet: composition PropLab.
+16. **A country as a jigsaw puzzle:** config `pieces: (t) => ({ list, whole })` in DuelStory; each `Piece` has its own color, offset, turn, lift, flash and EYES that
+   look at the speaker, so the land itself acts. Shapes: src/countryball/german-pieces.json, built by scripts/make_german_pieces.py (needs Natural Earth 10m
+   admin-1 states as geo/admin1.geojson in the folder where it runs). `same: { germanEmpire: "prussia" }` keeps one ball through a flag change.
+17. **A ball that comes in by itself** (balloon, from the sky): `solid: true` on the actor, or the camera flight makes it grow or walk in from its last place.
+   `paint.mid` = layer in front of the watching countries and behind the talking balls. A country that lost everything gets no `survives`, or its little
+   watcher ball is seen shrinking on the taken land.
 
 ## STORY BEFORE EVERY FIGHT (owner, Dec 25 2026) — THIS SECTION WINS over anything older in this file or in the task prompt
 Owner: "Stop just cutting to the fights without context and don't put the vs stuff just put context leading into the fight and
@@ -155,7 +164,7 @@ captions, WHO WINS? and sound come from `src/countryball/Cats.tsx`.
 
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
 make it exactly like the video I sent you") — overrides older notes below where they differ
-**Copy `src/countryball/Armada.tsx`** (newest: sea fights, fire, night), **`Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
+**Copy `src/countryball/Prussia.tsx`** (newest: land as living puzzle pieces, trains, balloon, a ball that rides), **`Armada.tsx`** (sea fights, fire, night), **`Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
 the old look). Mongol.tsx was remade on Dec 25 2026, so ignore any older text (also in the daily task) that calls it the old look. The engine does the hard part:
 - **Map** (`MapLayer`): real terrain relief (public/relief/{europe,asia,world}, built by `scripts/build_relief.py`), navy sea, teal
   coast glow, rich colors (`rich()` deepens every hex you give it; use mid-tone hexes), vignette. The region is picked by the camera.
@@ -210,7 +219,7 @@ near-still map, the hero ball a tiny dot, the first caption a bare country name,
 Ready openers (check exact numbers before scripting):
 - Carthage vs Rome: Rome "Eighty thousand men, Carthage. Kneel." / Carthage "Then stand closer together." (elephant) / loop "How many men did you bring?"
 - (USED Dec 30 2026, Armada.tsx) Spanish Armada: Spain "Over a hundred ships, England." / England "I only need eight. Burning." (fire ships) / loop "How many ships now, Spain?"
-- Prussia vs France 1870: France "Berlin in one month, Prussia." / Prussia "Bring your emperor. I will keep him." / loop "Still one month, France?"
+- (USED Dec 31 2026, Prussia.tsx) Prussia vs France 1870: France "Berlin in one month, Prussia." / Prussia "Bring your emperor. I will keep him." / loop "Still one month, France?"
 - (USED Dec 28 2026 in "Persia brought cats") Persia vs Sparta: Persia "Our arrows will blot out the sun." / Sparta "Then we fight in the shade." (300 shields) / loop "Shoot your arrows, Persia."
 - Sweden vs Russia: Russia "Sweden, your king is eighteen." / Sweden "Eighteen. And he brought a snowstorm." / loop "Say my king's age again."
 - Netherlands 1672: France "Four armies, Netherlands. Run." / Netherlands "Run? I will flood my own land." (water) / loop "Ask me again, France."
@@ -284,7 +293,8 @@ joke, slurs or stereotypes that insult a people. Never repeat a matchup already 
 | Greece | Antiochos - Deep & Emotional Greek (picked by Claude, Dec 22) | mm1uB9Of1vYdgDojeXpA | `[smug]`, `[laughs]`; pitch down ~1 semitone |
 | Hungary | Erik - Deep Hungarian Baritone (owner's Austria-Hungary pick; he is Hungarian) | A9fIUjJSvi6o6ft9W7Eh | `[firm]`; pitch down ~1 semitone |
 | Austria (alone) | Viennese Dandy - Arrogant & Cool (picked by Claude, Dec 22) | EHTxz8eIknhFQeMgNsM6 | `[smug]`, `[calmly]`; pitch down ~1 semitone |
-| Prussia | (silent so far; if it speaks use Germany's Marcus) | 3mGjh1Ujzta5Mr4shzgM | as Germany |
+| Prussia | Marcus (same as Germany; speaks in Prussia.tsx) | 3mGjh1Ujzta5Mr4shzgM | as Germany |
+| Bavaria | Hobbs - Warm, Deep, Masculine (Bavarian accent; picked by Claude, Dec 31) | 3LE5xU7hhbe7q6eJpyFI | a little deeper |
 | China | Wayne (Chinese-accented English) | dbSS2g4pdZBBa47xDqsF | a little deeper |
 | Mongolia | Sokoo (Mongolian storyteller) | ZY2eShwTXxMs91i4OIqr | a little deeper |
 | Persia / Iran | Peyman (deep Persian) | r1cYfgOxuf5xxbibU2hI | a little deeper |
@@ -401,7 +411,7 @@ A. **MADE; version 3 of Dec 25 2026 is the example for STORY BEFORE EVERY FIGHT*
    Persia Peyman r1cYfgOxuf5xxbibU2hI, Japan Hiro GEu8gO3mtnzo1WzOahBv.)
 B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premise 1. **MADE; version 3 of Dec 25 2026 (Carthage.tsx) is the second example for STORY BEFORE EVERY FIGHT.**
 C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2. **MADE Dec 30 2026 (Armada.tsx).**
-D. "Austria Said Germany Wasn't Even One Country…" (Prussia vs France 1870) — premise 3.
+D. "Germany Was A Puzzle…" (Prussia collects the 39 pieces: Denmark, Austria, France 1870) — premise 3. **MADE Dec 31 2026 (Prussia.tsx).**
 E. "Persia Brought A Million. Greece Brought 300…" (Persia vs Greece) — premise 5.
 F. "Three Countries Ganged Up On Sweden's Teenage King…" (Sweden vs Russia) — premise 10; soon.
 G. "Three Countries Attacked The Dutch At Once…" (Netherlands vs France 1672, dike flood) — premise 7.
@@ -434,7 +444,7 @@ NOTES.md records what was made. Every idea has 3-4 duels plus the WHO WINS fight
 6. **Polish-Lithuanian Commonwealth vs Sweden** — Germany: "Poland, you are always in the middle." Poland: "I used
    to be the biggest country in Europe." Lithuania joins: "Together again?" Duels: POLAND VS BELARUS, VS UKRAINE,
    VS RUSSIA (Moscow, 1610). Sweden: "I flood things. They call it the Deluge." WHO WINS: Commonwealth vs Sweden.
-7. **Prussia vs France (1870)** — Austria: "Germany, you are not even one country." Germany: "I used to be
+7. (MADE Dec 31 2026) **Prussia vs France (1870)** — Austria: "Germany, you are not even one country." Germany: "I used to be
    Prussia." Duels: PRUSSIA VS DENMARK (1864), VS AUSTRIA (1866), VS BAVARIA (joins), VS FRANCE. Russia: "Do not
    look east." WHO WINS: Prussia vs Russia.
 8. **Byzantium vs Ottomans** — Italy: "Greece, you used to matter." Greece: "I used to be

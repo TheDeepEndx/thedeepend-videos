@@ -1,0 +1,46 @@
+{
+ "name": "prussia",
+ "voice": "countryball-originals/prussia-orig.mp3",
+ "timing": "countryball-originals/prussia-timing-orig.json",
+ "groups": [
+  {
+   "after_line": 3,
+   "fights": [
+    "DENMARK"
+   ],
+   "settle": 0.45
+  },
+  {
+   "after_line": 5,
+   "fights": [
+    "AUSTRIA"
+   ],
+   "settle": 0.55
+  },
+  {
+   "after_line": 11,
+   "fights": [
+    "SEDAN"
+   ],
+   "pause": 0.15,
+   "settle": 0.75
+  },
+  {
+   "after_line": 12,
+   "fights": [
+    "BACK"
+   ],
+   "settle": 0.3
+  }
+ ],
+ "fights": {
+  "DENMARK": "K",
+  "AUSTRIA": "T",
+  "SEDAN": "A",
+  "BACK": "T"
+ },
+ "end_fight": "END",
+ "score": {
+  "bed": "ww2"
+ }
+}

@@ -1,0 +1,662 @@
+{
+ "words": [
+  {
+   "text": "Thirty-nine",
+   "start": 0.06,
+   "end": 0.634,
+   "speaker": "FRA"
+  },
+  {
+   "text": "little",
+   "start": 0.634,
+   "end": 0.893,
+   "speaker": "FRA"
+  },
+  {
+   "text": "pieces!",
+   "start": 0.893,
+   "end": 1.597,
+   "speaker": "FRA"
+  },
+  {
+   "text": "That",
+   "start": 1.782,
+   "end": 1.958,
+   "speaker": "FRA"
+  },
+  {
+   "text": "is",
+   "start": 1.958,
+   "end": 2.069,
+   "speaker": "FRA"
+  },
+  {
+   "text": "not",
+   "start": 2.069,
+   "end": 2.319,
+   "speaker": "FRA"
+  },
+  {
+   "text": "a",
+   "start": 2.319,
+   "end": 2.43,
+   "speaker": "FRA"
+  },
+  {
+   "text": "country!",
+   "start": 2.43,
+   "end": 3.162,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Then",
+   "start": 3.29,
+   "end": 3.716,
+   "speaker": "PRU"
+  },
+  {
+   "text": "I",
+   "start": 3.716,
+   "end": 3.855,
+   "speaker": "PRU"
+  },
+  {
+   "text": "will",
+   "start": 3.855,
+   "end": 4.04,
+   "speaker": "PRU"
+  },
+  {
+   "text": "collect",
+   "start": 4.04,
+   "end": 4.419,
+   "speaker": "PRU"
+  },
+  {
+   "text": "them",
+   "start": 4.419,
+   "end": 4.632,
+   "speaker": "PRU"
+  },
+  {
+   "text": "all.",
+   "start": 4.632,
+   "end": 5.086,
+   "speaker": "PRU"
+  },
+  {
+   "text": "Denmark!",
+   "start": 6.076,
+   "end": 6.586,
+   "speaker": "PRU"
+  },
+  {
+   "text": "You",
+   "start": 6.845,
+   "end": 7.021,
+   "speaker": "PRU"
+  },
+  {
+   "text": "are",
+   "start": 7.021,
+   "end": 7.049,
+   "speaker": "PRU"
+  },
+  {
+   "text": "sitting",
+   "start": 7.049,
+   "end": 7.382,
+   "speaker": "PRU"
+  },
+  {
+   "text": "on",
+   "start": 7.382,
+   "end": 7.502,
+   "speaker": "PRU"
+  },
+  {
+   "text": "two",
+   "start": 7.502,
+   "end": 7.817,
+   "speaker": "PRU"
+  },
+  {
+   "text": "pieces.",
+   "start": 7.817,
+   "end": 8.354,
+   "speaker": "PRU"
+  },
+  {
+   "text": "They",
+   "start": 8.514,
+   "end": 8.69,
+   "speaker": "DEN"
+  },
+  {
+   "text": "are",
+   "start": 8.69,
+   "end": 8.811,
+   "speaker": "DEN"
+  },
+  {
+   "text": "very",
+   "start": 8.811,
+   "end": 9.311,
+   "speaker": "DEN"
+  },
+  {
+   "text": "comfortable.",
+   "start": 9.311,
+   "end": 9.987,
+   "speaker": "DEN"
+  },
+  {
+   "text": "Stop!",
+   "start": 12.53,
+   "end": 12.947,
+   "speaker": "AUS"
+  },
+  {
+   "text": "The",
+   "start": 13.345,
+   "end": 13.437,
+   "speaker": "AUS"
+  },
+  {
+   "text": "pieces",
+   "start": 13.419,
+   "end": 13.909,
+   "speaker": "AUS"
+  },
+  {
+   "text": "listen",
+   "start": 13.909,
+   "end": 14.243,
+   "speaker": "AUS"
+  },
+  {
+   "text": "to",
+   "start": 14.243,
+   "end": 14.354,
+   "speaker": "AUS"
+  },
+  {
+   "text": "me!",
+   "start": 14.354,
+   "end": 14.687,
+   "speaker": "AUS"
+  },
+  {
+   "text": "They",
+   "start": 15.017,
+   "end": 15.119,
+   "speaker": "PRU"
+  },
+  {
+   "text": "can",
+   "start": 15.119,
+   "end": 15.332,
+   "speaker": "PRU"
+  },
+  {
+   "text": "not",
+   "start": 15.332,
+   "end": 15.517,
+   "speaker": "PRU"
+  },
+  {
+   "text": "hear",
+   "start": 15.517,
+   "end": 15.767,
+   "speaker": "PRU"
+  },
+  {
+   "text": "you",
+   "start": 15.767,
+   "end": 16.017,
+   "speaker": "PRU"
+  },
+  {
+   "text": "over",
+   "start": 16.017,
+   "end": 16.203,
+   "speaker": "PRU"
+  },
+  {
+   "text": "my",
+   "start": 16.203,
+   "end": 16.351,
+   "speaker": "PRU"
+  },
+  {
+   "text": "trains.",
+   "start": 16.351,
+   "end": 17.017,
+   "speaker": "PRU"
+  },
+  {
+   "text": "Bavaria!",
+   "start": 20.164,
+   "end": 20.71,
+   "speaker": "PRU"
+  },
+  {
+   "text": "Get",
+   "start": 20.812,
+   "end": 21.118,
+   "speaker": "PRU"
+  },
+  {
+   "text": "on",
+   "start": 21.118,
+   "end": 21.21,
+   "speaker": "PRU"
+  },
+  {
+   "text": "my",
+   "start": 21.21,
+   "end": 21.368,
+   "speaker": "PRU"
+  },
+  {
+   "text": "train!",
+   "start": 21.368,
+   "end": 21.812,
+   "speaker": "PRU"
+  },
+  {
+   "text": "Only",
+   "start": 21.931,
+   "end": 22.375,
+   "speaker": "BAV"
+  },
+  {
+   "text": "if",
+   "start": 22.375,
+   "end": 22.477,
+   "speaker": "BAV"
+  },
+  {
+   "text": "France",
+   "start": 22.477,
+   "end": 22.903,
+   "speaker": "BAV"
+  },
+  {
+   "text": "attacks",
+   "start": 22.903,
+   "end": 23.264,
+   "speaker": "BAV"
+  },
+  {
+   "text": "you",
+   "start": 23.264,
+   "end": 23.366,
+   "speaker": "BAV"
+  },
+  {
+   "text": "first.",
+   "start": 23.366,
+   "end": 23.995,
+   "speaker": "BAV"
+  },
+  {
+   "text": "France!",
+   "start": 24.155,
+   "end": 24.822,
+   "speaker": "PRU"
+  },
+  {
+   "text": "I",
+   "start": 24.989,
+   "end": 25.128,
+   "speaker": "PRU"
+  },
+  {
+   "text": "did",
+   "start": 25.128,
+   "end": 25.303,
+   "speaker": "PRU"
+  },
+  {
+   "text": "not",
+   "start": 25.303,
+   "end": 25.665,
+   "speaker": "PRU"
+  },
+  {
+   "text": "read",
+   "start": 25.665,
+   "end": 25.841,
+   "speaker": "PRU"
+  },
+  {
+   "text": "your",
+   "start": 25.841,
+   "end": 25.989,
+   "speaker": "PRU"
+  },
+  {
+   "text": "letter.",
+   "start": 25.989,
+   "end": 26.35,
+   "speaker": "PRU"
+  },
+  {
+   "text": "This",
+   "start": 26.51,
+   "end": 26.741,
+   "speaker": "FRA"
+  },
+  {
+   "text": "is",
+   "start": 26.741,
+   "end": 26.898,
+   "speaker": "FRA"
+  },
+  {
+   "text": "war!",
+   "start": 26.898,
+   "end": 27.435,
+   "speaker": "FRA"
+  },
+  {
+   "text": "Berlin",
+   "start": 27.593,
+   "end": 28.037,
+   "speaker": "FRA"
+  },
+  {
+   "text": "in",
+   "start": 28.037,
+   "end": 28.204,
+   "speaker": "FRA"
+  },
+  {
+   "text": "one",
+   "start": 28.204,
+   "end": 28.547,
+   "speaker": "FRA"
+  },
+  {
+   "text": "month!",
+   "start": 28.547,
+   "end": 28.982,
+   "speaker": "FRA"
+  },
+  {
+   "text": "He",
+   "start": 29.142,
+   "end": 29.29,
+   "speaker": "BAV"
+  },
+  {
+   "text": "attacked!",
+   "start": 29.29,
+   "end": 29.8,
+   "speaker": "BAV"
+  },
+  {
+   "text": "Save",
+   "start": 30.031,
+   "end": 30.253,
+   "speaker": "BAV"
+  },
+  {
+   "text": "me",
+   "start": 30.253,
+   "end": 30.392,
+   "speaker": "BAV"
+  },
+  {
+   "text": "a",
+   "start": 30.392,
+   "end": 30.448,
+   "speaker": "BAV"
+  },
+  {
+   "text": "seat!",
+   "start": 30.448,
+   "end": 30.874,
+   "speaker": "BAV"
+  },
+  {
+   "text": "Bring",
+   "start": 31.204,
+   "end": 31.426,
+   "speaker": "PRU"
+  },
+  {
+   "text": "your",
+   "start": 31.426,
+   "end": 31.639,
+   "speaker": "PRU"
+  },
+  {
+   "text": "emperor.",
+   "start": 31.639,
+   "end": 32.13,
+   "speaker": "PRU"
+  },
+  {
+   "text": "I",
+   "start": 32.38,
+   "end": 32.519,
+   "speaker": "PRU"
+  },
+  {
+   "text": "will",
+   "start": 32.519,
+   "end": 32.704,
+   "speaker": "PRU"
+  },
+  {
+   "text": "keep",
+   "start": 32.704,
+   "end": 33.009,
+   "speaker": "PRU"
+  },
+  {
+   "text": "him.",
+   "start": 33.009,
+   "end": 33.259,
+   "speaker": "PRU"
+  },
+  {
+   "text": "You",
+   "start": 37.924,
+   "end": 38.063,
+   "speaker": "FRA"
+  },
+  {
+   "text": "forgot",
+   "start": 38.044,
+   "end": 38.452,
+   "speaker": "FRA"
+  },
+  {
+   "text": "my",
+   "start": 38.452,
+   "end": 38.627,
+   "speaker": "FRA"
+  },
+  {
+   "text": "balloon!",
+   "start": 38.627,
+   "end": 39.331,
+   "speaker": "FRA"
+  },
+  {
+   "text": "So,",
+   "start": 42.394,
+   "end": 42.801,
+   "speaker": "GER"
+  },
+  {
+   "text": "how",
+   "start": 43.023,
+   "end": 43.162,
+   "speaker": "GER"
+  },
+  {
+   "text": "many",
+   "start": 43.162,
+   "end": 43.357,
+   "speaker": "GER"
+  },
+  {
+   "text": "pieces",
+   "start": 43.357,
+   "end": 43.745,
+   "speaker": "GER"
+  },
+  {
+   "text": "am",
+   "start": 43.745,
+   "end": 43.875,
+   "speaker": "GER"
+  },
+  {
+   "text": "I",
+   "start": 43.875,
+   "end": 43.94,
+   "speaker": "GER"
+  },
+  {
+   "text": "now?",
+   "start": 43.94,
+   "end": 44.403,
+   "speaker": "GER"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 3.17,
+   "speaker": "FRA"
+  },
+  {
+   "start": 3.17,
+   "end": 5.956,
+   "speaker": "PRU"
+  },
+  {
+   "start": 5.956,
+   "end": 8.394,
+   "speaker": "PRU"
+  },
+  {
+   "start": 8.394,
+   "end": 10.312,
+   "speaker": "DEN"
+  },
+  {
+   "start": 11.915,
+   "end": 14.897,
+   "speaker": "AUS"
+  },
+  {
+   "start": 14.897,
+   "end": 17.352,
+   "speaker": "PRU"
+  },
+  {
+   "start": 19.419,
+   "end": 21.811,
+   "speaker": "PRU"
+  },
+  {
+   "start": 21.811,
+   "end": 24.035,
+   "speaker": "BAV"
+  },
+  {
+   "start": 24.035,
+   "end": 26.39,
+   "speaker": "PRU"
+  },
+  {
+   "start": 26.39,
+   "end": 29.022,
+   "speaker": "FRA"
+  },
+  {
+   "start": 29.022,
+   "end": 31.084,
+   "speaker": "BAV"
+  },
+  {
+   "start": 31.084,
+   "end": 33.765,
+   "speaker": "PRU"
+  },
+  {
+   "start": 37.094,
+   "end": 39.862,
+   "speaker": "FRA"
+  },
+  {
+   "start": 41.929,
+   "end": 45.02,
+   "speaker": "GER"
+  },
+  {
+   "start": 45.02,
+   "end": 48.772,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "DENMARK",
+   "start": 10.312,
+   "end": 11.915,
+   "clashes": [
+    0.469,
+    0.933
+   ]
+  },
+  {
+   "name": "AUSTRIA",
+   "start": 17.352,
+   "end": 19.419,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  },
+  {
+   "name": "SEDAN",
+   "start": 33.765,
+   "end": 37.094,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    1.876,
+    2.345,
+    2.819
+   ]
+  },
+  {
+   "name": "BACK",
+   "start": 39.862,
+   "end": 41.929,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}

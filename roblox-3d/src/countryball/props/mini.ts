@@ -2,7 +2,7 @@ import { INK, TAU, rnd } from "./base";
 import type { Ctx } from "./base";
 
 /** Small soldiers (riders, crews, rowers): a ball in its flag with a hat, eyes and a weapon. */
-export type Mini = { flag: "mongolia" | "japan" | "rome" | "carthage" | "spain" | "england"; weapon?: "bow" | "lance" | "spear" | "sword" | "none"; look?: number; lean?: number; t?: number; eyes?: "angry" | "shock" };
+export type Mini = { flag: "mongolia" | "japan" | "rome" | "carthage" | "spain" | "england" | "prussia" | "france" | "bavaria"; /** a crown instead of the soldier's hat */ crown?: boolean; weapon?: "bow" | "lance" | "spear" | "sword" | "rifle" | "none"; look?: number; lean?: number; t?: number; eyes?: "angry" | "shock" };
 export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
   c.save();
   c.translate(x, y);
@@ -31,6 +31,26 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
     c.closePath();
     c.fill();
     c.stroke();
+    c.restore();
+  }
+  if (m.weapon === "rifle") {
+    // on the shoulder: brown stock, steel barrel, bayonet
+    c.save();
+    c.rotate(0.34);
+    c.lineCap = "round";
+    for (const [col, k] of [[INK, 1], ["", 0]] as const) {
+      const line = (x0: number, y0: number, x1: number, y1: number, lw: number, fill: string) => {
+        c.strokeStyle = k ? col : fill;
+        c.lineWidth = lw + (k ? w * 1.4 : 0);
+        c.beginPath();
+        c.moveTo(x0, y0);
+        c.lineTo(x1, y1);
+        c.stroke();
+      };
+      line(r * 0.86, r * 1.0, r * 0.82, -r * 0.7, w * 2.8, "#8a4f22");
+      line(r * 0.82, -r * 0.7, r * 0.8, -r * 1.9, w * 1.5, "#aab4c2");
+      line(r * 0.8, -r * 1.9, r * 0.78, -r * 2.6, w * 0.9, "#eef3f9");
+    }
     c.restore();
   }
   c.save();
@@ -68,6 +88,30 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
     c.fillStyle = "#ce1124";
     c.fillRect(-r * 0.2, -r, r * 0.4, r * 2);
     c.fillRect(-r, r * 0.1, r * 2, r * 0.4);
+  } else if (m.flag === "prussia") {
+    c.fillStyle = "#15151a";
+    c.fillRect(-r, -r, r * 2, r * 2);
+    c.fillStyle = "#fff";
+    c.fillRect(-r, -r * 0.34, r * 2, r * 0.68);
+  } else if (m.flag === "france") {
+    c.fillStyle = "#0055a4";
+    c.fillRect(-r, -r, r * 0.67, r * 2);
+    c.fillStyle = "#ef4135";
+    c.fillRect(r * 0.34, -r, r * 0.67, r * 2);
+  } else if (m.flag === "bavaria") {
+    c.fillStyle = "#1f7fc8";
+    for (let i = -3; i <= 3; i++)
+      for (let j = -3; j <= 3; j++) {
+        if ((i + j + 8) % 2) continue;
+        const cx = (i + j) * r * 0.22;
+        const cy = (i - j) * r * 0.32;
+        c.beginPath();
+        c.moveTo(cx, cy - r * 0.32);
+        c.lineTo(cx + r * 0.22, cy);
+        c.lineTo(cx, cy + r * 0.32);
+        c.lineTo(cx - r * 0.22, cy);
+        c.fill();
+      }
   } else if (m.flag === "rome") {
     c.fillStyle = "#b3161c";
     c.fillRect(-r, -r, r * 2, r * 2);
@@ -126,7 +170,51 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
     c.fill(p);
     c.stroke(p);
   };
-  if (m.flag === "mongolia") {
+  if (m.crown) {
+    path((p) => {
+      p.moveTo(-r * 0.66, -r * 0.62);
+      p.lineTo(-r * 0.8, -r * 1.36);
+      p.lineTo(-r * 0.36, -r * 1.04);
+      p.lineTo(0, -r * 1.5);
+      p.lineTo(r * 0.36, -r * 1.04);
+      p.lineTo(r * 0.8, -r * 1.36);
+      p.lineTo(r * 0.66, -r * 0.62);
+      p.quadraticCurveTo(0, -r * 0.92, -r * 0.66, -r * 0.62);
+      p.closePath();
+    }, "#ffd23f");
+  } else if (m.flag === "prussia" || m.flag === "bavaria") {
+    path((p) => {
+      p.moveTo(-r * 0.1, -r * 1.15);
+      p.lineTo(0, -r * 1.85);
+      p.lineTo(r * 0.1, -r * 1.15);
+      p.closePath();
+    }, m.flag === "prussia" ? "#f0c04a" : "#1a1c24");
+    if (m.flag === "bavaria") path((p) => p.ellipse(0, -r * 1.3, r * 0.3, r * 0.42, 0, 0, TAU), "#262a36");
+    path((p) => {
+      p.moveTo(-r * 1.02, -r * 0.3);
+      p.quadraticCurveTo(-r * 0.98, -r * 1.24, 0, -r * 1.24);
+      p.quadraticCurveTo(r * 0.98, -r * 1.24, r * 1.02, -r * 0.3);
+      p.quadraticCurveTo(0, -r * 0.72, -r * 1.02, -r * 0.3);
+      p.closePath();
+    }, "#2b2e3a");
+    path((p) => p.arc(0, -r * 0.88, r * 0.17, 0, TAU), "#f0c04a");
+  } else if (m.flag === "france") {
+    path((p) => {
+      p.moveTo(-r * 0.8, -r * 0.62);
+      p.lineTo(-r * 0.6, -r * 1.4);
+      p.quadraticCurveTo(0, -r * 1.56, r * 0.6, -r * 1.34);
+      p.lineTo(r * 0.8, -r * 0.62);
+      p.quadraticCurveTo(0, -r * 0.92, -r * 0.8, -r * 0.62);
+      p.closePath();
+    }, "#d3242d");
+    path((p) => {
+      p.moveTo(-r * 1.04, -r * 0.22);
+      p.quadraticCurveTo(0, -r * 0.56, r * 1.04, -r * 0.22);
+      p.lineTo(r * 0.82, -r * 0.7);
+      p.quadraticCurveTo(0, -r * 0.98, -r * 0.82, -r * 0.7);
+      p.closePath();
+    }, "#1c2a63");
+  } else if (m.flag === "mongolia") {
     path((p) => {
       p.moveTo(-r * 0.62, -r * 0.72);
       p.quadraticCurveTo(-r * 0.4, -r * 1.35, 0, -r * 1.62);

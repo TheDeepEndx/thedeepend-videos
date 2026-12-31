@@ -29,6 +29,8 @@ export type Actor = {
   sy?: number;
   blade?: Blade;
   noShadow?: boolean;
+  /** comes in from outside the picture by itself: never grows or walks in when the camera flies to its scene */
+  solid?: boolean;
 };
 
 export const R_FIGHT = 208;

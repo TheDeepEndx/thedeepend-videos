@@ -4,6 +4,14 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
+## WAITING | ConqueredKingdoms | videos/countryball/prussia-puzzle.mp4 | upload Thu Dec 31, around 4 PM
+Title: Germany Was A Puzzle… Then Prussia Started Collecting 🧩 #countryballs #history
+
+France laughed at Germany's thirty-nine little pieces. So Prussia went to collect them all… Who wins in their prime? 👇
+Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
+
+#shorts #countryballs #history #map #germany #prussia #france
+
 ## LIVE Dec 30 | ConqueredKingdoms | videos/countryball/spanish-armada.mp4
 Title: Spain Sent 130 Ships. England Sent Eight… 🔥 #countryballs #history
 
