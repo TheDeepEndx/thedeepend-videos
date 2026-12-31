@@ -20,7 +20,7 @@ export const Shelf: React.FC<{ position: V3; rotationY?: number; w?: number; tie
 };
 
 /* ---------- The big day sign, so everybody knows which day it is ---------- */
-const DAYC: Record<string, string> = { MONDAY: "#2f7fd0", TUESDAY: "#2fa84f", WEDNESDAY: "#e07a1f", THURSDAY: "#7d4fc0", FRIDAY: "#e0342b" };
+const DAYC: Record<string, string> = { MONDAY: "#2f7fd0", TUESDAY: "#2fa84f", WEDNESDAY: "#e07a1f", THURSDAY: "#7d4fc0", FRIDAY: "#e0342b", SATURDAY: "#7d4fc0" };
 export const DaySign: React.FC<{ day: string; position: V3; k?: number; s?: number; chain?: boolean }> = ({ day, position, k = 1, s = 1, chain = true }) => {
   const q = S01(k), a = (1 - q) * (1 - q) * 1.9 - Math.sin(q * PI * 2) * 0.16 * (1 - q);
   const map = picture(`day${day}`, 1100, 460, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.fillStyle = DAYC[day]; g.fillRect(0, 0, w, 130); g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = FONT.MONT(82); g.fillText("TODAY IS", w / 2, 70); g.fillStyle = DAYC[day]; let p = 230; g.font = FONT.FUN(p); while (g.measureText(day).width > w * 0.9) { p -= 6; g.font = FONT.FUN(p); } g.fillText(day, w / 2, 306); });

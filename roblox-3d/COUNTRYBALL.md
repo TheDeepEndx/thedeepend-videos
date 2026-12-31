@@ -68,6 +68,7 @@ expanding." Examples to copy: src/countryball/Mongol.tsx and src/countryball/Car
    itself) before the camera goes to the next country.
 7. Things that stay on the map (a wall, mountains, an island, a fleet) belong in the config's `scenery`, which is drawn once with
    the live camera and never fades between scenes. Things that belong to one scene go in the shot's `behind` / `front`.
+7b. **FAST TALK (owner, Dec 31, 2026: "I don't like how the videos are so slowed paced with lots of pauses between dialogue"):** the next country answers right away, about 0.25 s after the last word. `build_dialogue.py` now does this by itself; do not add longer gaps in the spec, and keep `"pause"`/`"settle"` in the config at the smallest value that still lands the fight on the beat. The only stretches without talking are the sword fights. Pick takes that are spoken at normal speed, not slow and dramatic.
 8. **Length 40-50 s, 11-14 lines, 3-5 fights + WHO WINS?.** Fights are short (2-3.5 s; sections T = 3 clashes, K = 2 clashes, for quick
    takebacks). First fight by ~10-14 s is fine as long as something funny or visual happens in every line before it. Talk is brisk:
    tempo 1.08, about 0.15 s between lines (a dialogue line may have a 4th value: silence after it in seconds).

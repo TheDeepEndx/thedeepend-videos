@@ -47,7 +47,7 @@ export const Sheet: React.FC<{ map: THREE.Texture; size: [number, number]; posit
 /** Board with 1-4 rows of text on a solid part. */
 export const Board: React.FC<{ rows: string[]; size: [number, number]; position?: V3; rotation?: V3; bg?: string; fg?: string; edge?: string; font?: keyof typeof FONT; glow?: boolean; depth?: number; frame?: boolean }> = ({ rows, size, position, rotation, bg = "#ffffff", fg = "#17181c", edge = "#ffffff", font = "MONT", glow, depth = 0.2, frame = true }) => {
   const key = JSON.stringify([rows, size, bg, fg, font]); const map = picture(key, Math.round(size[0] * 160), Math.round(size[1] * 160), (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; rows.forEach((r, i) => { fit(g, r, FONT[font], w * 0.88, (h / rows.length) * 0.8); g.fillText(r, w / 2, (h * (i + 0.54)) / rows.length); }); });
-  return <group position={position} rotation={rotation}>{frame ? <Part size={[size[0] + 0.24, size[1] + 0.24, depth]} position={[0, 0, -depth / 2 - 0.005]} color={edge} /> : null}<Sheet map={map} size={size} glow={glow} /></group>;
+  return <group position={position} rotation={rotation}>{frame ? <Part size={[size[0] + 0.24, size[1] + 0.24, depth]} position={[0, 0, -depth / 2 - 0.03]} color={edge} /> : null}<Sheet map={map} size={size} glow={glow} /></group>;
 };
 /** The slip itself. sign is written letter by letter with p. */
 export const slipMap = (o: { who?: string; to?: string; sign?: string; p?: number; stamp?: "NO" | "OK" | "MAYBE"; title?: string }) => { const n = Math.round((o.sign?.length ?? 0) * S01(o.p ?? 1)); return picture(JSON.stringify(["slip", o.who, o.to, o.sign, n, o.stamp, o.title]), 640, 820, (g, w, h) => {

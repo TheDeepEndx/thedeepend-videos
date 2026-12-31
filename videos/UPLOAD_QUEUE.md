@@ -4,7 +4,16 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
-## WAITING | ConqueredKingdoms | videos/countryball/prussia-puzzle.mp4 | upload Thu Dec 31, around 4 PM
+## RENDERING (not sent yet) | TheDeepEnd | videos/roblox/rocket-car.mp4 | upload Fri Jan 1, around 6 PM
+Title: My Dad Put A ROCKET On Our Car. #roblox #funny #robloxstory
+
+We were late for school. So my dad put a rocket on our car. But the rocket only has one button…
+
+Would you push the button? 👇
+
+#shorts #roblox #robloxstory #funny #rocket
+
+## LIVE Dec 31 | ConqueredKingdoms | videos/countryball/prussia-puzzle.mp4
 Title: Germany Was A Puzzle… Then Prussia Started Collecting 🧩 #countryballs #history
 
 France laughed at Germany's thirty-nine little pieces. So Prussia went to collect them all… Who wins in their prime? 👇
@@ -20,7 +29,7 @@ Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #spain #england
 
-## WAITING | TheDeepEnd | videos/roblox/police-chase-house.mp4 | upload Thu Dec 31, around 6 PM
+## LIVE Dec 31 | TheDeepEnd | videos/roblox/police-chase-house.mp4
 Title: The Police Are CHASING My House. #roblox #funny #robloxstory
 
 My dad put wheels on our house. But he forgot the brakes. So my mom had to drive…

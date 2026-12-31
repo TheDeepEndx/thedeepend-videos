@@ -2,8 +2,7 @@
 
 This project renders vertical 1080x1920, 60 fps "In this town…" style Roblox story Shorts:
 blocky 3D characters (three.js), one-word white captions with a black outline in the middle
-of the screen, ElevenLabs narration in the owner's cloned **"huss voice"** (from Dec 14, 2026; it replaced the
-"Roblox" voice), and the owner's music underneath.
+of the screen, ElevenLabs narration in the owner's cloned **"huss voice"** at natural speed (see VOICE AND PACE), and the owner's music underneath.
 
 **Owner's story rules (Dec 14, 2026):** (the "In this town," opener is optional since Dec 30, 2026, see ACTION FIRST)
 every video LOOPS: the last line leads straight back into line 1 (ideally the last shot also
@@ -34,34 +33,40 @@ that Durt finds the crack in and beats, with a twist.
 - Premise bank: the 16 premises in the report's last table (#2, #5, #13 first for long videos;
   #1, #4 for shorts). Vary rule, villain and twist type every video.
 
+## VOICE AND PACE (owner, Dec 31, 2026: "my voice sounds wierd for the Roblox videos" and "I don't like how the videos are so slowed paced with lots of pauses between dialogue")
+**This beats every older line about the huss voice, `atempo` and pauses.**
+1. VOICE: the owner's cloned **"huss voice"**, voice_id `A0UagZ75hWfPBXuxxXgA`, model `eleven_multilingual_v2`, one take, at its NATURAL speed. The owner heard five samples on Dec 31 (Liam, Liam 2, Adam, Matt, huss not slowed) and answered: "No just keep the Huss voice". Never slow it down (`atempo`): slowed down plus added pauses is most likely what sounded weird. Do not offer other voices again unless asked.
+2. PACE: no silent beats. `python3 scripts/tight_voice.py raw.mp3 words.json public/vo/<id>.mp3 words2.json --max 0.13` cuts every gap to 0.13 s or less (one 0.2-0.3 s beat before the last joke at most: `--keep "<word index>:0.22"`). The huss voice reads about 300 words a minute, so 115-140 words = 23-28 s. Do not use `pause_voice.py`.
+3. PICTURE: a shot lasts only as long as its line (0.7-2 s), so its stunt must start on the FIRST word and land by the last one. If a scene was staged slower, `fast(shot, [[new s, staged s], ...])` in `src/stories/rocketcar.tsx` replays it on a faster clock.
+
 ## ACTION FIRST (owner, Dec 30, 2026: "Make better Roblox videos they just seem bland I want exciting action videos" and "you don't have to say in this town all the time")
 **This section and EASY TO FOLLOW beat everything else here.** Model video: `src/stories/chase.tsx` ("The police are chasing my house."), sets in `src/stories/chaseSets.tsx`, tools in `src/three/action.tsx`.
 1. **Start in the middle of the action.** Line 1 is a short, crazy fact that is happening right now ("The police are chasing my house."), 4-8 words. Frame 1 already shows it at full speed, with something odd to wonder about (a giraffe in the roof) that the story explains later.
 2. **"In this town" is NOT needed any more.** Use it at most about one video in four. Other openers: something is chasing me / my dad built, broke or lost something huge / something is falling, flying, growing or escaping.
-3. **One goal the whole way: get away, catch it, stop it, or make the jump.** Lines join with because / but / so / then. Every line = a new place or a new danger, 4-9 words, 95-125 words in all. A chase may use more than 3 places, but only one new thing per line, and it keeps the same vehicle and people.
+3. **One goal the whole way: get away, catch it, stop it, or make the jump.** Lines join with because / but / so / then. Every line = a new place or a new danger, 4-9 words, 115-140 words in all. A chase may use more than 3 places, but only one new thing per line, and it keeps the same vehicle and people.
 4. **Every shot needs real movement:** something races, crashes, jumps, flies or lands, and the camera moves with it. At least 6 big set pieces per video: a smash through something, a jump, a fall, a flight, a landing that shakes the ground. Never two people standing and talking for more than one shot in a row.
 5. **Calm people, crazy events.** The joke is somebody acting normal in the chaos (the pizza man still delivers). One joke per line, seen in the picture.
 6. **Loop by making it bigger:** the last line starts the same trouble again, larger ("And he put on bigger ones."), and the last frame IS the first frame.
 7. Nobody is ever hurt, no crashes into people, animals are happy, police are funny and friendly. No weapons, no fire near people.
-8. **Pace:** huss voice at `atempo=0.93`, then 0.3-0.8 s after lines and 1-1.9 s of pure picture after the big stunts. 33-37 s.
+8. **Pace:** fast, no pauses (see VOICE AND PACE). 22-28 s. Second model video: `src/stories/rocketcar.tsx`.
 **Toolkit (`action.tsx`):** `shotCam(pos, look, fov, shake)` = camera for one frame, so write `camera: ({ time }) => ...` that follows the runner; `rumble` (steady shake), `jolt` (one hit), `trail` (dust, right from frame 0), `burst` (things breaking), `Bits` (many small pieces in one draw), `airBits` (makes speed visible), `sparkles`, `Wheel`, `Rope`. **Sets (`chaseSets.tsx`):** `RollHouse`, `ChaseStreet` (endless street along x), `PoliceCar`, `Heli`, `Scooter`, `Knock` (bins, cones, posts that fly when hit), `CarWash`, `Giraffe`/`GiraffeTop`, `Elephant`, `Penguin`, `Chute` (bed-sheet parachute), `Station`, `SkyTown` (town from the air). Put the sun in FRONT of whatever drives at the camera (`Sun`), or its face is dark.
 **Camera shake:** `rumble` only for wide shots; in close-ups use `sway` and add the vehicle's own bounce to the camera height, or it looks like a glitch. Check with `python3 scripts/shake_check.py small.mp4 spans.json` before the full-size render.
 **Framing a vehicle:** keep the caption band (50-56% from the top) clear of faces, signs and labels; nothing tall may stand where the camera drives through.
-**Taken, do not reuse:** floor is lava, ice cream truck chase, be home before the street lights, slamming a door moves the house, dad's sneeze, police chasing a house (ours). **Free ideas:** my baby brother drove off in dad's car (he is the best driver in town); our bathtub got loose on the hill; the school bus with no driver that still makes every stop; my kite is bigger than me; the shopping cart that will not stop; mom's vacuum is eating the street.
+**Taken, do not reuse:** floor is lava, ice cream truck chase, be home before the street lights, slamming a door moves the house, dad's sneeze, police chasing a house (ours), dad put a rocket on our car (ours), giant snowball / whole town stuck in one snowball, runaway bathtub, tooth tied to a rocket, dad says we're not lost, trampoline town. **Free ideas:** my baby brother drove off in dad's car (he is the best driver in town); the school bus with no driver that still makes every stop; my kite is bigger than me; the shopping cart that will not stop; mom's vacuum is eating the street.
 
 ## EASY TO FOLLOW (owner, Dec 29, 2026: "the Roblox story's there kind of confusing for little kids. Make the story's easy to understand and not so confusing")
 **This section beats every other script rule here, in CURRENT LOOK and in daily/roblox.md.** Model script: `src/stories/waithere.tsx`.
 The three biggest videos ("Mom's words come true" 24K, "Food at home" 15K, "Made of money" 13K) are one easy step repeated: somebody says it, and you SEE it happen. The confusing ones skipped steps ("They arrested the tree", "We ran anyway", "Turns out, Grandma has a name").
 1. ONE rule a 6-year-old can repeat after hearing it once. If line 1 needs a second half, line 2 finishes it ("You can't move until they come back.").
 2. Every line follows from the line before it: this happened, SO this happened, BUT then this. Never make the viewer guess why. If a line only makes sense after thinking, explain it or cut it.
-3. Say WHO and WHAT in every line. Short everyday words, 4-10 words a line, 90-125 words in all. No taxes, rent, interest, insurance, lawyers, signatures, sarcasm or word games.
+3. Say WHO and WHAT in every line. Short everyday words, 4-10 words a line, 115-140 words in all. No taxes, rent, interest, insurance, lawyers, signatures, sarcasm or word games.
 4. At most FOUR people, all easy to tell apart: Durt, Mom or Dad, plus one or two more. No side stories about the mayor, the police or a crowd.
 5. The picture shows exactly what the words say. With the sound off, a kid should still get the story.
 6. Time and place are clear: at most 3 places, and simple markers ("On Monday", "On Tuesday").
 7. One plan, one switch (the rule now hits the person who started it), then the loop. No hidden culprit, no unspoken twist. Background jokes and the rooster are extras: the story must work without them.
 8. Still funny, still deadpan, still real dollars, never mean or scary. The kid is always fine.
 9. CHECK before recording: write what happens in 3 short sentences; if that takes more, make the story simpler. Then read each line and ask "would a 6-year-old say WHY?". Fix every line where the answer is yes.
-10. VOICE PACE: the huss voice reads fast (126 words in 26 s). Slow it with `atempo=0.92` (divide the word times by 0.92), then add 0.3-0.8 s pauses with `scripts/pause_voice.py` after every picture that needs a moment. Aim for 34-38 s.
+10. VOICE PACE: see VOICE AND PACE. Easy to follow comes from short, simple lines and clear pictures, NOT from slow talking or pauses.
 11. BIG TIME SIGNS: `DaySign` in `waitSets.tsx` ("TODAY IS MONDAY", one colour per day, drops in at the start of the line) so nobody has to guess that time has passed.
 12. FRAMING (tall screen, fov 50): the picture is only 0.52 x the distance wide, and one person with arms is 4 studs. One person = camera 10-11 studs away; two people = 12-13, 3 studs apart; look point about y 3.9 so the caption (53% down) sits on the chest, not the chin. A pointing or holding hand near the camera looks huge: use the arm farther from the camera. Things that must stand out need a different colour from what is behind them (a blue bird vanished against a blue sign).
 
@@ -83,7 +88,7 @@ The three biggest videos ("Mom's words come true" 24K, "Food at home" 15K, "Made
 5. Family rules (moms, dads, grandmas) fit this channel best. Search YouTube for the rule before recording; skip it if a Roblox Short already has it.
 6. Title: first person, under 12 words, one CAPS word.
 **Framing:** captions sit at 53% of the height, so faces belong between 25% and 45% from the top. Aim the camera about 1.2-1.5 studs BELOW the face. Check that nothing (a nameplate, a lunchbox, a customer) stands between the camera and the joke.
-**Voice:** record without pauses, then `scripts/pause_voice.py` adds 0.2-0.85 s after picture jokes (never more), then `scripts/apply_voice.py`.
+**Voice:** see VOICE AND PACE: `scripts/tight_voice.py` (no pauses), then `scripts/apply_voice.py`.
 **Checking:** `src/lab2.tsx` + `node scripts/look.mjs src/lab2.tsx <Id> <outdir> <frames> 0.4` draws chosen frames fast with the small `lab-public/` folder (fonts, music, vo). Look at every shot at about 60% of its length plus the first and last frame before rendering.
 
 **Finishing (learned on the first video):**
@@ -115,7 +120,7 @@ cd roblox-3d && npm ci
    - Every line shows something new. No filler ("everything seemed normal", "little did I
      know", "and now I finally understand why"). One- or two-word lines get their own shot.
    Pitch 5 premises first and keep the one a 12-year-old would most want to share.
-2. **Voice.** ElevenLabs `creative_generate_speech`: voice_id `A0UagZ75hWfPBXuxxXgA` ("huss voice"),
+2. **Voice.** ElevenLabs `creative_generate_speech`: the voice_id in VOICE AND PACE,
    model `eleven_multilingual_v2`, `generations_count` 1, prompt = all lines joined by spaces
    exactly as written in the story. Poll `creative_get_flow_run_status` until done. Download the
    mp3 from the media `url` with curl to `public/vo/<id>.mp3`. Save the `words` array from the

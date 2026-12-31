@@ -42,7 +42,7 @@ for n, (sp, a, b, *more) in enumerate(L):
     d = dur(out)
     for w in ws[a:b + 1]:
         words.append({'text': w['text'], 'start': round(t + w['start'] - s0, 3), 'end': round(t + w['end'] - s0, 3), 'speaker': sp})
-    gap = more[0] if more else (0.38 if n + 1 < len(L) and L[n + 1][0] == sp else 0.24)
+    gap = more[0] if more else (0.10 if n + 1 < len(L) and L[n + 1][0] == sp else 0.04)  # owner, Dec 31 2026: no long pauses between dialogue (each clip already has about 0.2 s of its own edges)
     lines.append({'start': round(t, 3), 'speaker': sp}); parts.append(out)
     t += d + gap
     g = os.path.join(tmp, f'g{n}.wav')
