@@ -11,6 +11,8 @@ export const add3 = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]
 export const hash = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const eo = (x: number) => 1 - Math.pow(1 - S01(x), 3);
 export const ei = (x: number) => Math.pow(S01(x), 3);
+/** Close-ups (camera within about 15 studs): slow hand-held sway. `rumble` this close looks like a glitch. */
+export const sway = (t: number, a: number): V3 => [Math.sin(t * 7) * a * 0.6, Math.sin(t * 9 + 1) * a, Math.cos(t * 6 + 2) * a * 0.6];
 /** Hand-held rumble: small, fast, never a jump. */
 export const rumble = (t: number, a: number): V3 => [Math.sin(t * 23) * a * 0.5, Math.sin(t * 31 + 1) * a, Math.cos(t * 19 + 2) * a * 0.6];
 /** A hit: strong shake that dies out. */

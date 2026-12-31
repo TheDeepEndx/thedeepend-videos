@@ -2,7 +2,7 @@ import React from "react";
 import type { Shot, Story } from "../engine/types";
 import { Avatar, Part, type AvatarPose } from "../three/Avatar";
 import { Sky } from "../three/Daylight";
-import { Bits, Cyl, Wheel, add3, airBits, burst, eo, ei, hash, jolt, lerp, mix3, rumble, shotCam, sparkles, trail, type Bit } from "../three/action";
+import { Bits, Cyl, Wheel, add3, airBits, burst, eo, ei, hash, jolt, lerp, mix3, rumble, shotCam, sway, sparkles, trail, type Bit } from "../three/action";
 import { Board, Bill, Picket, Rooster, S01, Slab, Tree2, ease, popIn, type V3 } from "../three/kit";
 import { DAD2, DURT2, MOM2, STOREMAN } from "./cast2";
 import { CarWash, ChaseStreet, Chute, Cop, CopCap, Elephant, Giraffe, GiraffeTop, Grass, Heli, Knock, LOT, Megaphone, NoWheels, Penguin, PizzaBox, PoliceCar, Road, RollHouse, Scooter, SkyTown, Station, Sun, WALL, Wrench, type HouseProps, type KnockKind } from "./chaseSets";
@@ -77,7 +77,7 @@ const Chase: React.FC<Run> = ({ time, x0 = 0, dirt = 0.75, house, swerve = 1.2, 
 
 /* 4: Mom at the wheel; the camera flies back out of the window. */
 const s4: Shot = {
-  camera: ({ time }) => { const x = V * time, k = ease((time - 0.75) / 0.95); return shotCam(add3([x, 0, swayZ(time, 1.8)], mix3([9.4, 7.5, 3.4], [33, 15, -9], k)), add3([x, 0, swayZ(time, 1.8)], mix3([-2, 6.2, 3.1], [-3, 6.3, 0], k)), lerp(52, 58, k), rumble(time, 0.09)); },
+  camera: ({ time }) => { const x = V * time, k = ease((time - 0.75) / 0.95); const y = hop(time) * (1 - k); return shotCam(add3([x, y, swayZ(time, 1.8)], mix3([9.4, 7.5, 3.4], [33, 15, -9], k)), add3([x, y, swayZ(time, 1.8)], mix3([-2, 6.2, 3.1], [-3, 6.3, 0], k)), lerp(52, 58, k), sway(time, 0.09)); },
   world: ({ time }) => <Chase time={time} swerve={1.8} cars={[[-24, 15], [-27, -14]]} heli knocks={[["bin", 62, 9], ["cone", 66, -6], ["post", 72, -9.5], ["cone", 78, 3], ["hydrant", 82, 9]]} />,
 };
 /* 5: the cop pulls up next to them. */
@@ -89,7 +89,7 @@ const s5: Shot = {
 };
 /* 6: Mom leans out and shouts; then we see how big a house is. */
 const s6: Shot = {
-  camera: ({ time }) => { const x = V * time, k = ease((time - 0.98) / 0.42); return shotCam(add3([x, 0, 0], mix3([10.2, 7.6, 6], [37, 19, 21], k)), add3([x, 0, 0], mix3([-1, 6.3, 3.6], [-2, 5.2, 4], k)), lerp(50, 57, k), rumble(time, lerp(0.07, 0.16, k))); },
+  camera: ({ time }) => { const x = V * time, k = ease((time - 0.98) / 0.42); const y = hop(time) * (1 - k); return shotCam(add3([x, y, 0], mix3([10.2, 7.6, 6], [37, 19, 21], k)), add3([x, y, 0], mix3([-1, 6.3, 3.6], [-2, 5.2, 4], k)), lerp(50, 57, k), sway(time, lerp(0.07, 0.14, k))); },
   world: ({ time }) => { const w = S01((time - 1.1) * 2) * 2.6, x = V * time; return <Chase time={time} lamps={false} swerve={0.4 + w} cars={[[-28, -12]]} heli knocks={[["bin", 70, -10], ["cone", 74, 9], ["post", 80, 10], ["bin", 85, -8], ["cone", 90, 5]]} house={{ mom: { face: "angry", talk: talkOf(time), time, headTurn: -0.5, headTilt: -0.04, lean: 0.3, armsForward: 0.55, leftArmUp: 0.3 + 0.14 * Math.sin(time * 12), rightArmUp: 0.1, armsOut: 0.05 } }}><PoliceCar position={[x + 1 - S01((time - 1.3) * 1.2) * 14, 0.2 * Math.abs(Math.sin(time * 12)), CARZ + 1 + w * 0.6]} rotationY={PI / 2 + 0.2 * S01((time - 1.2) * 2)} time={time} roll={x / 3} cop={{ time, face: time > 1.1 ? "shock" : "angry", rightArmUp: time > 1.1 ? 0.8 : 0.3, leftArmUp: time > 1.1 ? 0.8 : 0.1 }} /></Chase>; },
 };
 /* 7: pizza delivery at full speed. */
@@ -159,7 +159,7 @@ const HOUSE_CORNERS: V3[] = [[-7.2, WALL + 1, -0.4], [7.2, WALL + 1, -0.4], [-7.
 const Flying: React.FC<{ time: number; open: number; house?: HouseProps; swing?: number; size?: number }> = ({ time, open, house, swing = 1 }) => <group rotation={[0.03 * Math.sin(time * 1.9) * swing, 0, 0.05 * Math.sin(time * 1.5) * swing]}><group position={[0, 0, 0]}><RollHouse spin={time * 5} time={time} hole {...house} />
   <group position={[0, 2.4, 0]}>{open > 0 ? <group position={[0, WALL + 5, -6]}><Chute open={open} time={time} size={36} height={17} ropes={{ from: HOUSE_CORNERS.map((c) => [c[0], c[1] - WALL - 5, c[2] + 6] as V3) }} /></group> : null}</group></group></group>;
 const s13: Shot = {
-  camera: ({ time }) => { const k = ease((time - 0.85) / 0.6); return shotCam(mix3([-5.5, 15.6, 14.5], [-15, 15, 46], k), mix3([0.3, 15, 0.6], [0, 23, -4], k), lerp(54, 60, k), add3(rumble(time, 0.1), jolt(time - 1.12, 0.6))); },
+  camera: ({ time }) => { const k = ease((time - 0.85) / 0.6); return shotCam(mix3([-5.5, 15.6, 14.5], [-15, 15, 46], k), mix3([0.3, 15, 0.6], [0, 23, -4], k), lerp(54, 60, k), add3(sway(time, 0.1), jolt(time - 1.12, 0.6))); },
   world: ({ time }) => { const o = popIn((time - 0.88) / 0.4), wind = S01((0.95 - time) * 3), th = time < 0.62 ? 0.3 + 0.1 * Math.sin(time * 16) : lerp(0.35, 0.98, eo((time - 0.62) / 0.2)); return <><Sun dir={[-20, 40, 40]} /><Sky drift={time * 0.12} /><group position={[0, -165, 0]}><SkyTown /></group>
     <Flying time={time} open={time < 0.86 ? 0 : o} swing={1.5} house={{ dirt: 0, mom: { face: time < 1.1 ? "shock" : "happy", rightArmUp: 0.85, leftArmUp: 0.85, time }, dad: { face: "shock", rightArmUp: 0.8, time }, giraffe: <GiraffeTop time={time} h={6} bend={-0.15} turn={0.1} nod={0.1} />, door: 1.2, durt: { time, face: time < 1.05 ? "shock" : "grin", rightArmUp: th, leftArmUp: th, armsOut: 0.12 }, children: time < 0.86 ? <group position={[0, WALL + 0.3 + lerp(1.75, 6.6, eo((time - 0.62) / 0.24)), 2.6]} rotation={[lerp(1.2, 0.3, eo((time - 0.62) / 0.24)), 0, 0.12 * Math.sin(time * 14)]}><Chute open={0.02} time={time * 1.6} size={26 + 14 * eo((time - 0.62) / 0.24)} /></group> : null }} />
     <Bits max={50} glow color="#ffffff" opacity={0.75} items={Array.from({ length: 46 }, (_, i) => { const h = (j: number) => hash(i * 3.3 + j * 8.1), u = (time * (1.5 + h(4)) + h(1)) % 1; return { p: [(h(2) > 0.5 ? 1 : -1) * (8 + h(6) * 20), -14 + u * 70, 2 - h(3) * 24] as V3, s: [0.12, 5 + h(5) * 6, 0.12] as V3 }; }).map((b) => ({ ...b, s: [0.12 * wind, (b.s as V3)[1] * wind, 0.12 * wind] as V3 }))} /></>; },
