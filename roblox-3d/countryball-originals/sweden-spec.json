@@ -1,0 +1,670 @@
+{
+ "speakers": {
+  "RUS": {
+   "mp3": "sweden-RU.wav",
+   "words": [
+    {
+     "text": "Your",
+     "start": 0.0,
+     "end": 0.259
+    },
+    {
+     "text": "king",
+     "start": 0.259,
+     "end": 0.556
+    },
+    {
+     "text": "is",
+     "start": 0.556,
+     "end": 0.676
+    },
+    {
+     "text": "eighteen,",
+     "start": 0.676,
+     "end": 1.454
+    },
+    {
+     "text": "Sweden.",
+     "start": 1.454,
+     "end": 2.019
+    },
+    {
+     "text": "...",
+     "start": 2.019,
+     "end": 2.13
+    },
+    {
+     "text": "Give",
+     "start": 2.13,
+     "end": 2.389
+    },
+    {
+     "text": "up!",
+     "start": 2.389,
+     "end": 2.731
+    },
+    {
+     "text": "...",
+     "start": 2.731,
+     "end": 2.963
+    },
+    {
+     "text": "I",
+     "start": 2.963,
+     "end": 3.185
+    },
+    {
+     "text": "have",
+     "start": 3.185,
+     "end": 3.343
+    },
+    {
+     "text": "four",
+     "start": 3.343,
+     "end": 3.704
+    },
+    {
+     "text": "soldiers",
+     "start": 3.704,
+     "end": 4.176
+    },
+    {
+     "text": "for",
+     "start": 4.176,
+     "end": 4.38
+    },
+    {
+     "text": "every",
+     "start": 4.38,
+     "end": 4.694
+    },
+    {
+     "text": "Swede!",
+     "start": 4.694,
+     "end": 5.241
+    },
+    {
+     "text": "...",
+     "start": 5.241,
+     "end": 5.317
+    },
+    {
+     "text": "Poland!",
+     "start": 5.317,
+     "end": 5.919
+    },
+    {
+     "text": "...",
+     "start": 5.919,
+     "end": 5.919
+    },
+    {
+     "text": "Keep",
+     "start": 5.919,
+     "end": 6.178
+    },
+    {
+     "text": "him",
+     "start": 6.178,
+     "end": 6.298
+    },
+    {
+     "text": "busy!",
+     "start": 6.298,
+     "end": 6.743
+    },
+    {
+     "text": "...",
+     "start": 6.743,
+     "end": 7.085
+    },
+    {
+     "text": "Thank",
+     "start": 7.085,
+     "end": 7.27
+    },
+    {
+     "text": "you,",
+     "start": 7.27,
+     "end": 7.381
+    },
+    {
+     "text": "Poland.",
+     "start": 7.381,
+     "end": 7.956
+    },
+    {
+     "text": "...",
+     "start": 7.956,
+     "end": 7.956
+    },
+    {
+     "text": "I",
+     "start": 7.956,
+     "end": 8.057
+    },
+    {
+     "text": "built",
+     "start": 8.057,
+     "end": 8.307
+    },
+    {
+     "text": "a",
+     "start": 8.307,
+     "end": 8.354
+    },
+    {
+     "text": "navy.",
+     "start": 8.354,
+     "end": 8.844
+    },
+    {
+     "text": "...",
+     "start": 8.844,
+     "end": 9.215
+    },
+    {
+     "text": "Please",
+     "start": 9.215,
+     "end": 9.428
+    },
+    {
+     "text": "come.",
+     "start": 9.428,
+     "end": 9.696
+    },
+    {
+     "text": "...",
+     "start": 9.696,
+     "end": 9.9
+    },
+    {
+     "text": "I",
+     "start": 9.9,
+     "end": 10.03
+    },
+    {
+     "text": "burned",
+     "start": 10.03,
+     "end": 10.298
+    },
+    {
+     "text": "all",
+     "start": 10.298,
+     "end": 10.428
+    },
+    {
+     "text": "the",
+     "start": 10.428,
+     "end": 10.483
+    },
+    {
+     "text": "food.",
+     "start": 10.483,
+     "end": 10.909
+    },
+    {
+     "text": "...",
+     "start": 10.909,
+     "end": 11.298
+    },
+    {
+     "text": "Is",
+     "start": 11.298,
+     "end": 11.419
+    },
+    {
+     "text": "your",
+     "start": 11.419,
+     "end": 11.539
+    },
+    {
+     "text": "king",
+     "start": 11.539,
+     "end": 11.826
+    },
+    {
+     "text": "still",
+     "start": 11.826,
+     "end": 12.067
+    },
+    {
+     "text": "bored?",
+     "start": 12.067,
+     "end": 12.53
+    }
+   ]
+  },
+  "SWE": {
+   "mp3": "sweden-SE.wav",
+   "words": [
+    {
+     "text": "Eighteen.",
+     "start": 0.167,
+     "end": 0.926
+    },
+    {
+     "text": "...",
+     "start": 0.926,
+     "end": 1.104
+    },
+    {
+     "text": "And",
+     "start": 1.104,
+     "end": 1.261
+    },
+    {
+     "text": "he",
+     "start": 1.261,
+     "end": 1.576
+    },
+    {
+     "text": "is",
+     "start": 1.576,
+     "end": 1.77
+    },
+    {
+     "text": "bored.",
+     "start": 1.77,
+     "end": 2.335
+    },
+    {
+     "text": "...",
+     "start": 2.335,
+     "end": 2.891
+    },
+    {
+     "text": "Good.",
+     "start": 2.891,
+     "end": 3.344
+    },
+    {
+     "text": "...",
+     "start": 3.344,
+     "end": 3.457
+    },
+    {
+     "text": "You",
+     "start": 3.457,
+     "end": 3.615
+    },
+    {
+     "text": "are",
+     "start": 3.615,
+     "end": 3.698
+    },
+    {
+     "text": "the",
+     "start": 3.698,
+     "end": 3.772
+    },
+    {
+     "text": "closest.",
+     "start": 3.772,
+     "end": 4.383
+    },
+    {
+     "text": "...",
+     "start": 4.383,
+     "end": 4.819
+    },
+    {
+     "text": "Can",
+     "start": 4.819,
+     "end": 5.004
+    },
+    {
+     "text": "they",
+     "start": 5.004,
+     "end": 5.133
+    },
+    {
+     "text": "see",
+     "start": 5.133,
+     "end": 5.393
+    },
+    {
+     "text": "in",
+     "start": 5.393,
+     "end": 5.494
+    },
+    {
+     "text": "the",
+     "start": 5.494,
+     "end": 5.559
+    },
+    {
+     "text": "snow?",
+     "start": 5.559,
+     "end": 5.994
+    },
+    {
+     "text": "...",
+     "start": 5.994,
+     "end": 6.365
+    },
+    {
+     "text": "Nice",
+     "start": 6.365,
+     "end": 6.8
+    },
+    {
+     "text": "chair.",
+     "start": 6.8,
+     "end": 7.217
+    },
+    {
+     "text": "...",
+     "start": 7.217,
+     "end": 7.467
+    },
+    {
+     "text": "I",
+     "start": 7.467,
+     "end": 7.559
+    },
+    {
+     "text": "will",
+     "start": 7.559,
+     "end": 7.689
+    },
+    {
+     "text": "keep",
+     "start": 7.689,
+     "end": 7.93
+    },
+    {
+     "text": "it.",
+     "start": 7.93,
+     "end": 8.152
+    },
+    {
+     "text": "...",
+     "start": 8.152,
+     "end": 8.448
+    },
+    {
+     "text": "On",
+     "start": 8.448,
+     "end": 8.633
+    },
+    {
+     "text": "my",
+     "start": 8.633,
+     "end": 8.948
+    },
+    {
+     "text": "beach?",
+     "start": 8.948,
+     "end": 9.559
+    },
+    {
+     "text": "...",
+     "start": 9.559,
+     "end": 9.735
+    },
+    {
+     "text": "I",
+     "start": 9.735,
+     "end": 9.893
+    },
+    {
+     "text": "am",
+     "start": 9.893,
+     "end": 10.041
+    },
+    {
+     "text": "coming!",
+     "start": 10.041,
+     "end": 10.541
+    },
+    {
+     "text": "...",
+     "start": 10.541,
+     "end": 10.985
+    },
+    {
+     "text": "All",
+     "start": 10.985,
+     "end": 11.18
+    },
+    {
+     "text": "of",
+     "start": 11.18,
+     "end": 11.328
+    },
+    {
+     "text": "it?",
+     "start": 11.328,
+     "end": 11.819
+    },
+    {
+     "text": "...",
+     "start": 11.819,
+     "end": 11.819
+    },
+    {
+     "text": "He",
+     "start": 11.819,
+     "end": 11.976
+    },
+    {
+     "text": "is",
+     "start": 11.976,
+     "end": 12.05
+    },
+    {
+     "text": "still",
+     "start": 12.05,
+     "end": 12.337
+    },
+    {
+     "text": "growing!",
+     "start": 12.337,
+     "end": 12.92
+    },
+    {
+     "text": "...",
+     "start": 12.92,
+     "end": 13.319
+    },
+    {
+     "text": "No.",
+     "start": 13.319,
+     "end": 13.763
+    },
+    {
+     "text": "...",
+     "start": 13.763,
+     "end": 13.793
+    },
+    {
+     "text": "Say",
+     "start": 13.793,
+     "end": 14.015
+    },
+    {
+     "text": "his",
+     "start": 14.015,
+     "end": 14.172
+    },
+    {
+     "text": "age",
+     "start": 14.172,
+     "end": 14.367
+    },
+    {
+     "text": "again.",
+     "start": 14.367,
+     "end": 14.681
+    }
+   ]
+  },
+  "DEN": {
+   "mp3": "sweden-DK.wav",
+   "words": [
+    {
+     "text": "Three",
+     "start": 0.0,
+     "end": 0.454
+    },
+    {
+     "text": "against",
+     "start": 0.454,
+     "end": 0.889
+    },
+    {
+     "text": "one.",
+     "start": 0.889,
+     "end": 1.389
+    },
+    {
+     "text": "...",
+     "start": 1.389,
+     "end": 1.883
+    },
+    {
+     "text": "I",
+     "start": 1.883,
+     "end": 2.207
+    },
+    {
+     "text": "will",
+     "start": 2.207,
+     "end": 2.328
+    },
+    {
+     "text": "go",
+     "start": 2.328,
+     "end": 2.467
+    },
+    {
+     "text": "first.",
+     "start": 2.467,
+     "end": 2.948
+    }
+   ]
+  },
+  "POL": {
+   "mp3": "sweden-PL.wav",
+   "words": [
+    {
+     "text": "Busy?",
+     "start": 0.0,
+     "end": 0.648
+    },
+    {
+     "text": "...",
+     "start": 0.648,
+     "end": 0.807
+    },
+    {
+     "text": "He",
+     "start": 0.807,
+     "end": 0.928
+    },
+    {
+     "text": "is",
+     "start": 0.928,
+     "end": 1.03
+    },
+    {
+     "text": "on",
+     "start": 1.03,
+     "end": 1.141
+    },
+    {
+     "text": "my",
+     "start": 1.141,
+     "end": 1.335
+    },
+    {
+     "text": "throne!",
+     "start": 1.335,
+     "end": 2.067
+    }
+   ]
+  }
+ },
+ "lines": [
+  [
+   "RUS",
+   0,
+   7
+  ],
+  [
+   "SWE",
+   0,
+   5,
+   0.1
+  ],
+  [
+   "DEN",
+   0,
+   7
+  ],
+  [
+   "SWE",
+   7,
+   12
+  ],
+  [
+   "RUS",
+   9,
+   15
+  ],
+  [
+   "SWE",
+   14,
+   19
+  ],
+  [
+   "RUS",
+   17,
+   21,
+   0.12
+  ],
+  [
+   "POL",
+   0,
+   6
+  ],
+  [
+   "SWE",
+   21,
+   27
+  ],
+  [
+   "RUS",
+   23,
+   30,
+   0.1
+  ],
+  [
+   "SWE",
+   29,
+   35
+  ],
+  [
+   "RUS",
+   32,
+   39
+  ],
+  [
+   "SWE",
+   37,
+   44
+  ],
+  [
+   "RUS",
+   41,
+   45
+  ],
+  [
+   "SWE",
+   46,
+   51
+  ]
+ ],
+ "end": 3.0
+}

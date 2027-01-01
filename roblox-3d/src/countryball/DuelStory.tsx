@@ -236,6 +236,8 @@ export type StoryConfig = {
   crowd?: Watcher[];
   /** flag + name over the captions, by speaker code */
   tags?: Record<string, SpeakerTag>;
+  /** one terrain picture for the whole video (see MapLayer) */
+  region?: "north";
   /** map colors at the start */
   base: Record<string, string>;
   /** extra map colors by video time (on top of base and everything taken in duels) */
@@ -489,7 +491,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
           </filter>
         </svg>
         <TalkProvider t={t} words={timing.words as never}>
-          <MapLayer view={toView(cam)} overrides={glow(t, { ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) })} floods={floods} pieces={cfg.pieces?.(t)} mapFilter={mapFilter}>
+          <MapLayer view={toView(cam)} overrides={glow(t, { ...cfg.base, ...taken, ...(cfg.overrides ? cfg.overrides(t) : {}) })} floods={floods} pieces={cfg.pieces?.(t)} region={cfg.region} mapFilter={mapFilter}>
             {() => (
               <>
                 {cfg.scenery?.({ t, proj: makeProjection(toView(cam)), view: toView(cam) })}
@@ -523,7 +525,7 @@ export function makeDuelStory(cfg: StoryConfig): React.FC {
                 ))}
                 {layers.map((L, k) =>
                   L.s.spec ? (
-                    <Through key={`l${k}`} native={L.s.native(0)} cam={cam}>
+                    <Through key={`l${k}`} native={L.s.native(0)} cam={cam} opacity={w && k === 0 && w.t1 > timing.lines[END].end ? L.o : 1}>
                       <BattleLight spec={L.s.spec} t={t - L.s.start} />
                     </Through>
                   ) : null,

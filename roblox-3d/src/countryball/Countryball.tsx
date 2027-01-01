@@ -10,6 +10,7 @@ import { loadFont as loadBarlow } from "@remotion/google-fonts/BarlowCondensed";
 import reliefEurope from "./relief-europe.json";
 import reliefAsia from "./relief-asia.json";
 import reliefWorld from "./relief-world.json";
+import reliefNorth from "./relief-north.json";
 
 const { fontFamily: MONT } = loadFont("normal", { weights: ["900"], subsets: ["latin"] });
 const { fontFamily: ANTON } = loadAnton("normal", { weights: ["400"], subsets: ["latin"] });
@@ -93,8 +94,8 @@ const pickRelief = (v: View): Relief => {
   if (inside(reliefAsia, 6)) return reliefAsia;
   return reliefWorld;
 };
-const ReliefTiles: React.FC<{ view: View; kind: "sea" | "shade"; style?: React.CSSProperties }> = ({ view, kind, style }) => {
-  const R = pickRelief(view);
+const ReliefTiles: React.FC<{ view: View; kind: "sea" | "shade"; region?: "north"; style?: React.CSSProperties }> = ({ view, kind, region, style }) => {
+  const R: Relief = region === "north" ? reliefNorth : pickRelief(view);
   const proj = makeProjection(view);
   const f = (2 * Math.PI * BASE_SCALE * view.zoom) / (256 * 2 ** R.z);
   const [gx] = proj([(R.x0 / 2 ** R.z) * 360 - 180, 0]) as [number, number];
@@ -252,11 +253,12 @@ const PuzzleLayer: React.FC<{ part: "fill" | "line" | "eyes"; view: View; pieces
   );
 };
 
-export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>; floods?: Flood[]; /** Germany as a jigsaw puzzle; whole 0..1 = the seams are gone */ pieces?: { list: Piece[]; whole: number }; /** CSS filter for the map only (motion blur while the camera flies) */ mapFilter?: string; children?: (proj: ReturnType<typeof makeProjection>) => React.ReactNode }> = ({
+export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>; floods?: Flood[]; /** Germany as a jigsaw puzzle; whole 0..1 = the seams are gone */ pieces?: { list: Piece[]; whole: number }; /** one terrain picture for the whole video instead of the best one per view: "north" = lon -2..50, lat 43..72 */ region?: "north"; /** CSS filter for the map only (motion blur while the camera flies) */ mapFilter?: string; children?: (proj: ReturnType<typeof makeProjection>) => React.ReactNode }> = ({
   view,
   overrides = {},
   floods = [],
   pieces,
+  region,
   mapFilter,
   children,
 }) => {
@@ -268,7 +270,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", isolation: "isolate", background: "#0c1630" }}>
       <div style={{ position: "absolute", inset: 0, isolation: "isolate", filter: mapFilter }}>
-      <ReliefTiles view={view} kind="sea" />
+      <ReliefTiles view={view} kind="sea" region={region} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         {shapes.map(({ id, d }) => (
           <path key={id} d={d as string} fill={rich(overrides[id] ?? landColor(id))} />
@@ -278,7 +280,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
           <FloodLayer key={i} flood={fl} proj={proj} n={i} />
         ))}
       </svg>
-      <ReliefTiles view={view} kind="shade" style={{ mixBlendMode: "hard-light", opacity: 0.8 }} />
+      <ReliefTiles view={view} kind="shade" region={region} style={{ mixBlendMode: "hard-light", opacity: 0.8 }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         {shapes.map(({ id, d }) => (pieces && HIDDEN_BY_PIECES.includes(id) ? null : <path key={id} d={d as string} fill="none" stroke="#0b0d18" strokeWidth={3.5} strokeLinejoin="round" />))}
         {puzzle("line")}
@@ -296,7 +298,7 @@ export const MapLayer: React.FC<{ view: View; overrides?: Record<string, string>
 
 export type Flag = "denmark" | "sweden" | "norway" | "uk" | "germany" | "finland" | "germanEmpire" | "austriaHungary" | "serbia" | "russia" | "france" | "belgium" | "poland" | "usa" | "soviet" | "naziGermany" | "netherlands" | "luxembourg" | "ottoman" | "greece" | "bulgaria" | "hungary" | "austria" | "spain" | "italy" | "prussia" | "mongolia" | "china" | "persia" | "japan" | "rome" | "carthage" | "korea" | "vietnam" | "india" | "thailand" | "philippines" | "england" | "portugal" | "ireland" | "bavaria";
 export type Eyes = "happy" | "flat" | "angry" | "shock" | "smug";
-export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic" | "kabuto" | "morion" | "tudor" | "kepi" | "raupenhelm" | "spike" | "kaiserkrone";
+export type Hat = "none" | "viking" | "crown" | "pickelhaube" | "brodie" | "adrian" | "ushanka" | "stahlhelm" | "m1" | "janissary" | "hussar" | "bicorne" | "mongol" | "galea" | "punic" | "kabuto" | "morion" | "tudor" | "kepi" | "raupenhelm" | "spike" | "kaiserkrone" | "tricorne" | "tsar" | "kingcrown";
 
 const starPath = (cx: number, cy: number, R: number) => {
   const pts: string[] = [];
@@ -666,6 +668,7 @@ const EyeShapes: React.FC<{ eyes: Eyes; r: number; look: number; low?: boolean }
   );
 };
 
+const lerpN = (a: number, b: number, k: number) => a + (b - a) * k;
 const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
   if (hat === "pickelhaube")
     return (
@@ -1159,6 +1162,101 @@ const HatShape: React.FC<{ hat: Hat; r: number }> = ({ hat, r }) => {
           <circle key={k} cx={r * k} cy={-r * (Math.abs(k) > 0.5 ? 1.25 : 1.33)} r={r * 0.065} fill="#fff" stroke={O} strokeWidth={r * 0.03} />
         ))}
         <circle cx={0} cy={-r * 1.55} r={r * 0.09} fill="url(#kk-g)" stroke={O} strokeWidth={r * 0.035} />
+      </g>
+    );
+  }
+  if (hat === "tricorne") {
+    // Sweden's soldiers of 1700: dark blue three-cornered hat, yellow lace, a button and a cockade
+    const O = "#0a0a0d";
+    return (
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="tr-c" x1="0" x2="1" y1="0" y2="0.3">
+            <stop offset="0" stopColor="#1b2748" />
+            <stop offset="0.36" stopColor="#4a62a0" />
+            <stop offset="1" stopColor="#121a33" />
+          </linearGradient>
+          <linearGradient id="tr-b" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#33477c" />
+            <stop offset="1" stopColor="#141c38" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${-r * 0.66} ${-r * 0.62} C ${-r * 0.68} ${-r * 1.28} ${-r * 0.4} ${-r * 1.46} 0 ${-r * 1.46} C ${r * 0.4} ${-r * 1.46} ${r * 0.68} ${-r * 1.28} ${r * 0.66} ${-r * 0.62} Z`} fill="url(#tr-c)" stroke={O} strokeWidth={r * 0.05} />
+        <path d={`M ${-r * 1.34} ${-r * 0.94} C ${-r * 0.96} ${-r * 1.02} ${-r * 0.56} ${-r * 1.2} 0 ${-r * 0.9} C ${r * 0.56} ${-r * 1.2} ${r * 0.96} ${-r * 1.02} ${r * 1.34} ${-r * 0.94} C ${r * 1.2} ${-r * 0.6} ${r * 1.04} ${-r * 0.38} ${r * 0.86} ${-r * 0.3} Q 0 ${-r * 0.64} ${-r * 0.86} ${-r * 0.3} C ${-r * 1.04} ${-r * 0.38} ${-r * 1.2} ${-r * 0.6} ${-r * 1.34} ${-r * 0.94} Z`} fill="url(#tr-b)" stroke={O} strokeWidth={r * 0.055} />
+        {[O, "#ffd23f"].map((c, i) => (
+          <path key={c} d={`M ${-r * 1.3} ${-r * 0.92} C ${-r * 0.96} ${-r * 0.98} ${-r * 0.56} ${-r * 1.15} 0 ${-r * 0.85} C ${r * 0.56} ${-r * 1.15} ${r * 0.96} ${-r * 0.98} ${r * 1.3} ${-r * 0.92}`} fill="none" stroke={c} strokeWidth={r * (i ? 0.085 : 0.15)} strokeLinecap="round" />
+        ))}
+        <circle cx={-r * 0.62} cy={-r * 0.78} r={r * 0.15} fill="#fff" stroke={O} strokeWidth={r * 0.04} />
+        <circle cx={-r * 0.62} cy={-r * 0.78} r={r * 0.07} fill="#ffd23f" stroke={O} strokeWidth={r * 0.025} />
+        <path d={`M ${-r * 0.42} ${-r * 1.14} Q ${-r * 0.34} ${-r * 1.32} ${-r * 0.1} ${-r * 1.36}`} fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth={r * 0.05} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (hat === "tsar") {
+    // the old cap of the Russian tsars: gold cap with stones over a thick brim of brown fur
+    const O = "#0a0a0d";
+    return (
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="ts-g" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#a86f16" />
+            <stop offset="0.36" stopColor="#ffe794" />
+            <stop offset="1" stopColor="#9a6412" />
+          </linearGradient>
+          <linearGradient id="ts-f" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stopColor="#8a5a34" />
+            <stop offset="1" stopColor="#3d2212" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${-r * 0.78} ${-r * 0.56} C ${-r * 0.76} ${-r * 1.02} ${-r * 0.36} ${-r * 1.36} 0 ${-r * 1.54} C ${r * 0.36} ${-r * 1.36} ${r * 0.76} ${-r * 1.02} ${r * 0.78} ${-r * 0.56} Z`} fill="url(#ts-g)" stroke={O} strokeWidth={r * 0.05} />
+        {[-0.4, 0, 0.4].map((k) => (
+          <path key={k} d={`M ${r * k * 1.5} ${-r * 0.62} Q ${r * k * 1.3} ${-r * 1.1} ${r * k * 0.1} ${-r * 1.5}`} fill="none" stroke="#7a4d0c" strokeWidth={r * 0.03} />
+        ))}
+        {([[-0.38, -0.86, "#d3242d"], [0, -0.94, "#1f9d5a"], [0.38, -0.86, "#d3242d"], [-0.17, -1.16, "#2a7fd4"], [0.17, -1.16, "#2a7fd4"]] as const).map(([x, y, c]) => (
+          <circle key={x} cx={r * x} cy={r * y} r={r * 0.085} fill={c} stroke={O} strokeWidth={r * 0.03} />
+        ))}
+        <path
+          d={`M ${Array.from({ length: 23 }, (_, i) => {
+            const u = i / 22;
+            const x = lerpN(-1.06, 1.06, u);
+            return `${r * x} ${-r * (0.94 - 0.42 * x * x + (i % 2 ? 0.06 : -0.03))}`;
+          }).join(" L ")} L ${Array.from({ length: 23 }, (_, i) => {
+            const u = 1 - i / 22;
+            const x = lerpN(-1.02, 1.02, u);
+            return `${r * x} ${-r * (0.5 - 0.3 * x * x + (i % 2 ? -0.05 : 0.02))}`;
+          }).join(" L ")} Z`}
+          fill="url(#ts-f)"
+          stroke={O}
+          strokeWidth={r * 0.05}
+        />
+        {Array.from({ length: 9 }, (_, i) => {
+          const x = -0.8 + 0.2 * i;
+          return <path key={i} d={`M ${r * x} ${-r * (0.8 - 0.36 * x * x)} l ${r * 0.05} ${r * 0.14}`} stroke="rgba(214,160,108,0.75)" strokeWidth={r * 0.035} strokeLinecap="round" />;
+        })}
+        <circle cx={0} cy={-r * 1.6} r={r * 0.11} fill="url(#ts-g)" stroke={O} strokeWidth={r * 0.035} />
+      </g>
+    );
+  }
+  if (hat === "kingcrown") {
+    // a king's crown in gold: tall lilies, stones, a red cap under it
+    const O = "#0a0a0d";
+    return (
+      <g strokeLinejoin="round">
+        <defs>
+          <linearGradient id="kc-g" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#b07a1c" />
+            <stop offset="0.38" stopColor="#ffe794" />
+            <stop offset="1" stopColor="#a86f16" />
+          </linearGradient>
+        </defs>
+        <path d={`M ${-r * 0.62} ${-r * 0.7} Q ${-r * 0.5} ${-r * 1.22} 0 ${-r * 1.24} Q ${r * 0.5} ${-r * 1.22} ${r * 0.62} ${-r * 0.7} Z`} fill="#b3161c" stroke={O} strokeWidth={r * 0.045} />
+        <path d={`M ${-r * 0.84} ${-r * 0.42} L ${-r * 0.98} ${-r * 1.24} Q ${-r * 0.76} ${-r * 1.06} ${-r * 0.6} ${-r * 0.98} Q ${-r * 0.5} ${-r * 1.18} ${-r * 0.44} ${-r * 1.42} Q ${-r * 0.24} ${-r * 1.16} ${-r * 0.17} ${-r * 1.02} Q ${-r * 0.06} ${-r * 1.3} 0 ${-r * 1.56} Q ${r * 0.06} ${-r * 1.3} ${r * 0.17} ${-r * 1.02} Q ${r * 0.24} ${-r * 1.16} ${r * 0.44} ${-r * 1.42} Q ${r * 0.5} ${-r * 1.18} ${r * 0.6} ${-r * 0.98} Q ${r * 0.76} ${-r * 1.06} ${r * 0.98} ${-r * 1.24} L ${r * 0.84} ${-r * 0.42} Q 0 ${-r * 0.8} ${-r * 0.84} ${-r * 0.42} Z`} fill="url(#kc-g)" stroke={O} strokeWidth={r * 0.05} />
+        {([[-0.98, -1.28], [-0.44, -1.47], [0, -1.62], [0.44, -1.47], [0.98, -1.28]] as const).map(([x, y]) => (
+          <circle key={x} cx={r * x} cy={r * y} r={r * 0.075} fill="#fff" stroke={O} strokeWidth={r * 0.03} />
+        ))}
+        {([[-0.56, -0.7, "#2a7fd4"], [-0.2, -0.79, "#1f9d5a"], [0.2, -0.79, "#1f9d5a"], [0.56, -0.7, "#2a7fd4"]] as const).map(([x, y, c]) => (
+          <circle key={x} cx={r * x} cy={r * y} r={r * 0.075} fill={c} stroke={O} strokeWidth={r * 0.03} />
+        ))}
       </g>
     );
   }

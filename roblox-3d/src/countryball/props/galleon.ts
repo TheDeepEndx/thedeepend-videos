@@ -8,7 +8,7 @@ import type { ShipPose } from "./ships";
 /* A galleon of 1588: high painted stern with a gallery of windows and a lantern, low waist, forecastle, beak and bowsprit, three
  * masts whose sails fill and strain. Looks right (dir = -1: left); y = 0 is the water, one unit = 1 px at scale 1, about 350 wide.
  * A big ball of radius 100 units stands in the waist with its middle at (5, -130). */
-export type Nation = "spain" | "england" | "portugal";
+export type Nation = "spain" | "england" | "portugal" | "sweden" | "russia";
 export type Galleon = ShipPose & {
   nation: Nation;
   /** back = masts and sails (behind the ball that stands in it), front = the hull (in front of it) */
@@ -20,10 +20,12 @@ export type Galleon = ShipPose & {
   /** 0..1 lantern and windows lit (night) */
   lamp?: number;
 };
-const LOOK: Record<Nation, { hull: [string, string, string]; band: string; trim: string; sail: [string, string, string]; flag: string }> = {
+const LOOK: Record<Nation, { hull: [string, string, string]; band: string; trim: string; sail: [string, string, string]; flag: string; /** the cross on the sails; x = a saltire */ mark?: { c: string; x?: boolean } }> = {
   spain: { hull: ["#b8763a", "#7d431c", "#371a0b"], band: "#b3161c", trim: "#f2c24a", sail: ["#cbb48a", "#fbf3dc", "#b79b6a"], flag: "#e8b01e" },
   england: { hull: ["#9a6a3a", "#5f3b1d", "#2a170b"], band: "#1f6b43", trim: "#f4efe0", sail: ["#c5c7c9", "#ffffff", "#a9adb4"], flag: "#ce1124" },
   portugal: { hull: ["#a96b36", "#74401d", "#33190b"], band: "#0f6a3a", trim: "#f2c24a", sail: ["#cbb48a", "#fbf3dc", "#b79b6a"], flag: "#0f7a40" },
+  sweden: { hull: ["#9c6a3a", "#63401f", "#2b180b"], band: "#1660b8", trim: "#ffd23f", sail: ["#bcc4cf", "#ffffff", "#a3adbd"], flag: "#1f78d8", mark: { c: "#1660b8" } },
+  russia: { hull: ["#a86d3a", "#6f421f", "#30190b"], band: "#1f6b43", trim: "#f4efe0", sail: ["#c8c6bf", "#ffffff", "#aeb0b6"], flag: "#d52b1e", mark: { c: "#1f4fae", x: true } },
 };
 export const HALF = 172;
 
@@ -76,7 +78,7 @@ export const drawGalleon = (c: Ctx, tex: Tex, x: number, y: number, s: number, d
         k.save();
         k.translate(mx + b * 1.25, m);
         const [mw, mh] = [w1 * 0.36, (y1 - y0) * 0.38];
-        k.strokeStyle = nation === "portugal" ? "#0f7a40" : L.flag === "#ce1124" ? "#ce1124" : "#b3161c";
+        k.strokeStyle = L.mark ? L.mark.c : nation === "portugal" ? "#0f7a40" : L.flag === "#ce1124" ? "#ce1124" : "#b3161c";
         k.lineCap = "butt";
         k.lineWidth = Math.min(mw, mh) * 0.36;
         k.beginPath();
@@ -94,6 +96,13 @@ export const drawGalleon = (c: Ctx, tex: Tex, x: number, y: number, s: number, d
               k.moveTo(q * mw - 0.2 * mw, q * e * mh + 0.2 * e * mh);
               k.lineTo(q * mw + 0.2 * mw, q * e * mh - 0.2 * e * mh);
             }
+          k.stroke();
+        } else if (L.mark?.x) {
+          k.lineWidth = Math.min(mw, mh) * 0.3;
+          k.moveTo(-mw * 1.25, -mh * 1.25);
+          k.lineTo(mw * 1.25, mh * 1.25);
+          k.moveTo(mw * 1.25, -mh * 1.25);
+          k.lineTo(-mw * 1.25, mh * 1.25);
           k.stroke();
         } else {
           k.moveTo(0, -mh * 1.5);

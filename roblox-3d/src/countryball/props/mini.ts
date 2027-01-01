@@ -2,7 +2,7 @@ import { INK, TAU, rnd } from "./base";
 import type { Ctx } from "./base";
 
 /** Small soldiers (riders, crews, rowers): a ball in its flag with a hat, eyes and a weapon. */
-export type Mini = { flag: "mongolia" | "japan" | "rome" | "carthage" | "spain" | "england" | "prussia" | "france" | "bavaria"; /** a crown instead of the soldier's hat */ crown?: boolean; weapon?: "bow" | "lance" | "spear" | "sword" | "rifle" | "none"; look?: number; lean?: number; t?: number; eyes?: "angry" | "shock" };
+export type Mini = { flag: "mongolia" | "japan" | "rome" | "carthage" | "spain" | "england" | "prussia" | "france" | "bavaria" | "sweden" | "russia" | "poland" | "denmark"; /** a crown instead of the soldier's hat */ crown?: boolean; weapon?: "bow" | "lance" | "spear" | "sword" | "rifle" | "none"; look?: number; lean?: number; t?: number; eyes?: "angry" | "shock" | "bored" | "happy"; /** 0..1 snow on its head */ snow?: number };
 export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
   c.save();
   c.translate(x, y);
@@ -112,6 +112,24 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
         c.lineTo(cx - r * 0.22, cy);
         c.fill();
       }
+  } else if (m.flag === "sweden" || m.flag === "denmark") {
+    c.fillStyle = m.flag === "sweden" ? "#006aa7" : "#c8102e";
+    c.fillRect(-r, -r, r * 2, r * 2);
+    c.fillStyle = m.flag === "sweden" ? "#fecc00" : "#ffffff";
+    c.fillRect(-r * 0.46, -r, r * 0.4, r * 2);
+    c.fillRect(-r, -r * 0.02, r * 2, r * 0.4);
+  } else if (m.flag === "russia") {
+    c.fillStyle = "#ffffff";
+    c.fillRect(-r, -r, r * 2, r * 2);
+    c.fillStyle = "#1f4fae";
+    c.fillRect(-r, -r * 0.3, r * 2, r * 0.66);
+    c.fillStyle = "#d52b1e";
+    c.fillRect(-r, r * 0.36, r * 2, r);
+  } else if (m.flag === "poland") {
+    c.fillStyle = "#ffffff";
+    c.fillRect(-r, -r, r * 2, r);
+    c.fillStyle = "#dc143c";
+    c.fillRect(-r, 0, r * 2, r);
   } else if (m.flag === "rome") {
     c.fillStyle = "#b3161c";
     c.fillRect(-r, -r, r * 2, r * 2);
@@ -145,7 +163,16 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
     c.lineWidth = w * 0.8;
     c.beginPath();
     if (m.eyes === "shock") c.arc(ex, -r * 0.1, r * 0.25, 0, TAU);
-    else {
+    else if (m.eyes === "happy") {
+      c.moveTo(ex - r * 0.24, r * 0.06);
+      c.quadraticCurveTo(ex - r * 0.22, -r * 0.34, ex, -r * 0.34);
+      c.quadraticCurveTo(ex + r * 0.22, -r * 0.34, ex + r * 0.24, r * 0.06);
+    } else if (m.eyes === "bored") {
+      c.moveTo(ex - r * 0.27, -r * 0.04);
+      c.lineTo(ex + r * 0.27, -r * 0.04);
+      c.quadraticCurveTo(ex + r * 0.24, r * 0.2, ex, r * 0.2);
+      c.quadraticCurveTo(ex - r * 0.24, r * 0.2, ex - r * 0.27, -r * 0.04);
+    } else {
       c.moveTo(ex - r * 0.24, -r * 0.1 + (sd < 0 ? -r * 0.12 : r * 0.1));
       c.lineTo(ex + r * 0.24, -r * 0.1 + (sd < 0 ? r * 0.1 : -r * 0.12));
       c.quadraticCurveTo(ex + r * 0.2, r * 0.18, ex, r * 0.18);
@@ -156,8 +183,17 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
     c.stroke();
     c.fillStyle = INK;
     c.beginPath();
-    c.arc(ex + lk * 0.6, 0, r * 0.085, 0, TAU);
+    c.arc(ex + lk * 0.6, m.eyes === "bored" ? r * 0.06 : m.eyes === "shock" || m.eyes === "happy" ? -r * 0.08 : 0, r * 0.085, 0, TAU);
     c.fill();
+    if (m.eyes === "bored") {
+      // heavy eyelids
+      c.lineCap = "round";
+      c.lineWidth = w * 1.5;
+      c.beginPath();
+      c.moveTo(ex - r * 0.3, -r * 0.06);
+      c.lineTo(ex + r * 0.3, -r * 0.06);
+      c.stroke();
+    }
   }
   // hats
   const path = (f: (p: Path2D) => void, fill: string) => {
@@ -198,6 +234,67 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
       p.closePath();
     }, "#2b2e3a");
     path((p) => p.arc(0, -r * 0.88, r * 0.17, 0, TAU), "#f0c04a");
+  } else if (m.flag === "sweden" || m.flag === "denmark") {
+    // three-cornered hat with lace
+    path((p) => {
+      p.moveTo(-r * 0.62, -r * 0.66);
+      p.bezierCurveTo(-r * 0.62, -r * 1.46, r * 0.62, -r * 1.46, r * 0.62, -r * 0.66);
+      p.closePath();
+    }, m.flag === "sweden" ? "#2a3c70" : "#2b2b33");
+    path((p) => {
+      p.moveTo(-r * 1.36, -r * 0.98);
+      p.bezierCurveTo(-r * 0.9, -r * 1.04, -r * 0.5, -r * 1.22, 0, -r * 0.92);
+      p.bezierCurveTo(r * 0.5, -r * 1.22, r * 0.9, -r * 1.04, r * 1.36, -r * 0.98);
+      p.quadraticCurveTo(r * 1.16, -r * 0.5, r * 0.86, -r * 0.32);
+      p.quadraticCurveTo(0, -r * 0.66, -r * 0.86, -r * 0.32);
+      p.quadraticCurveTo(-r * 1.16, -r * 0.5, -r * 1.36, -r * 0.98);
+      p.closePath();
+    }, m.flag === "sweden" ? "#1d2a52" : "#1b1b22");
+    c.strokeStyle = m.flag === "sweden" ? "#ffd23f" : "#ffffff";
+    c.lineWidth = w * 1.1;
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(-r * 1.28, -r * 0.94);
+    c.bezierCurveTo(-r * 0.9, -r * 0.98, -r * 0.5, -r * 1.14, 0, -r * 0.84);
+    c.bezierCurveTo(r * 0.5, -r * 1.14, r * 0.9, -r * 0.98, r * 1.28, -r * 0.94);
+    c.stroke();
+  } else if (m.flag === "poland") {
+    // four-cornered red cap with a fur band
+    path((p) => {
+      p.moveTo(-r * 0.78, -r * 0.6);
+      p.lineTo(-r * 0.92, -r * 1.46);
+      p.lineTo(0, -r * 1.24);
+      p.lineTo(r * 0.92, -r * 1.46);
+      p.lineTo(r * 0.78, -r * 0.6);
+      p.closePath();
+    }, "#d3242d");
+    path((p) => {
+      p.moveTo(-r * 1.0, -r * 0.2);
+      p.quadraticCurveTo(-r * 0.98, -r * 0.86, -r * 0.74, -r * 0.86);
+      p.quadraticCurveTo(0, -r * 1.1, r * 0.74, -r * 0.86);
+      p.quadraticCurveTo(r * 0.98, -r * 0.86, r * 1.0, -r * 0.2);
+      p.quadraticCurveTo(0, -r * 0.66, -r * 1.0, -r * 0.2);
+      p.closePath();
+    }, "#3a2a22");
+  } else if (m.flag === "russia") {
+    // fur cap with a red top
+    path((p) => {
+      p.moveTo(-r * 0.66, -r * 0.7);
+      p.quadraticCurveTo(-r * 0.5, -r * 1.56, r * 0.1, -r * 1.56);
+      p.quadraticCurveTo(r * 0.62, -r * 1.4, r * 0.66, -r * 0.7);
+      p.closePath();
+    }, "#c4262b");
+    path((p) => {
+      for (let i = 0; i <= 10; i++) {
+        const q = Math.PI * (1.1 + (0.8 * i) / 10);
+        const rr = r * (1.06 + (i % 2) * 0.09);
+        if (i === 0) p.moveTo(Math.cos(q) * rr, Math.sin(q) * rr);
+        else p.lineTo(Math.cos(q) * rr, Math.sin(q) * rr);
+      }
+      p.lineTo(r * 0.92, -r * 0.16);
+      p.quadraticCurveTo(0, -r * 0.66, -r * 0.92, -r * 0.16);
+      p.closePath();
+    }, "#6b4326");
   } else if (m.flag === "france") {
     path((p) => {
       p.moveTo(-r * 0.8, -r * 0.62);
@@ -297,6 +394,19 @@ export const miniBall = (c: Ctx, x: number, y: number, r: number, m: Mini) => {
       }
       p.closePath();
     }, gold ? "#c4262b" : "#6a2fa8");
+  }
+  if (m.snow && m.snow > 0.03) {
+    const s = m.snow;
+    path((p) => {
+      p.moveTo(-r * 1.02, -r * 0.82);
+      p.quadraticCurveTo(-r * 0.9, -r * (1.1 + 0.5 * s), -r * 0.3, -r * (1.2 + 0.55 * s));
+      p.quadraticCurveTo(r * 0.3, -r * (1.3 + 0.65 * s), r * 0.8, -r * (1.1 + 0.4 * s));
+      p.quadraticCurveTo(r * 1.1, -r * 1.0, r * 1.0, -r * 0.82);
+      p.quadraticCurveTo(r * 0.7, -r * 1.06, r * 0.36, -r * 0.96);
+      p.quadraticCurveTo(0, -r * 1.16, -r * 0.4, -r * 0.94);
+      p.quadraticCurveTo(-r * 0.7, -r * 1.08, -r * 1.02, -r * 0.82);
+      p.closePath();
+    }, "#f6fbff");
   }
   if (m.weapon === "bow") {
     const k = r * 0.95;

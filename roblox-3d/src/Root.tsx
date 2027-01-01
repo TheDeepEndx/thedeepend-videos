@@ -1,3 +1,4 @@
+import { SWEDEN_FPS, SWEDEN_SECONDS, SwedenVideo } from "./countryball/Sweden";
 import { PRUSSIA_FPS, PRUSSIA_SECONDS, PrussiaVideo } from "./countryball/Prussia";
 import { ARMADA_FPS, ARMADA_SECONDS, ArmadaVideo } from "./countryball/Armada";
 import { PropLab } from "./countryball/PropLab";
@@ -39,6 +40,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Napoleon" component={NapoleonVideo} width={W} height={H} fps={NAPOLEON_FPS} durationInFrames={Math.ceil(NAPOLEON_SECONDS * NAPOLEON_FPS)} />
         <Composition id="Mongol" component={MongolVideo} width={W} height={H} fps={MONGOL_FPS} durationInFrames={Math.ceil(MONGOL_SECONDS * MONGOL_FPS)} />
         <Composition id="Carthage" component={CarthageVideo} width={W} height={H} fps={CARTHAGE_FPS} durationInFrames={Math.ceil(CARTHAGE_SECONDS * CARTHAGE_FPS)} />
+        <Composition id="Sweden" component={SwedenVideo} width={W} height={H} fps={SWEDEN_FPS} durationInFrames={Math.ceil(SWEDEN_SECONDS * SWEDEN_FPS)} />
         <Composition id="Prussia" component={PrussiaVideo} width={W} height={H} fps={PRUSSIA_FPS} durationInFrames={Math.ceil(PRUSSIA_SECONDS * PRUSSIA_FPS)} />
         <Composition id="Armada" component={ArmadaVideo} width={W} height={H} fps={ARMADA_FPS} durationInFrames={Math.ceil(ARMADA_SECONDS * ARMADA_FPS)} />
         <Composition id="Cats" component={CatsVideo} width={W} height={H} fps={CATS_FPS} durationInFrames={CATS_FRAMES} />

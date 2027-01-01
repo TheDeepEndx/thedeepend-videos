@@ -1,0 +1,679 @@
+{
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.0,
+   "end": 0.259,
+   "speaker": "RUS"
+  },
+  {
+   "text": "king",
+   "start": 0.259,
+   "end": 0.556,
+   "speaker": "RUS"
+  },
+  {
+   "text": "is",
+   "start": 0.556,
+   "end": 0.676,
+   "speaker": "RUS"
+  },
+  {
+   "text": "eighteen,",
+   "start": 0.676,
+   "end": 1.454,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Sweden.",
+   "start": 1.454,
+   "end": 2.019,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Give",
+   "start": 2.13,
+   "end": 2.389,
+   "speaker": "RUS"
+  },
+  {
+   "text": "up!",
+   "start": 2.389,
+   "end": 2.731,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Eighteen.",
+   "start": 2.811,
+   "end": 3.57,
+   "speaker": "SWE"
+  },
+  {
+   "text": "And",
+   "start": 3.748,
+   "end": 3.905,
+   "speaker": "SWE"
+  },
+  {
+   "text": "he",
+   "start": 3.905,
+   "end": 4.22,
+   "speaker": "SWE"
+  },
+  {
+   "text": "is",
+   "start": 4.22,
+   "end": 4.414,
+   "speaker": "SWE"
+  },
+  {
+   "text": "bored.",
+   "start": 4.414,
+   "end": 4.979,
+   "speaker": "SWE"
+  },
+  {
+   "text": "Three",
+   "start": 5.059,
+   "end": 5.513,
+   "speaker": "DEN"
+  },
+  {
+   "text": "against",
+   "start": 5.513,
+   "end": 5.948,
+   "speaker": "DEN"
+  },
+  {
+   "text": "one.",
+   "start": 5.948,
+   "end": 6.448,
+   "speaker": "DEN"
+  },
+  {
+   "text": "I",
+   "start": 6.942,
+   "end": 7.266,
+   "speaker": "DEN"
+  },
+  {
+   "text": "will",
+   "start": 7.266,
+   "end": 7.387,
+   "speaker": "DEN"
+  },
+  {
+   "text": "go",
+   "start": 7.387,
+   "end": 7.526,
+   "speaker": "DEN"
+  },
+  {
+   "text": "first.",
+   "start": 7.526,
+   "end": 8.007,
+   "speaker": "DEN"
+  },
+  {
+   "text": "Good.",
+   "start": 8.217,
+   "end": 8.67,
+   "speaker": "SWE"
+  },
+  {
+   "text": "You",
+   "start": 8.783,
+   "end": 8.941,
+   "speaker": "SWE"
+  },
+  {
+   "text": "are",
+   "start": 8.941,
+   "end": 9.024,
+   "speaker": "SWE"
+  },
+  {
+   "text": "the",
+   "start": 9.024,
+   "end": 9.098,
+   "speaker": "SWE"
+  },
+  {
+   "text": "closest.",
+   "start": 9.098,
+   "end": 9.709,
+   "speaker": "SWE"
+  },
+  {
+   "text": "I",
+   "start": 12.305,
+   "end": 12.527,
+   "speaker": "RUS"
+  },
+  {
+   "text": "have",
+   "start": 12.527,
+   "end": 12.685,
+   "speaker": "RUS"
+  },
+  {
+   "text": "four",
+   "start": 12.685,
+   "end": 13.046,
+   "speaker": "RUS"
+  },
+  {
+   "text": "soldiers",
+   "start": 13.046,
+   "end": 13.518,
+   "speaker": "RUS"
+  },
+  {
+   "text": "for",
+   "start": 13.518,
+   "end": 13.722,
+   "speaker": "RUS"
+  },
+  {
+   "text": "every",
+   "start": 13.722,
+   "end": 14.036,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Swede!",
+   "start": 14.036,
+   "end": 14.583,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Can",
+   "start": 14.663,
+   "end": 14.848,
+   "speaker": "SWE"
+  },
+  {
+   "text": "they",
+   "start": 14.848,
+   "end": 14.977,
+   "speaker": "SWE"
+  },
+  {
+   "text": "see",
+   "start": 14.977,
+   "end": 15.237,
+   "speaker": "SWE"
+  },
+  {
+   "text": "in",
+   "start": 15.237,
+   "end": 15.338,
+   "speaker": "SWE"
+  },
+  {
+   "text": "the",
+   "start": 15.338,
+   "end": 15.403,
+   "speaker": "SWE"
+  },
+  {
+   "text": "snow?",
+   "start": 15.403,
+   "end": 15.838,
+   "speaker": "SWE"
+  },
+  {
+   "text": "Poland!",
+   "start": 18.921,
+   "end": 19.523,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Keep",
+   "start": 19.523,
+   "end": 19.782,
+   "speaker": "RUS"
+  },
+  {
+   "text": "him",
+   "start": 19.782,
+   "end": 19.902,
+   "speaker": "RUS"
+  },
+  {
+   "text": "busy!",
+   "start": 19.902,
+   "end": 20.347,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Busy?",
+   "start": 20.447,
+   "end": 21.095,
+   "speaker": "POL"
+  },
+  {
+   "text": "He",
+   "start": 21.254,
+   "end": 21.375,
+   "speaker": "POL"
+  },
+  {
+   "text": "is",
+   "start": 21.375,
+   "end": 21.477,
+   "speaker": "POL"
+  },
+  {
+   "text": "on",
+   "start": 21.477,
+   "end": 21.588,
+   "speaker": "POL"
+  },
+  {
+   "text": "my",
+   "start": 21.588,
+   "end": 21.782,
+   "speaker": "POL"
+  },
+  {
+   "text": "throne!",
+   "start": 21.782,
+   "end": 22.514,
+   "speaker": "POL"
+  },
+  {
+   "text": "Nice",
+   "start": 22.764,
+   "end": 23.199,
+   "speaker": "SWE"
+  },
+  {
+   "text": "chair.",
+   "start": 23.199,
+   "end": 23.616,
+   "speaker": "SWE"
+  },
+  {
+   "text": "I",
+   "start": 23.866,
+   "end": 23.958,
+   "speaker": "SWE"
+  },
+  {
+   "text": "will",
+   "start": 23.958,
+   "end": 24.088,
+   "speaker": "SWE"
+  },
+  {
+   "text": "keep",
+   "start": 24.088,
+   "end": 24.329,
+   "speaker": "SWE"
+  },
+  {
+   "text": "it.",
+   "start": 24.329,
+   "end": 24.551,
+   "speaker": "SWE"
+  },
+  {
+   "text": "Thank",
+   "start": 27.462,
+   "end": 27.647,
+   "speaker": "RUS"
+  },
+  {
+   "text": "you,",
+   "start": 27.647,
+   "end": 27.758,
+   "speaker": "RUS"
+  },
+  {
+   "text": "Poland.",
+   "start": 27.758,
+   "end": 28.333,
+   "speaker": "RUS"
+  },
+  {
+   "text": "I",
+   "start": 28.333,
+   "end": 28.434,
+   "speaker": "RUS"
+  },
+  {
+   "text": "built",
+   "start": 28.434,
+   "end": 28.684,
+   "speaker": "RUS"
+  },
+  {
+   "text": "a",
+   "start": 28.684,
+   "end": 28.731,
+   "speaker": "RUS"
+  },
+  {
+   "text": "navy.",
+   "start": 28.731,
+   "end": 29.221,
+   "speaker": "RUS"
+  },
+  {
+   "text": "On",
+   "start": 29.361,
+   "end": 29.546,
+   "speaker": "SWE"
+  },
+  {
+   "text": "my",
+   "start": 29.546,
+   "end": 29.861,
+   "speaker": "SWE"
+  },
+  {
+   "text": "beach?",
+   "start": 29.861,
+   "end": 30.472,
+   "speaker": "SWE"
+  },
+  {
+   "text": "I",
+   "start": 30.648,
+   "end": 30.806,
+   "speaker": "SWE"
+  },
+  {
+   "text": "am",
+   "start": 30.806,
+   "end": 30.954,
+   "speaker": "SWE"
+  },
+  {
+   "text": "coming!",
+   "start": 30.954,
+   "end": 31.454,
+   "speaker": "SWE"
+  },
+  {
+   "text": "Please",
+   "start": 31.534,
+   "end": 31.747,
+   "speaker": "RUS"
+  },
+  {
+   "text": "come.",
+   "start": 31.747,
+   "end": 32.015,
+   "speaker": "RUS"
+  },
+  {
+   "text": "I",
+   "start": 32.219,
+   "end": 32.349,
+   "speaker": "RUS"
+  },
+  {
+   "text": "burned",
+   "start": 32.349,
+   "end": 32.617,
+   "speaker": "RUS"
+  },
+  {
+   "text": "all",
+   "start": 32.617,
+   "end": 32.747,
+   "speaker": "RUS"
+  },
+  {
+   "text": "the",
+   "start": 32.747,
+   "end": 32.802,
+   "speaker": "RUS"
+  },
+  {
+   "text": "food.",
+   "start": 32.802,
+   "end": 33.228,
+   "speaker": "RUS"
+  },
+  {
+   "text": "All",
+   "start": 33.308,
+   "end": 33.503,
+   "speaker": "SWE"
+  },
+  {
+   "text": "of",
+   "start": 33.503,
+   "end": 33.651,
+   "speaker": "SWE"
+  },
+  {
+   "text": "it?",
+   "start": 33.651,
+   "end": 34.142,
+   "speaker": "SWE"
+  },
+  {
+   "text": "He",
+   "start": 34.142,
+   "end": 34.299,
+   "speaker": "SWE"
+  },
+  {
+   "text": "is",
+   "start": 34.299,
+   "end": 34.373,
+   "speaker": "SWE"
+  },
+  {
+   "text": "still",
+   "start": 34.373,
+   "end": 34.66,
+   "speaker": "SWE"
+  },
+  {
+   "text": "growing!",
+   "start": 34.66,
+   "end": 35.243,
+   "speaker": "SWE"
+  },
+  {
+   "text": "Is",
+   "start": 39.61,
+   "end": 39.731,
+   "speaker": "RUS"
+  },
+  {
+   "text": "your",
+   "start": 39.731,
+   "end": 39.851,
+   "speaker": "RUS"
+  },
+  {
+   "text": "king",
+   "start": 39.851,
+   "end": 40.138,
+   "speaker": "RUS"
+  },
+  {
+   "text": "still",
+   "start": 40.138,
+   "end": 40.379,
+   "speaker": "RUS"
+  },
+  {
+   "text": "bored?",
+   "start": 40.379,
+   "end": 40.842,
+   "speaker": "RUS"
+  },
+  {
+   "text": "No.",
+   "start": 41.064,
+   "end": 41.508,
+   "speaker": "SWE"
+  },
+  {
+   "text": "Say",
+   "start": 41.538,
+   "end": 41.76,
+   "speaker": "SWE"
+  },
+  {
+   "text": "his",
+   "start": 41.76,
+   "end": 41.917,
+   "speaker": "SWE"
+  },
+  {
+   "text": "age",
+   "start": 41.917,
+   "end": 42.112,
+   "speaker": "SWE"
+  },
+  {
+   "text": "again.",
+   "start": 42.112,
+   "end": 42.426,
+   "speaker": "SWE"
+  }
+ ],
+ "lines": [
+  {
+   "start": 0.0,
+   "end": 2.691,
+   "speaker": "RUS"
+  },
+  {
+   "start": 2.691,
+   "end": 4.939,
+   "speaker": "SWE"
+  },
+  {
+   "start": 4.939,
+   "end": 8.097,
+   "speaker": "DEN"
+  },
+  {
+   "start": 8.097,
+   "end": 10.312,
+   "speaker": "SWE"
+  },
+  {
+   "start": 11.915,
+   "end": 14.543,
+   "speaker": "RUS"
+  },
+  {
+   "start": 14.543,
+   "end": 16.414,
+   "speaker": "SWE"
+  },
+  {
+   "start": 18.481,
+   "end": 20.327,
+   "speaker": "RUS"
+  },
+  {
+   "start": 20.327,
+   "end": 22.644,
+   "speaker": "POL"
+  },
+  {
+   "start": 22.644,
+   "end": 24.855,
+   "speaker": "SWE"
+  },
+  {
+   "start": 26.922,
+   "end": 29.241,
+   "speaker": "RUS"
+  },
+  {
+   "start": 29.241,
+   "end": 31.414,
+   "speaker": "SWE"
+  },
+  {
+   "start": 31.414,
+   "end": 33.188,
+   "speaker": "RUS"
+  },
+  {
+   "start": 33.188,
+   "end": 35.641,
+   "speaker": "SWE"
+  },
+  {
+   "start": 38.97,
+   "end": 40.944,
+   "speaker": "RUS"
+  },
+  {
+   "start": 40.944,
+   "end": 43.144,
+   "speaker": "SWE"
+  },
+  {
+   "start": 43.144,
+   "end": 46.896,
+   "speaker": "END"
+  }
+ ],
+ "duels": [
+  {
+   "name": "DENMARK",
+   "start": 10.312,
+   "end": 11.915,
+   "clashes": [
+    0.469,
+    0.933
+   ]
+  },
+  {
+   "name": "NARVA",
+   "start": 16.414,
+   "end": 18.481,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  },
+  {
+   "name": "POLAND",
+   "start": 24.855,
+   "end": 26.922,
+   "clashes": [
+    0.469,
+    0.933,
+    1.397
+   ]
+  },
+  {
+   "name": "RUSSIA",
+   "start": 35.641,
+   "end": 38.97,
+   "clashes": [
+    0.469,
+    0.709,
+    0.943,
+    1.412,
+    1.876,
+    2.345,
+    2.819
+   ]
+  }
+ ],
+ "endClashes": [
+  0.469,
+  0.938,
+  1.412,
+  1.647,
+  1.881,
+  2.345
+ ]
+}

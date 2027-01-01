@@ -47,6 +47,14 @@ horses move or something like that. It's just really plain fix it". Examples: sr
 17. **A ball that comes in by itself** (balloon, from the sky): `solid: true` on the actor, or the camera flight makes it grow or walk in from its last place.
    `paint.mid` = layer in front of the watching countries and behind the talking balls. A country that lost everything gets no `survives`, or its little
    watcher ball is seen shrinking on the taken land.
+18. **A second character who never speaks (Jan 1 2027, Sweden.tsx):** the teenage king is a small crowned miniBall with his own path, `kingAt(T)`, and his own
+   eyes, `kingFace(T)` (bored, hungry, shocked): he tosses an apple, sits on Poland's throne, is carried to Russia on it and gets thrown home with Sweden. He
+   is the running joke and the voices only talk ABOUT him. props/swedenProps.ts holds all movement in one file, in seconds of the video.
+19. props/north.ts: `drawThrone`, `drawField` (wheat that burns), `blizzard`, `drawFlag` (raise and swap), `drawApple`. Hats `tricorne`, `tsar`, `kingcrown`.
+   `drawGalleon` nations sweden and russia. `snow: 0..1` puts snow on a miniBall's hat.
+20. **Northern map:** `region: "north"` in the story config uses public/relief/north (up to 72 N), so wide shots of Scandinavia have no hard line in the sky.
+21. **Both balls in BOTH shots of a flight:** if the next speaker is missing from the shot before, he shrinks or grows from a dot while the camera flies.
+   Put him in the `actors` of the earlier shot too (off screen is fine), so he only slides into the picture.
 
 ## STORY BEFORE EVERY FIGHT (owner, Dec 25 2026) — THIS SECTION WINS over anything older in this file or in the task prompt
 Owner: "Stop just cutting to the fights without context and don't put the vs stuff just put context leading into the fight and
@@ -165,7 +173,7 @@ captions, WHO WINS? and sound come from `src/countryball/Cats.tsx`.
 
 ## CURRENT LOOK (owner, Dec 24 2026: "Make the video a lot better zooming in more to the battles and very good editing
 make it exactly like the video I sent you") — overrides older notes below where they differ
-**Copy `src/countryball/Prussia.tsx`** (newest: land as living puzzle pieces, trains, balloon, a ball that rides), **`Armada.tsx`** (sea fights, fire, night), **`Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
+**Copy `src/countryball/Sweden.tsx`** (newest: a silent side character, snowstorm, burning fields, a throne that is carried), **`Prussia.tsx`** (land as living puzzle pieces, trains, balloon, a ball that rides), **`Armada.tsx`** (sea fights, fire, night), **`Mongol.tsx`** (storms, fleets, animals, counter-attacks) **or `Carthage.tsx`** (not WW1/WW2/Ottoman, which are
 the old look). Mongol.tsx was remade on Dec 25 2026, so ignore any older text (also in the daily task) that calls it the old look. The engine does the hard part:
 - **Map** (`MapLayer`): real terrain relief (public/relief/{europe,asia,world}, built by `scripts/build_relief.py`), navy sea, teal
   coast glow, rich colors (`rich()` deepens every hex you give it; use mid-tone hexes), vignette. The region is picked by the camera.
@@ -222,7 +230,7 @@ Ready openers (check exact numbers before scripting):
 - (USED Dec 30 2026, Armada.tsx) Spanish Armada: Spain "Over a hundred ships, England." / England "I only need eight. Burning." (fire ships) / loop "How many ships now, Spain?"
 - (USED Dec 31 2026, Prussia.tsx) Prussia vs France 1870: France "Berlin in one month, Prussia." / Prussia "Bring your emperor. I will keep him." / loop "Still one month, France?"
 - (USED Dec 28 2026 in "Persia brought cats") Persia vs Sparta: Persia "Our arrows will blot out the sun." / Sparta "Then we fight in the shade." (300 shields) / loop "Shoot your arrows, Persia."
-- Sweden vs Russia: Russia "Sweden, your king is eighteen." / Sweden "Eighteen. And he brought a snowstorm." / loop "Say my king's age again."
+- (USED Jan 1 2027, Sweden.tsx) Sweden vs Russia: Russia "Sweden, your king is eighteen." / Sweden "Eighteen. And he brought a snowstorm." / loop "Say my king's age again."
 - Netherlands 1672: France "Four armies, Netherlands. Run." / Netherlands "Run? I will flood my own land." (water) / loop "Ask me again, France."
 - Byzantium 1453: Byzantium "My walls stood a thousand years." / Ottomans "My cannon is new." (cannon) / loop "How many years now?"
 The owner's "go back" idea is kept by the hat drop: the underdog puts on its old-empire hat on its flip word (line 2), so
@@ -414,7 +422,7 @@ B. "Rome Called Carthage A Trading Post…" (Carthage vs Rome) — report premis
 C. "Spain Sent 130 Ships At England…" (Spanish Empire vs England) — premise 2. **MADE Dec 30 2026 (Armada.tsx).**
 D. "Germany Was A Puzzle…" (Prussia collects the 39 pieces: Denmark, Austria, France 1870) — premise 3. **MADE Dec 31 2026 (Prussia.tsx).**
 E. "Persia Brought A Million. Greece Brought 300…" (Persia vs Greece) — premise 5.
-F. "Three Countries Ganged Up On Sweden's Teenage King…" (Sweden vs Russia) — premise 10; soon.
+F. "Three Countries Ganged Up On Sweden's Teenage King…" (Sweden vs Russia) — premise 10. **MADE Jan 1 2027 (Sweden.tsx).**
 G. "Three Countries Attacked The Dutch At Once…" (Netherlands vs France 1672, dike flood) — premise 7.
 H. "Everyone Lost To The Mongols… Except One" (Mongols vs Egypt, Part 2 after A) — premise 4.
 I. "Poland Was Once The Biggest Country In Europe…" (Commonwealth vs Sweden) — premise 6.

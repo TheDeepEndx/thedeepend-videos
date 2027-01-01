@@ -4,7 +4,7 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
-## WAITING | TheDeepEnd | videos/roblox/rocket-car.mp4 | upload Fri Jan 1, around 6 PM
+## LIVE Dec 31 | TheDeepEnd | videos/roblox/rocket-car.mp4
 Title: In This Town, Every Car Has A ROCKET. Ours Won't STOP. #inthistown #roblox #funny
 
 In this town, every car has a rocket. My dad bought the biggest one. But it only has one button…
