@@ -21,7 +21,7 @@ Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
 
 #shorts #countryballs #history #map #sweden #russia
 
-## WAITING for Jan 2 | TheDeepEnd | videos/roblox/castle-potato.mp4 (still rendering, file not added yet)
+## WAITING for Jan 2 | TheDeepEnd | videos/roblox/castle-potato.mp4
 Title: My Grandpa Gave My Brother A CASTLE. I Got A POTATO. #roblox #funny #robloxstory
 
 My grandpa gave my brother a whole castle. He gave me one potato. So I planted it…
