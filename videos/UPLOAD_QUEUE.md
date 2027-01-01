@@ -4,6 +4,15 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
+## WAITING for Jan 1 | TheDeepEnd | videos/roblox/left-behind.mp4
+Title: My Family Went To The Beach WITHOUT Me. #inthistown #roblox #funny
+
+In this town, the last one to the car gets left behind. I couldn't find my shoe. So I had to chase my family all the way to the beach…
+
+Who took my shoe? 👇
+
+#shorts #roblox #robloxstory #inthistown #beach
+
 ## WAITING for Jan 1 | ConqueredKingdoms | videos/countryball/sweden-teen-king.mp4
 Title: Three Countries Attacked Sweden's Teenage King… ❄️ #countryballs #history
 
