@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 import * as THREE from "three";
 import { getAtlas, getFaceTexture, type Atlas, type Bottom, type FaceKey, type FaceName, type Outfit, type PartKind, type Top } from "./avatarPaint";
 import { hairGeometry, type HairStyle } from "./avatarHair";
@@ -9,6 +9,13 @@ import { hairGeometry, type HairStyle } from "./avatarHair";
  * Every body edge is ONE hard flat cut of 0.065 and shades flat: never round it.
  */
 const CUT = 0.065;
+/** FILM STYLE only: soft cloth wrinkles on the clothes. Off for every other video. */
+export const Cloth = createContext(false);
+let clothTex: THREE.CanvasTexture | null = null;
+const clothBump = () => {
+  if (clothTex) return clothTex; const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d")!; let q = 7; const r = () => ((q = (q * 16807) % 2147483647) / 2147483647); g.fillStyle = "#808080"; g.fillRect(0, 0, 512, 512);
+  g.lineCap = "round"; g.filter = "blur(5px)"; for (let i = 0; i < 150; i++) { const x = r() * 512, y = r() * 512, a = (r() - 0.5) * 1.5 + (r() < 0.3 ? 1.3 : 0.1), L = 24 + r() * 60, l = r() < 0.5; g.strokeStyle = l ? "rgba(255,255,255,0.5)" : "rgba(0,0,0,0.5)"; g.lineWidth = 4 + r() * 7; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * L * 0.5 + (r() - 0.5) * 20, y + Math.sin(a) * L * 0.5 + (r() - 0.5) * 20, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke(); }
+  g.filter = "none"; for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.07)"; g.fillRect(r() * 512, r() * 512, 2, 2); } clothTex = new THREE.CanvasTexture(c); clothTex.wrapS = clothTex.wrapT = THREE.RepeatWrapping; clothTex.anisotropy = 4; return clothTex; };
 type Rect = [number, number, number, number];
 const FACES: { k: FaceKey; n: 0 | 1 | 2; s: 1 | -1 }[] = [{ k: "F", n: 2, s: 1 }, { k: "B", n: 2, s: -1 }, { k: "L", n: 0, s: 1 }, { k: "R", n: 0, s: -1 }, { k: "T", n: 1, s: 1 }, { k: "D", n: 1, s: -1 }];
 /** Box with one flat cut along every edge. The picture runs over the cut like real block clothing; [y0,y1] = which part of the limb picture this box shows. */
@@ -95,7 +102,7 @@ export const Avatar: React.FC<AvatarLook & AvatarPose> = (p) => {
   const bodyY = (sit > 0 ? -0.4 * sit : ground) + air; const breathe = Math.sin(t * 2.1) * 0.012 * idle; const twist = S * (run ? 0.16 : 0.09) * wa, roll = S * 0.03 * wa; const bodyLean = lean + (run ? 0.26 : 0.05) * wa + laugh * (-0.14 + Math.sin(t * 14) * 0.05); const shake = laugh * Math.sin(t * 28) * 0.04;
   const armA = (run ? 0.95 : 0.55) * wa; const aR = armA * S - armsForward * 1.35 - rightArmUp * 2.8 - Math.sin(t * 1.6) * 0.03 * idle - (phone ? 0.75 : 0), aL = -armA * S - armsForward * 1.35 - leftArmUp * 2.8 + Math.sin(t * 1.6) * 0.03 * idle;
   const eR = elbowR + (run ? 1.35 : 0.22) * wa + 0.07 * idle + (phone ? 1.05 : 0), eL = elbowL + (run ? 1.35 : 0.22) * wa + 0.07 * idle; const op = ghost > 0 ? 1 - ghost * 0.6 : 1, blink = !frozen && Math.floor(t * 9 + 5) % 31 === 0;
-  const mat = (map: THREE.Texture) => <meshStandardMaterial map={map} roughness={0.72} metalness={0} transparent={op < 1} opacity={op} />;
+  const cloth = useContext(Cloth); const mat = (map: THREE.Texture) => <meshStandardMaterial map={map} bumpMap={cloth ? clothBump() : null} bumpScale={cloth ? 2.2 : 1} roughness={cloth ? 0.88 : 0.72} metalness={0} transparent={op < 1} opacity={op} />;
   const faceTex = getFaceTexture({ face, skin, blink, talk, glow: glowEyes, lashes: !!p.lashes, brows: p.brows ?? null, mustache: p.mustache ?? null, glasses: null, blush: !!p.blush, shine: !!p.shine, wrinkles: !!p.wrinkles });
   const arm = (s: 1 | -1, a: number, e: number, inn: number, hold: React.ReactNode, up: number) => (
     <group position={[s * 1.0, 1.763, 0]} rotation={[a, -s * inn, 0, "YXZ"]}><group rotation={[0, 0, s * (0.03 + armsOut * 1.25 + up * 0.12)]}>

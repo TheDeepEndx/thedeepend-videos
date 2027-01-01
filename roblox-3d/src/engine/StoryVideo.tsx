@@ -3,6 +3,8 @@ import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CameraRig, camState } from "../three/Camera";
 import { SceneFX } from "../three/SceneFX";
+import { Cloth } from "../three/Avatar";
+import { FilmCaptions } from "./FilmCaptions";
 import { getStory } from "../stories";
 import { useFonts } from "../three/fonts";
 import { shotSpans, words } from "./timing";
@@ -11,7 +13,7 @@ import type { Shot, Story } from "./types";
 /** Music file in public/ and where its audio actually starts (skips leading silence). */
 const MUSIC = { src: "music.mp3", startSec: 0.76, volume: 0.55 };
 
-const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({ shot, duration, fadeIn }) => {
+const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean; cine?: boolean }> = ({ shot, duration, fadeIn, cine }) => {
   const frame = useCurrentFrame();
   const { width, height, fps: FPS } = useVideoConfig();
   const ctx = {
@@ -40,8 +42,8 @@ const ShotView: React.FC<{ shot: Shot; duration: number; fadeIn: boolean }> = ({
       ) : (
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, preserveDrawingBuffer: true }} camera={{ fov: cam.fov ?? 50, near: 0.1, far: 500, position: cam.from }}>
           <CameraRig {...cam} frame={frame} duration={duration} />
-          {shot.world(ctx)}
-          <SceneFX {...camState(cam, frame, duration)} frame={frame} />
+          <Cloth.Provider value={!!cine}>{shot.world(ctx)}</Cloth.Provider>
+          <SceneFX {...camState(cam, frame, duration)} frame={frame} cine={cine} dof={cine ? shot.dof ?? 0 : 0} />
         </ThreeCanvas>
       )}
       {red > 0 ? <AbsoluteFill style={{ background: `rgba(170,0,0,${0.3 * red})`, mixBlendMode: "multiply" }} /> : null}
@@ -97,11 +99,11 @@ export const StoryVideo: React.FC<{ storyId: string; captions?: boolean }> = ({ 
     <AbsoluteFill style={{ background: "black" }}>
       {story.lines.map((l, i) => (
         <Sequence key={i} from={spans[i].from} durationInFrames={spans[i].duration} name={l.text.slice(0, 32)}>
-          <ShotView shot={l.shot} duration={spans[i].duration} fadeIn={i > 0} />
+          <ShotView shot={l.shot} duration={spans[i].duration} fadeIn={i > 0} cine={story.cinema} />
         </Sequence>
       ))}
-      {captions ? <Captions story={story} /> : null}
-      <Audio src={staticFile(MUSIC.src)} loop trimBefore={Math.round(MUSIC.startSec * fps)} volume={story.voiceover ? 0.22 : MUSIC.volume} />
+      {captions ? story.groups ? <FilmCaptions story={story} /> : <Captions story={story} /> : null}
+      {story.music ? <Audio src={staticFile(story.music.src)} volume={story.music.volume} /> : <Audio src={staticFile(MUSIC.src)} loop trimBefore={Math.round(MUSIC.startSec * fps)} volume={story.voiceover ? 0.22 : MUSIC.volume} />}
       {story.voiceover ? <Audio src={staticFile(story.voiceover)} /> : null}
     </AbsoluteFill>
   );

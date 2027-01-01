@@ -27,6 +27,8 @@ export type Shot = {
   clipStart?: number;
   /** 2D overlay drawn above the 3D scene, under captions. */
   overlay?: (ctx: ShotCtx) => React.ReactNode;
+  /** Film style: background blur in close-ups, 0 = sharp. */
+  dof?: number;
   /** Red horror grade 0..1 */
   red?: number | ((ctx: ShotCtx) => number);
   /** Blue "frozen / night" grade 0..1 */
@@ -56,6 +58,12 @@ export type Story = {
   wordTimes?: [number, number][];
   /** Frames per second (default 60). Long ~3 min videos use 30 to halve render time. */
   fps?: number;
+  /** FILM STYLE (owner's example, Jan 1 2027): warm film light, cloth texture, big white/yellow capitals low on the screen. */
+  cinema?: boolean;
+  /** Film-style caption groups (1-3 spoken words each, in order). A leading * = yellow. Together they must hold every spoken word. */
+  groups?: string[];
+  /** Background music of this story instead of the channel music; the file is as long as the video or loops cleanly. */
+  music?: { src: string; volume: number };
   /** Social copy. */
   post?: { hook: string; caption: string; tags: string[] };
 };

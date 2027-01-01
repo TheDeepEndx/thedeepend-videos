@@ -10,7 +10,7 @@ export const ease = (x: number) => { const t = S01(x); return t * t * (3 - 2 * t
 export const popIn = (x: number) => { const t = S01(x); return 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2); };
 
 /* ---------- Surfaces: simple, flat and readable, like stock building materials ---------- */
-type Kind = "siding" | "shingle" | "brick" | "planks" | "grass" | "tiles" | "carpet" | "concrete" | "road" | "plaster" | "sea" | "cork" | "wallpaper";
+type Kind = "siding" | "shingle" | "brick" | "planks" | "grass" | "tiles" | "carpet" | "concrete" | "road" | "plaster" | "sea" | "cork" | "wallpaper" | "stone" | "panel" | "cobble" | "marble";
 const surf = new Map<string, THREE.CanvasTexture>();
 export const surface = (k: Kind): THREE.CanvasTexture => {
   let t = surf.get(k); if (t) return t; const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d")!; const r = rng(k.length * 31 + k.charCodeAt(0)); const G = (v: number, a = 1) => `rgba(${Math.round(v * 255)},${Math.round(v * 255)},${Math.round(v * 255)},${a})`; g.fillStyle = G(0.97); g.fillRect(0, 0, 512, 512);
@@ -26,6 +26,10 @@ export const surface = (k: Kind): THREE.CanvasTexture => {
   if (k === "sea") { g.fillStyle = G(0.9); g.fillRect(0, 0, 512, 512); g.lineCap = "round"; for (let i = 0; i < 90; i++) { g.strokeStyle = G(1, 0.35 + r() * 0.4); g.lineWidth = 3 + r() * 5; const x = r() * 512, y = r() * 512, w = 20 + r() * 60; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - 10, x + w, y); g.stroke(); } }
   if (k === "cork") for (let i = 0; i < 6000; i++) { g.fillStyle = G(0.55 + r() * 0.45, 0.45); g.fillRect(r() * 512, r() * 512, 5, 4); }
   if (k === "wallpaper") for (let i = 0; i < 8; i++) { g.fillStyle = G(i % 2 ? 1 : 0.91); g.fillRect(i * 64, 0, 64, 512); }
+  if (k === "stone") { g.fillStyle = G(0.6); g.fillRect(0, 0, 512, 512); for (let j = 0; j < 6; j++) { const h = 512 / 6; let x = -((j % 2) * 60) - r() * 20; while (x < 512) { const w = 80 + r() * 70; g.fillStyle = G(0.8 + r() * 0.2); g.fillRect(x + 3, j * h + 3, w - 6, h - 6); g.fillStyle = G(1, 0.3); g.fillRect(x + 3, j * h + 3, w - 6, 6); g.fillStyle = G(0.4, 0.22); g.fillRect(x + 3, j * h + h - 11, w - 6, 8); for (let q = 0; q < 14; q++) { g.fillStyle = G(0.55 + r() * 0.4, 0.25); g.fillRect(x + 6 + r() * (w - 18), j * h + 6 + r() * (h - 18), 4 + r() * 8, 3 + r() * 6); } x += w; } } }
+  if (k === "panel") { g.fillStyle = G(0.82); g.fillRect(0, 0, 512, 512); for (let q = 0; q < 70; q++) { g.strokeStyle = G(0.5 + r() * 0.3, 0.2); g.lineWidth = 2 + r() * 4; const a = r() * 512; g.beginPath(); g.moveTo(a, 0); g.bezierCurveTo(a + r() * 30 - 15, 170, a + r() * 30 - 15, 340, a + r() * 10 - 5, 512); g.stroke(); } }
+  if (k === "cobble") { g.fillStyle = G(0.5); g.fillRect(0, 0, 512, 512); for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) { const x = i * 57 + (j % 2) * 28 + r() * 8, y = j * 57 + r() * 8; for (const o of [0, -512]) { g.fillStyle = G(0.72 + r() * 0.25); g.beginPath(); g.ellipse(x + 26 + o, y + 26, 24 + r() * 4, 22 + r() * 4, r(), 0, 7); g.fill(); } } }
+  if (k === "marble") { g.lineCap = "round"; for (let i = 0; i < 26; i++) { g.strokeStyle = G(0.72 + r() * 0.14, 0.4); g.lineWidth = 1 + r() * 4; let x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); for (let q = 0; q < 5; q++) { x += (r() - 0.3) * 90; y += (r() - 0.4) * 90; g.lineTo(x, y); } g.stroke(); } }
   t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; surf.set(k, t); return t;
 };
 /** Box whose surface repeats every `rep` studs, the way tiled materials do. */

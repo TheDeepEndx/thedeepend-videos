@@ -3,18 +3,21 @@ import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
   BloomEffect,
+  BrightnessContrastEffect,
   DepthOfFieldEffect,
   EffectComposer,
   EffectPass,
+  HueSaturationEffect,
   RenderPass,
   SMAAEffect,
   ToneMappingEffect,
   ToneMappingMode,
+  VignetteEffect,
 } from "postprocessing";
 import { N8AOPostPass } from "n8ao";
 import type { Vec3 } from "./Camera";
 
-const setupShadows = (scene: THREE.Scene, pos: Vec3, look: Vec3) => {
+const setupShadows = (scene: THREE.Scene, pos: Vec3, look: Vec3, cine?: boolean) => {
   const focus = new THREE.Vector3(...look);
   const toCam = new THREE.Vector3(...pos).sub(focus);
   const centre = focus.clone().add(toCam.clone().multiplyScalar(0.2));
@@ -52,7 +55,7 @@ const setupShadows = (scene: THREE.Scene, pos: Vec3, look: Vec3) => {
   s.shadow.mapSize.set(2048, 2048);
   s.shadow.bias = -0.0004;
   s.shadow.normalBias = 0.03;
-  s.shadow.radius = 1.6;
+  s.shadow.radius = cine ? 3.2 : 1.6;
 };
 
 /**
@@ -61,7 +64,7 @@ const setupShadows = (scene: THREE.Scene, pos: Vec3, look: Vec3) => {
  * stays sharp unless a shot asks for blur with dof.
  * The composer is built synchronously so the very first frame of a shot is already finished.
  */
-export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: number; ao?: number }> = ({ pos, look, dof = 0, ao = 1 }) => {
+export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: number; ao?: number; cine?: boolean }> = ({ pos, look, dof = 0, ao = 1, cine }) => {
   const { gl, scene, camera, size } = useThree();
 
   const fx = useMemo(() => {
@@ -71,22 +74,23 @@ export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: num
     const composer = new EffectComposer(gl, { frameBufferType: THREE.HalfFloatType });
     composer.addPass(new RenderPass(scene, camera));
     const aoPass = new N8AOPostPass(scene, camera, size.width, size.height);
-    aoPass.configuration.aoRadius = 1.6;
+    aoPass.configuration.aoRadius = cine ? 2.6 : 1.6;
     aoPass.configuration.distanceFalloff = 1;
-    aoPass.configuration.intensity = 1.7 * ao;
+    aoPass.configuration.intensity = (cine ? 2.5 : 1.7) * ao;
     aoPass.configuration.halfRes = true;
     aoPass.setQualityMode("Medium");
     composer.addPass(aoPass);
     const dofEffect = new DepthOfFieldEffect(camera, { focusDistance: 0.02, focalLength: 0.05, bokehScale: 1 });
     dofEffect.target = new THREE.Vector3();
     composer.addPass(new EffectPass(camera, dofEffect));
-    const bloom = new BloomEffect({ luminanceThreshold: 1.0, luminanceSmoothing: 0.15, intensity: 0.4, mipmapBlur: true });
-    const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
+    const bloom = new BloomEffect({ luminanceThreshold: cine ? 1.3 : 1.0, luminanceSmoothing: 0.15, intensity: cine ? 0.75 : 0.4, mipmapBlur: true });
+    const tone = new ToneMappingEffect({ mode: cine ? ToneMappingMode.ACES_FILMIC : ToneMappingMode.NEUTRAL });
     composer.addPass(new EffectPass(camera, bloom, tone));
+    if (cine) composer.addPass(new EffectPass(camera, new HueSaturationEffect({ saturation: 0.06 }), new BrightnessContrastEffect({ brightness: 0.0, contrast: 0.03 }), new VignetteEffect({ offset: 0.28, darkness: 0.5 })));
     composer.addPass(new EffectPass(camera, new SMAAEffect()));
     composer.setSize(size.width, size.height);
     return { composer, dofEffect };
-  }, [gl, scene, camera, size.width, size.height, ao]);
+  }, [gl, scene, camera, size.width, size.height, ao, cine]);
 
   useEffect(() => () => fx.composer.dispose(), [fx]);
 
@@ -95,7 +99,7 @@ export const SceneFX: React.FC<{ pos: Vec3; look: Vec3; frame: number; dof?: num
   const bokeh = dof * Math.max(0, Math.min(5, (16 - dist) / 2.6));
 
   const apply = () => {
-    setupShadows(scene, pos, look);
+    setupShadows(scene, pos, look, cine);
     (fx.dofEffect.target as THREE.Vector3).set(...look);
     fx.dofEffect.bokehScale = bokeh;
     fx.dofEffect.cocMaterial.focusRange = Math.max(0.6, dist * 0.35);
