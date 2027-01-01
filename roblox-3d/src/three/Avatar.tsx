@@ -55,7 +55,7 @@ export type AvatarLook = {
 };
 export type AvatarPose = {
   position?: [number, number, number]; rotationY?: number; face?: FaceName; walk?: number; walkAmount?: number; run?: boolean; time?: number; rightArmUp?: number; leftArmUp?: number; armsForward?: number; armsOut?: number; headTilt?: number; headTurn?: number; laugh?: number; glowEyes?: number; scale?: number; lift?: number; phone?: boolean; ghost?: number; frozen?: boolean;
-  /** 0..1 mouth opening while speaking. */ talk?: number; /** Elbow bend in radians, right and left. */ elbowR?: number; elbowL?: number; /** 0..1 sitting on a seat 1.6 studs high. */ sit?: number; /** Whole body lean forwards. */ lean?: number; /** Arms pulled in across the body. */ armInR?: number; armInL?: number; headRoll?: number; /** Things held in a hand (origin = palm, pointing down the arm). */ holdR?: React.ReactNode; holdL?: React.ReactNode; noTag?: boolean; /** Hats and similar, in head space (head centre = 0, top = +0.6). */ hat?: React.ReactNode; /** Things pinned to the chest, in torso space (front face z = 0.5, middle y = 0). */ chest?: React.ReactNode;
+  /** 0..1 mouth opening while speaking. */ talk?: number; /** Elbow bend in radians, right and left. */ elbowR?: number; elbowL?: number; /** 0..1 sitting on a seat 1.6 studs high. */ sit?: number; /** Whole body lean forwards. */ lean?: number; /** Arms pulled in across the body. */ armInR?: number; armInL?: number; headRoll?: number; /** Things held in a hand (origin = palm, pointing down the arm). */ holdR?: React.ReactNode; holdL?: React.ReactNode; noTag?: boolean; /** Hats and similar, in head space (head centre = 0, top = +0.6). */ hat?: React.ReactNode; /** Things pinned to the chest, in torso space (front face z = 0.5, middle y = 0). */ chest?: React.ReactNode; /** Put over a foot (origin = sole, z = forwards): a sneaker, a sock. */ footR?: React.ReactNode; footL?: React.ReactNode; /** 0..1 with sit: knees straight, legs lying out in front. */ legsOut?: number;
 };
 const HAIR: Record<string, HairStyle> = { slick: "swept", bacon: "bacon", long: "long", spiky: "spiky", none: "none" };
 const HAIRC: Record<string, string> = { swept: "#3b2314", bacon: "#7a4522", long: "#4a2a16", spiky: "#2b1a10", messy: "#4a2c1a" };
@@ -90,7 +90,7 @@ export const Avatar: React.FC<AvatarLook & AvatarPose> = (p) => {
   const t = frozen ? 0 : time, wa = frozen ? 0 : walkAmount, idle = (1 - wa) * (1 - sit), S = Math.sin(walk), C = Math.cos(walk);
   // legs: thigh swing plus a knee that folds while the leg travels forwards
   const A = (run ? 0.98 : 0.62) * wa, K = (run ? 1.35 : 0.8) * wa; const thR = A * S + (run ? 0.12 * wa : 0), thL = -A * S + (run ? 0.12 * wa : 0); const knR = K * Math.pow(sat(C), 1.3) + (run ? 0.22 : 0.06) * wa, knL = K * Math.pow(sat(-C), 1.3) + (run ? 0.22 : 0.06) * wa;
-  const hipR = thR * (1 - sit) + sit * 1.52, hipL = thL * (1 - sit) + sit * 1.52, kR = knR * (1 - sit) + sit * 1.5, kL = knL * (1 - sit) + sit * 1.5;
+  const hipR = thR * (1 - sit) + sit * 1.52, hipL = thL * (1 - sit) + sit * 1.52, kR = knR * (1 - sit) + sit * 1.5 * (1 - (p.legsOut ?? 0)), kL = knL * (1 - sit) + sit * 1.5 * (1 - (p.legsOut ?? 0));
   const reach = (f: number, k: number) => 0.822 * Math.cos(f) + 1.178 * Math.cos(f - k) + 0.32 * Math.abs(Math.sin(f - k)); const ground = Math.max(reach(hipR, kR), reach(hipL, kL)) - 2; const air = run ? 0.16 * wa * Math.pow(Math.abs(Math.sin(walk * 1 + 0.6)), 2) : 0;
   const bodyY = (sit > 0 ? -0.4 * sit : ground) + air; const breathe = Math.sin(t * 2.1) * 0.012 * idle; const twist = S * (run ? 0.16 : 0.09) * wa, roll = S * 0.03 * wa; const bodyLean = lean + (run ? 0.26 : 0.05) * wa + laugh * (-0.14 + Math.sin(t * 14) * 0.05); const shake = laugh * Math.sin(t * 28) * 0.04;
   const armA = (run ? 0.95 : 0.55) * wa; const aR = armA * S - armsForward * 1.35 - rightArmUp * 2.8 - Math.sin(t * 1.6) * 0.03 * idle - (phone ? 0.75 : 0), aL = -armA * S - armsForward * 1.35 - leftArmUp * 2.8 + Math.sin(t * 1.6) * 0.03 * idle;
@@ -102,11 +102,11 @@ export const Avatar: React.FC<AvatarLook & AvatarPose> = (p) => {
       <mesh geometry={G.armU} position={[s * 0.5, -0.394, 0]}>{mat(G.aa)}</mesh>
       <group position={[s * 0.5, -0.728, 0]} rotation={[-e, 0, 0]}><mesh geometry={G.armL} position={[0, -0.385, 0]}>{mat(G.aa)}</mesh><group position={[0, -1.035, 0]}>{hold}</group></group>
     </group></group>);
-  const leg = (s: 1 | -1, f: number, k: number) => (
-    <group position={[s * 0.5, 2, 0]} rotation={[-f, 0, 0]}><mesh geometry={G.legU} position={[0, -0.6085, 0]}>{mat(G.al)}</mesh><group position={[0, -0.822, 0]} rotation={[k, 0, 0]}><mesh geometry={G.legL} position={[0, -0.478, 0]}>{mat(G.al)}</mesh></group></group>);
+  const leg = (s: 1 | -1, f: number, k: number, foot: React.ReactNode) => (
+    <group position={[s * 0.5, 2, 0]} rotation={[-f, 0, 0]}><mesh geometry={G.legU} position={[0, -0.6085, 0]}>{mat(G.al)}</mesh><group position={[0, -0.822, 0]} rotation={[k, 0, 0]}><mesh geometry={G.legL} position={[0, -0.478, 0]}>{mat(G.al)}</mesh>{foot ? <group position={[0, -1.178, 0]}>{foot}</group> : null}</group></group>);
   return (
     <group position={[position[0], position[1] + (bodyY + lift) * scale, position[2]]} rotation={[0, rotationY, 0]} scale={scale}>
-      {leg(-1, hipR, kR)}{leg(1, hipL, kL)}
+      {leg(-1, hipR, kR, p.footR)}{leg(1, hipL, kL, p.footL)}
       <group position={[0, 2, 0]} rotation={[bodyLean, twist, roll + shake]}>
         <group scale={[1, 1 + breathe, 1]}><mesh geometry={G.torso} position={[0, 1, 0]}>{mat(G.at)}</mesh><group position={[0, 1, 0]}>{p.chest}</group></group>
         {arm(-1, aR, eR, armInR, <>{phone ? <group position={[0, -0.12, 0.34]} rotation={[-0.5, 0, 0]}><Part size={[0.56, 0.95, 0.1]} color="#111114" /><mesh position={[0, 0, 0.056]}><planeGeometry args={[0.48, 0.84]} /><meshBasicMaterial color="#9fdcff" /></mesh></group> : null}{p.holdR}</>, rightArmUp)}
