@@ -4,6 +4,14 @@ One video per channel per day. Public. Oldest first. The "made for kids" setting
 The owner adds 2-3 hashtags to the end of titles (e.g. "#inthistown #roblox #funny"), so put them in the title we hand over (100 characters max).
 Status is WAITING or LIVE (check with `python3 roblox-3d/scripts/live_shorts.py ConqueredKingdomsX TheDeepEndx`).
 
+## WAITING for Jan 1 | ConqueredKingdoms | videos/countryball/sweden-teen-king.mp4
+Title: Three Countries Attacked Sweden's Teenage King… ❄️ #countryballs #history
+
+Three countries attacked Sweden at once because his king was only eighteen. The king was bored… Who wins in their prime? 👇
+Original fictional animation. Terrain data: Mapzen, USGS, NOAA.
+
+#shorts #countryballs #history #map #sweden #russia
+
 ## LIVE Dec 31 | TheDeepEnd | videos/roblox/rocket-car.mp4
 Title: In This Town, Every Car Has A ROCKET. Ours Won't STOP. #inthistown #roblox #funny
 
