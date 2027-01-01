@@ -44,7 +44,7 @@ def build(k):
             y = note(f, d, v, seed=10 * i + j); s = int(round((i * RIFF + at) * SR)); idx = (s + np.arange(len(y))) % n  # the tail wraps, so it loops
             np.add.at(x, idx, y)
     x = reverb(np.concatenate([x, x]))[n:]
-    return x * 10 ** (-9 / 20) / np.abs(x).max()
+    return x * 10 ** (-2 / 20) / np.abs(x).max()  # about 3 dB under the voice (owner, Jan 1 2027: "Make the music a little louder")
 
 if __name__ == "__main__":
     k = int(sys.argv[2]); x = build(k); sf.write(sys.argv[1], x, SR, subtype="PCM_16"); print(k, "riffs", round(len(x) / SR, 3), "s")
