@@ -75,3 +75,4 @@
 - 2027-01-01 (evening): Owner picked voice B: "Story Narrator" Ga8ba3OA8MJvv6FmcdCt (saved in ElevenLabs), now the voice of every film style video. Castle video recorded again with it (eleven_v4, 821 credits), 48.3 s.
 - 2027-01-01 (23:25Z): castle-potato.mp4 remade with voice B and the louder music: 48.3 s, 0 broken frames, -15 LUFS, peak -2. This is the version to upload Sat Jan 2 around 6 PM.
 - 2027-01-01 (23:55Z): Owner about castle-potato.mp4 with voice B: "Why does it sound robotic and the voice is to loud turn it down". Cause: 11% time stretch + compressor. Now the untouched take (53.1 s, 11 music rounds), voice 2.5 dB quieter; new mixer roblox-3d/scripts/film_mix.py replaces film_voice.sh.
+- 2027-01-02 (UTC): castle-potato.mp4 remade with the untouched voice B take: 53.1 s, 0 broken frames, voice -18.7 LUFS, music -20 LUFS, mix -17.1 LUFS, peak -1. This is the version to upload Sat Jan 2 around 6 PM; all earlier castle files are out of date.
